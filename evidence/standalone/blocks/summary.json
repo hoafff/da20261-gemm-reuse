@@ -1,0 +1,12 @@
+{
+  "macro-ports": "MACRO_PORTS_PASS masks=16 dot_vectors=260 dual_read=1 disjoint_rw=1",
+  "fabric": "FABRIC_PASS dma_e1/e2=checked edges=143 real_cpu=32 real_dma=11 collisions=20 lookups=78 masks=16 holds=1,2,7 ambiguous_injected=1",
+  "csr-base": "REGS_PASS transfers=5946 permission_cells=5600 states=7 launches=2",
+  "csr-research": "REGS_PASS transfers=5946 permission_cells=5600 states=7 launches=2",
+  "control": "CONTROL_EDGES_PASS jobs=66 first_fault_checks=37 completions=5 phases=ff counters=8",
+  "dma-e2": "R45_DMA_PASS TK=32 E1=0 checks=441",
+  "dma-e1": "R45_DMA_PASS TK=64 E1=1 checks=441",
+  "core-base": "NATIVE_R45_PASS TK=32 retain=0 sweep=0 jobs=32 C=1900 negative=1005 K4=1152 max_R=22 max_cycles=41 input_replace=62 output_replace=1233 output_stall=2782 pipe_stall=5 faults=17 reset_epochs=3",
+  "core-reload": "NATIVE_R45_PASS TK=64 retain=0 sweep=0 jobs=32 C=1900 negative=1005 K4=1152 max_R=14 max_cycles=33 input_replace=62 output_replace=1220 output_stall=2750 pipe_stall=5 faults=17 reset_epochs=3",
+  "core-retain": "NATIVE_R45_PASS TK=64 retain=1 sweep=0 jobs=32 C=1900 negative=1005 K4=1152 max_R=14 max_cycles=33 input_replace=62 output_replace=1242 output_stall=2735 pipe_stall=5 faults=17 reset_epochs=3"
+}

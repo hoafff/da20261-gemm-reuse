@@ -1,0 +1,12 @@
+python3 -B sdk/da20261.py run sdk/examples/gemm/main.c --out "/var/tmp/da20261-replay-SUQVH80N/run/sdk" --cache "/var/tmp/da20261-replay-SUQVH80N/run/sdk-cache"
+Output: /var/tmp/da20261-replay-SUQVH80N/run/sdk/da20261-run-95ff0o8d
+Đang biên dịch mô phỏng RTL cho bộ nguồn này…
+SDK_VALUE value=23
+SDK_VALUE value=-13
+SDK_VALUE value=3
+SDK_VALUE value=6
+SDK_VALUE value=23
+SDK_VALUE value=-13
+SDK_VALUE value=3
+SDK_VALUE value=6
+SDK_EXIT code=0 cycles=1609 starts=2 completes=2 irqs=1 dma_writes=8

@@ -1,0 +1,117 @@
+{
+  "profile": "retain",
+  "stage": "generic RTLIL before technology mapping",
+  "top": "r4_soc",
+  "yosys": "Yosys 0.70+360 (git sha1 5e740962d, Release, Clang /usr/bin/clang++ 21.1.8)",
+  "memories": {
+    "r4_soc.core.u_operand": {
+      "WIDTH": 32,
+      "SIZE": 128,
+      "RD_PORTS": 1,
+      "WR_PORTS": 1,
+      "RD_CLK_ENABLE": 1,
+      "WR_CLK_ENABLE": 1,
+      "RD_CLK_POLARITY": 1,
+      "WR_CLK_POLARITY": 1
+    },
+    "r4_soc.fabric.u_sysram": {
+      "WIDTH": 32,
+      "SIZE": 4096,
+      "RD_PORTS": 2,
+      "WR_PORTS": 1,
+      "RD_CLK_ENABLE": 3,
+      "WR_CLK_ENABLE": 1,
+      "RD_CLK_POLARITY": 3,
+      "WR_CLK_POLARITY": 1
+    }
+  },
+  "macro_ports": {
+    "r4_soc.core.u_operand": {
+      "clk": {
+        "width": 1,
+        "direction": "input"
+      },
+      "addr": {
+        "width": 7,
+        "direction": "input"
+      },
+      "rdata": {
+        "width": 32,
+        "direction": "output"
+      },
+      "re": {
+        "width": 1,
+        "direction": "input"
+      },
+      "we": {
+        "width": 1,
+        "direction": "input"
+      },
+      "wmask": {
+        "width": 4,
+        "direction": "input"
+      },
+      "wdata": {
+        "width": 32,
+        "direction": "input"
+      }
+    },
+    "r4_soc.fabric.u_sysram": {
+      "clk": {
+        "width": 1,
+        "direction": "input"
+      },
+      "ce0": {
+        "width": 1,
+        "direction": "input"
+      },
+      "ce1": {
+        "width": 1,
+        "direction": "input"
+      },
+      "we0": {
+        "width": 1,
+        "direction": "input"
+      },
+      "addr0": {
+        "width": 12,
+        "direction": "input"
+      },
+      "wmask0": {
+        "width": 4,
+        "direction": "input"
+      },
+      "wdata0": {
+        "width": 32,
+        "direction": "input"
+      },
+      "rdata0": {
+        "width": 32,
+        "direction": "output"
+      },
+      "addr1": {
+        "width": 12,
+        "direction": "input"
+      },
+      "rdata1": {
+        "width": 32,
+        "direction": "output"
+      }
+    }
+  },
+  "dot4_instances": [
+    "dot_lanes[0].u_dot4",
+    "dot_lanes[1].u_dot4",
+    "dot_lanes[2].u_dot4",
+    "dot_lanes[3].u_dot4"
+  ],
+  "soc_children": {
+    "control": "r4_control",
+    "core": "r4_core",
+    "cpu": "riscv_core_top",
+    "fabric": "r4_fabric",
+    "issuer": "r4_issuer",
+    "reader": "r4_reader",
+    "writer": "r4_writer"
+  }
+}

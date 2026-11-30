@@ -1,0 +1,25 @@
+NATIVE_SIGNED K=1 C=-16256 bits=ffffc080
+NATIVE_SIGNED K=128 C=-2080768 bits=ffe04000
+NATIVE_SIGNED K=128 C=2097152 bits=00200000
+NATIVE_FAULT_PASS case=1 code=2 tag=1 panel=01 chunk=01
+NATIVE_FAULT_PASS case=2 code=2 tag=1 panel=00 chunk=00
+NATIVE_FAULT_PASS case=3 code=3 tag=1 panel=00 chunk=00
+NATIVE_FAULT_PASS case=4 code=3 tag=1 panel=01 chunk=01
+NATIVE_FAULT_PASS case=5 code=3 tag=1 panel=00 chunk=00
+NATIVE_FAULT_PASS case=6 code=3 tag=1 panel=00 chunk=00
+NATIVE_FAULT_PASS case=7 code=3 tag=1 panel=00 chunk=00
+NATIVE_FAULT_PASS case=8 code=3 tag=1 panel=00 chunk=00
+NATIVE_FAULT_PASS case=9 code=3 tag=0 panel=ff chunk=ff
+NATIVE_FAULT_PASS case=10 code=3 tag=1 panel=00 chunk=ff
+NATIVE_FAULT_PASS case=11 code=3 tag=0 panel=ff chunk=ff
+NATIVE_FAULT_PASS case=12 code=3 tag=1 panel=00 chunk=00
+NATIVE_FAULT_PASS case=13 code=3 tag=1 panel=00 chunk=00
+NATIVE_FAULT_PASS case=14 code=3 tag=1 panel=00 chunk=00
+NATIVE_FAULT_PASS case=15 code=3 tag=0 panel=ff chunk=ff
+NATIVE_FAULT_PASS case=16 code=3 tag=1 panel=00 chunk=00
+NATIVE_FAULT_PASS case=17 code=2 tag=1 panel=00 chunk=00
+NATIVE_R45_PASS TK=64 retain=0 sweep=0 jobs=32 C=1900 negative=1005 K4=1152 max_R=14 max_cycles=33 input_replace=62 output_replace=1220 output_stall=2750 pipe_stall=5 faults=17 reset_epochs=3
+- dv/tb/tb_native_r45.sv:537: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 539us; walltime 2.160 s; speed 249.646 us/s
+- Verilator: cpu 2.154 s on 1 threads; allocated 5 MB

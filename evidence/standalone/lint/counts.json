@@ -1,0 +1,29 @@
+{
+  "base": {
+    "EOFNEWLINE": 12,
+    "DECLFILENAME": 2,
+    "PINCONNECTEMPTY": 3,
+    "WIDTHEXPAND": 6,
+    "UNUSEDSIGNAL": 29,
+    "UNUSEDPARAM": 70,
+    "SYNCASYNCNET": 1
+  },
+  "reload": {
+    "EOFNEWLINE": 12,
+    "DECLFILENAME": 2,
+    "PINCONNECTEMPTY": 3,
+    "WIDTHEXPAND": 6,
+    "UNUSEDSIGNAL": 29,
+    "UNUSEDPARAM": 70,
+    "SYNCASYNCNET": 1
+  },
+  "retain": {
+    "EOFNEWLINE": 12,
+    "DECLFILENAME": 2,
+    "PINCONNECTEMPTY": 3,
+    "WIDTHEXPAND": 6,
+    "UNUSEDSIGNAL": 29,
+    "UNUSEDPARAM": 70,
+    "SYNCASYNCNET": 1
+  }
+}

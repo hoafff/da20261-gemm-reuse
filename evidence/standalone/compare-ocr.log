@@ -1,0 +1,24 @@
+M=32 cpu_scalar    hits=1733/1797 cycles=67357454 MATCH
+M=32 cpu_dot4      hits=1733/1797 cycles=9518542 MATCH
+M=32 cpu_dot4_pack hits=1733/1797 cycles=10342192 MATCH
+M=32 base          hits=1733/1797 cycles=5680744 MATCH
+M=32 reload        hits=1733/1797 cycles=5458606 MATCH
+M=32 retain        hits=1733/1797 cycles=4752207 MATCH
+M= 2 cpu_scalar    hits=1733/1797 cycles=67578058 MATCH
+M= 2 cpu_dot4      hits=1733/1797 cycles=9791310 MATCH
+M= 2 cpu_dot4_pack hits=1733/1797 cycles=22781860 MATCH
+M= 2 base          hits=1733/1797 cycles=9927077 MATCH
+M= 2 reload        hits=1733/1797 cycles=9031685 MATCH
+M= 2 retain        hits=1733/1797 cycles=8313783 MATCH
+M= 3 cpu_scalar    hits=1733/1797 cycles=67499458 MATCH
+M= 3 cpu_dot4      hits=1733/1797 cycles=10403976 MATCH
+M= 3 cpu_dot4_pack hits=1733/1797 cycles=19059526 MATCH
+M= 3 base          hits=1733/1797 cycles=8204448 MATCH
+M= 3 reload        hits=1733/1797 cycles=7608443 MATCH
+M= 3 retain        hits=1733/1797 cycles=6899227 MATCH
+M= 1 cpu_scalar    hits=1733/1797 cycles=67813334 MATCH
+M= 1 cpu_dot4      hits=1733/1797 cycles=12142274 MATCH
+M= 1 cpu_dot4_pack hits=1733/1797 cycles=38108924 MATCH
+M= 1 base          hits=1733/1797 cycles=15673379 MATCH
+M= 1 reload        hits=1733/1797 cycles=13905131 MATCH
+M= 1 retain        hits=1733/1797 cycles=13186331 MATCH

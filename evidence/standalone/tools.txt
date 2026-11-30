@@ -1,0 +1,46 @@
+Linux-7.2.14-arch1-1-x86_64-with-glibc2.44
+EDA_LAUNCHER=None
+$ git --version 
+git version 2.56.0 [rc=0]
+$ make --version 
+GNU Make 4.4.1
+Built for x86_64-pc-linux-gnu
+Copyright (C) 1988-2023 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law. [rc=0]
+$ python3 --version 
+Python 3.14.9 [rc=0]
+$ tools/eda verilator --version 
+Verilator 5.055 devel rev v5.054-129-g14bd81f66 (mod) [rc=0]
+$ tools/eda yosys -V 
+Yosys 0.70+360 (git sha1 5e740962d, Release, Clang /usr/bin/clang++ 21.1.8) [rc=0]
+$ tools/eda sby --version 
+SBY v0.70-9-g79fc9ed [rc=0]
+$ tools/eda yosys-abc -c version 
+======== ABC command line "version"
+UC Berkeley, ABC 1.01 (compiled Nov  7 2026 06:33:03) [rc=0]
+$ tools/eda yices-smt2 --version 
+Yices 2.7.0
+Copyright SRI International.
+Linked with GMP 6.3.0
+Copyright Free Software Foundation, Inc.
+Build date: 2026-10-16
+Platform: x86_64-pc-linux-gnu (release)
+Revision: 560f3b375840560a3decaa27c1d2f2e6503c0ab2 [rc=0]
+$ tools/eda yosys -Q -T -p 'read_slang --version' 
+
+-- Running command `read_slang --version' --
+
+1. Executing SLANG frontend.
+ERROR: unknown command line argument '--version'
+ERROR: Bad command [rc=1]
+$ tools/eda sh -c 'for x in verilator yosys sby yosys-abc yosys-smtbmc yices-smt2; do command -v "$x"; done' 
+/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/bin/verilator
+/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/bin/yosys
+/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/bin/sby
+/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/bin/yosys-abc
+/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/bin/yosys-smtbmc
+/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/bin/yices-smt2 [rc=0]
+Standalone slang CLI: slang version 12.1.0+42710c788
+OSS CAD Suite release and asset digest: oss-cad-suite.json

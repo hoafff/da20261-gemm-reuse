@@ -1,0 +1,213 @@
+{
+  "suite": "make blocks (all default cases)",
+  "source": {
+    "origin": "/home/hoaff/Documents/Codex/2026-11-30/ban/outputs/da20261-gemm-reuse",
+    "git_clone": [
+      "git",
+      "clone",
+      "--no-local",
+      "--no-checkout",
+      "/home/hoaff/Documents/Codex/2026-11-30/ban/outputs/da20261-gemm-reuse",
+      "/var/tmp/da20261-blocks.qOEXBxdy/repo"
+    ],
+    "git_checkout": [
+      "git",
+      "-C",
+      "/var/tmp/da20261-blocks.qOEXBxdy/repo",
+      "-c",
+      "advice.detachedHead=false",
+      "checkout",
+      "--detach",
+      "b57bb25dcf429cb19f0056931bd70d5522a47f45"
+    ],
+    "tested_revision": "b57bb25dcf429cb19f0056931bd70d5522a47f45",
+    "tested_git_tree": "324f807fca515ce0925481ce7ab27c2e09a59393",
+    "clean_clone_at_start": true,
+    "clean_clone_at_end": true,
+    "no_git_object_alternates": true,
+    "origin_head_observed_at_initial_read": "b57bb25dcf429cb19f0056931bd70d5522a47f45",
+    "origin_head_observed_after_run": "9db06b45e5f8b13d3d55dfea2dd31fca3e73e1ef",
+    "selected_input_sha256": {
+      "Makefile": "d69b14e1957e5918931dee8340b629437b7823c55d40b8999ff3cb2653d5db5f",
+      "tools/eda": "7e83f5b08c40b624d0d3f374062913d1999d2ebd40e872a6def65e3832b4a3eb",
+      "dv/tests/blocks.py": "57297c3fec869e88925c3c3860a9695d11b0c7885f766211f590fe3c0cb0729e",
+      "rtl/soc.f": "16f7a89164c7704e21ff51b468c8f761f6ec7a0bde8c6e0f70f2192e86557264",
+      "UPSTREAM.lock": "4a3e9f3eee6348f87d6ba0647774c4298ebe9161253ef426e246edd2c7c14409",
+      "dv/tb/tb_control_edges.sv": "4ab01cced64eee1b99da5fe0e63470891c7818c8c4d720f31f33072b1f0576f0",
+      "dv/tb/tb_fabric.sv": "747e86f46b81d8451f78d28611fd5ec58bf2864bcb83d0f5e0910c81ccc0ed35",
+      "dv/tb/tb_macro_ports.sv": "88dac901275e06f9c19dac3c0a81c41bd5a0bd8484ea8bf688d8ddfbf0419266",
+      "dv/tb/tb_native_r45.sv": "9b49605fa15ff3273f7e05d3f8a49d7c6cf534aff1ed8340cd31cf79f8b3e678",
+      "dv/tb/tb_r45_dma.sv": "8ec70dead7978ef0cd279882aaa03cb01d00e4bf26d52a3556659404b0fffb6f",
+      "dv/tb/tb_registers.sv": "3c444e15675be573958b93d139069d8a6979059dc05940d12d21ff1e0b102419"
+    }
+  },
+  "tools": {
+    "verilator": "Verilator 5.055 devel rev v5.054-129-g14bd81f66 (mod)",
+    "verilator_path": "/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/bin/verilator",
+    "eda_launcher": "/home/hoaff/.local/bin/ic-eda",
+    "cxx": "g++ (GCC) 16.2.1 20260810",
+    "cxx_path": "/usr/bin/g++",
+    "linker": "GNU ld (GNU Binutils) 2.47",
+    "make": "GNU Make 4.4.1",
+    "make_path": "/usr/bin/make",
+    "host_python": "Python 3.14.9 (main, Oct 25 2026, 14:52:47) [GCC 16.2.1 20260810]",
+    "host_python_path": "/usr/bin/python3",
+    "git": "git version 2.56.0",
+    "kernel": "Linux 7.2.14-arch1-1 x86_64"
+  },
+  "execution": {
+    "command": [
+      "make",
+      "-j1",
+      "blocks",
+      "RUN=/var/tmp/da20261-blocks.qOEXBxdy/run"
+    ],
+    "cwd": "/var/tmp/da20261-blocks.qOEXBxdy/repo",
+    "start_utc": "2026-11-30T12:57:18+00:00",
+    "end_utc": "2026-11-30T13:01:01+00:00",
+    "elapsed_seconds_including_monitor": 222.33,
+    "make_exit_code": 0,
+    "cases_run_serially": true,
+    "verilator_jobs_per_case": 1,
+    "compiler_jobs": 1,
+    "tmpdir": "/var/tmp/da20261-blocks.qOEXBxdy/tmp",
+    "ccache_disable": "1",
+    "inherited_makeflags_cleared": [
+      "MAKEFLAGS",
+      "MFLAGS",
+      "GNUMAKEFLAGS"
+    ],
+    "sampled_max_scratch_KiB": 15372,
+    "scratch_measurement": "du -sk of this run's private mktemp directory, sampled about every 2 seconds. Completed object directories were removed after collecting their generated Verilator command.",
+    "sim_plusargs": [],
+    "macro_tb_lcg_seed_hex": "20261",
+    "elaboration_arguments_from_generated_verFiles_dat": {
+      "macro-ports": "--binary --timing --assert -j 1 --top-module tb_macro_ports -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-TIMESCALEMOD -MAKEFLAGS VK_PCH_FAST= VK_PCH_SLOW= VK_PCH_I_FAST= VK_PCH_I_SLOW= OBJCACHE= OPT_FAST=-O0 OPT_SLOW=-O0 --Mdir /var/tmp/da20261-blocks.qOEXBxdy/run/blocks/macro-ports/obj -f rtl/soc.f dv/tb/tb_macro_ports.sv",
+      "fabric": "--binary --timing --assert -j 1 --top-module tb_fabric -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-TIMESCALEMOD -MAKEFLAGS VK_PCH_FAST= VK_PCH_SLOW= VK_PCH_I_FAST= VK_PCH_I_SLOW= OBJCACHE= OPT_FAST=-O0 OPT_SLOW=-O0 --Mdir /var/tmp/da20261-blocks.qOEXBxdy/run/blocks/fabric/obj -f rtl/soc.f dv/tb/tb_fabric.sv",
+      "csr-base": "--binary --timing --assert -j 1 --top-module tb_registers -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-TIMESCALEMOD -MAKEFLAGS VK_PCH_FAST= VK_PCH_SLOW= VK_PCH_I_FAST= VK_PCH_I_SLOW= OBJCACHE= OPT_FAST=-O0 OPT_SLOW=-O0 --Mdir /var/tmp/da20261-blocks.qOEXBxdy/run/blocks/csr-base/obj -f rtl/soc.f dv/tb/tb_registers.sv",
+      "csr-research": "--binary --timing --assert -j 1 --top-module tb_registers -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-TIMESCALEMOD -MAKEFLAGS VK_PCH_FAST= VK_PCH_SLOW= VK_PCH_I_FAST= VK_PCH_I_SLOW= OBJCACHE= OPT_FAST=-O0 OPT_SLOW=-O0 --Mdir /var/tmp/da20261-blocks.qOEXBxdy/run/blocks/csr-research/obj -GEXPERIMENT=1 -f rtl/soc.f dv/tb/tb_registers.sv",
+      "control": "--binary --timing --assert -j 1 --top-module tb_control_edges -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-TIMESCALEMOD -MAKEFLAGS VK_PCH_FAST= VK_PCH_SLOW= VK_PCH_I_FAST= VK_PCH_I_SLOW= OBJCACHE= OPT_FAST=-O0 OPT_SLOW=-O0 --Mdir /var/tmp/da20261-blocks.qOEXBxdy/run/blocks/control/obj -f rtl/soc.f dv/tb/tb_control_edges.sv",
+      "dma-e2": "--binary --timing --assert -j 1 --top-module tb_r45_dma -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-TIMESCALEMOD -MAKEFLAGS VK_PCH_FAST= VK_PCH_SLOW= VK_PCH_I_FAST= VK_PCH_I_SLOW= OBJCACHE= OPT_FAST=-O0 OPT_SLOW=-O0 --Mdir /var/tmp/da20261-blocks.qOEXBxdy/run/blocks/dma-e2/obj -f rtl/soc.f dv/tb/tb_r45_dma.sv",
+      "dma-e1": "--binary --timing --assert -j 1 --top-module tb_r45_dma -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-TIMESCALEMOD -MAKEFLAGS VK_PCH_FAST= VK_PCH_SLOW= VK_PCH_I_FAST= VK_PCH_I_SLOW= OBJCACHE= OPT_FAST=-O0 OPT_SLOW=-O0 --Mdir /var/tmp/da20261-blocks.qOEXBxdy/run/blocks/dma-e1/obj -GE1=1 -GTK=64 -f rtl/soc.f dv/tb/tb_r45_dma.sv",
+      "core-base": "--binary --timing --assert -j 1 --top-module tb_native_r45 -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-TIMESCALEMOD -MAKEFLAGS VK_PCH_FAST= VK_PCH_SLOW= VK_PCH_I_FAST= VK_PCH_I_SLOW= OBJCACHE= OPT_FAST=-O0 OPT_SLOW=-O0 --Mdir /var/tmp/da20261-blocks.qOEXBxdy/run/blocks/core-base/obj -f rtl/soc.f dv/tb/tb_native_r45.sv",
+      "core-reload": "--binary --timing --assert -j 1 --top-module tb_native_r45 -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-TIMESCALEMOD -MAKEFLAGS VK_PCH_FAST= VK_PCH_SLOW= VK_PCH_I_FAST= VK_PCH_I_SLOW= OBJCACHE= OPT_FAST=-O0 OPT_SLOW=-O0 --Mdir /var/tmp/da20261-blocks.qOEXBxdy/run/blocks/core-reload/obj -GA_ONLY=1 -f rtl/soc.f dv/tb/tb_native_r45.sv",
+      "core-retain": "--binary --timing --assert -j 1 --top-module tb_native_r45 -Wno-fatal -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-TIMESCALEMOD -MAKEFLAGS VK_PCH_FAST= VK_PCH_SLOW= VK_PCH_I_FAST= VK_PCH_I_SLOW= OBJCACHE= OPT_FAST=-O0 OPT_SLOW=-O0 --Mdir /var/tmp/da20261-blocks.qOEXBxdy/run/blocks/core-retain/obj -GA_ONLY=1 -GRETAIN_A=1 -f rtl/soc.f dv/tb/tb_native_r45.sv"
+    }
+  },
+  "log_verification": {
+    "raw_build_logs": 10,
+    "raw_sim_logs": 10,
+    "unique_terminal_markers_matching_summary": 10,
+    "normal_finishes": 10,
+    "fatal_diagnostics": 0,
+    "profiles_checked_against": "Verilator-generated V<top>__verFiles.dat C entry for each build",
+    "native_counts_computed_from_directed_job_shapes_and_signed_inputs": {
+      "jobs": 32,
+      "C": 1900,
+      "negative": 1005,
+      "K4": 1152
+    },
+    "native_signed_markers_expected_per_profile": [
+      "NATIVE_SIGNED K=1 C=-16256 bits=ffffc080",
+      "NATIVE_SIGNED K=128 C=-2080768 bits=ffe04000",
+      "NATIVE_SIGNED K=128 C=2097152 bits=00200000"
+    ],
+    "native_fault_markers_per_profile": 17,
+    "native_fault_cases_and_code_tag_panel_chunk_checked": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "warning_count": 13,
+    "warnings_from_build_logs": {
+      "fabric": [
+        {
+          "diagnostic": "%Warning-MULTIDRIVEN",
+          "signal": "d_guard",
+          "other_write": "dv/tb/tb_fabric.sv:254:21"
+        }
+      ],
+      "core-base": [
+        {
+          "diagnostic": "%Warning-MULTIDRIVEN",
+          "signal": "p0_tag",
+          "other_write": "dv/tb/tb_native_r45.sv:518:17"
+        },
+        {
+          "diagnostic": "%Warning-MULTIDRIVEN",
+          "signal": "p1_tag",
+          "other_write": "dv/tb/tb_native_r45.sv:518:17"
+        },
+        {
+          "diagnostic": "%Warning-MULTIDRIVEN",
+          "signal": "chunk_desc",
+          "other_write": "dv/tb/tb_native_r45.sv:518:17"
+        },
+        {
+          "diagnostic": "%Warning-MULTIDRIVEN",
+          "signal": "response_tag",
+          "other_write": "dv/tb/tb_native_r45.sv:518:17"
+        }
+      ],
+      "core-reload": [
+        {
+          "diagnostic": "%Warning-MULTIDRIVEN",
+          "signal": "p0_tag",
+          "other_write": "dv/tb/tb_native_r45.sv:518:17"
+        },
+        {
+          "diagnostic": "%Warning-MULTIDRIVEN",
+          "signal": "p1_tag",
+          "other_write": "dv/tb/tb_native_r45.sv:518:17"
+        },
+        {
+          "diagnostic": "%Warning-MULTIDRIVEN",
+          "signal": "chunk_desc",
+          "other_write": "dv/tb/tb_native_r45.sv:518:17"
+        },
+        {
+          "diagnostic": "%Warning-MULTIDRIVEN",
+          "signal": "response_tag",
+          "other_write": "dv/tb/tb_native_r45.sv:518:17"
+        }
+      ],
+      "core-retain": [
+        {
+          "diagnostic": "%Warning-MULTIDRIVEN",
+          "signal": "p0_tag",
+          "other_write": "dv/tb/tb_native_r45.sv:518:17"
+        },
+        {
+          "diagnostic": "%Warning-MULTIDRIVEN",
+          "signal": "p1_tag",
+          "other_write": "dv/tb/tb_native_r45.sv:518:17"
+        },
+        {
+          "diagnostic": "%Warning-MULTIDRIVEN",
+          "signal": "chunk_desc",
+          "other_write": "dv/tb/tb_native_r45.sv:518:17"
+        },
+        {
+          "diagnostic": "%Warning-MULTIDRIVEN",
+          "signal": "response_tag",
+          "other_write": "dv/tb/tb_native_r45.sv:518:17"
+        }
+      ]
+    },
+    "raw_logs_byte_for_byte_and_summary_sha256": "SHA256SUMS"
+  }
+}

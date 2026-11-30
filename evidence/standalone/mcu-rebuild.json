@@ -1,0 +1,33 @@
+{
+  "experiment_commit": "945b95e29ced28bc7b8439d3f705a445d8d31253",
+  "commands": [
+    "python3 -B reference/mcu-patches/prepare.py <scratch>/cpu --cache <scratch>/cache --source vendor/mcu-8355 --offline",
+    "diff -r rtl/mcu <scratch>/cpu/rtl"
+  ],
+  "diff_returncode": 0,
+  "matching_files_sha256": {
+    "bus/apb_bridge.v": "9d9873ba070678e3ef331b661cf2ea37ba8f2251cb169c07b9109c740587521c",
+    "core/alu.v": "d3f0acc8b5ced26852fc0f2c01317af8a8589467cc98d86fcdbc690cff0088d0",
+    "core/be_gen.v": "f082fc698549d60d4d907afc819017c6cf139b0323cdebf3f714683b186527d1",
+    "core/booth_multiplier_32b.v": "244f5dd926752dff9455ab350d79ad2afa71aeef5159a77c0f447b99ae654a0e",
+    "core/branch_comparator.v": "f267620fab4a204523b1dbbb702ec0dabf817fefa949ec962f82cc238968c5f2",
+    "core/core_top.v": "7a38b7bc062697e1b8010037f8c82056d911acfe6f295c418379143f2b5496a6",
+    "core/csr.v": "f1e1f2279a185e4c8525ab4edc65ef2e85745f0f0ea24c6818a29948a990e095",
+    "core/forwarding_unit.v": "6d4deffcf8bf649dcee21c2258240ad6fb507cb7ea3e61cf56389c4c15a52b88",
+    "core/hazard_unit.v": "6e41b3b5664e5368a1fb6d1297b043e4767b3cbaa589da1ce8e8e320174acc30",
+    "core/imm_gen.v": "6d0d47bf7fe44b90ba3fce2e51feb7c8edbb9d77338359d37ebce8f84c6a7dce",
+    "core/instruction_decoder.v": "bb5cf94fe9296d578c02e70f32b7d602588d340c28ea701296550fb5f13a7f0e",
+    "core/load_align.v": "16ba9aa24347adeff8d673764482039712c47efc1a37615700477ec53c7cfd80",
+    "core/pipe_reg_ex_mem.v": "b58ae45031de3ec14d20492bf0e590ed147ce26f73256d5b4d142655d68f1a91",
+    "core/pipe_reg_if_id.v": "5ca5426ddbd935bc37e706e1c7c80f60ac7b759e02d8e171787972694fdb26e3",
+    "core/register_file.v": "3a647c17cc74cf64ec8ed7abe43fe45185495bfbd800d9a3f8b3bcdc3c593b06",
+    "core/rvc_decompressor.v": "3eb145198011e1b813332cb9b3385fd98c3e17a5e1ed14e5580748d16382d82c",
+    "core/simd_mac_unit.v": "1f896ee11e7feb922a13133a5997c4041bc829be984ed73bb5924bc42dff88e3",
+    "core/st_align.v": "9d6aa5ae57aa70e02fd04ad0ab3234503f8032ac74b172f5a685065e8fc3fb06",
+    "core/stage_id_ex.v": "94d1175960d6f8d143f6bdfa8855b7afd9ed351792580dd6d7521a5d4651419f",
+    "core/stage_if.v": "992ac8599940e84094a790b9b515f5e27ae1a9146061980fde85aa2cf1732837",
+    "core/stage_mem_wb.v": "53c1681e7aff643f7d185983fd58106864a6c25814148903c73c3b65db411746",
+    "core/sync_2ff.v": "ed062842234ce212e6a528539f1cce265b6e9ecd981f056cee7f733a5b8502c5",
+    "defines/riscv_core_defines.vh": "0952c0a1c21f0a4c859a56843cf4f7e203ca0240b317f38119ea33aed1211c60"
+  }
+}

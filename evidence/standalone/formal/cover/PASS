@@ -1,0 +1,15 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+engine_0 (smtbmc yices) returned pass
+cover trace: engine_0/trace0.vcd
+cover trace: engine_0/trace0.yw
+  reached cover statement issuer_e2_formal._witness_.check_issuer_e2_sv_60_cover_110 at issuer_e2.sv:60.13-60.46 step 1
+cover trace: engine_0/trace1.vcd
+cover trace: engine_0/trace1.yw
+  reached cover statement issuer_e2_formal._witness_.check_issuer_e2_sv_59_cover_108 at issuer_e2.sv:59.13-59.38 step 1
+cover trace: engine_0/trace2.vcd
+cover trace: engine_0/trace2.yw
+  reached cover statement issuer_e2_formal._witness_.check_issuer_e2_sv_57_cover_100 at issuer_e2.sv:57.13-57.44 step 2
+cover trace: engine_0/trace3.vcd
+cover trace: engine_0/trace3.yw
+  reached cover statement issuer_e2_formal._witness_.check_issuer_e2_sv_58_cover_103 at issuer_e2.sv:58.13-58.64 step 2

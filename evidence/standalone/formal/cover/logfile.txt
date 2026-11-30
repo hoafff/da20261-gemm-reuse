@@ -1,0 +1,54 @@
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] Copy '/var/tmp/da20261-replay-SUQVH80N/formal-fixed/formal/../rtl/gemm/dma/issuer/r4_issuer.sv' to '/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover/src/r4_issuer.sv'.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] Copy '/var/tmp/da20261-replay-SUQVH80N/formal-fixed/formal/issuer_e2.sv' to '/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover/src/issuer_e2.sv'.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: smtbmc yices
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] base: starting process "cd /var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] base: Warning: Wire issuer_e2_formal.\clk is used but has no driver.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] base: finished (returncode=0)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] prep: starting process "cd /var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] prep: Warning: Wire issuer_e2_formal.\clk is used but has no driver.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] prep: finished (returncode=0)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] smt2: starting process "cd /var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] smt2: finished (returncode=0)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: starting process "cd /var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover; yosys-smtbmc -s yices --presat --unroll -c --noprogress -t 10  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Solver: yices
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Reached cover statement in step 1 at issuer_e2_formal: issuer_e2.sv:60.13-60.46 (_witness_.check_issuer_e2_sv_60_cover_110)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Reached cover statement in step 1 at issuer_e2_formal: issuer_e2.sv:59.13-59.38 (_witness_.check_issuer_e2_sv_59_cover_108)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at issuer_e2_formal: issuer_e2.sv:57.13-57.44 (_witness_.check_issuer_e2_sv_57_cover_100)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at issuer_e2_formal: issuer_e2.sv:58.13-58.64 (_witness_.check_issuer_e2_sv_58_cover_103)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace3.vcd
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace3.smtc
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: ##   0:00:00  Status: passed
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: finished (returncode=0)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] engine_0: Status returned by engine: pass
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] summary: engine_0 (smtbmc yices) returned pass
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] summary: cover trace: /var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover/engine_0/trace0.vcd
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] summary:   reached cover statement issuer_e2_formal._witness_.check_issuer_e2_sv_60_cover_110 at issuer_e2.sv:60.13-60.46 step 1
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] summary: cover trace: /var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover/engine_0/trace1.vcd
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] summary:   reached cover statement issuer_e2_formal._witness_.check_issuer_e2_sv_59_cover_108 at issuer_e2.sv:59.13-59.38 step 1
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] summary: cover trace: /var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover/engine_0/trace2.vcd
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] summary:   reached cover statement issuer_e2_formal._witness_.check_issuer_e2_sv_57_cover_100 at issuer_e2.sv:57.13-57.44 step 2
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] summary: cover trace: /var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover/engine_0/trace3.vcd
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] summary:   reached cover statement issuer_e2_formal._witness_.check_issuer_e2_sv_58_cover_103 at issuer_e2.sv:58.13-58.64 step 2
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/cover] DONE (PASS, rc=0)

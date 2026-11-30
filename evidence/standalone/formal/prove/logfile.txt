@@ -1,0 +1,57 @@
+SBY 20:06:29 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] Copy '/var/tmp/da20261-replay-SUQVH80N/formal-fixed/formal/../rtl/gemm/dma/issuer/r4_issuer.sv' to '/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove/src/r4_issuer.sv'.
+SBY 20:06:29 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] Copy '/var/tmp/da20261-replay-SUQVH80N/formal-fixed/formal/issuer_e2.sv' to '/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove/src/issuer_e2.sv'.
+SBY 20:06:29 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: abc pdr
+SBY 20:06:29 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] base: starting process "cd /var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 20:06:29 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] base: Warning: Wire issuer_e2_formal.\clk is used but has no driver.
+SBY 20:06:29 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] base: Warning: Wire issuer_e2_formal.\dut.clk is used but has no driver.
+SBY 20:06:29 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] base: finished (returncode=0)
+SBY 20:06:29 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] prep: starting process "cd /var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 20:06:29 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] prep: finished (returncode=0)
+SBY 20:06:29 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] aig: starting process "cd /var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] aig: finished (returncode=0)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: starting process "cd /var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw'"
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw"
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Warning: The last output is interpreted as a constraint.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 459. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: 1 : 0 5                                                                 1     6      0.01 sec  T/O =  0  PRV =  0
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 11 in frame 1.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 12 in frame 1.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 15 in frame 1.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: 2 : 0 4 186 ~1                                                           1   170      0.08 sec  T/O =  0  PRV =  3
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 0 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 1 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 2 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 3 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 4 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 5 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 6 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 7 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 8 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 9 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 10 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 13 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 14 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 16 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Proved output 17 in frame 2.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: 3 : 0 4 0 0 ~187                                                         0   170      0.09 sec  T/O =  0  PRV = 18
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Block =  191  Oblig =   191  Clause =   191  Call =   996 (sat=61.8%)  Cex =   0  Start =   2
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: SAT solving =     0.05 sec ( 48.46 %)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: unsat     =     0.00 sec (  5.15 %)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: sat       =     0.04 sec ( 43.30 %)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Generalize  =     0.03 sec ( 32.08 %)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Push clause =     0.00 sec (  0.78 %)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Ternary sim =     0.01 sec ( 11.25 %)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Containment =     0.00 sec (  0.09 %)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: CNF compute =     0.00 sec (  0.65 %)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Refinement  =     0.00 sec (  0.00 %)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: TOTAL       =     0.10 sec (100.00 %)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Property proved.  Time =     0.10 sec
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Counter-example is not available.
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: finished (returncode=0)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] engine_0: Status returned by engine: PASS
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] summary: engine_0 (abc pdr) returned PASS
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] summary: engine_0 did not produce any traces
+SBY 20:06:30 [/var/tmp/da20261-replay-SUQVH80N/fixed-formal/formal/prove] DONE (PASS, rc=0)

@@ -1,0 +1,131 @@
+{
+  "target": "DA20261 r4.5 base",
+  "isa": "rv32ic_zicsr",
+  "abi": "ilp32",
+  "action": "run",
+  "toolchain": {
+    "clang": "clang version 23.1.4",
+    "ld.lld": "LLD 23.1.4 (compatible with GNU linkers)",
+    "llvm-objcopy": "llvm-objcopy, compatible with GNU objcopy"
+  },
+  "commands": [
+    [
+      "clang",
+      "--target=riscv32-unknown-elf",
+      "-march=rv32ic_zicsr",
+      "-mabi=ilp32",
+      "-Os",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-msmall-data-limit=0",
+      "-DR4_DEMO45",
+      "-I",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/include",
+      "-I",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/bsp",
+      "-H",
+      "-E",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/bsp/start.S",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/bsp/job.c",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/runtime.c",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/memory.c",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/examples/gemm/main.c"
+    ],
+    [
+      "clang",
+      "--target=riscv32-unknown-elf",
+      "-march=rv32ic_zicsr",
+      "-mabi=ilp32",
+      "-Os",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-msmall-data-limit=0",
+      "-DR4_DEMO45",
+      "-I",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/include",
+      "-I",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/bsp",
+      "-H",
+      "-fuse-ld=lld",
+      "-nostdlib",
+      "-T",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/bsp/ram.ld",
+      "-T",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/host.ld",
+      "-Wl,--gc-sections,--no-relax,--wrap=main,-Map,firmware.map",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/bsp/start.S",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/bsp/job.c",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/runtime.c",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/memory.c",
+      "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/examples/gemm/main.c",
+      "-o",
+      "/var/tmp/da20261-replay-SUQVH80N/run/sdk/da20261-run-95ff0o8d/firmware.elf"
+    ],
+    [
+      "llvm-objcopy",
+      "-O",
+      "binary",
+      "/var/tmp/da20261-replay-SUQVH80N/run/sdk/da20261-run-95ff0o8d/firmware.elf",
+      "firmware.bin"
+    ],
+    [
+      "/var/tmp/da20261-replay-SUQVH80N/run/sdk-cache/sdk-f843be21a8d4c7e5e53873a9604c0829c91870fc77c3641b1f81c67acb51af35",
+      "+IMAGE=ram.hex",
+      "+MAX_CYCLES=1000000"
+    ]
+  ],
+  "application_sources": {
+    "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/examples/gemm/main.c": "b3d23ac79fd2dfbb5ac7a136d29b57e4708e75ab0904a84441ade36868551f9e"
+  },
+  "bsp_sha256": {
+    "sdk/bsp/start.S": "710ea9c1b7876551702277dfd689cea1af2e751ed6b005ee3d5817487f0246ab",
+    "sdk/bsp/job.c": "6650e9a83a87860997c7446a868a4f5a9541751a955ab5df8260931de34335a2",
+    "sdk/bsp/gemm.h": "99608abe3ec970d2a39e54a642abeb8114b2c11186e8d2ab6c074b9ec2611f2b",
+    "sdk/bsp/ram.ld": "297522ea8ccd9d4ea6b38f9c14b6d9003ea1c4fb1ffd59bdc9f7141c6cfda5d5",
+    "sdk/runtime.c": "f7767dd8614e202caf83d72645b2a9c00f8457c3f17f4283ef2703dcff0c71c5",
+    "sdk/memory.c": "cb85efb93ec4243128ba53051364221cb12c77e8fab1402ada126ffb77d39528",
+    "sdk/host.ld": "98174072fc6fd5dfc4f7bcee29dac49f7ea82204df135d3c86e251626c898a0c",
+    "sdk/include/da20261.h": "dd81b7f50208154b2cfb60d9b4444ebfbdf3931fbdc29b18cb48115a878821d2",
+    "sdk/include/string.h": "f86650c634f61969fb50539ddc4d036bd78c60fe107d354ead9057396542c203"
+  },
+  "included_headers": {
+    "/usr/lib/clang/23/include/__stddef_header_macro.h": "4cf46e8fbb809df048eecbbd63686fa741da27afa8db4245bd1f61c1fb1611dc",
+    "/usr/lib/clang/23/include/__stddef_max_align_t.h": "3c1e4de47f4f06b35e2c5890d670052e84f716760505ff51b022fc8b21a9400f",
+    "/usr/lib/clang/23/include/__stddef_null.h": "b1d71b08563ab3d2c22a1e4f8ddf4d9a1111c89e9404b859a45c307e8ebc6c69",
+    "/usr/lib/clang/23/include/__stddef_offsetof.h": "e5f0f4ff8ff5fc6a1cc8b535f5065f1728eadd2bf1e1401f021f803ec7b4222f",
+    "/usr/lib/clang/23/include/__stddef_ptrdiff_t.h": "b4178a57f3711b7013cba747a72a2f178c29fa9364e77d75b2159754072ced43",
+    "/usr/lib/clang/23/include/__stddef_size_t.h": "d86ddc0238da09b385846ebef814ffc50a44e40cf85d4e3793f485952b7e73ad",
+    "/usr/lib/clang/23/include/__stddef_wchar_t.h": "1900d4998aef3698b06399ed686db0c21e26509b08638a25734fb97ae89b1001",
+    "/usr/lib/clang/23/include/stddef.h": "b3e62a046ddf28d09eedebe6eb9461cb7060e47cad2c69964b222c4eea10347e",
+    "/usr/lib/clang/23/include/stdint.h": "5e0ab094f39830fafd0ecde083d329c423378ff325142a52700b17773977f6c3",
+    "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/bsp/gemm.h": "99608abe3ec970d2a39e54a642abeb8114b2c11186e8d2ab6c074b9ec2611f2b",
+    "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/include/da20261.h": "dd81b7f50208154b2cfb60d9b4444ebfbdf3931fbdc29b18cb48115a878821d2",
+    "/var/tmp/da20261-replay-SUQVH80N/repo/sdk/include/string.h": "f86650c634f61969fb50539ddc4d036bd78c60fe107d354ead9057396542c203"
+  },
+  "firmware": {
+    "image_bytes": 1624,
+    "elf_sha256": "2d157ee071044eba5da6fc3af45c75352bbfc5348f50733818226116a56b48af",
+    "ram_hex_sha256": "ee064c8b1502c532658a5643a68409bc84734fc3b263bb886030d91f402d8318"
+  },
+  "simulator": {
+    "version": "Verilator 5.055 devel rev v5.054-129-g14bd81f66 (mod)",
+    "build_key": "f843be21a8d4c7e5e53873a9604c0829c91870fc77c3641b1f81c67acb51af35",
+    "rtl_reference": "modular RTL SHA-256 d5bcf544c06540651292da94bb29b83af6225ce8a7f6c304ff6ca66e0e6458da"
+  },
+  "rtl_log_sha256": "3dab1d6fadbb769a2f2fb78921658502195cec7b71725d7fa8bc76f506fe2c8a",
+  "exit": {
+    "code": 0,
+    "cycles": 1609,
+    "starts": 2,
+    "completes": 2,
+    "irqs": 1,
+    "dma_writes": 8
+  },
+  "status": "ok"
+}

@@ -1,0 +1,13 @@
+diff --git a/rtl/gemm/dma/issuer/r4_issuer.sv b/rtl/gemm/dma/issuer/r4_issuer.sv
+index 68a1508..1764dd6 100644
+--- a/rtl/gemm/dma/issuer/r4_issuer.sv
++++ b/rtl/gemm/dma/issuer/r4_issuer.sv
+@@ -73,7 +73,7 @@ module r4_issuer #(parameter bit E1=0, parameter int TK=32)(
+     // take_* reserves the producer at first offer, even when ready is low.
+     assign take_w = offer && want_w;
+     assign take_r = offer && !want_w;
+-    assign req = rst_n && (held || offer);
++    assign req = rst_n && offer;
+     assign write = req && (held ? record.kind==C_WRITE : want_w);
+     assign addr = held ? record.addr : (offer ? candidate.addr : 32'd0);
+     assign data = held ? record.data : (offer ? candidate.data : 32'd0);

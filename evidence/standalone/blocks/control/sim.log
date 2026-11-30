@@ -1,0 +1,5 @@
+CONTROL_EDGES_PASS jobs=66 first_fault_checks=37 completions=5 phases=ff counters=8
+- dv/tb/tb_control_edges.sv:570: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 587us; walltime 0.258 s; speed 2.276 ms/s
+- Verilator: cpu 0.255 s on 1 threads; allocated 5 MB

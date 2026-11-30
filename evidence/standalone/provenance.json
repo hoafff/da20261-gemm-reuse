@@ -1,0 +1,47 @@
+{
+  "date_local": "2026-11-30",
+  "upstream_commit": "c6c55c1142af02b6afb4fe205b6431f8723ef85d",
+  "tested_standalone_commits": {
+    "block_dv": "b57bb25dcf429cb19f0056931bd70d5522a47f45",
+    "ocr_and_sdk": "945b95e29ced28bc7b8439d3f705a445d8d31253",
+    "synthesis_macro_contract": "eeff92427b34d86b05976a01515436a9db707e28",
+    "lint": "b57bb25dcf429cb19f0056931bd70d5522a47f45",
+    "formal_e2": "ea7683d1e89983a98fecd30412d23ac5c7f4b528",
+    "negative_pin_manifest": "9db06b45e5f8b13d3d55dfea2dd31fca3e73e1ef"
+  },
+  "commands": {
+    "blocks": "make -j1 blocks RUN=<fresh absolute directory>",
+    "synthesis": "make syn RUN=<fresh directory>",
+    "sdk": [
+      "make sdk-smoke RUN=<fresh directory>",
+      "python3 -B -m unittest discover -v -s sdk/tests"
+    ],
+    "ocr": [
+      "make ocr-build JOBS=1 RUN=<fresh absolute directory>",
+      "python3 -B dv/tests/ocr.py --suite smoke --batch-size 32 --workers 4 --build <RUN>/ocr-build --out <RUN>/smoke",
+      "python3 -B dv/tests/ocr.py --suite full --batch-size 32 --workers 5 --build <RUN>/ocr-build --out <RUN>/m32",
+      "python3 -B dv/tests/ocr.py --suite full --batch-size 2 --workers 5 --build <RUN>/ocr-build --out <RUN>/m2",
+      "python3 -B dv/tests/ocr.py --suite full --batch-size 3 --workers 5 --build <RUN>/ocr-build --out <RUN>/m3",
+      "python3 -B dv/tests/ocr.py --suite full --batch-size 1 --workers 5 --build <RUN>/ocr-build --out <RUN>/m1",
+      "python3 -B tools/compare_ocr.py --runs <RUN> --batches 1 2 3 32"
+    ],
+    "formal": "make formal RUN=<fresh directory>",
+    "lint": "make lint RUN=<fresh directory>",
+    "offline_archival": "python3 -B tools/archive_ocr.py --runs <RUN> --out <new output directory>",
+    "formal_sensitivity": [
+      "git apply evidence/standalone/formal/negative/stall-mutation.patch (disposable checkout only)",
+      "cd formal && ../tools/eda sby -d <new output directory> issuer_e2.sby prove (expected rc=2, FAIL with trace.vcd)"
+    ]
+  },
+  "firmware_elf_sha256": "a899dbce9bc17247747ac50266a95dfb714dd8758f84de8766e578fc55e8efd7",
+  "dataset_sha256": "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0",
+  "model_sha256": "9d7e0d98d7c0b78966ed1d29ba308fc9202bee2c62115b917b451a87248ca474",
+  "rtl_filelist_sha256": "16f7a89164c7704e21ff51b468c8f761f6ec7a0bde8c6e0f70f2192e86557264",
+  "measured_batch_sizes": [
+    1,
+    2,
+    3,
+    32
+  ],
+  "measured_images_per_configuration": 1797
+}

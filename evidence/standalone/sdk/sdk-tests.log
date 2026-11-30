@@ -1,0 +1,6 @@
+test_relocated_sdk_reports_each_application_result (test_sdk.PackagedSdkTests.test_relocated_sdk_reports_each_application_result) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 28.471s
+
+OK

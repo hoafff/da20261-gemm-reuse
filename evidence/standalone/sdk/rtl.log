@@ -1,0 +1,13 @@
+SDK_VALUE value=23
+SDK_VALUE value=-13
+SDK_VALUE value=3
+SDK_VALUE value=6
+SDK_VALUE value=23
+SDK_VALUE value=-13
+SDK_VALUE value=3
+SDK_VALUE value=6
+SDK_EXIT code=0 cycles=1609 starts=2 completes=2 irqs=1 dma_writes=8
+- dv/tb/tb_sdk.sv:101: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 19us; walltime 0.006 s; speed 3.014 ms/s
+- Verilator: cpu 0.006 s on 1 threads; allocated 5 MB

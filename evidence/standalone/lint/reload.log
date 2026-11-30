@@ -1,0 +1,575 @@
+%Warning-EOFNEWLINE: rtl/mcu/core/alu.v:86:10: Missing newline at end of file (POSIX 3.206).
+                                             : ... Suggest add newline.
+   86 | endmodule
+      |          ^
+                     ... For warning description see https://verilator.org/warn/EOFNEWLINE?v=5.055
+                     ... Use "/* verilator lint_off EOFNEWLINE */" and lint_on around source to disable this message.
+%Warning-EOFNEWLINE: rtl/mcu/core/be_gen.v:37:10: Missing newline at end of file (POSIX 3.206).
+                                                : ... Suggest add newline.
+   37 | endmodule
+      |          ^
+%Warning-EOFNEWLINE: rtl/mcu/core/branch_comparator.v:36:10: Missing newline at end of file (POSIX 3.206).
+                                                           : ... Suggest add newline.
+   36 | endmodule
+      |          ^
+%Warning-EOFNEWLINE: rtl/mcu/core/core_top.v:548:10: Missing newline at end of file (POSIX 3.206).
+                                                   : ... Suggest add newline.
+  548 | endmodule
+      |          ^
+%Warning-EOFNEWLINE: rtl/mcu/core/csr.v:186:10: Missing newline at end of file (POSIX 3.206).
+                                              : ... Suggest add newline.
+  186 | endmodule
+      |          ^
+%Warning-EOFNEWLINE: rtl/mcu/core/hazard_unit.v:107:10: Missing newline at end of file (POSIX 3.206).
+                                                      : ... Suggest add newline.
+  107 | endmodule
+      |          ^
+%Warning-EOFNEWLINE: rtl/mcu/core/imm_gen.v:45:10: Missing newline at end of file (POSIX 3.206).
+                                                 : ... Suggest add newline.
+   45 | endmodule
+      |          ^
+%Warning-EOFNEWLINE: rtl/mcu/core/instruction_decoder.v:310:10: Missing newline at end of file (POSIX 3.206).
+                                                              : ... Suggest add newline.
+  310 | endmodule
+      |          ^
+%Warning-EOFNEWLINE: rtl/mcu/core/load_align.v:64:10: Missing newline at end of file (POSIX 3.206).
+                                                    : ... Suggest add newline.
+   64 | endmodule
+      |          ^
+%Warning-EOFNEWLINE: rtl/mcu/core/register_file.v:54:10: Missing newline at end of file (POSIX 3.206).
+                                                       : ... Suggest add newline.
+   54 | endmodule
+      |          ^
+%Warning-EOFNEWLINE: rtl/mcu/core/st_align.v:39:10: Missing newline at end of file (POSIX 3.206).
+                                                  : ... Suggest add newline.
+   39 | endmodule
+      |          ^
+%Warning-EOFNEWLINE: rtl/mcu/bus/apb_bridge.v:125:10: Missing newline at end of file (POSIX 3.206).
+                                                    : ... Suggest add newline.
+  125 | endmodule
+      |          ^
+%Warning-DECLFILENAME: rtl/mcu/core/core_top.v:9:8: Filename 'core_top' does not match MODULE name: 'riscv_core_top'
+    9 | module riscv_core_top (
+      |        ^~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-DECLFILENAME: rtl/mcu/core/csr.v:3:8: Filename 'csr' does not match MODULE name: 'CSR_Unit'
+    3 | module CSR_Unit (
+      |        ^~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl/gemm/compute/r4_core.sv:93:33: Instance pin connected by name with empty reference: 'in_ready'
+   93 |         .in_valid(iv && admit),.in_ready(),.in_data({ilast,ikeep,idata}),
+      |                                 ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: rtl/gemm/compute/r4_core.sv:94:10: Instance pin connected by name with empty reference: 'out_valid'
+   94 |         .out_valid(),.out_ready(loader_ready),.out_data(fd),.count(icount));
+      |          ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl/gemm/compute/r4_core.sv:271:10: Instance pin connected by name with empty reference: 'out_valid'
+  271 |         .out_valid(),.out_ready(ordy),.out_data(out_packet),.count(ocount));
+      |          ^~~~~~~~~
+%Warning-WIDTHEXPAND: rtl/common/rv_fifo.sv:18:40: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'count' generates 4 bits.
+                                                 : ... note: In instance 'r4_soc.core.outfifo'
+   18 |  assign in_ready=rst_n&&!clear&&((count<DEPTH)||pop);
+      |                                        ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.055
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: rtl/common/rv_fifo.sv:26:23: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'wr_ptr' generates 3 bits.
+                                                 : ... note: In instance 'r4_soc.core.outfifo'
+   26 |        wr_ptr<=(wr_ptr==DEPTH-1)?0:wr_ptr+1'b1;
+      |                       ^~
+%Warning-WIDTHEXPAND: rtl/common/rv_fifo.sv:28:29: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'rd_ptr' generates 3 bits.
+                                                 : ... note: In instance 'r4_soc.core.outfifo'
+   28 |      if(pop) rd_ptr<=(rd_ptr==DEPTH-1)?0:rd_ptr+1'b1;
+      |                             ^~
+%Warning-WIDTHEXPAND: rtl/common/rv_fifo.sv:18:40: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'count' generates 2 bits.
+                                                 : ... note: In instance 'r4_soc.core.infifo'
+   18 |  assign in_ready=rst_n&&!clear&&((count<DEPTH)||pop);
+      |                                        ^
+%Warning-WIDTHEXPAND: rtl/common/rv_fifo.sv:26:23: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'wr_ptr' generates 1 bits.
+                                                 : ... note: In instance 'r4_soc.core.infifo'
+   26 |        wr_ptr<=(wr_ptr==DEPTH-1)?0:wr_ptr+1'b1;
+      |                       ^~
+%Warning-WIDTHEXPAND: rtl/common/rv_fifo.sv:28:29: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'rd_ptr' generates 1 bits.
+                                                 : ... note: In instance 'r4_soc.core.infifo'
+   28 |      if(pop) rd_ptr<=(rd_ptr==DEPTH-1)?0:rd_ptr+1'b1;
+      |                             ^~
+%Warning-UNUSEDSIGNAL: rtl/soc/r4_soc.sv:44:50: Signal is not used: 'ram_re'
+                                              : ... note: In instance 'r4_soc'
+   44 |     wire bad_meta, last_ack, panel_ack, outfire, ram_re, ram_we;
+      |                                                  ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.055
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: rtl/soc/r4_soc.sv:44:58: Signal is not used: 'ram_we'
+                                              : ... note: In instance 'r4_soc'
+   44 |     wire bad_meta, last_ack, panel_ack, outfire, ram_re, ram_we;
+      |                                                          ^~~~~~
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:25:19: Parameter is not used: 'RESET_VEC'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   25 | localparam [31:0] RESET_VEC = 32'h0000_0000;
+      |                   ^~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.055
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:26:19: Parameter is not used: 'INST_NOP'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   26 | localparam [31:0] INST_NOP  = 32'h0000_0013;  
+      |                   ^~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:31:18: Parameter is not used: 'OP_LUI'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   31 | localparam [6:0] OP_LUI    = 7'b0110111,  
+      |                  ^~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:32:18: Parameter is not used: 'OP_AUIPC'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   32 |                  OP_AUIPC  = 7'b0010111,  
+      |                  ^~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:33:18: Parameter is not used: 'OP_JAL'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   33 |                  OP_JAL    = 7'b1101111,  
+      |                  ^~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:34:18: Parameter is not used: 'OP_JALR'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   34 |                  OP_JALR   = 7'b1100111,  
+      |                  ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:35:18: Parameter is not used: 'OP_BRANCH'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   35 |                  OP_BRANCH = 7'b1100011,  
+      |                  ^~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:36:18: Parameter is not used: 'OP_LOAD'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   36 |                  OP_LOAD   = 7'b0000011,  
+      |                  ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:37:18: Parameter is not used: 'OP_STORE'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   37 |                  OP_STORE  = 7'b0100011,  
+      |                  ^~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:38:18: Parameter is not used: 'OP_ARITHI'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   38 |                  OP_ARITHI = 7'b0010011,  
+      |                  ^~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:39:18: Parameter is not used: 'OP_ARITHR'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   39 |                  OP_ARITHR = 7'b0110011,  
+      |                  ^~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:40:18: Parameter is not used: 'OP_FENCE'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   40 |                  OP_FENCE  = 7'b0001111,  
+      |                  ^~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:41:18: Parameter is not used: 'OP_SYSTEM'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   41 |                  OP_SYSTEM = 7'b1110011;  
+      |                  ^~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:47:18: Parameter is not used: 'F3_BEQ'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   47 | localparam [2:0] F3_BEQ  = 3'b000,
+      |                  ^~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:48:18: Parameter is not used: 'F3_BNE'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   48 |                  F3_BNE  = 3'b001,
+      |                  ^~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:49:18: Parameter is not used: 'F3_BLT'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   49 |                  F3_BLT  = 3'b100,
+      |                  ^~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:50:18: Parameter is not used: 'F3_BGE'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   50 |                  F3_BGE  = 3'b101,
+      |                  ^~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:51:18: Parameter is not used: 'F3_BLTU'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   51 |                  F3_BLTU = 3'b110,
+      |                  ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:52:18: Parameter is not used: 'F3_BGEU'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   52 |                  F3_BGEU = 3'b111;
+      |                  ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:55:18: Parameter is not used: 'F3_LB'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   55 | localparam [2:0] F3_LB   = 3'b000,
+      |                  ^~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:56:18: Parameter is not used: 'F3_LH'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   56 |                  F3_LH   = 3'b001,
+      |                  ^~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:57:18: Parameter is not used: 'F3_LW'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   57 |                  F3_LW   = 3'b010,
+      |                  ^~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:58:18: Parameter is not used: 'F3_LBU'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   58 |                  F3_LBU  = 3'b100,
+      |                  ^~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:59:18: Parameter is not used: 'F3_LHU'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   59 |                  F3_LHU  = 3'b101;
+      |                  ^~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:62:18: Parameter is not used: 'F3_SB'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   62 | localparam [2:0] F3_SB   = 3'b000,
+      |                  ^~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:63:18: Parameter is not used: 'F3_SH'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   63 |                  F3_SH   = 3'b001,
+      |                  ^~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:64:18: Parameter is not used: 'F3_SW'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   64 |                  F3_SW   = 3'b010;
+      |                  ^~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:67:18: Parameter is not used: 'F3_ADD'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   67 | localparam [2:0] F3_ADD  = 3'b000,  
+      |                  ^~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:68:18: Parameter is not used: 'F3_SLL'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   68 |                  F3_SLL  = 3'b001,  
+      |                  ^~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:69:18: Parameter is not used: 'F3_SLT'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   69 |                  F3_SLT  = 3'b010,  
+      |                  ^~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:70:18: Parameter is not used: 'F3_SLTU'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   70 |                  F3_SLTU = 3'b011,  
+      |                  ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:71:18: Parameter is not used: 'F3_XOR'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   71 |                  F3_XOR  = 3'b100,  
+      |                  ^~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:72:18: Parameter is not used: 'F3_SR'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   72 |                  F3_SR   = 3'b101,  
+      |                  ^~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:73:18: Parameter is not used: 'F3_OR'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   73 |                  F3_OR   = 3'b110,  
+      |                  ^~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:74:18: Parameter is not used: 'F3_AND'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   74 |                  F3_AND  = 3'b111;  
+      |                  ^~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:77:18: Parameter is not used: 'F7_SIMD_DOT'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   77 | localparam [6:0] F7_SIMD_DOT = 7'b0000100;
+      |                  ^~~~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:78:18: Parameter is not used: 'F3_SIMD_DOT'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   78 | localparam [2:0] F3_SIMD_DOT = 3'b100;
+      |                  ^~~~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:81:18: Parameter is not used: 'F3_PRIV'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   81 | localparam [2:0] F3_PRIV   = 3'b000,  
+      |                  ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:82:18: Parameter is not used: 'F3_CSRRW'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   82 |                  F3_CSRRW  = 3'b001,
+      |                  ^~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:83:18: Parameter is not used: 'F3_CSRRS'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   83 |                  F3_CSRRS  = 3'b010,
+      |                  ^~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:84:18: Parameter is not used: 'F3_CSRRC'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   84 |                  F3_CSRRC  = 3'b011,
+      |                  ^~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:85:18: Parameter is not used: 'F3_CSRRWI'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   85 |                  F3_CSRRWI = 3'b101,
+      |                  ^~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:86:18: Parameter is not used: 'F3_CSRRSI'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   86 |                  F3_CSRRSI = 3'b110,
+      |                  ^~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:87:18: Parameter is not used: 'F3_CSRRCI'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   87 |                  F3_CSRRCI = 3'b111;
+      |                  ^~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:93:18: Parameter is not used: 'ALU_ADD'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   93 | localparam [3:0] ALU_ADD  = 4'b0000,
+      |                  ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:94:18: Parameter is not used: 'ALU_SUB'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   94 |                  ALU_SUB  = 4'b1000,
+      |                  ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:95:18: Parameter is not used: 'ALU_SLL'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   95 |                  ALU_SLL  = 4'b0001,
+      |                  ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:96:18: Parameter is not used: 'ALU_SLT'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   96 |                  ALU_SLT  = 4'b0010,
+      |                  ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:97:18: Parameter is not used: 'ALU_SLTU'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   97 |                  ALU_SLTU = 4'b0011,
+      |                  ^~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:98:18: Parameter is not used: 'ALU_XOR'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   98 |                  ALU_XOR  = 4'b0100,
+      |                  ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:99:18: Parameter is not used: 'ALU_SRL'
+                                                                 : ... note: In instance 'r4_soc.cpu'
+   99 |                  ALU_SRL  = 4'b0101,
+      |                  ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:100:18: Parameter is not used: 'ALU_SRA'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  100 |                  ALU_SRA  = 4'b1101,
+      |                  ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:101:18: Parameter is not used: 'ALU_OR'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  101 |                  ALU_OR   = 4'b0110,
+      |                  ^~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:102:18: Parameter is not used: 'ALU_AND'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  102 |                  ALU_AND  = 4'b0111;
+      |                  ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:107:19: Parameter is not used: 'CSR_MSTATUS'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  107 | localparam [11:0] CSR_MSTATUS = 12'h300,
+      |                   ^~~~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:108:19: Parameter is not used: 'CSR_MIE'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  108 |                   CSR_MIE     = 12'h304,
+      |                   ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:109:19: Parameter is not used: 'CSR_MTVEC'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  109 |                   CSR_MTVEC   = 12'h305,
+      |                   ^~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:110:19: Parameter is not used: 'CSR_MSCRATCH'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  110 |                   CSR_MSCRATCH= 12'h340,
+      |                   ^~~~~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:111:19: Parameter is not used: 'CSR_MEPC'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  111 |                   CSR_MEPC    = 12'h341,
+      |                   ^~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:112:19: Parameter is not used: 'CSR_MCAUSE'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  112 |                   CSR_MCAUSE  = 12'h342,
+      |                   ^~~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:113:19: Parameter is not used: 'CSR_MTVAL'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  113 |                   CSR_MTVAL   = 12'h343,
+      |                   ^~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:114:19: Parameter is not used: 'CSR_MIP'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  114 |                   CSR_MIP     = 12'h344;
+      |                   ^~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:119:19: Parameter is not used: 'EXC_INST_ADDR_MISALIGNED'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  119 | localparam [31:0] EXC_INST_ADDR_MISALIGNED = 32'd0,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:120:19: Parameter is not used: 'EXC_ILLEGAL_INST'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  120 |                   EXC_ILLEGAL_INST         = 32'd2,
+      |                   ^~~~~~~~~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:121:19: Parameter is not used: 'EXC_BREAKPOINT'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  121 |                   EXC_BREAKPOINT           = 32'd3,
+      |                   ^~~~~~~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:122:19: Parameter is not used: 'EXC_LOAD_ADDR_MISALIGNED'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  122 |                   EXC_LOAD_ADDR_MISALIGNED = 32'd4,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:123:19: Parameter is not used: 'EXC_STORE_ADDR_MISALIGNED'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  123 |                   EXC_STORE_ADDR_MISALIGNED= 32'd6,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:124:19: Parameter is not used: 'EXC_ECALL_FROM_MMODE'
+                                                                  : ... note: In instance 'r4_soc.cpu'
+  124 |                   EXC_ECALL_FROM_MMODE     = 32'd11;
+      |                   ^~~~~~~~~~~~~~~~~~~~
+                      rtl/mcu/core/core_top.v:51:1: ... note: In file included from 'core_top.v'
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/core_top.v:76:32: Signal is not used: 'w_id_rs2_addr'
+                                                    : ... note: In instance 'r4_soc.cpu'
+   76 |     wire [4:0]  w_id_rs1_addr, w_id_rs2_addr;
+      |                                ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/core_top.v:88:37: Signal is not used: 'w_id_ex_mem_addr'
+                                                    : ... note: In instance 'r4_soc.cpu'
+   88 |     (* keep = "true" *) wire [31:0] w_id_ex_mem_addr;
+      |                                     ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/core_top.v:123:74: Signal is not used: 'w_ex_mem_sleep_req'
+                                                     : ... note: In instance 'r4_soc.cpu'
+  123 |     wire        w_ex_mem_is_ecall, w_ex_mem_is_ebreak, w_ex_mem_is_mret, w_ex_mem_sleep_req;
+      |                                                                          ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/core_top.v:179:17: Signal is not used: 'w_hz_stall_pipe'
+                                                     : ... note: In instance 'r4_soc.cpu'
+  179 |     wire        w_hz_stall_pipe        = w_hz_stall_pc;
+      |                 ^~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/core_top.v:180:17: Signal is not used: 'w_ex_branch_taken'
+                                                     : ... note: In instance 'r4_soc.cpu'
+  180 |     wire        w_ex_branch_taken      = w_id_ex_branch_taken;
+      |                 ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/core_top.v:181:17: Signal is not used: 'w_ex_branch_mispredict'
+                                                     : ... note: In instance 'r4_soc.cpu'
+  181 |     wire        w_ex_branch_mispredict = w_id_ex_branch_mispredict;
+      |                 ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/gemm/control/r4_control.sv:14:23: Signal is not used: 'in_panel'
+                                                           : ... note: In instance 'r4_soc.control'
+   14 |     input logic [7:0] in_panel, in_chunk,
+      |                       ^~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/gemm/control/r4_control.sv:14:33: Signal is not used: 'in_chunk'
+                                                           : ... note: In instance 'r4_soc.control'
+   14 |     input logic [7:0] in_panel, in_chunk,
+      |                                 ^~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/gemm/control/r4_control.sv:40:33: Bits of signal are not used: 'snap'[31:0]
+                                                           : ... note: In instance 'r4_soc.control'
+   40 |     logic [63:0] counters[0:7], snap;
+      |                                 ^~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/csr.v:111:17: Bits of signal are not used: 'w_irq_mask'[31:12,10:8,6:0]
+                                                : ... note: In instance 'r4_soc.cpu.u_csr'
+  111 |     wire [31:0] w_irq_mask = (w_csr_write && i_csr_addr == 12'h304) ? w_next_csr_data : mie;
+      |                 ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/csr.v:112:17: Bits of signal are not used: 'w_trap_vector'[1:0]
+                                                : ... note: In instance 'r4_soc.cpu.u_csr'
+  112 |     wire [31:0] w_trap_vector = (w_csr_write && i_csr_addr == 12'h305) ? w_next_csr_data : mtvec;
+      |                 ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/hazard_unit.v:9:17: Signal is not used: 'i_clk'
+                                                      : ... note: In instance 'r4_soc.cpu.u_hazard'
+    9 |     input  wire i_clk,
+      |                 ^~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/hazard_unit.v:10:17: Signal is not used: 'i_rst_n'
+                                                       : ... note: In instance 'r4_soc.cpu.u_hazard'
+   10 |     input  wire i_rst_n,
+      |                 ^~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/stage_id_ex.v:129:17: Signal is not used: 'w_jump'
+                                                        : ... note: In instance 'r4_soc.cpu.u_stage_id_ex'
+  129 |     wire        w_jump;
+      |                 ^~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/stage_id_ex.v:288:17: Signal is not used: 'w_mul_busy'
+                                                        : ... note: In instance 'r4_soc.cpu.u_stage_id_ex'
+  288 |     wire        w_mul_busy;
+      |                 ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/stage_if.v:15:34: Bits of signal are not used: 'i_jalr_target'[0]
+                                                    : ... note: In instance 'r4_soc.cpu.u_stage_if'
+   15 |     input  wire [ADDR_WIDTH-1:0] i_jalr_target,
+      |                                  ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/stage_if.v:46:17: Bits of signal are not used: 'second_word'[31:16]
+                                                    : ... note: In instance 'r4_soc.cpu.u_stage_if'
+   46 |     wire [31:0] second_word = bypass_second ? fetch_rsp_data : word_data[s];
+      |                 ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/stage_mem_wb.v:17:38: Signal is not used: 'i_pc'
+                                                        : ... note: In instance 'r4_soc.cpu.u_stage_mem_wb'
+   17 |     input  wire [ADDR_WIDTH-1:0]     i_pc,
+      |                                      ^~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/stage_mem_wb.v:25:38: Signal is not used: 'i_mem_read'
+                                                        : ... note: In instance 'r4_soc.cpu.u_stage_mem_wb'
+   25 |     input  wire                      i_mem_read,
+      |                                      ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/booth_multiplier_32b.v:66:17: Bits of signal are not used: 'w_sum'[36]
+                                                                : ... note: In instance 'r4_soc.cpu.u_stage_id_ex.u_multiplier'
+   66 |     wire [36:0] w_sum = {4'b0, r_acc[63:32]} + {1'b0, w_chunk_prod};
+      |                 ^~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/imm_gen.v:4:24: Bits of signal are not used: 'i_instr'[6:0]
+                                                  : ... note: In instance 'r4_soc.cpu.u_stage_id_ex.u_imm_gen'
+    4 |     input  wire [31:0] i_instr,
+      |                        ^~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/instruction_decoder.v:3:24: Bits of signal are not used: 'i_instr'[11:7]
+                                                              : ... note: In instance 'r4_soc.cpu.u_stage_id_ex.u_decoder'
+    3 |     input  wire [31:0] i_instr,
+      |                        ^~~~~~~
+%Warning-UNUSEDPARAM: rtl/mcu/core/rvc_decompressor.v:31:22: Parameter is not used: 'OP_AUIPC'
+                                                           : ... note: In instance 'r4_soc.cpu.u_stage_if.u_rvc_dec'
+   31 |     localparam [6:0] OP_AUIPC  = 7'b0010111;
+      |                      ^~~~~~~~
+%Warning-UNUSEDPARAM: rtl/mcu/core/rvc_decompressor.v:39:22: Parameter is not used: 'OP_SYSTEM'
+                                                           : ... note: In instance 'r4_soc.cpu.u_stage_if.u_rvc_dec'
+   39 |     localparam [6:0] OP_SYSTEM = 7'b1110011;
+      |                      ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/rvc_decompressor.v:49:17: Bits of signal are not used: 'imm_ci'[31:12]
+                                                            : ... note: In instance 'r4_soc.cpu.u_stage_if.u_rvc_dec'
+   49 |     wire [31:0] imm_ci = {{26{i_c_instr[12]}}, i_c_instr[12], i_c_instr[6:2]};
+      |                 ^~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/rvc_decompressor.v:58:17: Bits of signal are not used: 'imm_cj'[31:21,0]
+                                                            : ... note: In instance 'r4_soc.cpu.u_stage_if.u_rvc_dec'
+   58 |     wire [31:0] imm_cj = {{20{i_c_instr[12]}}, i_c_instr[12], i_c_instr[8], i_c_instr[10:9], i_c_instr[6], i_c_instr[7], i_c_instr[2], i_c_instr[11], i_c_instr[5:3], 1'b0};
+      |                 ^~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/rvc_decompressor.v:61:17: Bits of signal are not used: 'imm_cb'[31:13,0]
+                                                            : ... note: In instance 'r4_soc.cpu.u_stage_if.u_rvc_dec'
+   61 |     wire [31:0] imm_cb = {{23{i_c_instr[12]}}, i_c_instr[12], i_c_instr[6:5], i_c_instr[2], i_c_instr[11:10], i_c_instr[4:3], 1'b0};
+      |                 ^~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/rvc_decompressor.v:64:17: Bits of signal are not used: 'imm_lwsp'[31:12]
+                                                            : ... note: In instance 'r4_soc.cpu.u_stage_if.u_rvc_dec'
+   64 |     wire [31:0] imm_lwsp = {24'b0, i_c_instr[3:2], i_c_instr[12], i_c_instr[6:4], 2'b00};
+      |                 ^~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/rvc_decompressor.v:67:17: Bits of signal are not used: 'imm_swsp'[31:12]
+                                                            : ... note: In instance 'r4_soc.cpu.u_stage_if.u_rvc_dec'
+   67 |     wire [31:0] imm_swsp = {24'b0, i_c_instr[8:7], i_c_instr[12:9], 2'b00};
+      |                 ^~~~~~~~
+%Warning-SYNCASYNCNET: rtl/soc/r4_soc.sv:12:46: Signal flopped as both synchronous and async: 'r4_soc.rst_n'
+                       rtl/mcu/core/core_top.v:155:14: ... Location of async usage
+  155 |         if (!i_rst_n) issued <= 0;
+      |              ^~~~~~~
+                       rtl/mcu/core/stage_if.v:96:13: ... Location of sync usage
+   96 |         if (i_rst_n && !redirect && reply) begin
+      |             ^~~~~~~
+                       ... For warning description see https://verilator.org/warn/SYNCASYNCNET?v=5.055
+                       ... Use "/* verilator lint_off SYNCASYNCNET */" and lint_on around source to disable this message.
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-129-g14bd81f66 (mod)
+- Verilator: Built from 4.339 MB sources in 36 modules, into 1.274 MB in 4 C++ files needing 0.000 MB
+- Verilator: Walltime 0.294 s (elab=0.051, cvt=0.199, bld=0.000); cpu 0.292 s on 1 threads; allocated 38.391 MB

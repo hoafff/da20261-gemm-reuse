@@ -1,0 +1,2 @@
+python3 -B tools/check_sources.py
+r4.5 reference 31, vendor blobs 23, modular RTL units 33, model and UCI OK

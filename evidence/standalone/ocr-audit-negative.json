@@ -1,0 +1,14 @@
+[
+  {
+    "edit_in_disposable_archive": "M1 batch0000-base: a1 64 -> 65 in both raw record and simulator log",
+    "checker": "python3 -B tools/audit_evidence.py <modified archive>",
+    "returncode": 1,
+    "diagnostic": "ValueError: M=1 batch0000-base: TRAFFIC a1=65, expected 64"
+  },
+  {
+    "edit_in_disposable_archive": "M1 negative control: invert bit 0 in first byte of FC1 dump",
+    "checker": "python3 -B tools/audit_evidence.py <modified archive>",
+    "returncode": 1,
+    "diagnostic": "ValueError: M=1 negative-retain: FC1 capture differs from oracle"
+  }
+]

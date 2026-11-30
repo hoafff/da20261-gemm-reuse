@@ -1,0 +1,50 @@
+{
+  "da20261": {
+    "branch_at_import": "feat/r43-system-slice",
+    "commit": "c6c55c1142af02b6afb4fe205b6431f8723ef85d",
+    "repository": "hoafff/DA20261",
+    "sdk_kit_sha256": "0bb0d0ebeb031e850bf453bf7e115eca9e4948abedd94c249edaf2d6e05a5e34"
+  },
+  "expected_ocr_elf": "a899dbce9bc17247747ac50266a95dfb714dd8758f84de8766e578fc55e8efd7",
+  "mcu_blob_lock": "reference/mcu-patches/source-lock.json",
+  "model_sha256": "9d7e0d98d7c0b78966ed1d29ba308fc9202bee2c62115b917b451a87248ca474",
+  "modular_parents": {
+    "reference/r4.5/rtl/r4_core.sv": "rtl/gemm/compute/r4_core.sv",
+    "reference/r4.5/rtl/r4_fabric.sv": "rtl/soc/fabric/r4_fabric.sv"
+  },
+  "reference_manifest": "reference/r4.5/nguon.json",
+  "reference_paths": {
+    "cpu/rtl/bus/apb_bridge.v": "rtl/mcu/bus/apb_bridge.v",
+    "cpu/rtl/core/alu.v": "rtl/mcu/core/alu.v",
+    "cpu/rtl/core/be_gen.v": "rtl/mcu/core/be_gen.v",
+    "cpu/rtl/core/booth_multiplier_32b.v": "rtl/mcu/core/booth_multiplier_32b.v",
+    "cpu/rtl/core/branch_comparator.v": "rtl/mcu/core/branch_comparator.v",
+    "cpu/rtl/core/core_top.v": "rtl/mcu/core/core_top.v",
+    "cpu/rtl/core/csr.v": "rtl/mcu/core/csr.v",
+    "cpu/rtl/core/forwarding_unit.v": "rtl/mcu/core/forwarding_unit.v",
+    "cpu/rtl/core/hazard_unit.v": "rtl/mcu/core/hazard_unit.v",
+    "cpu/rtl/core/imm_gen.v": "rtl/mcu/core/imm_gen.v",
+    "cpu/rtl/core/instruction_decoder.v": "rtl/mcu/core/instruction_decoder.v",
+    "cpu/rtl/core/load_align.v": "rtl/mcu/core/load_align.v",
+    "cpu/rtl/core/pipe_reg_ex_mem.v": "rtl/mcu/core/pipe_reg_ex_mem.v",
+    "cpu/rtl/core/pipe_reg_if_id.v": "rtl/mcu/core/pipe_reg_if_id.v",
+    "cpu/rtl/core/register_file.v": "rtl/mcu/core/register_file.v",
+    "cpu/rtl/core/rvc_decompressor.v": "rtl/mcu/core/rvc_decompressor.v",
+    "cpu/rtl/core/simd_mac_unit.v": "rtl/mcu/core/simd_mac_unit.v",
+    "cpu/rtl/core/st_align.v": "rtl/mcu/core/st_align.v",
+    "cpu/rtl/core/stage_id_ex.v": "rtl/mcu/core/stage_id_ex.v",
+    "cpu/rtl/core/stage_if.v": "rtl/mcu/core/stage_if.v",
+    "cpu/rtl/core/stage_mem_wb.v": "rtl/mcu/core/stage_mem_wb.v",
+    "cpu/rtl/core/sync_2ff.v": "rtl/mcu/core/sync_2ff.v",
+    "cpu/rtl/defines/riscv_core_defines.vh": "rtl/mcu/defines/riscv_core_defines.vh",
+    "rtl/common/rv_fifo.sv": "rtl/common/rv_fifo.sv",
+    "system/r4/rtl/r4_control.sv": "rtl/gemm/control/r4_control.sv",
+    "system/r4/rtl/r4_core.sv": "reference/r4.5/rtl/r4_core.sv",
+    "system/r4/rtl/r4_fabric.sv": "reference/r4.5/rtl/r4_fabric.sv",
+    "system/r4/rtl/r4_issuer.sv": "rtl/gemm/dma/issuer/r4_issuer.sv",
+    "system/r4/rtl/r4_reader.sv": "rtl/gemm/dma/reader/r4_reader.sv",
+    "system/r4/rtl/r4_soc.sv": "rtl/soc/r4_soc.sv",
+    "system/r4/rtl/r4_writer.sv": "rtl/gemm/dma/writer/r4_writer.sv"
+  },
+  "uci_sha256": "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0"
+}

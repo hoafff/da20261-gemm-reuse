@@ -1,0 +1,5 @@
+MACRO_PORTS_PASS masks=16 dot_vectors=260 dual_read=1 disjoint_rw=1
+- dv/tb/tb_macro_ports.sv:69: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 636ns; walltime 0.001 s; speed 1.182 ms/s
+- Verilator: cpu 0.001 s on 1 threads; allocated 4 MB

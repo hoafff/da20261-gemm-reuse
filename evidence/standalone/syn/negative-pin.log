@@ -1,0 +1,8 @@
+Injected 11-bit addr0 into the manifest in a disposable clone. Actual System RAM addr0 has 12 bits. Yosys source was unchanged.
+Traceback (most recent call last):
+  File "/var/tmp/da20261-replay-SUQVH80N/pin-negative/syn/structure.py", line 74, in <module>
+    main()
+    ~~~~^^
+  File "/var/tmp/da20261-replay-SUQVH80N/pin-negative/syn/structure.py", line 51, in main
+    raise ValueError(f"elaborated module or pins differ from the macro manifest at {path}")
+ValueError: elaborated module or pins differ from the macro manifest at r4_soc.fabric.u_sysram

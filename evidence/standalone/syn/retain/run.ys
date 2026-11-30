@@ -1,0 +1,11 @@
+read_slang --keep-hierarchy --top r4_soc -G A_ONLY=1 -G RETAIN_A=1 -G DMA_E1=1 -f rtl/soc.f
+hierarchy -check -top r4_soc
+proc
+opt
+memory_dff
+memory_share
+memory_collect
+opt
+check -assert
+stat
+write_json structure.json

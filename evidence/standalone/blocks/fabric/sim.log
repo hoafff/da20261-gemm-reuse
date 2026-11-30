@@ -1,0 +1,5 @@
+FABRIC_PASS dma_e1/e2=checked edges=143 real_cpu=32 real_dma=11 collisions=20 lookups=78 masks=16 holds=1,2,7 ambiguous_injected=1
+- dv/tb/tb_fabric.sv:195: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 1us; walltime 0.001 s; speed 1.332 ms/s
+- Verilator: cpu 0.001 s on 1 threads; allocated 5 MB

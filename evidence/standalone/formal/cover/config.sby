@@ -1,0 +1,14 @@
+[options]
+mode cover
+depth 10
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal -sv r4_issuer.sv issuer_e2.sv
+prep -top issuer_e2_formal
+
+[files]
+../rtl/gemm/dma/issuer/r4_issuer.sv
+issuer_e2.sv
