@@ -1,10 +1,12 @@
 # Kết quả SoC GEMM INT8 cho đối tác
 
-**Giữ A có lợi bao nhiêu?** Trên 1.797 ảnh Optdigits với lô tối đa 32 ảnh, Reload dùng 5.458.606 chu kỳ và Retain dùng 4.752.207, giảm **706.399 chu kỳ (12,94%)**. Hai profile dùng cùng ELF, ảnh RAM đầu vào của từng lô, lịch TK64, DMA E1 và SRAM toán hạng 512 B. Chỉ tham số `RETAIN_A` đổi. Base dùng TK32/E2. [Đặc tả profile](../SPEC.md) · [Bản ghi M=32](../evidence/standalone/ocr/m32/summary.json)
+Đồ án của **hoaf** (tài khoản GitHub `hoafff`). [Hồ sơ tác giả](https://github.com/hoafff)
+
+Trên 1.797 ảnh Optdigits với lô tối đa 32 ảnh, giữ A qua các panel cột giảm **706.399 chu kỳ (12,94%)** từ bitmap trong RAM đến nhãn trong RAM. Reload dùng 5.458.606 chu kỳ và Retain dùng 4.752.207. Hai profile dùng cùng ELF, ảnh RAM đầu vào của từng lô, lịch TK64, DMA E1 và SRAM toán hạng 512 B. Chỉ tham số `RETAIN_A` đổi. Base dùng TK32/E2 và lưu cả A lẫn B trong SRAM. [Đặc tả profile](../SPEC.md) · [Bản ghi M=32](../evidence/standalone/ocr/m32/summary.json)
 
 ## Chu kỳ từ bitmap trong RAM đến nhãn trong RAM
 
-M là số ảnh tối đa mỗi lô. Mỗi ô là **tổng chu kỳ RTL trên cả 1.797 ảnh**. Testbench lấy hiệu hai lần firmware ghi marker 1 và 6 tại `0x0F90`. Năm giai đoạn gồm trích feature, FC1, activation, FC2 và ghi nhãn. Boot, truyền từ host, chờ gom lô và xuất nhãn ra host nằm ngoài cửa sổ đo. [Testbench và bộ đếm](../front-end/dv/tb/tb_mlp.sv) · [CSV theo giai đoạn và hash ELF](../evidence/standalone/ocr/cycles.csv) · [24 kết quả chạy lại sau khi chuyển cây thư mục](../evidence/relocation-check.json)
+M là số ảnh tối đa mỗi lô. Mỗi ô là **tổng chu kỳ RTL trên cả 1.797 ảnh**. Mỗi lô khởi động riêng với bitmap chữ số đã phân đoạn, trọng số và firmware trong RAM. Testbench lấy hiệu hai lần ghi marker 1 và 6 tại `0x0F90`, bao trọn trích đặc trưng, FC1, activation, FC2 và ghi nhãn. Ba đường IP đều cấu hình hai job và chờ bằng polling. Boot, truyền từ host, chờ gom lô và xuất nhãn ra host nằm ngoài cửa sổ đo. Số liệu có đơn vị chu kỳ mô phỏng. Tần số vận hành trên phần cứng chưa được đo. [Firmware và marker](../software/apps/optdigits_mlp/mlp.c#L110) · [Testbench và bộ đếm](../front-end/dv/tb/tb_mlp.sv#L62) · [CSV theo giai đoạn và hash ELF](../evidence/standalone/ocr/cycles.csv) · [Đối chiếu sau khi chuyển cây thư mục](../evidence/relocation-check.json)
 
 | M tối đa | CPU scalar | CPU Dot4 xếp sẵn | CPU Dot4 xếp lúc chạy | IP Base | IP Reload | IP Retain |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -13,9 +15,36 @@ M là số ảnh tối đa mỗi lô. Mỗi ô là **tổng chu kỳ RTL trên c
 | 3 | 67.499.458 | 10.403.976 | 19.059.526 | 8.204.448 | 7.608.443 | **6.899.227** |
 | 32 | 67.357.454 | 9.518.542 | 10.342.192 | 5.680.744 | 5.458.606 | **4.752.207** |
 
-Ở M=1, CPU Dot4 với trọng số chuyển vị sẵn chạy ít chu kỳ nhất. Ở M=2 và M=32, tỉ số chu kỳ của đường CPU này trên Retain lần lượt là 1,178× và 2,003×. Đường CPU xếp lúc chạy tính cả 592 lần ghi word để chuyển vị trọng số trong mỗi lô. Cả 24 cấu hình khớp oracle ở năm vùng dữ liệu và đạt 1.733/1.797 nhãn đúng (96,44%) so với nhãn UCI. [Cách dựng từng mode](../software/apps/optdigits_mlp/README.md) · [Oracle số nguyên](../front-end/dv/env/scoreboard.py)
+Cả 24 cấu hình khớp oracle theo từng byte ở năm vùng dữ liệu và đạt 1.733/1.797 nhãn đúng (96,44%) so với nhãn UCI. Ở `cpu_dot4`, host đã đặt bản trọng số chuyển vị vào RAM trước marker. Ở `cpu_dot4_pack`, MCU tự chuyển vị trong hai lời gọi FC, tổng cộng 592 lần ghi word mỗi lô. [Cách dựng từng mode](../software/apps/optdigits_mlp/README.md) · [Oracle số nguyên](../front-end/dv/env/scoreboard.py) · [Kiểm số lần ghi khi chuyển vị](../front-end/dv/tb/tb_mlp.sv#L86)
+
+### Ngưỡng lô trong các M đã thử
+
+Trong tập **M ∈ {1, 2, 3, 32}**, CPU Dot4 xếp sẵn ít chu kỳ nhất ở M=1. Reload và Retain lần đầu dùng ít chu kỳ hơn CPU này ở **M=2**. Ở M=2, Base còn dùng nhiều hơn CPU này 135.767 chu kỳ. **M=3** là cỡ lô đầu tiên trong bảng mà Base dùng ít chu kỳ hơn CPU Dot4 xếp sẵn. Retain ít chu kỳ nhất ở M=2, 3 và 32. Tỉ số `T_CPU Dot4 xếp sẵn / T_Retain` theo thứ tự bốn M là 0,921×, 1,178×, 1,508× và 2,003×. Bảng đối chứng công bố bốn cỡ lô. Chi phí chuyển CPU/IP theo M còn chưa đo. [24 dòng chu kỳ](../evidence/standalone/ocr/cycles.csv)
+
+**Ở M=32, lấy Base làm mốc.** CPU Dot4 xếp sẵn dùng 9.518.542 chu kỳ, Base dùng 5.680.744. Base tiết kiệm 3.837.798 chu kỳ (40,32%) so với CPU này, tương ứng tỉ số CPU/Base **1,676×**. Nếu trọng số được xếp lúc chạy, CPU Dot4/Base là 1,821×. Với CPU scalar, CPU/Base là 11,857×. [CSV của sáu đường](../evidence/standalone/ocr/cycles.csv)
+
+**Vì sao CPU Dot4 xếp sẵn tăng chu kỳ ở M=3?** Hàm `packed_fc` nhân từng khối 2 hàng × 2 cột, dùng lại mỗi cặp word trọng số cho hai hàng. Nhánh đuôi xử lý một hàng × hai cột. Ở M=2 chỉ lô cuối một ảnh đi qua nhánh đuôi. Ở M=3, cả 599 lô đều đủ ba ảnh, nên ở *mỗi lớp của mỗi lô* có một cặp hàng và một hàng đuôi. Số đo theo pha phù hợp với cơ chế này. Từ M=2 sang M=3, FC1 tăng 553.620 chu kỳ, FC2 tăng 67.446, ba pha còn lại giảm 8.400. Tổng tăng 612.666 chu kỳ. Marker đo cả lớp nên chỉ xác định được chênh lệch ở mức lớp. [Vòng lặp và nhánh đuôi](../software/apps/optdigits_mlp/mlp.c#L48) · [Số đo từng pha](../evidence/standalone/ocr/cycles.csv)
+
+### Hai lời gọi GEMM và giới hạn Amdahl ở M=32
+
+Ở cả sáu đường, ba pha ngoài hai lời gọi FC dùng cùng `O = 1.175.922 + 1.380.552 + 295.109 = 2.851.583` chu kỳ (trích đặc trưng, activation, ghi nhãn). Với tổng `T` từ marker 1 đến 6, tỉ phần ngoài hai FC là `O/T`. Nếu giữ nguyên ba pha này và giả sử thời gian của **cả hai lời gọi FC** giảm về 0, cận tăng tốc Amdahl so với từng đường hiện tại là `T/O`. Hai khoảng FC ở các đường IP gồm cả driver, DMA và chờ polling. [Số đo cho từng thành phần](../evidence/standalone/ocr/cycles.csv) · [Vị trí marker quanh hai lời gọi](../software/apps/optdigits_mlp/mlp.c#L132)
+
+| Đường ở M=32 | FC1 (chu kỳ) | FC2 (chu kỳ) | Tỉ phần ngoài hai FC | Cận tính từ số đo `T/O` |
+| --- | ---: | ---: | ---: | ---: |
+| CPU Dot4 xếp sẵn | 5.666.392 | 1.000.567 | 29,96% | 3,338× |
+| IP Base | 2.316.863 | 512.298 | 50,20% | 1,992× |
+| IP Reload | 2.131.177 | 475.846 | 52,24% | 1,914× |
+| IP Retain | 1.525.755 | 374.869 | 60,01% | 1,667× |
+
+Từ Reload sang Retain, FC1 giảm 605.422 chu kỳ và FC2 giảm 100.977. Hai lời gọi cộng lại giảm từ 2.607.023 xuống 1.900.624 chu kỳ (27,10%). Trên toàn cửa sổ, cùng mức tiết kiệm đó cho tỉ số Reload/Retain đo được là 1,149×. [Chu kỳ từng lớp ở M=32](../evidence/standalone/ocr/m32/summary.json)
 
 **Số word DMA ở M=32.** Khi chuyển từ Reload sang Retain, FC1 đọc A từ 115.008 xuống 28.752 word (4 panel cột), FC2 từ 28.752 xuống 14.376 word (2 panel cột). Cả hai profile đều đọc B lần lượt 115.200 và 25.200 word, ghi C lần lượt 57.504 và 17.970 word. Bộ đếm lấy giao dịch được fabric chấp nhận trong từng lớp. [Counter theo profile](../evidence/standalone/ocr/m32/summary.json) · [Reader và điều kiện giữ A](../front-end/rtl/gemm/dma/reader/r4_reader.sv)
+
+## Phạm vi kết luận nghiên cứu
+
+- **OPEN-APP-01** của r4.5 yêu cầu cơ sở chọn workload đại diện và phủ cả trường hợp bất lợi. Optdigits cung cấp một pipeline chạy đủ hai lớp dense 64→32→10 trên MCU và IP. FC1 có K=64, FC2 có K=32 và đuôi hai cột. Cả hai lớp đều cho phép giữ A ở profile Retain. Kết quả trong bảng áp dụng cho pipeline, chính sách chuẩn bị trọng số và bốn cỡ lô này. [SPEC r4.5 §17.3](../reference/r4.5/SPEC.md#173-mục-còn-mở-ngoài-baseline) · [Dữ liệu và bố trí trong RAM](../software/apps/optdigits_mlp/README.md)
+- **OPEN-RES-01** còn cần đối chứng stream cả A và B với **0 B SRAM toán hạng**. Sáu đường trong CSV chỉ đo ba profile IP có array 512 B và ba đường CPU. Để quyết định có giữ array hay không, r4.5 yêu cầu chọn workload trước khi chạy, sau đó so trên cùng DMA E1, bốn Dot4, số slab, giới hạn cổng và giao dịch đang chờ, ELF, layout và chính sách host. Cần tính cả context C, slab, FIFO và logic điều khiển ngoài array. RAM chung 16 KiB là cấu hình mô phỏng đang dùng, ngân sách RAM/die của lab vẫn chờ duyệt. [OPEN-RES-01 ở §17.3](../reference/r4.5/SPEC.md#173-mục-còn-mở-ngoài-baseline) · [Thiết kế đối chứng r4.5 §A.2.1](../reference/r4.5/SPEC.md#giu-a) · [Cấu hình bộ nhớ đã chạy](../SPEC.md)
+- **Công trình liên quan.** Buffets cho phép đọc lại phần tử còn trong buffer và hoàn trả credit khi giải phóng chỗ. OpenGeMM dùng prefetch đầu vào và đệm đầu ra để giảm thời gian chờ. Bằng chứng của đồ án là phép so chỉ đổi `RETAIN_A`, số giao dịch A/B/C và chu kỳ ứng dụng trên cùng một SoC. Việc xác lập tính mới của chính sách bộ nhớ cần một đối chứng cơ chế riêng. [Buffets §3](https://ysshao.github.io/assets/papers/Buffet_ASPLOS19_Final.pdf) · [OpenGeMM §3.3](https://arxiv.org/html/2411.09543v2#S3.SS3) · [SPEC r4.5 §A.5](../reference/r4.5/SPEC.md#a5-điều-gì-mới-có-thể-được-gọi-là-đóng-góp)
 
 ## Kiểm nhanh từ gốc repo
 
@@ -29,4 +58,6 @@ M là số ảnh tối đa mỗi lô. Mỗi ô là **tổng chu kỳ RTL trên c
 
 ## Phạm vi vật lý
 
-Bảy view từ APB_SPI gồm ba tệp LEF, ba Liberty và một tệp QRC. Chủ repo đã xác nhận quyền đăng lại MCU và cả bảy tệp này. Hai SRAM ở mức wrapper RTL hành vi, còn thiếu view từ SRAM compiler cho bộ nhớ toán hạng 128×32 và RAM hệ thống 4096×32. Chu kỳ 12 ns là mục tiêu SDC. STA theo corner và signoff toàn SoC còn mở. [Bộ view Sky130](../back-end/tech/sky130/README.md) · [Hợp đồng macro](../back-end/macros/README.md) · [Mục bàn giao sau route](../back-end/layout/signoff/README.md)
+Hai SRAM ở mức wrapper RTL hành vi, còn thiếu view từ SRAM compiler cho bộ nhớ toán hạng 128×32 và RAM hệ thống 4096×32. Chu kỳ 12 ns là mục tiêu SDC. STA theo corner và signoff toàn SoC còn mở. [Hợp đồng macro](../back-end/macros/README.md) · [Mục bàn giao sau route](../back-end/layout/signoff/README.md)
+
+hoaf xác nhận nhóm có quyền đưa MCU từ `ngobinh1/AI_ACCELATOR` cùng bảy tệp Sky130 9T nguyên bản từ `binhkbb2004-hash/APB_SPI` (ba LEF, ba Liberty, một QRC) vào repo công khai này để bàn giao và báo cáo đồ án. Các thành phần bên thứ ba giữ điều khoản riêng. Với phần do mình sở hữu, hoaf giữ toàn quyền và chưa cấp giấy phép nguồn mở. [Phạm vi quyền của dự án](../LICENSE) · [Hồ sơ MCU](../vendor/mcu-8355/README.md) · [Nguồn và phạm vi của bảy tệp 9T](../back-end/tech/sky130/README.md)

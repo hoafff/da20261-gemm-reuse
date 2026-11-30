@@ -12,7 +12,7 @@ foreach lib $::env(LIBS) {read_liberty $lib}
 read_verilog $::env(NETLIST)
 link_design $::env(TOP)
 read_sdc $::env(SDC)
-if {[info exists ::env(SPEF)]} {read_spef $::env(SPEF)}
+if {[info exists ::env(SPEF)] && $::env(SPEF) ne ""} {read_spef $::env(SPEF)}
 check_setup -verbose
 report_checks -path_delay min_max -group_path_count 10
 report_worst_slack -min

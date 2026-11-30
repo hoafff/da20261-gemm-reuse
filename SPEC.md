@@ -2,11 +2,17 @@
 
 ## Đối tượng nghiên cứu
 
-Với một MCU RISC-V, DMA, RAM 16 KiB và ngân sách SRAM toán hạng 512 B, khi nào giữ lại A qua các panel cột giúp giảm tổng số chu kỳ nhận dạng chữ số? Dùng cùng mô hình INT8, dữ liệu, ELF và điểm đo cho sáu đường thực thi. Ở chế độ IP, hai lớp dense phát sinh hai job GEMM. MCU vẫn thực hiện toàn bộ tiền xử lý và hậu xử lý. Câu hỏi kế thừa DEC-23 và V2-PERF-003 của r4.5. [SPEC r4.5 tại thời điểm nhập](reference/r4.5/SPEC.md) · [vPlan của repo](report/verification-plan.md)
+Với một MCU RISC-V, DMA và SRAM toán hạng 512 B, giữ A qua các panel cột tiết kiệm bao nhiêu chu kỳ từ bitmap trong RAM đến nhãn trong RAM? DEC-23 của System SPEC 2.0-r4.5 chọn Base làm mốc demo. V2-PERF-003 yêu cầu so CPU scalar, CPU Dot4 và MCU + DMA + GEMM tại ranh giới phần mềm, kể cả chi phí chuẩn bị riêng của mỗi đường. Bản này dùng cùng mô hình Optdigits INT8, bộ ảnh, ELF và hai marker ứng dụng cho sáu đường thực thi. Ở chế độ IP, hai lớp dense phát sinh hai job GEMM. MCU trích đặc trưng, xử lý activation và chọn nhãn. [Nguồn r4.5 tại `c6c55c1`](UPSTREAM.lock) · [SPEC r4.5 §17.2, DEC-23](reference/r4.5/SPEC.md#172-nhật-ký-quyết-định-baseline) · [V2-PERF-003](reference/r4.5/SPEC.md#req-v2-perf-003) · [vPlan của repo](report/verification-plan.md)
 
 ## Giao diện tính toán
 
-Một job nhận A row-major `M×K` và B row-major `K×N`, phần tử signed INT8. C có kích thước `M×N`, mỗi phần tử là tổng tích signed INT32, ghi little-endian. Các kích thước hợp lệ là 1…32 cho M,N và 1…128 cho K. Base A/B/C phải word-aligned trong vùng operand, object làm tròn tới word, không giao nhau trong cùng job. Core làm việc với panel tối đa 8×8, bốn lane Dot4, FIFO input 2 và FIFO output 8. Mỗi Dot4 cộng bốn tích signed 8×8 với tổng signed 18 bit. Tag/valid và register kết quả thuộc core. [Top](front-end/rtl/soc/r4_soc.sv) · [Core](front-end/rtl/gemm/compute/r4_core.sv) · [Driver](software/sdk/bsp/job.c)
+Một job nhận A `M×K` và B `K×N`, phần tử signed INT8. C có kích thước `M×N`, mỗi phần tử là tổng tích signed INT32, ghi little-endian. Miền hợp lệ là 1…32 cho M, N và 1…128 cho K. Cả ba ma trận lưu liên tục theo hàng. Stride của A, B, C lần lượt là `K`, `N`, `4N` byte, kể cả khi hàng tiếp theo của A hoặc B bắt đầu giữa một word. [V2-LAYOUT-001](reference/r4.5/SPEC.md#req-v2-layout-001)
+
+**Ba địa chỉ đầu đều phải căn 8 byte.** Với START đủ điều kiện và M/N/K hợp lệ, `r4_control` xét `[2:0]` của từng thanh ghi `A_BASE`, `B_BASE`, `C_BASE`. Chỉ cần một bit bằng 1, control từ chối job với mã `0x02` (`BAD_ALIGN`). Khi ghi chẩn đoán đầu tiên, `ERR_ADDR` nhận base sai đầu tiên theo thứ tự A, B, C. Ví dụ `C_BASE=0x3004` chia hết cho 4. Bit 2 bằng 1 nên START bị từ chối. [Điều kiện trong RTL](front-end/rtl/gemm/control/r4_control.sv#L76) · [Ba ca CSR chọn A, B rồi C](front-end/dv/tb/tb_registers.sv#L154) · [Quy tắc giữ chẩn đoán đầu tiên](reference/r4.5/SPEC.md#req-v2-reg-004)
+
+**Làm tròn 4 B áp dụng cho cả object.** Đặt `round4(x) = (x + 3) & ~3`. Kích thước vùng bảo vệ của A, B, C lần lượt là `round4(M×K)`, `round4(K×N)` và `4×M×N` byte. Control kiểm các khoảng nửa mở `[base, base + kích_thước)` bằng phép tính 33 bit. Ba khoảng phải rời nhau và có cận trên không vượt `0x4000`. Linker và driver của bản này dành vùng từ `0x1000` cho toán hạng. Ví dụ với `M=N=K=3` và `A_BASE=0x1000`, hàng thứ hai bắt đầu tại `0x1003`. Chín byte của A chiếm vùng bảo vệ `[0x1000, 0x100C)`. [V2-MEM-003](reference/r4.5/SPEC.md#req-v2-mem-003) · [V2-MEM-004](reference/r4.5/SPEC.md#req-v2-mem-004) · [Cận trên trong RTL](front-end/rtl/gemm/control/r4_control.sv#L63) · [Preflight của driver](software/sdk/bsp/job.c#L25)
+
+Core làm việc với panel tối đa 8×8, bốn lane Dot4, FIFO input 2 và FIFO output 8. Mỗi Dot4 cộng bốn tích signed 8×8 với tổng signed 18 bit. Tag/valid và register kết quả thuộc core. [Top](front-end/rtl/soc/r4_soc.sv) · [Core](front-end/rtl/gemm/compute/r4_core.sv)
 
 | Profile | A_ONLY | RETAIN_A | DMA_E1 | Lịch dữ liệu |
 | --- | ---: | ---: | ---: | --- |
@@ -14,7 +20,7 @@ Một job nhận A row-major `M×K` và B row-major `K×N`, phần tử signed I
 | Reload | 1 | 0 | 1 | TK64, E1, stream B, nạp lại A cho panel cột kế |
 | Retain | 1 | 1 | 1 | TK64, E1, stream B, giữ A nếu K≤64 và còn panel cột cùng dải hàng |
 
-So Reload với Retain để đo tác động riêng của giữ A. So Base với Retain gộp thêm thay đổi của lịch TK và DMA. Ở E1, issuer có thể phát yêu cầu mới ngay cạnh nhận response thành công của giao dịch trước nếu có credit và fabric cấp quyền. [Reader](front-end/rtl/gemm/dma/reader/r4_reader.sv) · [Issuer](front-end/rtl/gemm/dma/issuer/r4_issuer.sv) · [Fabric](front-end/rtl/soc/fabric/r4_fabric.sv)
+So Reload với Retain để đo tác động riêng của giữ A. So Base với Retain gộp cả thay đổi TK32→TK64, cách đưa B vào slab và DMA E2→E1. Ở E1, issuer có thể phát yêu cầu mới ngay cạnh nhận response thành công của giao dịch trước nếu có credit và fabric cấp quyền. [Reader](front-end/rtl/gemm/dma/reader/r4_reader.sv) · [Issuer](front-end/rtl/gemm/dma/issuer/r4_issuer.sv) · [Fabric](front-end/rtl/soc/fabric/r4_fabric.sv)
 
 ## Clock, reset, bộ nhớ và CSR
 
@@ -26,7 +32,15 @@ Một clock cho CPU, IP và cả hai RAM. Top `r4_soc(clk,sys_rst_n,irq_gemm)` �
 | `0x1000…0x3FFF` | 12 KiB cho toán hạng hoặc dữ liệu ứng dụng. Cuối RAM loại trừ là 0x4000. |
 | `0x40001000` | Base MMIO APB của GEMM. ID @+0x00 là 0x44413236. ABI @+0x04 là 0x00030000 (base) hoặc 0x80030001 (nghiên cứu). |
 
-Mailbox và các buffer trên đều thuộc RAM 4096×32. SRAM 128×32 trong IP là tài nguyên riêng, chỉ core điều khiển. Khi ghi START hợp lệ, control chốt descriptor cùng vùng bảo vệ, reader/issuer phát đọc A/B, writer phát ghi C. Dùng bộ đếm response/commit và trạng thái hoàn thành trước khi MCU tái sử dụng buffer. Quyền APB từng thanh ghi, pending/W1C, watchdog và điều kiện lỗi nằm trong đặc tả tham chiếu và RTL control. [Linker](software/sdk/bsp/ram.ld) · [Control](front-end/rtl/gemm/control/r4_control.sv) · [ABI](software/sdk/bsp/gemm.h)
+Mailbox và các buffer trên cùng nằm trong RAM hành vi 4096×32 (16 KiB) của SoC đã mô phỏng. Lab còn phải chốt ngân sách RAM và diện tích die cho cấu hình 16 KiB. SRAM 128×32 trong IP là tài nguyên riêng, chỉ core điều khiển. Khi ghi START hợp lệ, control chốt descriptor cùng vùng bảo vệ, reader/issuer phát đọc A/B, writer phát ghi C. Dùng bộ đếm response/commit và trạng thái hoàn thành trước khi MCU tái sử dụng buffer. Quyền APB từng thanh ghi, pending/W1C, watchdog và điều kiện lỗi nằm trong đặc tả tham chiếu và RTL control. [Linker](software/sdk/bsp/ram.ld) · [Control](front-end/rtl/gemm/control/r4_control.sv) · [ABI](software/sdk/bsp/gemm.h)
+
+## Phạm vi phép đo và câu hỏi còn mở
+
+- **OPEN-APP-01** yêu cầu có cơ sở chọn workload, gồm shape nhỏ, lớn, có đuôi và bất lợi. Optdigits cung cấp một pipeline thực với FC1 `(M×64)·(64×32)` và FC2 `(M×32)·(32×10)`. Hai lớp có bốn và hai panel cột, lớp sau có panel cuối hai cột. Bảng đối chứng hiệu năng của mô hình này công bố bốn cỡ lô tối đa M ∈ {1, 2, 3, 32}. [SPEC r4.5 §17.3](reference/r4.5/SPEC.md#173-mục-còn-mở-ngoài-baseline) · [Workload và cách chuẩn bị trọng số](software/apps/optdigits_mlp/README.md)
+- Firmware dùng một mode cố định cho mỗi lô. Ở cả ba mode IP, MCU cấu hình hai job và chờ bằng **polling**. Chu kỳ mô phỏng được đếm giữa hai lần ghi marker 1 và 6. Chi phí nạp ảnh từ host, chờ gom lô, xuất nhãn và chính sách host tự chọn CPU/IP theo M nằm ngoài phép đo. Tần số chạy thực tế còn chờ xác minh trên phần cứng. [Firmware](software/apps/optdigits_mlp/mlp.c#L110) · [Bộ đếm chu kỳ](front-end/dv/tb/tb_mlp.sv#L62) · [Ranh giới vật lý V2-PERF-004](reference/r4.5/SPEC.md#req-v2-perf-004)
+- **OPEN-RES-01** còn mở. Cả Reload và Retain dùng một SRAM toán hạng 512 B. Đối chứng cần chọn workload trước khi chạy và đo thêm đường stream **cả A và B với 0 B SRAM toán hạng**. Hai phía dùng cùng bốn Dot4, một slab K4, cổng RAM, DMA E1 với tối đa một giao dịch đang chờ phản hồi, ELF, layout, dữ liệu và chính sách host (cỡ lô, chuẩn bị dữ liệu, polling và điểm kết thúc). Phải tính riêng storage ngoài array, gồm context C, slab, FIFO, pipeline và metadata. Phương án giữ nhiều chunk A khi K>64 ở panel ít hàng cũng còn mở. [OPEN-RES-01 ở §17.3](reference/r4.5/SPEC.md#173-mục-còn-mở-ngoài-baseline) · [Đối chứng r4.5 §A.2.1](reference/r4.5/SPEC.md#giu-a) · [Chi phí ngoài array ở §7.2](reference/r4.5/SPEC.md#req-v2-buf-001)
+
+Buffets đã mô tả vòng đời dữ liệu và cơ chế credit trong bộ đệm. OpenGeMM đã mô tả prefetch đầu vào và đệm đầu ra. Kết quả ở đây định lượng số lần đọc A tránh được và chu kỳ ứng dụng trên cấu hình đã thử. Để xác lập tính mới của một chính sách lưu giữ hoặc chuyển tiếp toán hạng cần chỉ ra quy tắc khác biệt và đo đối chứng tương đương. [Buffets §3](https://ysshao.github.io/assets/papers/Buffet_ASPLOS19_Final.pdf) · [OpenGeMM §3.3](https://arxiv.org/html/2411.09543v2#S3.SS3) · [SPEC r4.5 §A.5](reference/r4.5/SPEC.md#a5-điều-gì-mới-có-thể-được-gọi-là-đóng-góp)
 
 ## Tiêu chí chấp nhận cho bản tách module
 

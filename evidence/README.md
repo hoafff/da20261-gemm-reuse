@@ -24,8 +24,16 @@ Ví dụ ở M=32, giữ A làm số word A của cả tập giảm từ 115.008
 
 ## Phiên bản và giới hạn
 
-Nền DA20261 được khóa tại `c6c55c1`. Các clone sạch của repo độc lập dùng `b57bb25` cho block DV và lint, `945b95e` cho OCR và SDK, `ea7683d` cho formal, `eeff924` cho bộ kiểm chân và cạnh clock trong Yosys. Cây RTL và các testbench HDL giống từng byte giữa những revision này. Manifest OCR ghi SHA-256 firmware ELF, model, dữ liệu, filelist cùng phiên bản compiler và simulator. Log, patch và manifest trong `standalone/` giữ đường dẫn ở revision đã đo. Lệnh chạy trên cây hiện hành nằm trong [báo cáo](../report/README.md). [Commit, lệnh tái lập](standalone/provenance.json) · [Manifest build OCR](standalone/ocr/build.json) · [Phiên bản công cụ EDA](standalone/tools.txt)
+Nền DA20261 được khóa tại `c6c55c1`. Các clone sạch của repo độc lập dùng `b57bb25` cho block DV và lint, `945b95e` cho OCR và SDK, `ea7683d` cho formal, `eeff924` cho bộ kiểm chân và cạnh clock trong Yosys. Cây RTL và các testbench HDL giống từng byte giữa những revision này. Manifest OCR ghi SHA-256 firmware ELF, model, dữ liệu, filelist cùng phiên bản compiler và simulator. Các lệnh của cây hiện hành nằm trong báo cáo. [Báo cáo](../report/README.md) · [Commit và lệnh gốc](standalone/provenance.json) · [Manifest build OCR](standalone/ocr/build.json) · [Phiên bản công cụ EDA](standalone/tools.txt)
+
+Trong các bản log và manifest dạng văn bản, `${SOURCE_REPO}` chỉ thư mục repo lúc đo, `${OSS_CAD_SUITE}` chỉ thư mục cài bộ EDA và `${EDA_LAUNCHER}` chỉ chương trình khởi chạy bộ công cụ. Bản công bố thay ba đường dẫn cá nhân này bằng ký hiệu để người đọc dùng đường dẫn trên máy mình. Hai danh sách SHA-256 kiểm tra các tệp đang phát hành. Muốn kiểm lại byte gốc trước khi thay đường dẫn, dùng cùng tệp tại commit `15d0e4a`. [Checksum gói](standalone/SHA256SUMS) · [Checksum block DV](standalone/blocks/SHA256SUMS)
 
 Trong một clone thử nghiệm, bỏ nhánh giữ `req` khi DMA bị stall làm assertion thất bại ở bước 2. Task prove dùng `-flatten` để SBY xuất được phản ví dụ VCD. Trong hai bản sao của gói OCR, checker cũng phát hiện khi tăng sai một word đọc A trong cả log lẫn record và khi lật một bit ở dump FC1 của đối chứng âm. [Hai waveform và cách tái lập bản tiêm lỗi](../front-end/waveforms/README.md) · [Hai phép thử độ nhạy của audit OCR](standalone/ocr-audit-negative.json)
 
 Các phép kiểm trong `standalone/` dừng ở RTL và RTLIL trước mapping. Mốc 12 ns là mục tiêu SDC. STA toàn SoC, hardening hai SRAM, DFT, P&R và signoff còn mở. [Bộ view Sky130](../back-end/tech/sky130/README.md) · [Hồ sơ layout](../back-end/layout/README.md)
+
+## Đối chiếu compiler cho OCR
+
+Với Verilator 5.055 và cùng 1.797 ảnh ở M=32, Clang/LLD 23.1.4 (`-Os`) cho **4.752.207 chu kỳ** ở Retain. Debian Clang/LLD 19.1.7 (`-Oz`) cho **5.103.883 chu kỳ**. Ở bản 19.1.7, sáu mode đều qua phép kiểm chức năng và nhận đúng 1.733 ảnh. Lệnh so `--exact-reference` từ chối bản này khi đối chiếu với ELF và chu kỳ đã khóa. [Bộ so sánh](../tools/compare_ocr.py) · [Tham chiếu M=32](reference/m32.json)
+
+Ở Clang/LLD 19.1.7, `-Os` đặt `__bss_end` tại `0x0B30`, vượt trần `0x0B00` dành cho firmware trước 512 byte stack user. Với `-Oz`, `__bss_end=0x0A80`, firmware nhị phân dài 2.608 byte và SHA-256 của ELF là `cb65cc7a4f0c6c123d5b8b6c42e446f2d2c48f0ac21951d242c4fa874bb708e0`. Để tái lập, đặt Clang/LLD 19.1.7 trên `PATH` và chạy `make ocr-functional OCR_OPT=-Oz BATCHES=32` từ gốc repo. [Linker script](../software/sdk/bsp/ram.ld) · [Lệnh biên dịch](../software/apps/optdigits_mlp/build.py)

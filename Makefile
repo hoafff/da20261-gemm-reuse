@@ -5,11 +5,30 @@ RUN ?= build/$(shell date +%Y%m%d-%H%M%S)
 override RUN := $(if $(filter /%,$(firstword $(RUN))),$(RUN),$(CURDIR)/$(RUN))
 JOBS ?= 2
 WORKERS ?= 4
-BATCHES ?= 32 2 3 1
-.PHONY: help check audit lint blocks formal syn sky130-dot4 sdk-smoke ocr-build ocr-smoke ocr-full regression
+OCR_OPT ?= -Os
+REFERENCE_BATCHES := 32 2 3 1
+BATCHES ?= $(REFERENCE_BATCHES)
+# Reject an invalid worker limit before any parallel regression target writes into RUN.
+ifneq ($(filter regression,$(MAKECMDGOALS)),)
+ifneq ($(shell $(PY) -c 'import sys; print(int(sys.argv[1]) > 0)' '$(subst ','"'"',$(JOBS))' 2>/dev/null),True)
+$(error JOBS must be a positive integer)
+endif
+endif
+.PHONY: help check audit lint blocks formal syn sky130-dot4 sdk-tests sdk-smoke ocr-tests ocr-build ocr-smoke ocr-full ocr-functional regression
+.PHONY: _ocr-full-runs
 help:
-	@echo 'Targets: check audit lint blocks formal syn sky130-dot4 sdk-smoke ocr-build ocr-smoke ocr-full regression'
-	@echo 'RUN=/path/to/new-dir JOBS=2 WORKERS=4 BATCHES="32 2 3 1"'
+	@echo 'Targets: check audit lint blocks formal syn sky130-dot4 sdk-tests sdk-smoke ocr-tests ocr-build ocr-smoke ocr-full ocr-functional regression'
+	@echo 'RUN=/path/to/new-dir  JOBS=2 (positive, capped at 3 profiles)  WORKERS=4 (simulation workers)'
+	@echo 'ocr-smoke       Run the first 32 images through all six modes.'
+	@echo 'ocr-full        Run all 1797 images. M=1,2,3,32 must match the locked ELF, summary and cycle CSV.'
+	@echo '                Other batch sizes get functional replay. Default BATCHES="32 2 3 1".'
+	@echo 'ocr-functional  Run and replay all 1797 images at any M in 1..32, including with another compatible Clang on PATH.'
+	@echo '                Example for Clang/LLD 19.1.7: make ocr-functional BATCHES=32 OCR_OPT=-Oz JOBS=4 RUN=/tmp/ocr-portable'
+	@echo '                OCR_OPT selects -Os (reference default) or -Oz for the firmware. The linker enforces the stack reserve.'
+	@echo '                FUNCTIONAL PASS checks dumps, labels, traffic and measured counters. MATCH requires the exact reference.'
+	@echo 'compare only    python3 -B tools/compare_ocr.py --runs DIR --batches 2 32 --exact-reference'
+	@echo '                Use --functional for replay at any M in 1..32. Supply the build and raw evidence.'
+	@echo 'regression      check, audit, lint, blocks, formal, syn, sky130-dot4, SDK tests/smoke, OCR tests/full'
 check:
 	$(PY) tools/check_sources.py
 audit:
@@ -36,15 +55,22 @@ syn:
 	done
 sky130-dot4:
 	$(PY) back-end/syn/sky130_dot4.py --out "$(RUN)/sky130-dot4"
+sdk-tests:
+	$(PY) -m unittest discover -v -s software/sdk/tests
 sdk-smoke:
 	$(PY) software/sdk/da20261.py run software/sdk/examples/gemm/main.c --out "$(RUN)/sdk" --cache "$(RUN)/sdk-cache"
+ocr-tests:
+	$(PY) -m unittest discover -v -s tools/tests
 ocr-build:
-	$(PY) software/apps/optdigits_mlp/build.py --out "$(RUN)/ocr-build" --jobs $(JOBS)
+	$(PY) software/apps/optdigits_mlp/build.py --out "$(RUN)/ocr-build" --jobs "$(JOBS)" --opt="$(OCR_OPT)"
 ocr-smoke: ocr-build
 	$(PY) front-end/dv/tests/ocr.py --suite smoke --build "$(RUN)/ocr-build" --out "$(RUN)/smoke" --workers $(WORKERS)
-ocr-full: ocr-build
+_ocr-full-runs: ocr-build
 	@set -e; for m in $(BATCHES); do \
 	  $(PY) front-end/dv/tests/ocr.py --suite full --batch-size $$m --build "$(RUN)/ocr-build" --out "$(RUN)/m$$m" --workers $(WORKERS); \
 	done
-	$(PY) tools/compare_ocr.py --runs "$(RUN)" --batches $(BATCHES)
-regression: check lint blocks formal syn sdk-smoke ocr-full
+ocr-full: _ocr-full-runs
+	$(PY) tools/compare_ocr.py --runs "$(RUN)" --batches $(BATCHES) $(if $(filter-out $(REFERENCE_BATCHES),$(BATCHES)),,--exact-reference)
+ocr-functional: _ocr-full-runs
+	$(PY) tools/compare_ocr.py --runs "$(RUN)" --batches $(BATCHES) --functional
+regression: check audit lint blocks formal syn sky130-dot4 sdk-tests sdk-smoke ocr-tests ocr-full

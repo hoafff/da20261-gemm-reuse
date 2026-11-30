@@ -1,13 +1,13 @@
 {
   "suite": "make blocks (all default cases)",
   "source": {
-    "origin": "/home/hoaff/Documents/Codex/2026-11-30/ban/outputs/da20261-gemm-reuse",
+    "origin": "${SOURCE_REPO}",
     "git_clone": [
       "git",
       "clone",
       "--no-local",
       "--no-checkout",
-      "/home/hoaff/Documents/Codex/2026-11-30/ban/outputs/da20261-gemm-reuse",
+      "${SOURCE_REPO}",
       "/var/tmp/da20261-blocks.qOEXBxdy/repo"
     ],
     "git_checkout": [
@@ -43,8 +43,8 @@
   },
   "tools": {
     "verilator": "Verilator 5.055 devel rev v5.054-129-g14bd81f66 (mod)",
-    "verilator_path": "/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/bin/verilator",
-    "eda_launcher": "/home/hoaff/.local/bin/ic-eda",
+    "verilator_path": "${OSS_CAD_SUITE}/bin/verilator",
+    "eda_launcher": "${EDA_LAUNCHER}",
     "cxx": "g++ (GCC) 16.2.1 20260810",
     "cxx_path": "/usr/bin/g++",
     "linker": "GNU ld (GNU Binutils) 2.47",
@@ -208,6 +208,6 @@
         }
       ]
     },
-    "raw_logs_byte_for_byte_and_summary_sha256": "SHA256SUMS"
+    "published_logs_and_summary_sha256": "SHA256SUMS"
   }
 }

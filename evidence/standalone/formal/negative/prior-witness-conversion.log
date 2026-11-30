@@ -1,13 +1,13 @@
 ##   0:00:00  Solver: yices
 Traceback (most recent call last):
-File "/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/libexec/yosys-smtbmc", line 869, in <module>
+File "${OSS_CAD_SUITE}/libexec/yosys-smtbmc", line 869, in <module>
 max_t = ywfile_constraints(inywfile, constr_assumes)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-File "/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/libexec/yosys-smtbmc", line 854, in ywfile_constraints
+File "${OSS_CAD_SUITE}/libexec/yosys-smtbmc", line 854, in ywfile_constraints
 smt_expr = ywfile_signal(sig, map_steps.get(t, t))
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-File "/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/libexec/yosys-smtbmc", line 807, in ywfile_signal
+File "${OSS_CAD_SUITE}/libexec/yosys-smtbmc", line 807, in ywfile_signal
 ywfile_signal_error("signal not found in design")
-File "/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/libexec/yosys-smtbmc", line 742, in ywfile_signal_error
+File "${OSS_CAD_SUITE}/libexec/yosys-smtbmc", line 742, in ywfile_signal_error
 raise ValueError(msg)
 ValueError: Yosys witness signal mismatch for dut.err[0]: signal not found in design

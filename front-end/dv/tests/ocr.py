@@ -16,6 +16,8 @@ APP = DV.parents[1] / "software/apps/optdigits_mlp"
 sys.path.insert(0, str(DV))
 from env.scoreboard import golden, stage_fields
 from sequences.optdigits import bytes_i8, ram_image, read_test
+sys.path.insert(0, str(DV.parents[1] / "tools"))
+from ocr_reference import REFERENCE_BATCHES, compare_summary
 
 MODES = {"base":("base",0), "reload":("reload",0), "retain":("retain",0), "cpu_dot4":("base",1),
          "cpu_scalar":("base",2), "cpu_dot4_pack":("base",3)}
@@ -33,7 +35,11 @@ def main():
     p.add_argument("--suite",choices=("smoke","full"),default="smoke")
     p.add_argument("--batch-size",type=int,choices=range(1,33),default=32)
     p.add_argument("--workers",type=int,default=4)
+    p.add_argument("--exact-reference", action="store_true",
+                   help="also require the locked r4.5 summary, ELF hash and CSV cycles (full suite, M=1,2,3,32)")
     args=p.parse_args()
+    if args.exact_reference and (args.suite != "full" or args.batch_size not in REFERENCE_BATCHES):
+        p.error("--exact-reference requires --suite full and --batch-size 1, 2, 3 or 32")
     build=args.build.resolve()
     out=args.out.resolve()
     out.mkdir(parents=True,exist_ok=False)
@@ -114,6 +120,9 @@ def main():
     (out/"runs.json").write_text(json.dumps(runs,indent=2)+"\n")
     (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(json.dumps({k:(v["hits"],v["cycles"]["total"]) for k,v in summary["modes"].items()}))
+    if args.exact_reference:
+        compare_summary(summary, size)
+        print(f"M={size} exact reference MATCH (six modes)")
 
 
 if __name__=="__main__":

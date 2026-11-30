@@ -21,5 +21,5 @@
     "browser_download_url": "https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-11-08/oss-cad-suite-linux-x64-20261108.tgz"
   },
   "verified_digest": "sha256:12f6c70d5536c9250f59a46e8b76148976ca86db77e16a9f43b67bcaf35628d4",
-  "install_root": "/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite"
+  "install_root": "${OSS_CAD_SUITE}"
 }

@@ -1,40 +1,65 @@
-"""Compare each full run (stages, traffic and labels scored against truth) to r4.5."""
+"""Check full OCR runs against r4.5 measurements or replay their functional evidence."""
 import argparse
-import csv
-import json
+import tempfile
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[1]
-STAGES=("preprocess","fc1","activation","fc2","label","total_cycles")
-COUNTERS=("pre","fc1","act","fc2","post","total")
+from archive_ocr import archive_batch, archive_build
+from audit_evidence import Workload, audit_batch, audit_build
+from ocr_reference import COUNTERS, REFERENCE_BATCHES, STAGES, compare
 
-def compare(runs,batches):
-    ref=ROOT/"evidence/reference"
-    with (ref/"ocr-cycles.csv").open() as f:
-        rows=list(csv.DictReader(f))
-    checked=[]
-    for m in batches:
-        actual=json.loads((runs/f"m{m}/summary.json").read_text())
-        expect=json.loads((ref/f"m{m}.json").read_text())
-        if actual!=expect or actual["status"]!="PASS" or actual["suite"]!="full" or actual["images"]!=1797:
-            raise ValueError(f"M={m}: simulation summary differs, compare {ref}/m{m}.json")
-        selected=[r for r in rows if int(r["batch_max"])==m]
-        if len(selected)!=6 or {r["mode"] for r in selected}!=set(actual["modes"]):
-            raise ValueError(f"M={m}: incomplete execution matrix")
-        for row in selected:
-            name=row["mode"]
-            data=actual["modes"][name]
-            values=[int(row[k]) for k in STAGES]
-            if (values!=[data["cycles"][k] for k in COUNTERS] or int(row["hits"])!=data["hits"]
-                    or actual["ELF_sha256"]!=row["ELF_sha256"]):
-                raise ValueError(f"M={m} {name}: CSV disagrees with simulator summary")
-            checked.append((m,name,data["hits"],values[-1]))
+
+def compare_functional(runs, batches):
+    """Replay raw simulator outputs with the same byte, traffic and log checks as the archive."""
+    checked = []
+    live = (runs / "ocr-build").is_dir()
+    with tempfile.TemporaryDirectory(prefix="ocr-replay-") as scratch:
+        # Normalize the runner's per-mode dumps with the archive writer. It verifies
+        # each capture against its record before retaining one copy per measured batch.
+        package = Path(scratch) if live else runs
+        if live:
+            archive_build(runs / "ocr-build", package)
+        elf = audit_build(package, exact_reference=False)
+        workload = Workload((package / "firmware.bin").read_bytes())
+        for m in batches:
+            dest = package / f"m{m}"
+            if live:
+                archive_batch(runs / f"m{m}", dest)
+            summary = audit_batch(dest, m, workload, elf)
+            for mode, data in summary["modes"].items():
+                checked.append((m, mode, data["hits"], data["cycles"]["total"]))
     return checked
 
-if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--runs",type=Path,required=True)
-    p.add_argument("--batches",type=int,nargs="+",choices=(1,2,3,32),default=(1,2,3,32))
-    args=p.parse_args()
-    for m,mode,hits,cycles in compare(args.runs,args.batches):
-        print(f"M={m:2d} {mode:13s} hits={hits}/1797 cycles={cycles} MATCH")
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, epilog=(
+        "By default sizes 1, 2, 3 and 32 require the exact reference. Other sizes use functional replay. "
+        "A mismatch at a reference size fails. To measure a different compiler at those sizes, select --functional."
+    ))
+    parser.add_argument("--runs", type=Path, required=True,
+                        help="runner directory with ocr-build and mM subdirectories, or a compact OCR archive")
+    parser.add_argument("--batches", type=int, nargs="+", choices=range(1, 33), metavar="M",
+                        default=REFERENCE_BATCHES, help="full-run batch sizes in 1..32 (default: 1 2 3 32)")
+    policy = parser.add_mutually_exclusive_group()
+    policy.add_argument("--exact-reference", action="store_true",
+                        help="require an r4.5 reference for every size, including ELF, complete summary and CSV cycles")
+    policy.add_argument("--functional", action="store_true",
+                        help="replay dumps, labels, traffic and measured cycles for every size using its own build")
+    args = parser.parse_args()
+    batches = list(dict.fromkeys(args.batches))
+    exact = [m for m in batches if m in REFERENCE_BATCHES and not args.functional]
+    functional = [m for m in batches if m not in exact]
+    if args.exact_reference and functional:
+        parser.error(f"no exact reference for M={functional[0]} (available sizes: 1, 2, 3, 32)")
+
+    try:
+        matched = compare(args.runs, exact)
+        replayed = compare_functional(args.runs, functional) if functional else []
+    except (OSError, ValueError, KeyError) as error:
+        parser.exit(1, f"OCR comparison failed: {error}\n")
+    for rows, verdict in ((matched, "MATCH"), (replayed, "FUNCTIONAL PASS")):
+        for m, mode, hits, cycles in rows:
+            print(f"M={m:2d} {mode:13s} hits={hits}/1797 cycles={cycles} {verdict}")
+
+
+if __name__ == "__main__":
+    main()

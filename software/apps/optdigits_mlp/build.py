@@ -16,11 +16,24 @@ from check_sources import check, sha
 PROFILES = {"base": (0, 0, 0), "reload": (1, 0, 1), "retain": (1, 1, 1)}
 TB = FRONT_END / "dv/tb/tb_mlp.sv"
 
+
+def positive_jobs(value):
+    try:
+        jobs = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError("must be a positive integer") from None
+    if jobs < 1:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return jobs
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--jobs", type=int, choices=(1,2,3), default=2,
-                        help="profiles compiled concurrently, one C++ compiler per profile")
+    parser.add_argument("--jobs", type=positive_jobs, default=2, metavar="N",
+                        help="positive number of concurrent profile builds (default 2, capped at 3)")
+    parser.add_argument("--opt", choices=("-Os", "-Oz"), default="-Os", metavar="FLAG",
+                        help="RV32 firmware optimization (default -Os, use --opt=-Oz to minimize size)")
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -42,11 +55,14 @@ def main():
         with (out / (tag + ".log")).open("w") as log:
             proc = subprocess.run(cmd, cwd=cwd, stdout=log, stderr=subprocess.STDOUT)
         if proc.returncode:
-            raise RuntimeError((out / (tag + ".log")).read_text()[-3000:])
+            diagnostic = (out / (tag + ".log")).read_text()[-3000:]
+            if tag == "link" and args.opt == "-Os" and "insufficient user stack" in diagnostic:
+                diagnostic += "\nTry make ocr-functional OCR_OPT=-Oz with a fresh RUN directory."
+            raise RuntimeError(diagnostic)
         return cmd
 
     commands["link"] = run("link", ["clang","--target=riscv32-unknown-elf","-fuse-ld=lld",
-        "-march=rv32ic_zicsr","-mabi=ilp32","-Os","-ffreestanding","-fno-builtin","-fno-stack-protector",
+        "-march=rv32ic_zicsr","-mabi=ilp32",args.opt,"-ffreestanding","-fno-builtin","-fno-stack-protector",
         "-msmall-data-limit=0","-nostdlib","-ffunction-sections","-fdata-sections","-DR4_DEMO45",
         "-DMLP_RESEARCH_ABI",f"-DHIDDEN_SHIFT={shift}","-I"+str(fw),"-I"+str(sdk/"include"),
         "-Wl,--gc-sections,--no-relax,--wrap=main,-Map,firmware.map","-T",fw/"ram.ld","-T",sdk/"host.ld",
@@ -67,7 +83,9 @@ def main():
             "--Mdir",out/("obj-"+name),"-f","rtl/soc.f",TB,"-o",out/("sim-"+name)]
         return name, run("verilate-"+name,cmd,FRONT_END)
 
-    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+    workers = min(args.jobs, len(PROFILES))
+    print(f"building {len(PROFILES)} profiles with {workers} workers (requested {args.jobs})", flush=True)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         commands.update(dict(pool.map(compile_one, PROFILES)))
     version = lambda cmd: subprocess.check_output(cmd,text=True).splitlines()[0]
     products = [*("sim-"+p for p in PROFILES),"firmware.elf","firmware.bin"]

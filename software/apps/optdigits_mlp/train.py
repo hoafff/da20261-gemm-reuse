@@ -9,8 +9,10 @@ from zipfile import ZipFile
 import numpy as np
 
 
-def train(archive):
-    assert hashlib.sha256(archive.read_bytes()).hexdigest() == "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0"
+def train_with_fp32(archive):
+    """Return the fitted (W1, b1, W2, b2) arrays and their deployment model."""
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0":
+        raise ValueError("UCI archive SHA-256 differs from the training dataset")
     with ZipFile(archive) as z:
         source = z.read("optdigits.tra")
     rows = np.loadtxt(io.BytesIO(source), dtype=np.int32, delimiter=",")
@@ -54,12 +56,22 @@ def train(archive):
     shift = max(1,int(np.ceil(np.log2(act_max/127))))
     iw2 = np.rint(w2*scale2).astype(np.int32)
     ib2 = np.rint(b2*(16*scale1/(2**shift))*scale2).astype(np.int32)
-    return {"architecture":[64,32,10], "train_source":"optdigits.tra",
+    model = {"architecture":[64,32,10], "train_source":"optdigits.tra",
             "train_sha256":hashlib.sha256(source).hexdigest(), "train_rows":len(x),
             "seed":20261, "epochs":100, "batch":64, "optimizer":"Adam",
             "learning_rate":0.002, "numpy":np.__version__, "shift":shift,
             "train_hidden_peak_before_shift":act_max, "w1":iw1.tolist(),
             "b1":ib1.tolist(), "w2":iw2.tolist(), "b2":ib2.tolist()}
+    return (w1, b1, w2, b2), model
+
+
+def train(archive):
+    _, model = train_with_fp32(archive)
+    return model
+
+
+def model_bytes(model):
+    return (json.dumps(model, separators=(",", ":")) + "\n").encode("ascii")
 
 
 if __name__ == "__main__":
@@ -68,5 +80,5 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     args=parser.parse_args()
     model=train(args.archive)
-    args.out.write_text(json.dumps(model, separators=(",",":"))+"\n")
+    args.out.write_bytes(model_bytes(model))
     print("train",model["train_rows"],"hidden shift", model["shift"])

@@ -36,11 +36,11 @@ $ tools/eda yosys -Q -T -p 'read_slang --version'
 ERROR: unknown command line argument '--version'
 ERROR: Bad command [rc=1]
 $ tools/eda sh -c 'for x in verilator yosys sby yosys-abc yosys-smtbmc yices-smt2; do command -v "$x"; done' 
-/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/bin/verilator
-/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/bin/yosys
-/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/bin/sby
-/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/bin/yosys-abc
-/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/bin/yosys-smtbmc
-/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/bin/yices-smt2 [rc=0]
+${OSS_CAD_SUITE}/bin/verilator
+${OSS_CAD_SUITE}/bin/yosys
+${OSS_CAD_SUITE}/bin/sby
+${OSS_CAD_SUITE}/bin/yosys-abc
+${OSS_CAD_SUITE}/bin/yosys-smtbmc
+${OSS_CAD_SUITE}/bin/yices-smt2 [rc=0]
 Standalone slang CLI: slang version 12.1.0+42710c788
 OSS CAD Suite release and asset digest: oss-cad-suite.json

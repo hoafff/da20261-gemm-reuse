@@ -17,9 +17,8 @@ sys.path.insert(0, str(ROOT / "front-end/dv"))
 from env.scoreboard import golden
 from sequences.optdigits import bytes_i8, ram_image, read_test
 from check_sources import check, sha
-from compare_ocr import COUNTERS, compare
+from ocr_reference import COUNTERS, REFERENCE_BATCHES as BATCHES, compare
 
-BATCHES = (1, 2, 3, 32)
 # CSV order. CPU routines boot on the base RTL profile.
 MODES = {
     "cpu_scalar": ("base", 2), "cpu_dot4": ("base", 1), "cpu_dot4_pack": ("base", 3),
@@ -42,7 +41,7 @@ def require(test, detail):
         raise ValueError(detail)
 
 
-def audit_build(folder):
+def audit_build(folder, *, exact_reference=True):
     lock = json.loads((ROOT / "UPSTREAM.lock").read_text())
     require(json.loads((folder / "UPSTREAM.lock").read_text()) == lock, "archive UPSTREAM.lock")
     build = json.loads((folder / "build.json").read_text())
@@ -58,8 +57,9 @@ def audit_build(folder):
     expected_products = {"firmware.elf", "firmware.bin", *("sim-" + p for p in PROFILES)}
     require(set(products) == expected_products and
             all(re.fullmatch("[0-9a-f]{64}", value) for value in products.values()), "build products")
-    require(sha(folder / "firmware.elf") == products["firmware.elf"] == lock["expected_ocr_elf"],
-            "firmware.elf SHA-256 differs from build or lock")
+    require(sha(folder / "firmware.elf") == products["firmware.elf"], "firmware.elf SHA-256 differs from build")
+    if exact_reference:
+        require(products["firmware.elf"] == lock["expected_ocr_elf"], "firmware.elf SHA-256 differs from lock")
     require(sha(folder / "firmware.bin") == products["firmware.bin"] and
             0 < (folder / "firmware.bin").stat().st_size == build["firmware_bytes"] <= 4096,
             "firmware.bin hash or size")
@@ -179,7 +179,10 @@ def next_row(stream, where):
 def audit_batch(dest, m, workload, elf_digest):
     summary = json.loads((dest / "summary.json").read_text())
     images = summary["images"]
-    require(0 < images <= len(workload.truth) and summary["batch_size"] == m, f"M={m}: batch size/images")
+    require(summary["status"] == "PASS" and summary["suite"] == "full" and images == len(workload.truth)
+            and 1 <= m <= 32 and summary["batch_size"] == m, f"M={m}: expected a passing full run at this batch size")
+    require(summary["negative_control"] == {"control": "changed one active FC1 weight; oracle rejected C1"},
+            f"M={m}: negative control summary")
     cases = [(f"batch{i:04d}", i, min(m, images-i)) for i in range(0, images, m)]
     require(summary["batch_sizes"] == [n for _, _, n in cases], f"M={m}: batch sizes")
     require(summary["ELF_sha256"] == elf_digest and set(summary["modes"]) == set(MODES),
@@ -239,6 +242,7 @@ def audit_batch(dest, m, workload, elf_digest):
         for field, value in result.items():
             require(value == summary["modes"][mode][field], f"M={m} {mode}: raw {field} vs summary")
     print(f"M={m}: {len(cases)} measured batches, {images} images, six modes, singleton and negative verified")
+    return summary
 
 
 def audit(folder):

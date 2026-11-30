@@ -9,4 +9,4 @@ LIBS="$CELL_LIB $OPERAND_LIB $SYSTEM_LIB" NETLIST="$MAPPED_V" TOP=r4_soc \
   SDC="$CORNER_SDC" SPEF="$RC_SPEF" sta -exit back-end/sta/run.tcl > sta-corner.log
 ```
 
-Khi chạy trước route, bỏ phép gán `SPEF` và để biến này unset. Đọc `check_setup`, các đường chưa ràng buộc và worst slack cả min/max. Bộ view Sky130 đã có trong repo. STA toàn SoC còn chờ netlist mapped và timing view của hai SRAM. [Sky130](../tech/sky130/README.md) · [Hợp đồng SRAM](../macros/README.md)
+Khi chạy trước route, có thể bỏ biến `SPEF` hoặc đặt `SPEF=""`. Khi biến chứa đường dẫn, script gọi `read_spef` với đúng tệp đó. Đọc `check_setup`, các đường chưa ràng buộc và worst slack cả min/max. Bộ view Sky130 đã có trong repo. STA toàn SoC còn chờ netlist mapped và timing view của hai SRAM. [Sky130](../tech/sky130/README.md) · [Hợp đồng SRAM](../macros/README.md)

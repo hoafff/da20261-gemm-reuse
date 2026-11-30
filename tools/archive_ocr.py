@@ -11,7 +11,7 @@ import tempfile
 
 from audit_evidence import BATCHES, MODES, PROFILES, ROOT, audit, require
 from check_sources import sha
-from compare_ocr import compare, COUNTERS, STAGES
+from ocr_reference import compare, COUNTERS, STAGES
 
 
 def write_row(stream, row):

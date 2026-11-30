@@ -25,3 +25,7 @@ Tên mode dưới đây xuất hiện trong log và trong CSV chu kỳ.
 Từ gốc repo dùng `make ocr-smoke` hoặc `make ocr-full`. Mô hình đã lưu dùng Python chuẩn để replay. Để huấn luyện lại dùng NumPy và `python3 software/apps/optdigits_mlp/train.py software/apps/optdigits_mlp/data/uci.zip "$(mktemp -d)/model.json"`. Điều kiện cố định gồm seed 20261, 100 epoch và chiều mạng. Phiên bản NumPy nằm trong `model.json`. [Firmware](mlp.c) · [Mô hình](model.json) · [Scoreboard](../../../front-end/dv/env/scoreboard.py) · [24 cấu hình đo](../../../evidence/standalone/ocr/cycles.csv)
 
 `job-identified.c` là driver cho phép ABI TK64/E1 khi định nghĩa MLP_RESEARCH_ABI. Driver SDK base có guard gốc. Thay đổi guard được đối chiếu lại trong kiểm tra nguồn.
+
+## Độ chính xác FP32 và INT8
+
+Trên cùng 1.797 ảnh kiểm tra, mạng FP32 trên host nhận đúng **1.734 ảnh**, còn mô hình INT8 triển khai trên SoC nhận đúng **1.733 ảnh**. Chỉ ba ảnh đổi nhãn khi lượng tử hóa. INT8 sửa được một dự đoán sai của FP32 và làm sai hai ảnh FP32 đã nhận đúng. Ở M=32, nhãn từ RAM của sáu đường thực thi khớp từng ảnh với mô hình INT8 trên host. [Ba ảnh đổi nhãn và lệnh tái lập](accuracy.md) · [Script đánh giá](evaluate.py) · [TSV các ảnh sai](accuracy-errors.tsv)

@@ -1,0 +1,24 @@
+DA20261 GEMM operand-reuse graduation project
+
+Copyright (c) 2026 hoaf (GitHub account hoafff) for the original portions
+of the project owned by hoaf. All rights reserved.
+
+This repository is public for review and reporting. hoaf has not granted
+an open-source license for the portions owned by hoaf. For uses requiring
+additional permission under applicable law or the GitHub Terms of Service,
+contact hoaf through https://github.com/hoafff/da20261-gemm-reuse/issues.
+
+Third-party components retain their own rights and notices.
+
+* The MCU sources attributed to ngobinh1/AI_ACCELATOR and the integrated
+  MCU are documented in vendor/mcu-8355/README.md. That record identifies
+  who confirmed permission to include the MCU in this public project.
+* The seven Sky130 9T views from binhkbb2004-hash/APB_SPI are documented
+  in back-end/tech/sky130/README.md. The technology LEF includes its own
+  Apache-2.0 notice. The other files have separate provenance. Any wider
+  rights for those files must be established with their rights holders.
+* The UCI Optdigits data is attributed to E. Alpaydin and C. Kaynak and
+  provided under CC BY 4.0. See software/apps/optdigits_mlp/data/README.md.
+
+Publication of these third-party materials in this project does not grant
+a sublicense from hoaf on behalf of their rights holders.
