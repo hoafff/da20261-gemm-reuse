@@ -1,0 +1,95 @@
+{
+  "test_source": "305026b37b6f203964d140c80f049d05ac77a273",
+  "source_worktree_clean": true,
+  "tool_versions": {
+    "verilator": "Verilator 5.055 devel rev v5.054-129-g14bd81f66 (mod)",
+    "compiler": "clang version 23.1.4",
+    "lld": "LLD 23.1.4 (compatible with GNU linkers)"
+  },
+  "rtl_filelist_sha256": "16f7a89164c7704e21ff51b468c8f761f6ec7a0bde8c6e0f70f2192e86557264",
+  "firmware_elf_sha256": "a899dbce9bc17247747ac50266a95dfb714dd8758f84de8766e578fc55e8efd7",
+  "commands": [
+    "make audit lint formal syn RUN=<new_dir>",
+    "make blocks RUN=<new_dir>",
+    "make ocr-full BATCHES=\"32 2 3 1\" JOBS=2 WORKERS=5 RUN=<new_dir>"
+  ],
+  "formal_issuer_e2": {
+    "prove": "PASS",
+    "cover": "PASS"
+  },
+  "block_terminal_markers": {
+    "macro-ports": "MACRO_PORTS_PASS masks=16 dot_vectors=260 dual_read=1 disjoint_rw=1",
+    "fabric": "FABRIC_PASS dma_e1/e2=checked edges=143 real_cpu=32 real_dma=11 collisions=20 lookups=78 masks=16 holds=1,2,7 ambiguous_injected=1",
+    "csr-base": "REGS_PASS transfers=5946 permission_cells=5600 states=7 launches=2",
+    "csr-research": "REGS_PASS transfers=5946 permission_cells=5600 states=7 launches=2",
+    "control": "CONTROL_EDGES_PASS jobs=66 first_fault_checks=37 completions=5 phases=ff counters=8",
+    "dma-e2": "R45_DMA_PASS TK=32 E1=0 checks=441",
+    "dma-e1": "R45_DMA_PASS TK=64 E1=1 checks=441",
+    "core-base": "NATIVE_R45_PASS TK=32 retain=0 sweep=0 jobs=32 C=1900 negative=1005 K4=1152 max_R=22 max_cycles=41 input_replace=62 output_replace=1233 output_stall=2782 pipe_stall=5 faults=17 reset_epochs=3",
+    "core-reload": "NATIVE_R45_PASS TK=64 retain=0 sweep=0 jobs=32 C=1900 negative=1005 K4=1152 max_R=14 max_cycles=33 input_replace=62 output_replace=1220 output_stall=2750 pipe_stall=5 faults=17 reset_epochs=3",
+    "core-retain": "NATIVE_R45_PASS TK=64 retain=1 sweep=0 jobs=32 C=1900 negative=1005 K4=1152 max_R=14 max_cycles=33 input_replace=62 output_replace=1242 output_stall=2735 pipe_stall=5 faults=17 reset_epochs=3"
+  },
+  "synthesis_profiles_matching_saved_reports": [
+    "base",
+    "reload",
+    "retain"
+  ],
+  "ocr_summaries_matching_pre_relocation_r45_reference": {
+    "m1": {
+      "measured_batches": 1797,
+      "images_per_mode": 1797,
+      "modes": [
+        "base",
+        "reload",
+        "retain",
+        "cpu_dot4",
+        "cpu_scalar",
+        "cpu_dot4_pack"
+      ],
+      "summary_sha256": "1d19f1213164c4f689ec798c364b1dcc49b62c889873c83ff2be7a80f1f7fb6a",
+      "pinned_summary_sha256": "1d19f1213164c4f689ec798c364b1dcc49b62c889873c83ff2be7a80f1f7fb6a"
+    },
+    "m2": {
+      "measured_batches": 899,
+      "images_per_mode": 1797,
+      "modes": [
+        "base",
+        "reload",
+        "retain",
+        "cpu_dot4",
+        "cpu_scalar",
+        "cpu_dot4_pack"
+      ],
+      "summary_sha256": "06ad103c20e3923bae248bb154595465a27cb0eac637efc41824986c67c94ee0",
+      "pinned_summary_sha256": "06ad103c20e3923bae248bb154595465a27cb0eac637efc41824986c67c94ee0"
+    },
+    "m3": {
+      "measured_batches": 599,
+      "images_per_mode": 1797,
+      "modes": [
+        "base",
+        "reload",
+        "retain",
+        "cpu_dot4",
+        "cpu_scalar",
+        "cpu_dot4_pack"
+      ],
+      "summary_sha256": "6cfc632717d0f2d8fe6fca8c7aface04483b77371dca185885f448284306a910",
+      "pinned_summary_sha256": "6cfc632717d0f2d8fe6fca8c7aface04483b77371dca185885f448284306a910"
+    },
+    "m32": {
+      "measured_batches": 57,
+      "images_per_mode": 1797,
+      "modes": [
+        "base",
+        "reload",
+        "retain",
+        "cpu_dot4",
+        "cpu_scalar",
+        "cpu_dot4_pack"
+      ],
+      "summary_sha256": "21c2a12170f38e95b64c49d76ed357c8a4e906099488d4d2278fdde8f7e309f4",
+      "pinned_summary_sha256": "21c2a12170f38e95b64c49d76ed357c8a4e906099488d4d2278fdde8f7e309f4"
+    }
+  }
+}

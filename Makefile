@@ -6,9 +6,9 @@ override RUN := $(if $(filter /%,$(firstword $(RUN))),$(RUN),$(CURDIR)/$(RUN))
 JOBS ?= 2
 WORKERS ?= 4
 BATCHES ?= 32 2 3 1
-.PHONY: help check audit lint blocks formal syn sdk-smoke ocr-build ocr-smoke ocr-full regression
+.PHONY: help check audit lint blocks formal syn sky130-dot4 sdk-smoke ocr-build ocr-smoke ocr-full regression
 help:
-	@echo 'Targets: check audit lint blocks formal syn sdk-smoke ocr-build ocr-smoke ocr-full regression'
+	@echo 'Targets: check audit lint blocks formal syn sky130-dot4 sdk-smoke ocr-build ocr-smoke ocr-full regression'
 	@echo 'RUN=/path/to/new-dir JOBS=2 WORKERS=4 BATCHES="32 2 3 1"'
 check:
 	$(PY) tools/check_sources.py
@@ -33,6 +33,8 @@ syn:
 	@set -e; for profile in base reload retain; do \
 	  $(PY) back-end/syn/structure.py --out "$(RUN)/syn/$$profile" --profile $$profile; \
 	done
+sky130-dot4:
+	$(PY) back-end/syn/sky130_dot4.py --out "$(RUN)/sky130-dot4"
 sdk-smoke:
 	$(PY) software/sdk/da20261.py run software/sdk/examples/gemm/main.c --out "$(RUN)/sdk" --cache "$(RUN)/sdk-cache"
 ocr-build:
