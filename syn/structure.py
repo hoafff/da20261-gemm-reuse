@@ -51,13 +51,20 @@ write_json structure.json
             raise ValueError(f"elaborated module or pins differ from the macro manifest at {path}")
         macro_ports[path]=ports
         mem=wrapper["cells"]["mem"]
-        fields=("WIDTH","SIZE","RD_PORTS","WR_PORTS","RD_CLK_ENABLE","WR_CLK_ENABLE")
+        fields=("WIDTH","SIZE","RD_PORTS","WR_PORTS","RD_CLK_ENABLE","WR_CLK_ENABLE",
+                "RD_CLK_POLARITY","WR_CLK_POLARITY")
         params={key:int(mem["parameters"][key],2) for key in fields}
-        if mem["type"]!="$mem_v2" or tuple(params.values())!=(width,depth,reads,1,(1<<reads)-1,1):
+        clocked_reads=(1<<reads)-1
+        if mem["type"]!="$mem_v2" or tuple(params.values())!=(width,depth,reads,1,clocked_reads,1,clocked_reads,1):
             raise ValueError(f"unexpected memory at {parent}.{instance}: {params}")
-        enables=mem["connections"]["WR_EN"]
+        signals=mem["connections"]
+        clock=wrapper["ports"]["clk"]["bits"]
+        if signals["RD_CLK"]!=clock*reads or signals["WR_CLK"]!=clock:
+            raise ValueError(f"memory ports use a different clock at {path}")
+        enables=signals["WR_EN"]
         byte_lanes=[enables[i:i+8] for i in range(0,width,8)]
-        if len(enables)!=width or len(set(enables))!=4 or any(len(set(lane))!=1 for lane in byte_lanes):
+        if (len(enables)!=width or not all(isinstance(bit,int) for bit in enables)
+                or len(set(enables))!=4 or any(len(set(lane))!=1 for lane in byte_lanes)):
             raise ValueError(f"unexpected byte write enables at {path}")
         memories[path]=params
     core=mods[top["core"]["type"]]["cells"]
