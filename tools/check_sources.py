@@ -31,6 +31,11 @@ def check():
     if len(sources) != len(expected) or set(sources) != expected:
         raise ValueError("RTL filelist omits or duplicates an active module")
     app = ROOT / "apps/optdigits_mlp"
+    stock = (ROOT / "sdk/bsp/job.c").read_text()
+    guard = "#ifndef R4_DEMO45\n    /* Explicitly supported by the historical reload/hold experiment runner. */"
+    updated = guard.replace("#ifndef R4_DEMO45", "#if !defined(R4_DEMO45) || defined(MLP_RESEARCH_ABI)")
+    if stock.count(guard) != 1 or (app / "job-identified.c").read_text() != stock.replace(guard, updated):
+        raise ValueError("OCR firmware driver drifted from the one opt-in ABI guard")
     for name, key in (("model.json","model_sha256"),("data/uci.zip","uci_sha256")):
         if sha(app / name) != lock[key]:
             raise ValueError(f"changed {name}")

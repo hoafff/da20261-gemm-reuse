@@ -1,0 +1,29 @@
+{
+  "top": "r4_soc",
+  "clock": "clk",
+  "candidates": [
+    {
+      "instance": "r4_soc.core.u_operand",
+      "module": "r4_operand_sram",
+      "rtl": "rtl/macros/r4_operand_sram.sv",
+      "kind": "SRAM 128x32, 1RW, 4 byte write enables",
+      "pins": {"clk":1,"re":1,"we":1,"addr":7,"wmask":4,"wdata":32,"rdata":32},
+      "status": "behavioral RTL", "technology_master": null, "views": {}
+    },
+    {
+      "instance": "r4_soc.fabric.u_sysram",
+      "module": "r4_system_sram",
+      "rtl": "rtl/macros/r4_system_sram.sv",
+      "kind": "SRAM 4096x32, shared P0 1RW and P1 fetch 1R on same rising edge",
+      "pins": {"clk":1,"ce0":1,"we0":1,"addr0":12,"wmask0":4,"wdata0":32,"rdata0":32,"ce1":1,"addr1":12,"rdata1":32},
+      "status": "behavioral RTL", "technology_master": null, "views": {}
+    },
+    {
+      "instance": "r4_soc.core", "module": "r4_core",
+      "rtl": "rtl/gemm/compute/r4_core.sv", "kind": "hierarchical compute block",
+      "children": ["u_operand","dot_lanes[0..3].u_dot4","infifo","outfifo"],
+      "pins_from": "rtl/gemm/compute/r4_core.sv",
+      "status": "soft RTL candidate", "technology_master": null, "views": {}
+    }
+  ]
+}
