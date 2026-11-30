@@ -1,0 +1,2 @@
+MACRO_PORTS_PASS masks=16 dot_vectors=260 dual_read=1 disjoint_rw=1
+/var/tmp/da20261-public-G12RcJKL/sky-clean/front-end/dv/tb/tb_macro_ports.sv:69: $finish called at 636000 (1ps)

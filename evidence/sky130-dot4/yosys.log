@@ -1,0 +1,870 @@
+
+-- Executing script file `mapping.ys' --
+
+1. Executing Verilog-2005 frontend: r4_dot4.sv
+Parsing SystemVerilog input from `r4_dot4.sv' to AST representation.
+Generating RTLIL representation for module `\r4_dot4'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \r4_dot4
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \r4_dot4
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 3 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\r4_dot4.$r4_dot4.sv:6$proc$4'.
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\r4_dot4.\sum' from process `\r4_dot4.$r4_dot4.sv:6$proc$4'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `r4_dot4.$r4_dot4.sv:6$proc$4'.
+Cleaned up 0 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module r4_dot4.
+
+2.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module r4_dot4.
+<suppressed ~1 debug messages>
+
+2.4. Executing CHECK pass (checking for obvious problems).
+Checking module r4_dot4...
+Found and reported 0 problems.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \r4_dot4..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~2 debug messages>
+
+2.6. Executing OPT pass (performing simple optimizations).
+
+2.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module r4_dot4.
+
+2.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\r4_dot4'.
+Computing hashes of 7 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Removed a total of 0 cells.
+
+2.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \r4_dot4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \r4_dot4.
+Performed a total of 0 changes.
+
+2.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\r4_dot4'.
+Computing hashes of 7 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Removed a total of 0 cells.
+
+2.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \r4_dot4..
+
+2.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module r4_dot4.
+
+2.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.7. Executing FSM pass (extract and optimize FSM).
+
+2.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+2.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \r4_dot4..
+
+2.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module r4_dot4.
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\r4_dot4'.
+Computing hashes of 7 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Removed a total of 0 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \r4_dot4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \r4_dot4.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\r4_dot4'.
+Computing hashes of 7 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \r4_dot4..
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module r4_dot4.
+
+2.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+Converting cell r4_dot4.$r4_dot4.sv:10$mul$7 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell r4_dot4.$r4_dot4.sv:10$mul$7 ($mul).
+Removed top 8 bits (of 16) from port B of cell r4_dot4.$r4_dot4.sv:10$mul$7 ($mul).
+Converting cell r4_dot4.$r4_dot4.sv:10$mul$9 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell r4_dot4.$r4_dot4.sv:10$mul$9 ($mul).
+Removed top 8 bits (of 16) from port B of cell r4_dot4.$r4_dot4.sv:10$mul$9 ($mul).
+Converting cell r4_dot4.$r4_dot4.sv:11$add$10 ($add) from unsigned to signed.
+Removed top 2 bits (of 18) from port A of cell r4_dot4.$r4_dot4.sv:11$add$10 ($add).
+Removed top 2 bits (of 18) from port B of cell r4_dot4.$r4_dot4.sv:11$add$10 ($add).
+Removed top 1 bits (of 18) from port Y of cell r4_dot4.$r4_dot4.sv:11$add$10 ($add).
+Converting cell r4_dot4.$r4_dot4.sv:10$mul$11 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell r4_dot4.$r4_dot4.sv:10$mul$11 ($mul).
+Removed top 8 bits (of 16) from port B of cell r4_dot4.$r4_dot4.sv:10$mul$11 ($mul).
+Converting cell r4_dot4.$r4_dot4.sv:11$add$12 ($add) from unsigned to signed.
+Removed top 1 bits (of 18) from port A of cell r4_dot4.$r4_dot4.sv:11$add$12 ($add).
+Removed top 2 bits (of 18) from port B of cell r4_dot4.$r4_dot4.sv:11$add$12 ($add).
+Converting cell r4_dot4.$r4_dot4.sv:10$mul$13 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell r4_dot4.$r4_dot4.sv:10$mul$13 ($mul).
+Removed top 8 bits (of 16) from port B of cell r4_dot4.$r4_dot4.sv:10$mul$13 ($mul).
+
+2.10. Executing PEEPOPT pass (run peephole optimizers).
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \r4_dot4..
+
+2.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module r4_dot4:
+  creating $macc model for $r4_dot4.sv:10$mul$13 ($mul).
+  creating $macc model for $r4_dot4.sv:11$add$12 ($add).
+  creating $macc model for $r4_dot4.sv:10$mul$11 ($mul).
+  creating $macc model for $r4_dot4.sv:11$add$10 ($add).
+  creating $macc model for $r4_dot4.sv:10$mul$9 ($mul).
+  creating $macc model for $r4_dot4.sv:11$add$14 ($add).
+  creating $macc model for $r4_dot4.sv:10$mul$7 ($mul).
+  merging $macc model for $r4_dot4.sv:11$add$12 into $r4_dot4.sv:11$add$14.
+  merging $macc model for $r4_dot4.sv:11$add$10 into $r4_dot4.sv:11$add$14.
+  merging $macc model for $r4_dot4.sv:10$mul$7 into $r4_dot4.sv:11$add$14.
+  merging $macc model for $r4_dot4.sv:10$mul$9 into $r4_dot4.sv:11$add$14.
+  merging $macc model for $r4_dot4.sv:10$mul$11 into $r4_dot4.sv:11$add$14.
+  creating $macc cell for $r4_dot4.sv:11$add$14: $auto$alumacc.cc:427:replace_macc$15
+  creating $macc cell for $r4_dot4.sv:10$mul$13: $auto$alumacc.cc:427:replace_macc$16
+  created 0 $alu and 2 $macc cells.
+
+2.13. Executing SHARE pass (SAT-based resource sharing).
+Found 3 cells in module r4_dot4 that may be considered for resource sharing.
+  Analyzing resource sharing options for $r4_dot4.sv:10$mul$7 ($mul):
+    Found cell that is never activated: $r4_dot4.sv:11$add$12
+    Found cell that is never activated: $r4_dot4.sv:11$add$10
+    Found cell that is never activated: $r4_dot4.sv:10$mul$7
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $r4_dot4.sv:10$mul$9 ($mul):
+    Found cell that is never activated: $r4_dot4.sv:10$mul$9
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $r4_dot4.sv:10$mul$11 ($mul):
+    Found cell that is never activated: $r4_dot4.sv:10$mul$11
+    Cell is never active. Sharing is pointless, we simply remove it.
+Removing 5 cells in module r4_dot4:
+  Removing cell $r4_dot4.sv:10$mul$11 ($mul).
+  Removing cell $r4_dot4.sv:10$mul$9 ($mul).
+  Removing cell $r4_dot4.sv:10$mul$7 ($mul).
+  Removing cell $r4_dot4.sv:11$add$10 ($add).
+  Removing cell $r4_dot4.sv:11$add$12 ($add).
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module r4_dot4.
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\r4_dot4'.
+Computing hashes of 2 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Removed a total of 0 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \r4_dot4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \r4_dot4.
+Performed a total of 0 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\r4_dot4'.
+Computing hashes of 2 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \r4_dot4..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module r4_dot4.
+
+2.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \r4_dot4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \r4_dot4.
+Performed a total of 0 changes.
+
+2.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\r4_dot4'.
+Computing hashes of 2 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Removed a total of 0 cells.
+
+2.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \r4_dot4..
+
+2.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module r4_dot4.
+
+2.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.15. Executing MEMORY pass.
+
+2.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \r4_dot4..
+
+2.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \r4_dot4..
+
+2.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \r4_dot4..
+
+2.17. Executing OPT pass (performing simple optimizations).
+
+2.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module r4_dot4.
+
+2.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\r4_dot4'.
+Computing hashes of 2 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Removed a total of 0 cells.
+
+2.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \r4_dot4..
+
+2.17.5. Finished fast OPT passes.
+
+2.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module r4_dot4.
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\r4_dot4'.
+Computing hashes of 2 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Removed a total of 0 cells.
+
+2.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \r4_dot4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \r4_dot4.
+Performed a total of 0 changes.
+
+2.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\r4_dot4'.
+Computing hashes of 2 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Removed a total of 0 cells.
+
+2.19.6. Executing OPT_SHARE pass.
+
+2.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \r4_dot4..
+
+2.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module r4_dot4.
+
+2.19.10. Finished fast OPT passes. (There is nothing left to do.)
+
+2.20. Executing TECHMAP pass (map to technology primitives).
+
+2.20.1. Executing Verilog-2005 frontend: /home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/home/hoaff/.local/share/oss-cad-suite/2026-11-08/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.20.2. Continuing TECHMAP pass.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \a [7:0] * \b [7:0] (8x8 bits, signed)
+  add \a [15:8] * \b [15:8] (8x8 bits, signed)
+  add \a [23:16] * \b [23:16] (8x8 bits, signed)
+  add { $0$unnamed_block$3.product[15:0]$5 [15] $0$unnamed_block$3.product[15:0]$5 [15] $0$unnamed_block$3.product[15:0]$5 } (18 bits, unsigned)
+  add \a [31:24] * \b [31:24] (8x8 bits, signed)
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010010 for cells of type $fa.
+Using template $paramod$12350b8c8422a70d10b7db4eaae1202a7148b784\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~734 debug messages>
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module r4_dot4.
+<suppressed ~1162 debug messages>
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\r4_dot4'.
+Computing hashes of 2751 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Computing hashes of 2559 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Computing hashes of 2445 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Computing hashes of 2349 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Computing hashes of 2299 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Computing hashes of 2238 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Computing hashes of 2204 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Computing hashes of 2187 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Computing hashes of 2173 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Computing hashes of 2165 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Computing hashes of 2161 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+Computing hashes of 2159 cells of `\r4_dot4'.
+Finding duplicate cells in `\r4_dot4'.
+<suppressed ~1776 debug messages>
+Removed a total of 592 cells.
+
+2.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \r4_dot4..
+Removed 76 unused cells and 440 unused wires.
+<suppressed ~77 debug messages>
+
+2.21.5. Finished fast OPT passes.
+
+2.22. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `r4_dot4'. Setting top module to r4_dot4.
+
+2.22.1. Analyzing design hierarchy..
+Top module:  \r4_dot4
+
+2.22.2. Analyzing design hierarchy..
+Top module:  \r4_dot4
+Removed 0 unused modules.
+
+2.23. Printing statistics.
+
+=== r4_dot4 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      282 wires
+     3841 wire bits
+        3 public wires
+       82 public wire bits
+        3 ports
+       82 port bits
+     2083 cells
+      989   $_AND_
+       32   $_NOT_
+      337   $_OR_
+      725   $_XOR_
+
+2.24. Executing CHECK pass (checking for obvious problems).
+Checking module r4_dot4...
+Found and reported 0 problems.
+
+3. Executing ABC pass (technology mapping using ABC).
+
+3.1. Summary of detected clock domains:
+  2083 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+3.2. Extracting gate netlist of module `\r4_dot4' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+3.2.1. Executed ABC.
+Extracted 2083 gates and 2147 wires to a netlist network with 64 inputs and 18 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov  7 2026 06:33:03)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /tmp/yosys-liberty-scl-cache-1000/yosys_merged_e8128971.scl 
+ABC: Warning: Detected 2 multi-output cells (for example, "ADDFX1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+3.2.2. Re-integrating ABC results.
+ABC RESULTS:            AND2X1 cells:      118
+ABC RESULTS:            AND3X2 cells:       40
+ABC RESULTS:            AND4X1 cells:       23
+ABC RESULTS:          AOI211X1 cells:        3
+ABC RESULTS:           AOI21X1 cells:      141
+ABC RESULTS:          AOI221X1 cells:        1
+ABC RESULTS:           AOI22X1 cells:       44
+ABC RESULTS:          CLKINVX1 cells:       81
+ABC RESULTS:          CLKMX2X2 cells:        2
+ABC RESULTS:         CLKXOR2X1 cells:      390
+ABC RESULTS:           NAND2X1 cells:      266
+ABC RESULTS:           NAND3X1 cells:       38
+ABC RESULTS:           NAND4X1 cells:       14
+ABC RESULTS:            NOR2X1 cells:      194
+ABC RESULTS:            NOR3X1 cells:       20
+ABC RESULTS:            NOR4X1 cells:        1
+ABC RESULTS:          OAI211X1 cells:        1
+ABC RESULTS:           OAI21X1 cells:      173
+ABC RESULTS:          OAI221X1 cells:        1
+ABC RESULTS:           OAI22X1 cells:        9
+ABC RESULTS:             OR2X1 cells:       93
+ABC RESULTS:             OR3X1 cells:       52
+ABC RESULTS:             OR4X1 cells:        2
+ABC RESULTS:           XNOR2X1 cells:      154
+ABC RESULTS:        internal signals:     2065
+ABC RESULTS:           input signals:       64
+ABC RESULTS:          output signals:       18
+Removing temp directory.
+Removing global temp directory.
+Removed 0 unused cells and 361 unused wires.
+
+4. Executing Liberty frontend: tt.lib
+Imported 112 cell types from liberty file.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1. Analyzing design hierarchy..
+Top module:  \r4_dot4
+
+5.2. Analyzing design hierarchy..
+Top module:  \r4_dot4
+Removed 0 unused modules.
+
+6. Executing CHECK pass (checking for obvious problems).
+Checking module r4_dot4...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.70+360 (git sha1 5e740962d, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "invocation": "stat -json -liberty tt.lib ",
+   "modules": {
+      "\\r4_dot4": {
+         "num_wires":         1846,
+         "num_wire_bits":     1925,
+         "num_pub_wires":     3,
+         "num_pub_wire_bits": 82,
+         "num_ports":         3,
+         "num_port_bits":     82,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         1861,
+         "num_submodules":       0,
+         "area":              19327.904000,
+         "sequential_area":    0.000000,
+         "num_cells_by_type": {
+            "AND2X1": 118,
+            "AND3X2": 40,
+            "AND4X1": 23,
+            "AOI211X1": 3,
+            "AOI21X1": 141,
+            "AOI221X1": 1,
+            "AOI22X1": 44,
+            "CLKINVX1": 81,
+            "CLKMX2X2": 2,
+            "CLKXOR2X1": 390,
+            "NAND2X1": 266,
+            "NAND3X1": 38,
+            "NAND4X1": 14,
+            "NOR2X1": 194,
+            "NOR3X1": 20,
+            "NOR4X1": 1,
+            "OAI211X1": 1,
+            "OAI21X1": 173,
+            "OAI221X1": 1,
+            "OAI22X1": 9,
+            "OR2X1": 93,
+            "OR3X1": 52,
+            "OR4X1": 2,
+            "XNOR2X1": 154
+         }
+      }
+   },
+      "design": {
+         "num_wires":         1846,
+         "num_wire_bits":     1925,
+         "num_pub_wires":     3,
+         "num_pub_wire_bits": 82,
+         "num_ports":         3,
+         "num_port_bits":     82,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         1861,
+         "num_submodules":       0,
+         "area":              19327.904000,
+         "sequential_area":    0.000000,
+         "num_cells_by_type": {
+            "AND2X1": 118,
+            "AND3X2": 40,
+            "AND4X1": 23,
+            "AOI211X1": 3,
+            "AOI21X1": 141,
+            "AOI221X1": 1,
+            "AOI22X1": 44,
+            "CLKINVX1": 81,
+            "CLKMX2X2": 2,
+            "CLKXOR2X1": 390,
+            "NAND2X1": 266,
+            "NAND3X1": 38,
+            "NAND4X1": 14,
+            "NOR2X1": 194,
+            "NOR3X1": 20,
+            "NOR4X1": 1,
+            "OAI211X1": 1,
+            "OAI21X1": 173,
+            "OAI221X1": 1,
+            "OAI22X1": 9,
+            "OR2X1": 93,
+            "OR3X1": 52,
+            "OR4X1": 2,
+            "XNOR2X1": 154
+         }
+      }
+}
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\r4_dot4'.
+
+8. Executing Liberty frontend: tt.lib
+Ignoring cell ICGPRECX1 with missing function on output Eint.
+Ignoring cell ICGPRECX2 with missing function on output Eint.
+Ignoring cell ICGPRECX4 with missing function on output Eint.
+Ignoring cell ICGX1 with missing function on output Eint.
+Ignoring cell ICGX2 with missing function on output Eint.
+Ignoring cell ICGX4 with missing function on output Eint.
+Imported 106 cell types from liberty file.
+<suppressed ~10 debug messages>
+
+9. Executing Verilog-2005 frontend: mapped.v
+Parsing Verilog input from `mapped.v' to AST representation.
+Generating RTLIL representation for module `\r4_dot4'.
+Successfully finished Verilog frontend.
+
+10. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1. Analyzing design hierarchy..
+Top module:  \r4_dot4
+Used module:     \XNOR2X1
+Used module:     \AOI21X1
+Used module:     \CLKXOR2X1
+Used module:     \AOI211X1
+Used module:     \NAND2X1
+Used module:     \OAI21X1
+Used module:     \NOR2X1
+Used module:     \OR3X1
+Used module:     \OR2X1
+Used module:     \CLKINVX1
+Used module:     \NAND3X1
+Used module:     \AND2X1
+Used module:     \AND3X2
+Used module:     \AOI22X1
+Used module:     \CLKMX2X2
+Used module:     \NAND4X1
+Used module:     \AND4X1
+Used module:     \OAI22X1
+Used module:     \OAI221X1
+Used module:     \AOI221X1
+Used module:     \NOR4X1
+Used module:     \NOR3X1
+Used module:     \OR4X1
+Used module:     \OAI211X1
+
+10.2. Analyzing design hierarchy..
+Top module:  \r4_dot4
+Used module:     \XNOR2X1
+Used module:     \AOI21X1
+Used module:     \CLKXOR2X1
+Used module:     \AOI211X1
+Used module:     \NAND2X1
+Used module:     \OAI21X1
+Used module:     \NOR2X1
+Used module:     \OR3X1
+Used module:     \OR2X1
+Used module:     \CLKINVX1
+Used module:     \NAND3X1
+Used module:     \AND2X1
+Used module:     \AND3X2
+Used module:     \AOI22X1
+Used module:     \CLKMX2X2
+Used module:     \NAND4X1
+Used module:     \AND4X1
+Used module:     \OAI22X1
+Used module:     \OAI221X1
+Used module:     \AOI221X1
+Used module:     \NOR4X1
+Used module:     \NOR3X1
+Used module:     \OR4X1
+Used module:     \OAI211X1
+Removing unused module `\XOR2X4'.
+Removing unused module `\XOR2X2'.
+Removing unused module `\XOR2X1'.
+Removing unused module `\XNOR2X4'.
+Removing unused module `\XNOR2X2'.
+Removing unused module `\TLATX1'.
+Removing unused module `\TLATSRX1'.
+Removing unused module `\TBUFX8'.
+Removing unused module `\TBUFX4'.
+Removing unused module `\TBUFX1'.
+Removing unused module `\SDFFX4'.
+Removing unused module `\SDFFX1'.
+Removing unused module `\SDFFSX4'.
+Removing unused module `\SDFFSX1'.
+Removing unused module `\SDFFSRX4'.
+Removing unused module `\SDFFSRX1'.
+Removing unused module `\SDFFRX4'.
+Removing unused module `\SDFFRX1'.
+Removing unused module `\OR4X2'.
+Removing unused module `\OR3X2'.
+Removing unused module `\OR2X2'.
+Removing unused module `\OAI22X2'.
+Removing unused module `\OAI222X2'.
+Removing unused module `\OAI222X1'.
+Removing unused module `\OAI221X2'.
+Removing unused module `\OAI21X2'.
+Removing unused module `\OAI211X2'.
+Removing unused module `\NOR4X4'.
+Removing unused module `\NOR4X2'.
+Removing unused module `\NOR3X4'.
+Removing unused module `\NOR3X2'.
+Removing unused module `\NOR2X4'.
+Removing unused module `\NOR2X2'.
+Removing unused module `\NAND4X4'.
+Removing unused module `\NAND4X2'.
+Removing unused module `\NAND3X4'.
+Removing unused module `\NAND3X2'.
+Removing unused module `\NAND2X4'.
+Removing unused module `\NAND2X2'.
+Removing unused module `\MX4X4'.
+Removing unused module `\MX4X1'.
+Removing unused module `\MX2X4'.
+Removing unused module `\MX2X1'.
+Removing unused module `\INVX8'.
+Removing unused module `\INVX4'.
+Removing unused module `\INVX2'.
+Removing unused module `\INVX16'.
+Removing unused module `\INVX1'.
+Removing unused module `\DLY4X4'.
+Removing unused module `\DLY2X4'.
+Removing unused module `\DLY1X4'.
+Removing unused module `\DLY1X1'.
+Removing unused module `\DFFX4'.
+Removing unused module `\DFFX1'.
+Removing unused module `\DFFSX4'.
+Removing unused module `\DFFSX1'.
+Removing unused module `\DFFSRX4'.
+Removing unused module `\DFFSRX1'.
+Removing unused module `\DFFRX4'.
+Removing unused module `\DFFRX1'.
+Removing unused module `\CLKINVX8'.
+Removing unused module `\CLKINVX4'.
+Removing unused module `\CLKINVX2'.
+Removing unused module `\CLKBUFX8'.
+Removing unused module `\CLKBUFX4'.
+Removing unused module `\CLKBUFX2'.
+Removing unused module `\CLKAND2X2'.
+Removing unused module `\BUFX8'.
+Removing unused module `\BUFX4'.
+Removing unused module `\BUFX2'.
+Removing unused module `\BUFX16'.
+Removing unused module `\AOI22X2'.
+Removing unused module `\AOI222X2'.
+Removing unused module `\AOI222X1'.
+Removing unused module `\AOI221X2'.
+Removing unused module `\AOI21X2'.
+Removing unused module `\AOI211X2'.
+Removing unused module `\AND4X2'.
+Removing unused module `\AND3X1'.
+Removing unused module `\AND2X2'.
+Removing unused module `\ADDHX1'.
+Removing unused module `\ADDFX1'.
+Removed 82 unused modules.
+
+11. Executing Verilog backend.
+
+11.1. Executing BMUXMAP pass.
+
+11.2. Executing DEMUXMAP pass.
+Dumping module `\AND2X1'.
+Dumping module `\AND3X2'.
+Dumping module `\AND4X1'.
+Dumping module `\AOI211X1'.
+Dumping module `\AOI21X1'.
+Dumping module `\AOI221X1'.
+Dumping module `\AOI22X1'.
+Dumping module `\CLKINVX1'.
+Dumping module `\CLKMX2X2'.
+Dumping module `\CLKXOR2X1'.
+Dumping module `\NAND2X1'.
+Dumping module `\NAND3X1'.
+Dumping module `\NAND4X1'.
+Dumping module `\NOR2X1'.
+Dumping module `\NOR3X1'.
+Dumping module `\NOR4X1'.
+Dumping module `\OAI211X1'.
+Dumping module `\OAI21X1'.
+Dumping module `\OAI221X1'.
+Dumping module `\OAI22X1'.
+Dumping module `\OR2X1'.
+Dumping module `\OR3X1'.
+Dumping module `\OR4X1'.
+Dumping module `\XNOR2X1'.
+Dumping module `\r4_dot4'.

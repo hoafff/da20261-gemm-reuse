@@ -1,0 +1,14 @@
+read_verilog -sv r4_dot4.sv
+synth -top r4_dot4 -noabc
+abc -liberty tt.lib
+clean
+read_liberty -lib -ignore_miss_func tt.lib
+hierarchy -check -top r4_dot4
+check -assert
+tee -o cells.json stat -json -liberty tt.lib
+write_verilog -noattr mapped.v
+design -reset
+read_liberty -ignore_miss_func tt.lib
+read_verilog mapped.v
+hierarchy -check -top r4_dot4
+write_verilog -noattr functional.v
