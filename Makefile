@@ -12,7 +12,8 @@ help:
 	@echo 'RUN=/path/to/new-dir JOBS=2 WORKERS=4 BATCHES="32 2 3 1"'
 check:
 	$(PY) tools/check_sources.py
-audit: check
+audit:
+	cd reference/r4.5/spec/figures && sha256sum --check --quiet SHA256SUMS
 	cd evidence/standalone && sha256sum --check --quiet SHA256SUMS
 	$(PY) tools/audit_evidence.py
 lint:
