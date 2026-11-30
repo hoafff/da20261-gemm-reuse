@@ -11,22 +11,13 @@ import subprocess
 import sys
 import tempfile
 
-REPO = Path(__file__).resolve().parents[1]
-
-
-def design_sources(work):
-    lines = (work / "rtl/soc.f").read_text().splitlines()
-    sources = [line for line in lines if not line.startswith("+incdir+")]
-    headers = sorted((work / "rtl/mcu/defines").glob("*.vh"))
-    paths = [work / name for name in sources] + headers + [work / "rtl/soc.f"]
-    hashes = {p.relative_to(work).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
-    return sources, hashes
+from sdk_layout import FILELIST, FRONTEND, ROOT, frontend_inputs
 
 
 def build_root():
     # GNU Make in Verilator checks its physical working directory for whitespace.
     root = Path(tempfile.gettempdir()).resolve()
-    if root.is_relative_to(REPO) or any(c.isspace() for c in str(root)):
+    if root.is_relative_to(ROOT) or any(c.isspace() for c in str(root)):
         return Path("/tmp")
     return root
 
@@ -62,14 +53,14 @@ def cached_simulator(exe):
 def verilator_flags(top):
     return ["--binary", "--timing", "--assert", "-j", "1",
             "-Wno-WIDTHEXPAND", "-Wno-WIDTHTRUNC", "-Wno-TIMESCALEMOD",
-            "--top-module", top, "-Irtl/mcu/defines"]
+            "--top-module", top, "-f", FILELIST]
 
 
 def simulator(work, cache, offline, *, testbench, prefix):
     """Build or reuse a runner for this testbench and the selected r4.5 source tree."""
     cache = cache_directory(cache)
     top = testbench.stem
-    tb = testbench.relative_to(REPO).as_posix()
+    tb = testbench.relative_to(FRONTEND).as_posix()
     flags = verilator_flags(top)
     if launcher := os.environ.get("EDA_LAUNCHER"):
         tool = [launcher, "verilator"]
@@ -80,12 +71,10 @@ def simulator(work, cache, offline, *, testbench, prefix):
     else:
         raise RuntimeError("Chưa tìm thấy Verilator. Thêm verilator hoặc ic-eda vào PATH.")
     version = subprocess.check_output([*tool, "--version"], text=True, timeout=20).strip()
-    # Verilator sees short, relative paths even if the checkout name contains spaces.
-    for name in sorted({"rtl", Path(tb).parts[0]}):
-        (work / name).symlink_to(REPO / name, target_is_directory=True)
-    sources, hashes = design_sources(work)
-    tb_hash = hashlib.sha256((work / tb).read_bytes()).hexdigest()
-    build = [tool, version, platform.machine(), flags, sources, hashes, tb, tb_hash]
+    inputs = frontend_inputs(tb)
+    hashes = {name: hashlib.sha256(data).hexdigest() for name, data in inputs.items()}
+    tb_hash = hashes.pop(tb)
+    build = [tool, version, platform.machine(), flags, hashes, tb, tb_hash]
     fingerprint = hashlib.sha256(json.dumps(build, sort_keys=True).encode()).hexdigest()
     reference = "modular RTL SHA-256 " + hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
 
@@ -94,14 +83,17 @@ def simulator(work, cache, offline, *, testbench, prefix):
         fcntl.flock(lock, fcntl.LOCK_EX)
         if not cached_simulator(exe):
             print("Đang biên dịch mô phỏng RTL cho bộ nguồn này…", file=sys.stderr, flush=True)
-            cmd = [*tool, *flags, "--Mdir", "obj", *sources, tb]
+            # Compile exactly the bytes in the cache key, using frontend-relative paths
+            # even when the checkout, installed SDK or cache name contains spaces.
+            for name, data in inputs.items():
+                path = work / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+            cmd = [*tool, *flags, "--Mdir", "obj", tb]
             proc = subprocess.run(cmd, cwd=work, env={**os.environ, "TMPDIR": str(work)},
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=390)
             if proc.returncode:
                 raise RuntimeError("Biên dịch RTL thất bại.\n" + proc.stdout[-4000:])
-            final_tb_hash = hashlib.sha256((work / tb).read_bytes()).hexdigest()
-            if design_sources(work) != (sources, hashes) or final_tb_hash != tb_hash:
-                raise RuntimeError("Nguồn RTL đã thay đổi trong lúc biên dịch. Hãy chạy lại.")
             # Build and cache may live on different filesystems. Publish only a complete binary.
             with tempfile.TemporaryDirectory(prefix=".publish-", dir=cache) as stage:
                 pending = Path(stage) / exe.name

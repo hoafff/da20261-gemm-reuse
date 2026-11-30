@@ -14,14 +14,13 @@ import tempfile
 
 # Keep a source checkout or extracted kit read-only during normal use.
 sys.dont_write_bytecode = True
-SDK = Path(__file__).resolve().parent
-ROOT = SDK.parent
-FW = SDK / "bsp"
-sys.path.insert(0, str(SDK))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pack_sdk import pack
 from rtl_sim import build_root, simulator
+from sdk_layout import FRONTEND, SDK, SDK_TB
 
 TARGET = "rv32ic_zicsr"
+FW = SDK / "bsp"
 EXIT_LINE = re.compile(r"SDK_EXIT code=(-?\d+) cycles=(\d+) starts=(\d+) completes=(\d+) irqs=(\d+) dma_writes=(\d+)")
 EXIT_FIELDS = ("code", "cycles", "starts", "completes", "irqs", "dma_writes")
 
@@ -73,7 +72,7 @@ def build_firmware(sources, out, record):
         headers = compiler_headers(run_build_step(scan, out, log, subprocess.DEVNULL), out)
         snapshot = {path: sha256(path) for path in set(inputs + bsp) | headers}
         record["application_sources"] = {str(path): snapshot[path] for path in inputs}
-        record["bsp_sha256"] = {path.relative_to(ROOT).as_posix(): snapshot[path] for path in bsp}
+        record["bsp_sha256"] = {path.relative_to(SDK.parent).as_posix(): snapshot[path] for path in bsp}
         record["included_headers"] = {str(path): snapshot[path] for path in sorted(headers)}
         actual_headers = compiler_headers(run_build_step(link, out, log, log), out)
         if actual_headers != headers or any(sha256(path) != digest for path, digest in snapshot.items()):
@@ -92,7 +91,7 @@ def build_firmware(sources, out, record):
 def simulate(out, cache, max_cycles, record):
     with tempfile.TemporaryDirectory(prefix="da20261-sdk-compile-", dir=build_root()) as scratch:
         exe, version, key, reference = simulator(
-            Path(scratch), cache, True, testbench=ROOT / "dv/tb/tb_sdk.sv", prefix="sdk")
+            Path(scratch), cache, True, testbench=FRONTEND / SDK_TB, prefix="sdk")
     cmd = [str(exe), "+IMAGE=ram.hex", f"+MAX_CYCLES={max_cycles}"]
     record["simulator"] = {"version": version, "build_key": key, "rtl_reference": reference}
     record["commands"].append(cmd)
@@ -142,7 +141,7 @@ def main():
     package.add_argument("-o", "--output", type=Path, default=Path("da20261-sdk-r4.5.tar.gz"))
     args = parser.parse_args()
     if args.action == "pack":
-        print(pack(ROOT, args.output))
+        print(pack(args.output))
         return 0
 
     parent = args.out.resolve()

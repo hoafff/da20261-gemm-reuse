@@ -7,18 +7,14 @@ from pathlib import Path
 import tarfile
 import tempfile
 
+from sdk_layout import SDK, frontend_inputs, source_path
+
 NAME = "da20261-sdk-r4.5"
-
-
-def package_paths(root):
-    sdk_sources = [
-        "sdk/" + name for name in (
-            "README.md", "da20261.py", "pack_sdk.py", "rtl_sim.py", "runtime.c", "memory.c", "host.ld",
-            "include/da20261.h", "include/string.h", "examples/gemm/main.c", "tests/test_sdk.py",
-            "bsp/start.S", "bsp/ram.ld", "bsp/job.c", "bsp/gemm.h")
-    ]
-    rtl = [line for line in (root / "rtl/soc.f").read_text().splitlines() if not line.startswith("+incdir+")]
-    return sorted([*sdk_sources, *rtl, "rtl/soc.f", "rtl/mcu/defines/riscv_core_defines.vh", "dv/tb/tb_sdk.sv"])
+SDK_FILES = (
+    "README.md", "da20261.py", "pack_sdk.py", "rtl_sim.py", "sdk_layout.py", "runtime.c", "memory.c",
+    "host.ld", "include/da20261.h", "include/string.h", "examples/gemm/main.c", "tests/test_sdk.py",
+    "bsp/start.S", "bsp/ram.ld", "bsp/job.c", "bsp/gemm.h",
+)
 
 
 def add(archive, name, data):
@@ -28,16 +24,16 @@ def add(archive, name, data):
     archive.addfile(entry, io.BytesIO(data))
 
 
-def pack(root, output):
+def pack(output):
     output = Path(os.path.abspath(output))
     if not output.name.endswith(".tar.gz"):
         raise ValueError("Choose a .tar.gz output file")
-    paths = package_paths(root)
     output.parent.mkdir(parents=True, exist_ok=True)
     readme = b"# DA20261 bare-metal SDK (r4.5)\n\n[SDK guide](sdk/README.md)\n\n`python3 sdk/da20261.py run sdk/examples/gemm/main.c`\n"
-    members = {"README.md": readme}
-    for name in paths:
-        members[name] = (root / name).read_bytes()
+    members = frontend_inputs()
+    members["README.md"] = readme
+    for name in SDK_FILES:
+        members["sdk/" + name] = source_path(SDK, name).read_bytes()
     checksums = "".join(f"{hashlib.sha256(data).hexdigest()}  {name}\n" for name, data in sorted(members.items()))
     members["SHA256SUMS"] = checksums.encode("utf-8")
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".sdk-pack-") as stage:
