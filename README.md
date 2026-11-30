@@ -2,6 +2,24 @@
 
 Repo đồ án vi mạch cho MCU RISC-V, DMA và bộ tăng tốc GEMM INT8/INT32. Bài toán ứng dụng là nhận dạng một lô ô chữ số viết tay đã phân đoạn. MCU nhận bitmap 32×32, tạo đặc trưng 8×8, điều phối hai lớp dense và ghi nhãn. Câu hỏi thiết kế là khi nào giữ A qua các panel cột có lợi trong ngân sách 512 B SRAM của IP và 16 KiB RAM của SoC. [Đặc tả](SPEC.md) · [Bản đồ RTL](rtl/README.md)
 
+## Đường đi của dữ liệu trong r4_soc
+
+```mermaid
+flowchart LR
+    cpu["MCU RISC-V"] -->|APB| ctrl["Control / CSR"]
+    ctrl -->|lệnh GEMM| core["Compute · 4 lane Dot4"]
+    cpu <-->|fetch và data| fabric["Fabric"]
+    fabric <-->|P0 dữ liệu, P1 fetch| ram["RAM hệ thống 4096 × 32"]
+    dma["DMA issuer"] <-->|P0| fabric
+    reader["DMA reader"] <-->|đọc A, B| dma
+    reader -->|stream A, B| core
+    core <-->|1RW| operand["SRAM toán hạng 128 × 32"]
+    core -->|stream C| writer["DMA writer"]
+    writer -->|ghi C| dma
+```
+
+Ở profile Retain, core dùng lại A trong SRAM toán hạng khi chuyển sang panel cột tiếp theo. Cặp Reload/Retain dùng cùng TK64 và DMA E1, nên có thể kiểm tác động riêng của thay đổi này bằng số word DMA đọc và số chu kỳ toàn ứng dụng.
+
 ## Bắt đầu theo vai trò
 
 | Việc cần làm | Tệp vào việc |
@@ -9,7 +27,7 @@ Repo đồ án vi mạch cho MCU RISC-V, DMA và bộ tăng tốc GEMM INT8/INT3
 | Đọc kiến trúc, biên khối, ABI và chọn profile | [SPEC](SPEC.md), [filelist synth/sim](rtl/soc.f), [khóa r4.5](UPSTREAM.lock) |
 | Thiết kế RTL và chuẩn bị harden macro | [Cây instance](rtl/README.md), [hai wrapper SRAM](rtl/macros), [manifest macro](layout/macros/manifest.json) |
 | Viết firmware hoặc đổi workload | [SDK bare-metal](sdk/README.md), [Optdigits, model và memory map](apps/optdigits_mlp/README.md) |
-| Làm DV | [vPlan](docs/verification-plan.md), [TB, environment, sequences, tests](docs/vplan/testpoints.md), [formal issuer](formal/issuer_e2.sby) |
+| Làm DV | [vPlan](docs/verification-plan.md), [tích hợp MCU](docs/vplan/mcu.md), [TB, environment, sequences, tests](docs/vplan/testpoints.md), [formal issuer](formal/issuer_e2.sby) |
 | Làm synthesis, timing, physical implementation | [Synthesis](syn/README.md), [SDC](constraints/README.md), [STA](sta/README.md), [layout, DFT và signoff](layout/README.md) |
 | Thẩm định phép đo hoặc thảo luận | [Kết quả lần chạy](evidence/README.md), [hướng dẫn đóng góp](CONTRIBUTING.md), [sổ review](docs/reviews/README.md), [AGENTS](AGENTS.md) |
 
@@ -18,8 +36,7 @@ Repo đồ án vi mạch cho MCU RISC-V, DMA và bộ tăng tốc GEMM INT8/INT3
 Cần Python ≥3.10, GNU Make/C++, Git, gzip, Clang/LLD và llvm-objcopy/llvm-nm cho RISC-V. Lần bàn giao dùng Verilator 5.055 và Clang/LLD 23.1.4. Lint, mô phỏng, formal và Yosys chạy qua `tools/eda`, tự tìm `ic-eda` hoặc dùng công cụ từ PATH. Có thể dùng `EDA_LAUNCHER=/đường/dẫn/launcher`. File UCI và trọng số đã nằm trong repo. NumPy chỉ dùng cho huấn luyện lại.
 
 ```sh
-make check
-python3 -B tools/audit_evidence.py
+make audit
 make sdk-smoke
 make ocr-smoke
 make ocr-full

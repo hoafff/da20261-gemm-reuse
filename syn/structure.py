@@ -34,22 +34,39 @@ write_json structure.json
     subprocess.run([eda,"yosys","-Q","-q","-l","yosys.log","run.ys"],cwd=out,check=True)
     mods=json.loads((out/"structure.json").read_text())["modules"]
     top=mods["r4_soc"]["cells"]
+    catalog=json.loads((ROOT/"layout/macros/manifest.json").read_text())
+    contracts={entry["instance"]:entry for entry in catalog["candidates"] if "pins" in entry}
     memories={}
+    macro_ports={}
     for parent,instance,width,depth,reads in (("core","u_operand",32,128,1),("fabric","u_sysram",32,4096,2)):
+        path=f"r4_soc.{parent}.{instance}"
+        contract=contracts[path]
         cell=mods[top[parent]["type"]]["cells"][instance]
-        mem=mods[cell["type"]]["cells"]["mem"]
+        wrapper=mods[cell["type"]]
+        ports={pin:{"width":len(port["bits"]),"direction":port["direction"]} for pin,port in wrapper["ports"].items()}
+        outputs=set(contract["output_pins"])
+        declared={pin:{"width":bits,"direction":"output" if pin in outputs else "input"}
+                  for pin,bits in contract["pins"].items()}
+        if cell["type"].split("$")[0]!=contract["module"] or not outputs.issubset(ports) or ports!=declared:
+            raise ValueError(f"elaborated module or pins differ from the macro manifest at {path}")
+        macro_ports[path]=ports
+        mem=wrapper["cells"]["mem"]
         fields=("WIDTH","SIZE","RD_PORTS","WR_PORTS","RD_CLK_ENABLE","WR_CLK_ENABLE")
         params={key:int(mem["parameters"][key],2) for key in fields}
         if mem["type"]!="$mem_v2" or tuple(params.values())!=(width,depth,reads,1,(1<<reads)-1,1):
             raise ValueError(f"unexpected memory at {parent}.{instance}: {params}")
-        memories[f"r4_soc.{parent}.{instance}"]=params
+        enables=mem["connections"]["WR_EN"]
+        byte_lanes=[enables[i:i+8] for i in range(0,width,8)]
+        if len(enables)!=width or len(set(enables))!=4 or any(len(set(lane))!=1 for lane in byte_lanes):
+            raise ValueError(f"unexpected byte write enables at {path}")
+        memories[path]=params
     core=mods[top["core"]["type"]]["cells"]
     dots=sorted(n for n,c in core.items() if c["type"].split("$")[0]=="r4_dot4")
     if len(dots)!=4:
         raise ValueError(f"expected four Dot4 lanes, got {dots}")
     summary={"profile":args.profile,"stage":"generic RTLIL before technology mapping","top":"r4_soc",
              "yosys":subprocess.check_output([eda,"yosys","-V"],text=True).strip(),
-             "memories":memories,"dot4_instances":dots,"soc_children":{n:c["type"].split("$")[0] for n,c in top.items() if c["type"] in mods}}
+             "memories":memories,"macro_ports":macro_ports,"dot4_instances":dots,"soc_children":{n:c["type"].split("$")[0] for n,c in top.items() if c["type"] in mods}}
     (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(f"{args.profile}: 128x32 1RW, 4096x32 1RW+1R, four Dot4, Yosys structural check PASS")
 

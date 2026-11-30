@@ -1,16 +1,20 @@
 SHELL := /bin/sh
 PY := python3 -B
 RUN ?= build/$(shell date +%Y%m%d-%H%M%S)
-RUN := $(abspath $(RUN))
+# SymbiYosys changes directory. Anchor command-line paths, including those with spaces.
+override RUN := $(if $(filter /%,$(firstword $(RUN))),$(RUN),$(CURDIR)/$(RUN))
 JOBS ?= 2
 WORKERS ?= 4
 BATCHES ?= 32 2 3 1
-.PHONY: help check lint blocks formal syn sdk-smoke ocr-build ocr-smoke ocr-full regression
+.PHONY: help check audit lint blocks formal syn sdk-smoke ocr-build ocr-smoke ocr-full regression
 help:
-	@echo 'Targets: check lint blocks formal syn sdk-smoke ocr-build ocr-smoke ocr-full regression'
+	@echo 'Targets: check audit lint blocks formal syn sdk-smoke ocr-build ocr-smoke ocr-full regression'
 	@echo 'RUN=/path/to/new-dir JOBS=2 WORKERS=4 BATCHES="32 2 3 1"'
 check:
 	$(PY) tools/check_sources.py
+audit: check
+	cd evidence/standalone && sha256sum --check --quiet SHA256SUMS
+	$(PY) tools/audit_evidence.py
 lint:
 	@mkdir -p "$(RUN)/lint"
 	@set -e; for row in 'base 0 0 0' 'reload 1 0 1' 'retain 1 1 1'; do \
