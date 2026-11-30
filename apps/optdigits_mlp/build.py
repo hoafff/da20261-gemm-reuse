@@ -24,6 +24,14 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     rtl = check()
+    lock = json.loads((ROOT / "UPSTREAM.lock").read_text())
+    revision = None
+    dirty = None
+    if (ROOT / ".git").exists():
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        dirty = bool(subprocess.check_output(
+            ["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True
+        ).strip())
     fw, sdk = ROOT / "sdk/bsp", ROOT / "sdk"
     shift = json.loads((APP / "model.json").read_text())["shift"]
     commands = {}
@@ -64,7 +72,9 @@ def main():
     products = [*("sim-"+p for p in PROFILES),"firmware.elf","firmware.bin"]
     sources = [APP/"model.json", APP/"mlp.c", TB, APP/"job-identified.c", fw/"ram.ld",fw/"start.S",
                fw/"gemm.h",sdk/"host.ld", sdk/"runtime.c",sdk/"memory.c",sdk/"include/da20261.h",sdk/"include/string.h"]
-    manifest = {"rtl_sha256":rtl,"profiles":PROFILES,"bss_end":bss,"firmware_bytes":(out/"firmware.bin").stat().st_size,
+    manifest = {"upstream_commit":lock["da20261"]["commit"],"experiment_commit":revision,
+        "experiment_tracked_dirty":dirty,"uci_sha256":lock["uci_sha256"],
+        "rtl_sha256":rtl,"profiles":PROFILES,"bss_end":bss,"firmware_bytes":(out/"firmware.bin").stat().st_size,
         "tools":{"verilator":version([ROOT/"tools/eda","verilator","--version"]),
                  "compiler":version(["clang","--version"]),"lld":version(["ld.lld","--version"])},
         "products":{p:sha(out/p) for p in products},"commands":commands,"source_hashes":{p.name:sha(p) for p in sources},

@@ -68,6 +68,7 @@ def main():
         if negative:
             assert words!=expected and words[:m*64]==expected[:m*64]
             assert words[m*64:m*(64+128)]!=expected[m*64:m*(64+128)]
+            (dest/"stages.bin.gz").write_bytes(gzip.compress(words,mtime=0))
             return {"control":"changed one active FC1 weight; oracle rejected C1"}
         if words!=expected:
             ix=next((i for i,(v,w) in enumerate(zip(words,expected)) if v!=w),min(len(words),len(expected)))
