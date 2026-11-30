@@ -1,0 +1,10 @@
+#!/bin/sh
+# Support an OSS CAD Suite environment launcher as well as EDA tools on PATH.
+set -eu
+if [ -n "${EDA_LAUNCHER:-}" ]; then
+    exec "$EDA_LAUNCHER" "$@"
+elif command -v ic-eda >/dev/null 2>&1; then
+    exec ic-eda "$@"
+else
+    exec "$@"
+fi

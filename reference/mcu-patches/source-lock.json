@@ -1,0 +1,31 @@
+{
+  "repository": "ngobinh1/AI_ACCELATOR",
+  "repository_id": 1419320341,
+  "commit": "8355b21accc4675f857f009f7e14b558ae672818",
+  "tree": "dc0970a3ea53b1145a856c1c70d84b773e5eabb1",
+  "files": {
+    "rtl/bus/apb_bridge.v": "db1b912933ea093252efca97f18d4ee9e6e35053",
+    "rtl/core/alu.v": "065c4cafe783f3b2c73df0676b09092d8cfcb116",
+    "rtl/core/be_gen.v": "8c42f10da61198913d2dc82765608d1fab77d92a",
+    "rtl/core/booth_multiplier_32b.v": "80a17e47a84965d428d9dc51337f7b0726e52319",
+    "rtl/core/branch_comparator.v": "0ed3e8abf375a984b007c3c43a91c6f8d9ff6246",
+    "rtl/core/core_top.v": "e0401a64bd8c4de4df0206a82cb807d44ecaa36e",
+    "rtl/core/csr.v": "bd304e65cafdef0074424acd1a4bc9258700a73b",
+    "rtl/core/forwarding_unit.v": "c66e8df14ad48006714e463fb5ab156797ec43ff",
+    "rtl/core/hazard_unit.v": "60cacd5235eb63e16ec36522f6f8e8c7e1a0e29a",
+    "rtl/core/imm_gen.v": "37377c2d8ae8bad016529a3e7ea594afdea43b0c",
+    "rtl/core/instruction_decoder.v": "5ede20828fef80f2ef0fcbab3719893ca736128f",
+    "rtl/core/load_align.v": "df3730ad4a91c0730e333bd07aafd38fc0493de4",
+    "rtl/core/pipe_reg_ex_mem.v": "064a83f4363a9abf58900bab483c1aefa7b72c3e",
+    "rtl/core/pipe_reg_if_id.v": "56e43c14fb3d1e185465e75ae6cfeb3430144305",
+    "rtl/core/register_file.v": "d3e0220aa8383e00030c66039f791bb7d111e8e1",
+    "rtl/core/rvc_decompressor.v": "bfa21ed140325911231aeb77ecfd9d259973a17f",
+    "rtl/core/simd_mac_unit.v": "6cd7d057f5968df8b3388ae3bec47f6db58fcc2e",
+    "rtl/core/st_align.v": "d86cd694936cadcdae4f352ab089f274ae466afd",
+    "rtl/core/stage_id_ex.v": "7977e0e195597815b36fd5873a6ff690ec3eb98a",
+    "rtl/core/stage_if.v": "8290f8cce302f871a4438ed701254eea1fd08250",
+    "rtl/core/stage_mem_wb.v": "b4062984580ceefda170cbed8b0bc213305aa8b0",
+    "rtl/core/sync_2ff.v": "bceb2a09fec6e9ae81ff395c6868fb9c62f9965a",
+    "rtl/defines/riscv_core_defines.vh": "194f4d0fbb112992cee7b16c61f3f946c0c80c67"
+  }
+}

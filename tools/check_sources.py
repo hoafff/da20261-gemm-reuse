@@ -1,0 +1,41 @@
+"""Check the locked r4.5 reference, pristine MCU, active filelist and OCR inputs offline."""
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def check():
+    lock = json.loads((ROOT / "UPSTREAM.lock").read_text())
+    ref = json.loads((ROOT / lock["reference_manifest"]).read_text())
+    vendor = json.loads((ROOT / lock["mcu_blob_lock"]).read_text())
+    if set(ref["rtl_files_sha256"]) != set(lock["reference_paths"]):
+        raise ValueError("reference path mapping is incomplete")
+    for original, digest in ref["rtl_files_sha256"].items():
+        if sha(ROOT / lock["reference_paths"][original]) != digest:
+            raise ValueError(f"r4.5 reference differs at {original}")
+    for name, expected in vendor["files"].items():
+        data = (ROOT / "vendor/mcu-8355" / name).read_bytes()
+        blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        if blob != expected:
+            raise ValueError(f"vendor blob differs at {name}")
+    filelist = (ROOT / "rtl/soc.f").read_text().splitlines()
+    inc = "+incdir+rtl/mcu/defines"
+    if filelist.count(inc) != 1:
+        raise ValueError("MCU header directory missing or duplicated")
+    sources = [p for p in filelist if p != inc]
+    expected = {p.relative_to(ROOT).as_posix() for ext in ("*.v","*.sv") for p in (ROOT/"rtl").rglob(ext)}
+    if len(sources) != len(expected) or set(sources) != expected:
+        raise ValueError("RTL filelist omits or duplicates an active module")
+    app = ROOT / "apps/optdigits_mlp"
+    for name, key in (("model.json","model_sha256"),("data/uci.zip","uci_sha256")):
+        if sha(app / name) != lock[key]:
+            raise ValueError(f"changed {name}")
+    print(f"r4.5 reference {len(ref['rtl_files_sha256'])}, vendor blobs {len(vendor['files'])}, modular RTL units {len(sources)}, model and UCI OK")
+    return {p: sha(ROOT / p) for p in sorted([*sources, "rtl/mcu/defines/riscv_core_defines.vh"])}
+
+if __name__ == "__main__":
+    check()

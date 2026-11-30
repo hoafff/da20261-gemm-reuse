@@ -1,0 +1,76 @@
+"""Build the shared six-mode firmware and the three modular SoC testbenches."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+APP = Path(__file__).resolve().parent
+ROOT = APP.parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from check_sources import check, sha
+
+PROFILES = {"base": (0, 0, 0), "reload": (1, 0, 1), "retain": (1, 1, 1)}
+TB = ROOT / "dv/tb/tb_mlp.sv"
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--jobs", type=int, choices=(1,2,3), default=2,
+                        help="profiles compiled concurrently, one C++ compiler per profile")
+    args = parser.parse_args()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    rtl = check()
+    fw, sdk = ROOT / "sdk/bsp", ROOT / "sdk"
+    shift = json.loads((APP / "model.json").read_text())["shift"]
+    commands = {}
+
+    def run(tag, cmd, cwd):
+        cmd = list(map(str, cmd))
+        with (out / (tag + ".log")).open("w") as log:
+            proc = subprocess.run(cmd, cwd=cwd, stdout=log, stderr=subprocess.STDOUT)
+        if proc.returncode:
+            raise RuntimeError((out / (tag + ".log")).read_text()[-3000:])
+        return cmd
+
+    commands["link"] = run("link", ["clang","--target=riscv32-unknown-elf","-fuse-ld=lld",
+        "-march=rv32ic_zicsr","-mabi=ilp32","-Os","-ffreestanding","-fno-builtin","-fno-stack-protector",
+        "-msmall-data-limit=0","-nostdlib","-ffunction-sections","-fdata-sections","-DR4_DEMO45",
+        "-DMLP_RESEARCH_ABI",f"-DHIDDEN_SHIFT={shift}","-I"+str(fw),"-I"+str(sdk/"include"),
+        "-Wl,--gc-sections,--no-relax,--wrap=main,-Map,firmware.map","-T",fw/"ram.ld","-T",sdk/"host.ld",
+        fw/"start.S",APP/"job-identified.c",sdk/"runtime.c",sdk/"memory.c",APP/"mlp.c","-o","firmware.elf"],out)
+    commands["objcopy"] = run("objcopy",["llvm-objcopy","-O","binary","firmware.elf","firmware.bin"],out)
+    symbols = subprocess.check_output(["llvm-nm","-n",out/"firmware.elf"],text=True)
+    (out/"symbols.txt").write_text(symbols)
+    bss = int(re.search(r"^([0-9a-f]+) \w __bss_end$",symbols,re.M)[1],16)
+    if bss > 0xb00:
+        raise RuntimeError(f"BSS ends at {bss:#x}")
+
+    def compile_one(name):
+        a, h, e = PROFILES[name]
+        cmd = [ROOT/"tools/eda","verilator","--binary","--timing","--assert","-j","1",
+            "--top-module","tb_mlp",f"-GA_ONLY={a}",f"-GRETAIN_A={h}",f"-GDMA_E1={e}",
+            "-Wno-fatal","-Wno-WIDTHEXPAND","-Wno-WIDTHTRUNC","-Wno-TIMESCALEMOD",
+            "-MAKEFLAGS","VK_PCH_FAST= VK_PCH_SLOW= VK_PCH_I_FAST= VK_PCH_I_SLOW= OBJCACHE=",
+            "--Mdir",out/("obj-"+name),"-f","rtl/soc.f",TB,"-o",out/("sim-"+name)]
+        return name, run("verilate-"+name,cmd,ROOT)
+
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        commands.update(dict(pool.map(compile_one, PROFILES)))
+    version = lambda cmd: subprocess.check_output(cmd,text=True).splitlines()[0]
+    products = [*("sim-"+p for p in PROFILES),"firmware.elf","firmware.bin"]
+    sources = [APP/"model.json", APP/"mlp.c", TB, APP/"job-identified.c", fw/"ram.ld",fw/"start.S",
+               fw/"gemm.h",sdk/"host.ld", sdk/"runtime.c",sdk/"memory.c",sdk/"include/da20261.h",sdk/"include/string.h"]
+    manifest = {"rtl_sha256":rtl,"profiles":PROFILES,"bss_end":bss,"firmware_bytes":(out/"firmware.bin").stat().st_size,
+        "tools":{"verilator":version([ROOT/"tools/eda","verilator","--version"]),
+                 "compiler":version(["clang","--version"]),"lld":version(["ld.lld","--version"])},
+        "products":{p:sha(out/p) for p in products},"commands":commands,"source_hashes":{p.name:sha(p) for p in sources},
+        "filelist_sha256":sha(ROOT/"rtl/soc.f")}
+    (out/"build.json").write_text(json.dumps(manifest,indent=2)+"\n")
+    print(f"built three profiles, firmware {manifest['firmware_bytes']} B, BSS ends at {bss:#x}")
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,147 @@
+--- a/rtl/core/stage_if.v
++++ b/rtl/core/stage_if.v
+@@ -174,8 +174,9 @@
+             r_fifo_data[0]  <= 32'd0;
+             r_fifo_data[1]  <= 32'd0;
+             r_pc            <= RESET_VEC;
+-            r_fetch_addr    <= RESET_VEC + 32'd4;
+-            r_in_flight     <= 1'b1;
++            // P1 is disabled during reset. Request the reset vector after release.
++            r_fetch_addr    <= RESET_VEC;
++            r_in_flight     <= 1'b0;
+         end else if (w_redirect) begin
+             // Flush FIFO on any redirect
+             r_fifo_valid    <= 2'b00;
+--- a/rtl/core/core_top.v
++++ b/rtl/core/core_top.v
+@@ -17,6 +17,16 @@
+     // ==========================================
+     // EXTERNAL INTERRUPTS
+     // ==========================================
++    output wire        fetch_valid,
++    output wire [31:0] fetch_addr,
++    input  wire [31:0] fetch_data,
++    output wire        cpu_valid,
++    input  wire        cpu_ready,
++    output wire        cpu_write,
++    output wire [31:0] cpu_addr, cpu_wdata,
++    output wire [3:0]  cpu_wstrb,
++    input  wire        cpu_rsp_valid, cpu_rsp_error,
++    input  wire [31:0] cpu_rdata,
+     input  wire        i_ext_irq,
+     input  wire        i_timer_irq,
+ 
+@@ -122,15 +132,30 @@
+     wire [3:0]  w_dmem_we;
+     wire        w_ex_is_device;
+ 
+-    wire [31:0] w_sram_dmem_rdata;
+     wire [31:0] w_apb_rdata;
+     wire        w_apb_ready;
+     wire        w_apb_bus_error;
+-    wire        w_sram_oob_error = ~w_ex_is_device & (w_dmem_addr[31:11] != 21'd0) & (w_ex_mem_mem_read | w_ex_mem_mem_write) & w_ex_mem_valid;
+-    wire        w_mem_bus_error  = w_apb_bus_error | w_sram_oob_error;
+-
+-    wire [31:0] w_dmem_rdata_mux = w_ex_is_device ? w_apb_rdata : w_sram_dmem_rdata;
+-    wire        w_dmem_ready_mux = w_ex_is_device ? w_apb_ready : 1'b1;
++    // Stall and retire the MEM/WB instruction on its own response.
++    wire mem_access = w_ex_mem_valid && (w_ex_mem_mem_read || w_ex_mem_mem_write);
++    wire bad_size = w_ex_mem_size == 3 ||
++                    (w_ex_mem_size == 2 && |w_dmem_addr[1:0]) ||
++                    (w_ex_mem_size == 1 && w_dmem_addr[0]);
++    reg issued;
++    assign cpu_valid = i_rst_n && mem_access && !w_ex_is_device && !bad_size && !issued;
++    assign cpu_addr = {w_dmem_addr[31:2],2'b0};
++    assign cpu_wdata = w_dmem_wdata;
++    assign cpu_write = w_ex_mem_mem_write;
++    assign cpu_wstrb = w_ex_mem_mem_write ? w_dmem_we : 4'b0;
++    always @(posedge i_clk or negedge i_rst_n) begin
++        if (!i_rst_n) issued <= 0;
++        else if (cpu_valid && cpu_ready) issued <= 1;
++        else if (cpu_rsp_valid) issued <= 0;
++    end
++    wire w_mem_bus_error = (mem_access && bad_size) || w_apb_bus_error ||
++                           (issued && cpu_rsp_valid && cpu_rsp_error);
++    wire [31:0] w_dmem_rdata_mux = w_ex_is_device ? w_apb_rdata : cpu_rdata;
++    wire w_dmem_ready_mux = !mem_access || bad_size ||
++                            (w_ex_is_device ? w_apb_ready : (issued && cpu_rsp_valid));
+ 
+     // 6.1. EXTERNAL INTERRUPT SYNCHRONIZATION
+     wire        w_ext_irq_sync;
+@@ -161,67 +186,21 @@
+     wire        w_csr_pc_sel;
+ 
+     // =========================================================================
+-    // SRAM PORT 0 ACCESS (INITIATED FROM STAGE 2 ID/EX FOR 1-CYCLE SYNCHRONOUS SRAM)
+-    // =========================================================================
+-    wire        w_id_is_device     = (w_id_ex_mem_addr[31:24] == 8'h40);
+-    wire        w_id_sram_in_range = (w_id_ex_mem_addr[31:11] == 21'd0);
+-    wire        w_id_sram_req      = (w_id_ex_mem_read | w_id_ex_mem_write) & ~w_id_is_device & w_id_sram_in_range & w_id_ex_valid & ~w_hz_stall_pc;
+-
+-    wire [3:0]  w_id_raw_we_mask;
+-    be_gen u_id_be_gen (
+-        .i_mem_size (w_id_ex_mem_size),
+-        .i_addr_lsb (w_id_ex_mem_addr[1:0]),
+-        .o_we_mask  (w_id_raw_we_mask)
+-    );
+-
+-    wire [31:0] w_id_sram_wdata;
+-    st_align u_id_st_align (
+-        .i_mem_size  (w_id_ex_mem_size),
+-        .i_addr_lsb  (w_id_ex_mem_addr[1:0]),
+-        .i_rs2_data  (w_id_ex_store_data),
+-        .o_mem_wdata (w_id_sram_wdata)
+-    );
+-
+-    wire        w_sram_csb0   = ~w_id_sram_req;
+-    wire        w_sram_web0   = ~(w_id_ex_mem_write & w_id_sram_req);
+-    wire [3:0]  w_sram_wmask0 = (w_id_ex_mem_write & w_id_sram_req) ? w_id_raw_we_mask : 4'b0000;
+-    (* keep = "true" *) wire [8:0]  w_sram_addr0  = w_id_ex_mem_addr[10:2];
+-    wire [31:0] w_sram_din0   = w_id_sram_wdata;
+-
+-    // =========================================================================
+-    // 1. INTERNAL SRAM MACRO (2KB DUAL-PORT 1RW1R)
+-    // =========================================================================
+-    sky130_sram_2kbyte_1rw1r_32x512_8 u_sram_2kb (
+-`ifdef USE_POWER_PINS
+-        .vccd1  (vccd1),
+-        .vssd1  (vssd1),
+-`endif
+-        // Port 0: Data Memory (RW initiated from Stage 2, resolved in Stage 3)
+-        .clk0   (i_clk),
+-        .csb0   (w_sram_csb0),
+-        .web0   (w_sram_web0),
+-        .wmask0 (w_sram_wmask0),
+-        .addr0  (w_sram_addr0),
+-        .din0   (w_sram_din0),
+-        .dout0  (w_sram_dmem_rdata),
+-        
+-        // Port 1: Instruction Memory (RO from Stage 1)
+-        .clk1   (i_clk),
+-        .csb1   (w_imem_cen),
+-        .addr1  (w_imem_addr[10:2]),
+-        .dout1  (w_imem_rdata)
+-    );
+-
+-    // =========================================================================
++    // System RAM P1 carries instruction fetches. The external wrapper applies
++    // range and ownership checks before truncating to a physical word address.
++    assign fetch_valid = i_rst_n && !w_imem_cen;
++    assign fetch_addr = w_imem_addr;
++    assign w_imem_rdata = fetch_data;
++
+     // 2. APB BRIDGE (MEMORY-MAPPED I/O IN STAGE 3)
+     // =========================================================================
+     apb_bridge u_apb_bridge (
+         .i_clk         (i_clk),
+         .i_rst_n       (i_rst_n),
+         
+-        .i_bus_read    (w_ex_mem_mem_read & w_ex_is_device & w_hz_mem_en),
+-        .i_bus_wstrb   (w_ex_is_device ? w_dmem_we : 4'b0000),
+-        .i_addr        (w_dmem_addr),
++        .i_bus_read    (w_ex_mem_mem_read & w_ex_mem_valid & w_ex_is_device & ~bad_size & w_hz_mem_en),
++        .i_bus_wstrb   (w_ex_is_device && !bad_size ? w_dmem_we : 4'b0000),
++        .i_addr        ({w_dmem_addr[31:2],2'b0}),
+         .i_wdata       (w_dmem_wdata),
+         
+         .o_cpu_rdata   (w_apb_rdata),

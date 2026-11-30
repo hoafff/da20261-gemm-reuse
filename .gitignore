@@ -1,0 +1,7 @@
+/build/
+/obj_dir/
+/runs/
+__pycache__/
+*.py[cod]
+*.vcd
+*.fst

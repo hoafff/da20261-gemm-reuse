@@ -1,0 +1,21 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 8
+cover: mode cover
+cover: depth 10
+
+[engines]
+prove: abc pdr
+cover: smtbmc yices
+
+[script]
+read -formal -sv r4_issuer.sv issuer_e2.sv
+prep -top issuer_e2_formal
+
+[files]
+../rtl/gemm/dma/issuer/r4_issuer.sv
+issuer_e2.sv

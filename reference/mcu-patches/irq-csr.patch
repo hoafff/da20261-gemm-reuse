@@ -1,0 +1,92 @@
+--- a/rtl/core/csr.v
++++ b/rtl/core/csr.v
+@@ -99,17 +99,25 @@
+     // =========================================================================
+     // 2. YÊU CẦU TRAP THÔ
+     // =========================================================================
+-    wire w_is_ext_irq = mip[11] & mie[11] & mstatus[3]; 
+-    wire w_is_tmr_irq = mip[7]  & mie[7]  & mstatus[3]; 
+-    
+-    assign o_int_req = (w_is_ext_irq | w_is_tmr_irq) & i_valid;
+     assign o_exc_req = (i_is_ecall | i_is_ebreak | i_illegal_instr | i_bus_error) & i_valid;
+ 
+-    wire w_mret_valid = i_is_mret & i_valid;
++    // At the boundary a nonfaulting CSR or MRET has already taken effect.
++    // The GPR result above still reads the pre-instruction CSR value.
++    wire w_csr_write = i_valid && i_csr_write && !o_exc_req;
++    wire w_mret_valid = i_valid && i_is_mret && !o_exc_req;
++    wire w_write_status = w_csr_write && i_csr_addr == 12'h300;
++    wire w_boundary_mie = w_mret_valid ? mstatus[7] :
++                          w_write_status ? w_next_csr_data[3] : mstatus[3];
++    wire [31:0] w_irq_mask = (w_csr_write && i_csr_addr == 12'h304) ? w_next_csr_data : mie;
++    wire [31:0] w_trap_vector = (w_csr_write && i_csr_addr == 12'h305) ? w_next_csr_data : mtvec;
++
++    wire w_is_ext_irq = mip[11] && w_irq_mask[11];
++    wire w_is_tmr_irq = mip[7] && w_irq_mask[7];
++    assign o_int_req = i_valid && w_boundary_mie && (w_is_ext_irq || w_is_tmr_irq);
+ 
+     assign o_csr_pc_sel = i_trap_taken | w_mret_valid;
+-    assign o_csr_pc     = (i_trap_taken) ? {mtvec[31:2], 2'b00} : 
+-                          (w_mret_valid) ? mepc  : 32'd0;
++    assign o_csr_pc = i_trap_taken ? {w_trap_vector[31:2], 2'b00} :
++                      w_mret_valid ? mepc : 32'd0;
+ 
+     // =========================================================================
+     // 3. LOGIC GHI CSR & TRẠNG THÁI (TUẦN TỰ)
+@@ -122,6 +130,21 @@
+             mtval    <= 32'd0;
+         end else begin
+ 
++            // Same clocked process, in architectural order. A trap overrides
++            // mepc/mcause/mtval and MIE/MPIE, leaving other written bits intact.
++            if (w_csr_write) begin
++                case (i_csr_addr)
++                    12'h300: mstatus  <= w_next_csr_data;
++                    12'h304: mie      <= w_next_csr_data;
++                    12'h305: mtvec    <= w_next_csr_data;
++                    12'h340: mscratch <= w_next_csr_data;
++                    12'h341: mepc     <= w_next_csr_data;
++                    12'h342: mcause   <= w_next_csr_data;
++                    12'h343: mtval    <= w_next_csr_data;
++                    default: ;
++                endcase
++            end
++
+             if (i_trap_taken) begin
+                 if (o_exc_req) begin
+                     mepc  <= i_pc; 
+@@ -142,30 +165,19 @@
+                         mtval  <= 32'd0;
+                     end
+                 end else begin
+-                    mepc  <= i_next_commit_pc; 
++                    // An IRQ immediately after MRET resumes at its return target.
++                    mepc  <= w_mret_valid ? mepc : i_next_commit_pc;
+                     mtval <= 32'd0;
+                     if (w_is_ext_irq)      mcause <= 32'h8000_000B;
+                     else if (w_is_tmr_irq) mcause <= 32'h8000_0007;
+                 end
+ 
+-                mstatus[7] <= mstatus[3]; 
++                mstatus[7] <= w_boundary_mie;
+                 mstatus[3] <= 1'b0;       
+                 
+             end else if (w_mret_valid) begin
+                 mstatus[3] <= mstatus[7]; 
+-                mstatus[7] <= 1'b1;       
+-                
+-            end else if (i_csr_write && i_valid) begin 
+-                case (i_csr_addr)
+-                    12'h300: mstatus  <= w_next_csr_data;
+-                    12'h304: mie      <= w_next_csr_data;
+-                    12'h305: mtvec    <= w_next_csr_data;
+-                    12'h340: mscratch <= w_next_csr_data;
+-                    12'h341: mepc     <= w_next_csr_data;
+-                    12'h342: mcause   <= w_next_csr_data;
+-                    12'h343: mtval    <= w_next_csr_data;
+-                    default: ;
+-                endcase
++                mstatus[7] <= 1'b1;
+             end
+         end
+     end

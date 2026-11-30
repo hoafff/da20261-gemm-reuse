@@ -1,0 +1,41 @@
+--- a/rtl/core/booth_multiplier_32b.v
++++ b/rtl/core/booth_multiplier_32b.v
+@@ -12,6 +12,7 @@
+     // =========================================================================
+     // PIPELINE CONTROL & HANDSHAKE INTERFACE
+     // =========================================================================
++    input  wire        i_result_ready,  // ID/EX can advance the current instruction
+     input  wire        i_mul_valid,     // Request from Stage 2 (ID/EX)
+     input  wire        i_flush,         // Flush on branch mispredict or trap
+     output wire        o_ready,         // Calculation complete (1 at cycle 8)
+@@ -108,17 +109,9 @@
+                 end
+ 
+                 S_DONE: begin
+-                    // Hold result until pipeline consumes it or new mul starts
+-                    if (i_mul_valid) begin
+-                        r_state <= S_CALC;
+-                        r_cnt   <= 3'd0;
+-                        r_a     <= abs_a;
+-                        r_b     <= abs_b;
+-                        r_acc   <= 64'd0;
+-                        r_sign  <= prod_sign;
+-                    end else begin
+-                        r_state <= S_IDLE;
+-                    end
++                    // A held valid still names the completed instruction. The
++                    // following instruction can launch only after it advances.
++                    if (i_result_ready) r_state <= S_IDLE;
+                 end
+ 
+                 default: r_state <= S_IDLE;
+--- a/rtl/core/stage_id_ex.v
++++ b/rtl/core/stage_id_ex.v
+@@ -295,6 +295,7 @@
+         .i_clk          (i_clk),
+         .i_rst_n        (i_rst_n),
+         .i_mul_valid    (w_mul_start),
++        .i_result_ready (~i_stall),
+         .i_flush        (i_flush),
+         .o_ready        (w_mul_ready),
+         .o_busy         (w_mul_busy),
