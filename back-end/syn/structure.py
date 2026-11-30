@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PROFILES = {"base":(0,0,0), "reload":(1,0,1), "retain":(1,1,1)}
 
 def main():
@@ -15,8 +15,8 @@ def main():
     out=args.out.resolve()
     out.mkdir(parents=True,exist_ok=False)
     flags=" ".join(f"-G {key}={val}" for key,val in zip(("A_ONLY","RETAIN_A","DMA_E1"),PROFILES[args.profile]))
-    # Source paths in the filelist are repository-relative. Run via local 'rtl' link in the output.
-    (out/"rtl").symlink_to(ROOT/"rtl",target_is_directory=True)
+    # Source paths in the filelist are relative to front-end. Run via local 'rtl' link in the output.
+    (out/"rtl").symlink_to(ROOT/"front-end/rtl",target_is_directory=True)
     script=f"""read_slang --keep-hierarchy --top r4_soc {flags} -f rtl/soc.f
 hierarchy -check -top r4_soc
 proc
@@ -34,7 +34,7 @@ write_json structure.json
     subprocess.run([eda,"yosys","-Q","-q","-l","yosys.log","run.ys"],cwd=out,check=True)
     mods=json.loads((out/"structure.json").read_text())["modules"]
     top=mods["r4_soc"]["cells"]
-    catalog=json.loads((ROOT/"layout/macros/manifest.json").read_text())
+    catalog=json.loads((ROOT/"back-end/macros/manifest.json").read_text())
     contracts={entry["instance"]:entry for entry in catalog["candidates"] if "pins" in entry}
     memories={}
     macro_ports={}

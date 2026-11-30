@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 
-ROOT = Path(__file__).resolve().parents[2]
+FRONT_END = Path(__file__).resolve().parents[2]
 CASES = [
     ("macro-ports", "tb_macro_ports", [], "MACRO_PORTS_PASS"),
     ("fabric", "tb_fabric", [], "FABRIC_PASS"),
@@ -31,12 +31,12 @@ def main():
             continue
         case=out/name
         case.mkdir()
-        cmd=[ROOT/"tools/eda","verilator","--binary","--timing","--assert","-j","1","--top-module",top,
+        cmd=[FRONT_END.parent/"tools/eda","verilator","--binary","--timing","--assert","-j","1","--top-module",top,
              "-Wno-fatal","-Wno-WIDTHEXPAND","-Wno-WIDTHTRUNC","-Wno-TIMESCALEMOD",
              "-MAKEFLAGS","VK_PCH_FAST= VK_PCH_SLOW= VK_PCH_I_FAST= VK_PCH_I_SLOW= OBJCACHE= OPT_FAST=-O0 OPT_SLOW=-O0",
              "--Mdir",case/"obj",*params,"-f","rtl/soc.f",f"dv/tb/{top}.sv"]
         with (case/"build.log").open("w") as log:
-            status=subprocess.run(cmd,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT).returncode
+            status=subprocess.run(cmd,cwd=FRONT_END,stdout=log,stderr=subprocess.STDOUT).returncode
         if status:
             raise SystemExit(f"{name}: build failed, see {case}/build.log")
         proc=subprocess.run([case/"obj"/("V"+top)],cwd=case,capture_output=True,text=True,timeout=120)

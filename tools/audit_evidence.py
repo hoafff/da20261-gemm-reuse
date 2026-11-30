@@ -12,8 +12,8 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-APP = ROOT / "apps/optdigits_mlp"
-sys.path.insert(0, str(ROOT / "dv"))
+APP = ROOT / "software/apps/optdigits_mlp"
+sys.path.insert(0, str(ROOT / "front-end/dv"))
 from env.scoreboard import golden
 from sequences.optdigits import bytes_i8, ram_image, read_test
 from check_sources import check, sha
@@ -69,13 +69,13 @@ def audit_build(folder):
 
     # check() also verifies the model, UCI archive, MCU blobs and upstream reference mappings.
     require(build["rtl_sha256"] == check(), "build RTL hashes")
-    require(build["filelist_sha256"] == sha(ROOT / "rtl/soc.f"), "build RTL filelist")
+    require(build["filelist_sha256"] == sha(ROOT / "front-end/rtl/soc.f"), "build RTL filelist")
     sources = {
         APP: ("model.json", "mlp.c", "job-identified.c"),
-        ROOT / "dv/tb": ("tb_mlp.sv",),
-        ROOT / "sdk/bsp": ("ram.ld", "start.S", "gemm.h"),
-        ROOT / "sdk": ("host.ld", "runtime.c", "memory.c"),
-        ROOT / "sdk/include": ("da20261.h", "string.h"),
+        ROOT / "front-end/dv/tb": ("tb_mlp.sv",),
+        ROOT / "software/sdk/bsp": ("ram.ld", "start.S", "gemm.h"),
+        ROOT / "software/sdk": ("host.ld", "runtime.c", "memory.c"),
+        ROOT / "software/sdk/include": ("da20261.h", "string.h"),
     }
     require(build["source_hashes"] == {n: sha(d / n) for d, names in sources.items() for n in names},
             "build firmware, model or testbench sources")

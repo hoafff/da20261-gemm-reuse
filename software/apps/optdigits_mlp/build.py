@@ -8,12 +8,13 @@ import subprocess
 import sys
 
 APP = Path(__file__).resolve().parent
-ROOT = APP.parents[1]
+ROOT = APP.parents[2]
+FRONT_END = ROOT / "front-end"
 sys.path.insert(0, str(ROOT / "tools"))
 from check_sources import check, sha
 
 PROFILES = {"base": (0, 0, 0), "reload": (1, 0, 1), "retain": (1, 1, 1)}
-TB = ROOT / "dv/tb/tb_mlp.sv"
+TB = FRONT_END / "dv/tb/tb_mlp.sv"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -32,7 +33,7 @@ def main():
         dirty = bool(subprocess.check_output(
             ["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True
         ).strip())
-    fw, sdk = ROOT / "sdk/bsp", ROOT / "sdk"
+    fw, sdk = ROOT / "software/sdk/bsp", ROOT / "software/sdk"
     shift = json.loads((APP / "model.json").read_text())["shift"]
     commands = {}
 
@@ -64,7 +65,7 @@ def main():
             "-Wno-fatal","-Wno-WIDTHEXPAND","-Wno-WIDTHTRUNC","-Wno-TIMESCALEMOD",
             "-MAKEFLAGS","VK_PCH_FAST= VK_PCH_SLOW= VK_PCH_I_FAST= VK_PCH_I_SLOW= OBJCACHE=",
             "--Mdir",out/("obj-"+name),"-f","rtl/soc.f",TB,"-o",out/("sim-"+name)]
-        return name, run("verilate-"+name,cmd,ROOT)
+        return name, run("verilate-"+name,cmd,FRONT_END)
 
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         commands.update(dict(pool.map(compile_one, PROFILES)))
@@ -78,7 +79,7 @@ def main():
         "tools":{"verilator":version([ROOT/"tools/eda","verilator","--version"]),
                  "compiler":version(["clang","--version"]),"lld":version(["ld.lld","--version"])},
         "products":{p:sha(out/p) for p in products},"commands":commands,"source_hashes":{p.name:sha(p) for p in sources},
-        "filelist_sha256":sha(ROOT/"rtl/soc.f")}
+        "filelist_sha256":sha(FRONT_END/"rtl/soc.f")}
     (out/"build.json").write_text(json.dumps(manifest,indent=2)+"\n")
     print(f"built three profiles, firmware {manifest['firmware_bytes']} B, BSS ends at {bss:#x}")
 

@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 DV = Path(__file__).resolve().parents[1]
-APP = DV.parent / "apps/optdigits_mlp"
+APP = DV.parents[1] / "software/apps/optdigits_mlp"
 sys.path.insert(0, str(DV))
 from env.scoreboard import golden, stage_fields
 from sequences.optdigits import bytes_i8, ram_image, read_test
