@@ -33,6 +33,7 @@ def main():
         case.mkdir()
         cmd=[ROOT/"tools/eda","verilator","--binary","--timing","--assert","-j","1","--top-module",top,
              "-Wno-fatal","-Wno-WIDTHEXPAND","-Wno-WIDTHTRUNC","-Wno-TIMESCALEMOD",
+             "-MAKEFLAGS","VK_PCH_FAST= VK_PCH_SLOW= VK_PCH_I_FAST= VK_PCH_I_SLOW= OBJCACHE= OPT_FAST=-O0 OPT_SLOW=-O0",
              "--Mdir",case/"obj",*params,"-f","rtl/soc.f",f"dv/tb/{top}.sv"]
         with (case/"build.log").open("w") as log:
             status=subprocess.run(cmd,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT).returncode
