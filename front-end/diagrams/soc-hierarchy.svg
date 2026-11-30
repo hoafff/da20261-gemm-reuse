@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 409" width="900" height="409" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">Cây instance của r4_soc</title>
+  <desc id="fig-desc">Bảy instance dưới r4_soc. Core chứa hai FIFO, bốn lane Dot4 và SRAM 128 × 32. Fabric chứa RAM hệ thống 4096 × 32. Các đường nối biểu diễn quan hệ cha–con.</desc>
+  <rect x="0" y="0" width="900" height="409" rx="0" fill="#fff" stroke="none" />
+  <text x="22" y="24" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#496374" font-weight="normal" text-anchor="start">Top</text>
+  <text x="245" y="24" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#496374" font-weight="normal" text-anchor="start">Instance trực tiếp</text>
+  <text x="544" y="24" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#496374" font-weight="normal" text-anchor="start">Instance bên trong core và fabric</text>
+  <polyline points="179,211 214,211" fill="none" stroke="#8098a6" stroke-width="2" stroke-linejoin="round" />
+  <polyline points="214,61 214,361" fill="none" stroke="#8098a6" stroke-width="2" stroke-linejoin="round" />
+  <polyline points="214,61 245,61" fill="none" stroke="#8098a6" stroke-width="1.8" stroke-linejoin="round" />
+  <polyline points="214,111 245,111" fill="none" stroke="#8098a6" stroke-width="1.8" stroke-linejoin="round" />
+  <polyline points="214,161 245,161" fill="none" stroke="#8098a6" stroke-width="1.8" stroke-linejoin="round" />
+  <polyline points="214,211 245,211" fill="none" stroke="#8098a6" stroke-width="1.8" stroke-linejoin="round" />
+  <polyline points="214,261 245,261" fill="none" stroke="#8098a6" stroke-width="1.8" stroke-linejoin="round" />
+  <polyline points="214,311 245,311" fill="none" stroke="#8098a6" stroke-width="1.8" stroke-linejoin="round" />
+  <polyline points="214,361 245,361" fill="none" stroke="#8098a6" stroke-width="1.8" stroke-linejoin="round" />
+  <polyline points="462,211 508,211" fill="none" stroke="#8098a6" stroke-width="2" stroke-linejoin="round" />
+  <polyline points="508,89 508,245" fill="none" stroke="#8098a6" stroke-width="2" stroke-linejoin="round" />
+  <polyline points="508,89 544,89" fill="none" stroke="#8098a6" stroke-width="1.8" stroke-linejoin="round" />
+  <polyline points="508,141 544,141" fill="none" stroke="#8098a6" stroke-width="1.8" stroke-linejoin="round" />
+  <polyline points="508,193 544,193" fill="none" stroke="#8098a6" stroke-width="1.8" stroke-linejoin="round" />
+  <polyline points="508,245 544,245" fill="none" stroke="#8098a6" stroke-width="1.8" stroke-linejoin="round" />
+  <polyline points="462,361 544,361" fill="none" stroke="#8098a6" stroke-width="2" stroke-linejoin="round" />
+  <rect x="22" y="182" width="157" height="58" rx="8" fill="#123047" stroke="none" />
+  <text x="39" y="209" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="white" font-weight="bold" text-anchor="start">r4_soc</text>
+  <text x="39" y="228" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#ddedf0" font-weight="normal" text-anchor="start">Top tích hợp</text>
+  <rect x="245" y="41" width="217" height="40" rx="6" fill="#f0f5f8" stroke="#b4c5cf" />
+  <text x="258" y="59" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#123047" font-weight="bold" text-anchor="start">cpu</text>
+  <text x="258" y="75" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#496374" font-weight="normal" text-anchor="start">riscv_core_top</text>
+  <rect x="245" y="91" width="217" height="40" rx="6" fill="#f0f5f8" stroke="#b4c5cf" />
+  <text x="258" y="109" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#123047" font-weight="bold" text-anchor="start">control</text>
+  <text x="258" y="125" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#496374" font-weight="normal" text-anchor="start">r4_control</text>
+  <rect x="245" y="141" width="217" height="40" rx="6" fill="#f0f5f8" stroke="#b4c5cf" />
+  <text x="258" y="159" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#123047" font-weight="bold" text-anchor="start">reader</text>
+  <text x="258" y="175" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#496374" font-weight="normal" text-anchor="start">r4_reader</text>
+  <rect x="245" y="191" width="217" height="40" rx="6" fill="#f0f5f8" stroke="#b4c5cf" />
+  <text x="258" y="209" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#123047" font-weight="bold" text-anchor="start">core</text>
+  <text x="258" y="225" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#496374" font-weight="normal" text-anchor="start">r4_core</text>
+  <rect x="245" y="241" width="217" height="40" rx="6" fill="#f0f5f8" stroke="#b4c5cf" />
+  <text x="258" y="259" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#123047" font-weight="bold" text-anchor="start">writer</text>
+  <text x="258" y="275" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#496374" font-weight="normal" text-anchor="start">r4_writer</text>
+  <rect x="245" y="291" width="217" height="40" rx="6" fill="#f0f5f8" stroke="#b4c5cf" />
+  <text x="258" y="309" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#123047" font-weight="bold" text-anchor="start">issuer</text>
+  <text x="258" y="325" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#496374" font-weight="normal" text-anchor="start">r4_issuer</text>
+  <rect x="245" y="341" width="217" height="40" rx="6" fill="#f0f5f8" stroke="#b4c5cf" />
+  <text x="258" y="359" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#123047" font-weight="bold" text-anchor="start">fabric</text>
+  <text x="258" y="375" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#496374" font-weight="normal" text-anchor="start">r4_fabric</text>
+  <rect x="544" y="67" width="333" height="44" rx="6" fill="#f5f8fa" stroke="#c0ced5" />
+  <text x="558" y="87" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#123047" font-weight="bold" text-anchor="start">infifo</text>
+  <text x="558" y="104" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#496374" font-weight="normal" text-anchor="start">FIFO đầu vào · 2 mục</text>
+  <rect x="544" y="119" width="333" height="44" rx="6" fill="#f5f8fa" stroke="#c0ced5" />
+  <text x="558" y="139" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#123047" font-weight="bold" text-anchor="start">dot_lanes[0..3].u_dot4</text>
+  <text x="558" y="156" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#496374" font-weight="normal" text-anchor="start">4 instance r4_dot4 · số học tổ hợp</text>
+  <rect x="544" y="171" width="333" height="44" rx="6" fill="#f5f8fa" stroke="#c0ced5" />
+  <text x="558" y="191" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#123047" font-weight="bold" text-anchor="start">outfifo</text>
+  <text x="558" y="208" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#496374" font-weight="normal" text-anchor="start">FIFO đầu ra · 8 mục</text>
+  <rect x="544" y="223" width="333" height="44" rx="6" fill="#e2f3ed" stroke="#87b9ac" />
+  <text x="558" y="243" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#0b544a" font-weight="bold" text-anchor="start">u_operand</text>
+  <text x="558" y="260" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#496374" font-weight="normal" text-anchor="start">128 × 32 bit · 1RW · SRAM toán hạng</text>
+  <rect x="544" y="339" width="333" height="44" rx="6" fill="#e2f3ed" stroke="#87b9ac" />
+  <text x="558" y="359" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#0b544a" font-weight="bold" text-anchor="start">u_sysram</text>
+  <text x="558" y="376" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#496374" font-weight="normal" text-anchor="start">4096 × 32 bit · P0 1RW, P1 1R · RAM hệ thống</text>
+</svg>

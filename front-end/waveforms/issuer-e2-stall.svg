@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 329" width="930" height="329" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">Issuer E2 ở ba bước formal</title>
+  <desc id="fig-desc">Hai witness độc lập. Cả hai có req bằng 1 và ready bằng 0 ở bước 1. Ở bước 2, RTL gốc giữ req và giao dịch được nhận. Bản tiêm lỗi bỏ nhánh held khiến req rơi về 0.</desc>
+  <rect x="0" y="0" width="930" height="329" rx="0" fill="#fff" stroke="none" />
+  <rect x="14" y="12" width="443" height="304" rx="8" fill="#fff" stroke="#b7c7cc" />
+  <rect x="15" y="13" width="441" height="38" rx="8" fill="#e5f4ef" stroke="none" />
+  <text x="28" y="38" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#086c62" font-weight="bold" text-anchor="start">RTL gốc · cover đạt</text>
+  <text x="27" y="75" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#496374" font-weight="normal" text-anchor="start">Bước formal</text>
+  <text x="189.5" y="75" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="bold" text-anchor="middle">0</text>
+  <text x="286.5" y="75" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="bold" text-anchor="middle">1</text>
+  <text x="383.5" y="75" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="bold" text-anchor="middle">2</text>
+  <polyline points="141,84 141,300" fill="none" stroke="#c9d5da" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4" />
+  <polyline points="238,84 238,300" fill="none" stroke="#c9d5da" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4" />
+  <polyline points="335,84 335,300" fill="none" stroke="#c9d5da" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4" />
+  <polyline points="432,84 432,300" fill="none" stroke="#c9d5da" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4" />
+  <text x="28" y="103" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="normal" text-anchor="start">rst_n</text>
+  <polyline points="141,105 432,105" fill="none" stroke="#e8eff1" stroke-width="1" stroke-linejoin="round" />
+  <polyline points="141,105 238,105 238,93 335,93 335,93 432,93" fill="none" stroke="#38596b" stroke-width="1.8" stroke-linejoin="round" />
+  <text x="28" y="133" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="bold" text-anchor="start">req</text>
+  <polyline points="141,135 432,135" fill="none" stroke="#e8eff1" stroke-width="1" stroke-linejoin="round" />
+  <polyline points="141,135 238,135 238,123 335,123 335,123 432,123" fill="none" stroke="#086c62" stroke-width="2.8" stroke-linejoin="round" />
+  <text x="28" y="163" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="normal" text-anchor="start">ready</text>
+  <polyline points="141,165 432,165" fill="none" stroke="#e8eff1" stroke-width="1" stroke-linejoin="round" />
+  <polyline points="141,165 238,165 238,165 335,165 335,153 432,153" fill="none" stroke="#38596b" stroke-width="1.8" stroke-linejoin="round" />
+  <text x="28" y="193" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="normal" text-anchor="start">dma_held</text>
+  <polyline points="141,195 432,195" fill="none" stroke="#e8eff1" stroke-width="1" stroke-linejoin="round" />
+  <polyline points="141,195 238,195 238,195 335,195 335,183 432,183" fill="none" stroke="#38596b" stroke-width="1.8" stroke-linejoin="round" />
+  <text x="28" y="223" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="normal" text-anchor="start">halt</text>
+  <polyline points="141,225 432,225" fill="none" stroke="#e8eff1" stroke-width="1" stroke-linejoin="round" />
+  <polyline points="141,225 238,225 238,225 335,225 335,213 432,213" fill="none" stroke="#38596b" stroke-width="1.8" stroke-linejoin="round" />
+  <text x="28" y="253" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="normal" text-anchor="start">fire</text>
+  <polyline points="141,255 432,255" fill="none" stroke="#e8eff1" stroke-width="1" stroke-linejoin="round" />
+  <polyline points="141,255 238,255 238,255 335,255 335,243 432,243" fill="none" stroke="#38596b" stroke-width="1.8" stroke-linejoin="round" />
+  <text x="28" y="289" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="normal" text-anchor="start">addr</text>
+  <polyline points="141,284 147,273 232,273 238,284 232,295 147,295 141,284" fill="none" stroke="#788e98" stroke-width="1.3" stroke-linejoin="round" />
+  <text x="189.5" y="289" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#123047" font-weight="normal" text-anchor="middle">0x0000</text>
+  <polyline points="238,284 244,273 426,273 432,284 426,295 244,295 238,284" fill="none" stroke="#788e98" stroke-width="1.3" stroke-linejoin="round" />
+  <text x="335.0" y="289" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#123047" font-weight="normal" text-anchor="middle">0x2000</text>
+  <rect x="473" y="12" width="443" height="304" rx="8" fill="#fff" stroke="#b7c7cc" />
+  <rect x="474" y="13" width="441" height="38" rx="8" fill="#fbede4" stroke="none" />
+  <text x="487" y="38" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#94471e" font-weight="bold" text-anchor="start">Có tiêm lỗi · assertion thất bại</text>
+  <text x="486" y="75" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#496374" font-weight="normal" text-anchor="start">Bước formal</text>
+  <text x="648.5" y="75" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="bold" text-anchor="middle">0</text>
+  <text x="745.5" y="75" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="bold" text-anchor="middle">1</text>
+  <text x="842.5" y="75" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="bold" text-anchor="middle">2</text>
+  <polyline points="600,84 600,300" fill="none" stroke="#c9d5da" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4" />
+  <polyline points="697,84 697,300" fill="none" stroke="#c9d5da" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4" />
+  <polyline points="794,84 794,300" fill="none" stroke="#c9d5da" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4" />
+  <polyline points="891,84 891,300" fill="none" stroke="#c9d5da" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4" />
+  <text x="487" y="103" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="normal" text-anchor="start">rst_n</text>
+  <polyline points="600,105 891,105" fill="none" stroke="#e8eff1" stroke-width="1" stroke-linejoin="round" />
+  <polyline points="600,105 697,105 697,93 794,93 794,93 891,93" fill="none" stroke="#38596b" stroke-width="1.8" stroke-linejoin="round" />
+  <text x="487" y="133" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="bold" text-anchor="start">req</text>
+  <polyline points="600,135 891,135" fill="none" stroke="#e8eff1" stroke-width="1" stroke-linejoin="round" />
+  <polyline points="600,135 697,135 697,123 794,123 794,135 891,135" fill="none" stroke="#94471e" stroke-width="2.8" stroke-linejoin="round" />
+  <text x="487" y="163" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="normal" text-anchor="start">ready</text>
+  <polyline points="600,165 891,165" fill="none" stroke="#e8eff1" stroke-width="1" stroke-linejoin="round" />
+  <polyline points="600,165 697,165 697,165 794,165 794,165 891,165" fill="none" stroke="#38596b" stroke-width="1.8" stroke-linejoin="round" />
+  <text x="487" y="193" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="normal" text-anchor="start">dma_held</text>
+  <polyline points="600,195 891,195" fill="none" stroke="#e8eff1" stroke-width="1" stroke-linejoin="round" />
+  <polyline points="600,195 697,195 697,195 794,195 794,183 891,183" fill="none" stroke="#38596b" stroke-width="1.8" stroke-linejoin="round" />
+  <text x="487" y="223" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="normal" text-anchor="start">halt</text>
+  <polyline points="600,225 891,225" fill="none" stroke="#e8eff1" stroke-width="1" stroke-linejoin="round" />
+  <polyline points="600,225 697,225 697,225 794,225 794,225 891,225" fill="none" stroke="#38596b" stroke-width="1.8" stroke-linejoin="round" />
+  <text x="487" y="253" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="normal" text-anchor="start">fire</text>
+  <polyline points="600,255 891,255" fill="none" stroke="#e8eff1" stroke-width="1" stroke-linejoin="round" />
+  <polyline points="600,255 697,255 697,255 794,255 794,255 891,255" fill="none" stroke="#38596b" stroke-width="1.8" stroke-linejoin="round" />
+  <text x="487" y="289" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#123047" font-weight="normal" text-anchor="start">addr</text>
+  <polyline points="600,284 606,273 691,273 697,284 691,295 606,295 600,284" fill="none" stroke="#788e98" stroke-width="1.3" stroke-linejoin="round" />
+  <text x="648.5" y="289" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#123047" font-weight="normal" text-anchor="middle">0x0000</text>
+  <polyline points="697,284 703,273 885,273 891,284 885,295 703,295 697,284" fill="none" stroke="#788e98" stroke-width="1.3" stroke-linejoin="round" />
+  <text x="794.0" y="289" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#123047" font-weight="normal" text-anchor="middle">0x26F4</text>
+</svg>

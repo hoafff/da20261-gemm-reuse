@@ -1,10 +1,10 @@
-# Câu hỏi để chuyên gia và agent cùng review
+# Câu hỏi kỹ thuật cho reviewer
 
-| Chủ đề | Điểm vào | Quyết định còn cần dữ kiện |
+| Chủ đề | Điểm đối chiếu | Dữ kiện cần cho quyết định |
 | --- | --- | --- |
-| Ranh giới compute | RTL core, 4 lane Dot4 và operand store | Số pin, đường critical và diện tích khi harden cả tile trên PDK của lab |
-| System RAM | Contract P0/P1 + directed collision test | Model macro hoặc phương án banking thỏa 1RW+1R với Q hold và mask byte |
-| Verification | SoC TB, monitor DMA, formal issuer E2 | Bổ sung formal cho E1, coverage và GLS khi có netlist |
-| Benchmark | Ma trận 4 cỡ lô × 6 mode, thời gian từng stage | Ngưỡng hiệu quả nếu chi phí I/O thực hoặc cách dùng weights thay đổi |
+| Ranh giới compute | [Core, bốn Dot4 và operand store](../../front-end/rtl/README.md) | Số pin, đường critical và diện tích khi harden cả tile với SRAM đã chọn |
+| RAM hệ thống | [Hợp đồng P0/P1](../../back-end/macros/README.md) · [TB collision](../../front-end/dv/tb/tb_fabric.sv) | Model macro hoặc cách chia bank đáp ứng 1RW+1R, Q-hold và byte mask |
+| Verification | [vPlan](../verification-plan.md) · [Hai trace stall của issuer E2](../../front-end/waveforms/README.md) | Phạm vi formal cho E1, số liệu coverage và GLS khi có netlist |
+| Benchmark | [Bảng chu kỳ và word DMA](../README.md) | Ngưỡng hiệu quả khi tính thêm I/O thực, chờ gom lô hoặc thay cách xếp trọng số |
 
-Mỗi ý kiến ghi commit/profile, câu hỏi, kết luận dự kiến, bằng chứng có thể bác bỏ, phép thử và log. Người tổng hợp ghi quyết định và những profile bị ảnh hưởng.
+Mỗi ý kiến ghi commit, profile, câu hỏi, phép thử có thể bác bỏ giả thuyết và log. Ghi quyết định cùng các profile chịu ảnh hưởng.

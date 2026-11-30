@@ -1,6 +1,6 @@
 # Physical implementation và layout
 
-Hai ứng viên macro SRAM đã có cổng và bộ thử riêng. Mốc đầu để trao đổi với nhóm layout là chọn đúng memory compiler và PDK cho hai giao diện trong bảng. Compute có thể harden nguyên khối sau khi chốt phương án SRAM con. Xem [hợp đồng macro](macros/README.md) và [danh mục giao diện](macros/manifest.json).
+Hai ứng viên macro SRAM đã có cổng và bộ thử riêng. Bộ LEF, Liberty và QRC Sky130 đã có trong repo. Để import SoC vào floorplan, cần netlist mapped và các view SRAM khớp cổng, độ trễ và hành vi đọc/ghi của hai wrapper. [Bộ view Sky130](../tech/sky130/README.md) · [Hợp đồng macro](../macros/README.md) · [Manifest giao diện](../macros/manifest.json)
 
 | Bước | Đầu vào | Bàn giao cho bước sau |
 | --- | --- | --- |
@@ -10,4 +10,4 @@ Hai ứng viên macro SRAM đã có cổng và bộ thử riêng. Mốc đầu �
 | CTS và route | Floorplan, clock tree cells, RC corner, PDN và rule deck | DEF/GDS, SPEF, báo cáo clock và congestion |
 | Handoff | GDS/LEF/Liberty theo từng corner, netlist logic, CDL/SPICE nếu flow LVS yêu cầu, pin/PG map | STA setup/hold, DRC/LVS, báo cáo theo revision và hồ sơ test |
 
-[Đọc netlist vào OpenROAD](floorplan/read_design.tcl) nhận danh sách LEF/Liberty, netlist đã map, tên top và SDC qua biến môi trường. Bước này dừng sau khi link và report area. Phương án đặt macro và kích thước die phụ thuộc vào view thực của lab. [Hồ sơ DFT](dft/README.md) · [Các mục signoff](signoff/README.md)
+Script import của OpenROAD nhận danh sách LEF/Liberty, netlist đã map, tên top và SDC qua biến môi trường. Bước này dừng sau khi link và report area. Phương án đặt macro và kích thước die phụ thuộc vào view của macro đã chọn. [Script import](floorplan/read_design.tcl) · [Hồ sơ DFT](dft/README.md) · [Các mục signoff](signoff/README.md)

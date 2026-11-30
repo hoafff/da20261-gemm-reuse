@@ -10,4 +10,4 @@ Bộ nhớ nằm trong hai module tên ổn định. Khi có cell của lab, th�
 
 Ngân sách hiện tại gồm 16 KiB RAM hệ thống và 512 B SRAM riêng trong IP. Việc bank RAM 16 KiB phụ thuộc kích thước macro và khả năng phục vụ đồng thời P0/P1 khi chúng cùng bank. Lịch lấy lệnh có thể sai nếu ghép nhiều macro 1RW chỉ dựa vào tổng dung lượng.
 
-Đối chiếu trong [manifest](manifest.json), [RTL](../../rtl/macros) và [test cổng](../../dv/tb/tb_macro_ports.sv). Phần `views` nhận tên cell, PDK, release, corner và SHA-256 của Verilog, Liberty, LEF, GDS, CDL khi nhóm có file. Chân và kích thước vật lý sẽ lấy theo LEF.
+Đối chiếu trong [manifest](manifest.json), [hai wrapper RTL](../../front-end/rtl/macros) và [test cổng](../../front-end/dv/tb/tb_macro_ports.sv). Manifest hiện ghi `technology_master: null` và `views: {}` cho cả hai SRAM. Khi có macro từ compiler, ghi tên cell, PDK, corner và SHA-256 của từng view. Chân và kích thước vật lý lấy theo macro LEF. [View công nghệ Sky130 hiện có](../tech/sky130/README.md)

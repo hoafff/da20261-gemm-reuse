@@ -10,6 +10,6 @@ MCU khởi động ở địa chỉ 0 trong RAM hệ thống. Testbench nạp EL
 | Timeout của môi trường | Giới hạn chương trình GEMM ở 1 chu kỳ | TB xuất `SDK_TIMEOUT cycles=1` và runner ghi kết quả lỗi. |
 | Lấy lệnh khi ghi cùng word · V2-MEM-007 | TB fabric phát P0 write và P1 fetch cùng word, rồi giữ yêu cầu fetch để thử lại | Fabric chặn P1 tại cạnh ghi. Giá trị trả cho fetch sau đó khớp word đã cập nhật trong model độc lập. |
 
-[Firmware polling/IRQ](../../sdk/examples/gemm/main.c) · [TB và monitor](../../dv/tb/tb_sdk.sv) · [Ca SDK đóng gói](../../sdk/tests/test_sdk.py) · [TB fabric](../../dv/tb/tb_fabric.sv)
+[Firmware polling/IRQ](../../software/sdk/examples/gemm/main.c) · [TB và monitor](../../front-end/dv/tb/tb_sdk.sv) · [Ca SDK đóng gói](../../software/sdk/tests/test_sdk.py) · [TB fabric](../../front-end/dv/tb/tb_fabric.sv)
 
-Từ gốc repo, chạy `make sdk-smoke` để xem trực tiếp giá trị mailbox và các counter. Chạy `python3 -B -m unittest discover -v -s sdk/tests` để đóng gói SDK, giải nén sang đường dẫn khác và thực hiện các ca SDK trong bảng. Chạy `make blocks` để kiểm fabric. Log bàn giao nằm ở [SDK](../../evidence/standalone/sdk) và [hồi quy khối](../../evidence/standalone/blocks).
+Từ gốc repo, chạy `make sdk-smoke` để xem trực tiếp giá trị mailbox và các counter. Chạy `python3 -B -m unittest discover -v -s software/sdk/tests` để đóng gói SDK, giải nén sang đường dẫn khác và thực hiện các ca SDK trong bảng. Chạy `make blocks` để kiểm fabric. Log bàn giao nằm ở [SDK](../../evidence/standalone/sdk) và [hồi quy khối](../../evidence/standalone/blocks).

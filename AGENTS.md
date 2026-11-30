@@ -1,8 +1,8 @@
 # Làm việc trên đồ án
 
-Đọc README, SPEC, vPlan và UPSTREAM.lock. Một thay đổi timing hoặc chức năng cần ghi profile, instance/port liên quan, testcase, lệnh và log có thể chạy lại. Dùng đường dẫn tương đối từ gốc repo trong filelist. Ghi phiên bản công cụ, hash model/ELF và đủ mode khi sửa benchmark.
+Đọc [README](README.md), [SPEC](SPEC.md), [vPlan](report/verification-plan.md) và [khóa nguồn](UPSTREAM.lock). Khi thay đổi timing hoặc chức năng, ghi profile, instance/port liên quan, testcase, lệnh và log có thể chạy lại. Khi sửa benchmark, ghi phiên bản công cụ, hash model/ELF và đủ các mode đã so.
 
-- RTL hoạt động nằm trong rtl. Thay đổi module con phải xét cả hierarchy, filelist, backdoor của testbench và hợp đồng macro.
-- Giữ nguyên blob của vendor và hai RTL tham chiếu. Khi đổi baseline, ghi revision và ánh xạ mới để người review tái tạo được cả hai bản.
-- Dùng RUN riêng cho lần thử. Kiểm tra thay đổi theo thứ tự phụ thuộc và ghi cả kết quả kém hơn, thất bại, hoặc chờ dữ liệu lab.
-- Mở review bằng câu hỏi kỹ thuật cụ thể trong docs/reviews. Chỉ push hoặc publish khi chủ repo yêu cầu.
+- RTL hoạt động nằm trong `front-end/rtl/`. Đường dẫn `rtl/…` và `+incdir+rtl/mcu/defines` trong [filelist](front-end/rtl/soc.f) tính từ `front-end/`. Khi đổi module con, kiểm cả hierarchy, filelist, backdoor của testbench và hợp đồng macro.
+- Giữ nguyên byte của MCU trong `vendor/` và hai RTL cha trong `reference/r4.5/`. Khi đổi baseline, ghi revision và ánh xạ để reviewer tái tạo được cả hai bản.
+- Dùng `RUN` riêng cho mỗi lần thử. Kiểm tra theo thứ tự phụ thuộc và ghi cả kết quả kém hơn, ca thất bại hoặc dữ liệu còn chờ từ lab.
+- Mở review bằng câu hỏi kỹ thuật trong [sổ review](report/reviews/README.md). Chỉ push hoặc publish khi chủ repo yêu cầu.

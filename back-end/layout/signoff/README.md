@@ -8,4 +8,4 @@
 | Công suất | Corner, điện áp, clock thực, workload tạo activity, coverage SAIF/VCD, power stdcell/SRAM |
 | Logic sau mapping | Equivalence/GLS, model macro, điều kiện reset/boot và log workload |
 
-Từng hồ sơ cần ghi profile Base/Reload/Retain và commit dùng khi tạo netlist. Trạng thái cho các dòng trên là chờ PDK, thư viện và dữ liệu hậu layout.
+Từng hồ sơ cần ghi profile Base/Reload/Retain và commit dùng khi tạo netlist. Kho đã có bảy view Sky130. Các hạng mục SoC trong bảng còn mở, gồm view SRAM từ compiler, netlist mapped toàn SoC và dữ liệu sau route. [View công nghệ hiện có](../../tech/sky130/README.md)

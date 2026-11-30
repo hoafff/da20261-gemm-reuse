@@ -1,10 +1,12 @@
 # Static timing analysis
 
-`constraints/r4_soc.sdc` tạo clock 12 ns cho top. Để chạy STA theo corner, truyền danh sách Tcl các Liberty của cell và macro cùng corner, mapped Verilog, top và SDC đã chốt. Nếu chạy sau route thì truyền thêm SPEF tương ứng với RC corner.
+Script OpenSTA đọc một corner mỗi lần. Cần có Liberty của standard cell và của cả hai macro SRAM ở cùng PVT, netlist đã map, tên top và SDC của mode đang xét. Khi đã route, thêm SPEF tương ứng với RC corner. [Script STA](run.tcl) · [Clock mục tiêu 12 ns](../constraints/r4_soc.sdc)
+
+Từ gốc repo, sau khi gán đường dẫn đầu vào cho các biến trong lệnh, chạy một lần với top `r4_soc`. `LIBS` là danh sách đường dẫn theo cú pháp Tcl.
 
 ```sh
 LIBS="$CELL_LIB $OPERAND_LIB $SYSTEM_LIB" NETLIST="$MAPPED_V" TOP=r4_soc \
-  SDC="$CORNER_SDC" SPEF="$RC_SPEF" sta -exit sta/run.tcl > sta-corner.log
+  SDC="$CORNER_SDC" SPEF="$RC_SPEF" sta -exit back-end/sta/run.tcl > sta-corner.log
 ```
 
-Trước route có thể bỏ biến SPEF. SDC tích hợp cần bổ sung uncertainty, IO budgets, output load, drive, exceptions có căn cứ và kiểm tra recovery/removal cho reset. Đọc `check_setup`, các path không constraint và slack cả hai chiều. Trạng thái STA trên PDK là chờ netlist mapped và views thật. [Script STA](run.tcl) · [SDC gốc](../constraints/r4_soc.sdc)
+Khi chạy trước route, bỏ phép gán `SPEF` và để biến này unset. Đọc `check_setup`, các đường chưa ràng buộc và worst slack cả min/max. Bộ view Sky130 đã có trong repo. STA toàn SoC còn chờ netlist mapped và timing view của hai SRAM. [Sky130](../tech/sky130/README.md) · [Hợp đồng SRAM](../macros/README.md)
