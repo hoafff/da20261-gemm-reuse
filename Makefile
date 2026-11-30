@@ -13,6 +13,7 @@ help:
 check:
 	$(PY) tools/check_sources.py
 audit:
+	cd back-end/tech/sky130 && awk -F '\t' 'NR > 1 {print $$4 "  " $$1}' manifest.tsv | sha256sum --strict --check --quiet -
 	cd reference/r4.5/spec/figures && sha256sum --check --quiet SHA256SUMS
 	cd evidence/standalone && sha256sum --check --quiet SHA256SUMS
 	$(PY) tools/audit_evidence.py
