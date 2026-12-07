@@ -1,0 +1,33 @@
+{
+  "ngspice": "ngspice-47",
+  "corner": "ss",
+  "voltage_v": 1.62,
+  "temperature_c": 125,
+  "bitline_fixture_fF": 5,
+  "cases": {
+    "sram22_128x32m4w8": {
+      "bitcell": "sram_sp_cell",
+      "netlist_sha256": "f3ad96ce4aa460d78c9549487b1280a629069114ef0049146c783b85f9f800ae",
+      "legacy_pfet_alias_normalized": true,
+      "measurements_v": {
+        "stored0": 3.82724e-08,
+        "stored1": 1.62,
+        "differential0": 1.62731,
+        "differential1": 1.62731
+      }
+    },
+    "sky130_sram_2kbyte_1rw1r_32x512_8": {
+      "bitcell": "sky130_fd_bd_sram__openram_dp_cell",
+      "netlist_sha256": "43038684a01bd83ce09fa1fabdab1fa3678c9c70430d063e587ee7ea92ec172e",
+      "legacy_pfet_alias_normalized": false,
+      "measurements_v": {
+        "stored0": 2.03276e-08,
+        "stored1": 1.62,
+        "differential0": 1.63685,
+        "differential1": 1.63688
+      }
+    }
+  },
+  "device_lib_sha256": "5efa041a988893c1a3580d0ecd57870ea3146b27741c7d42b56baaa336b9549e",
+  "legacy_wrapper_sha256": "a71d8e707ff90f4ee23cfe84c1c660f6c50609ce320c3602573bb646ac510978"
+}

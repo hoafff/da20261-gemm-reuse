@@ -18,3 +18,16 @@ Bộ nhớ nằm trong hai module tên ổn định. `rtl/soc.f` chọn hai RAM 
 Với địa chỉ word 12 bit, `[11:9]` chọn bank, `[8:0]` chọn word. Adapter phải chốt bank đọc riêng cho từng cổng, bảo toàn Q ở biên wrapper khi idle/ghi và trả đúng dữ liệu tại cạnh bên nhận lấy response. Với backpressure, đối chiếu dữ liệu với giao dịch đã nhận trước đó. Thử nghiệm ở `posedge + 1 ns` quan sát bank OpenRAM trước cạnh phát Q. Kiểm tích hợp phải theo đúng handshake của CPU, DMA và fetch. [Fabric](../../front-end/rtl/soc/fabric/r4_fabric.sv) · [vPlan](../../report/verification-plan.md)
 
 Trong manifest, `technology_master` và `views` mô tả các wrapper hành vi của baseline. `physical_target` ghi adapter Compact đã tích hợp, master, số instance, model Verilog và PVT nghiệm thu. `ss_liberty_at_target_pvt: null` nghĩa là đang chờ Liberty ở đúng SS cho master đó. Khi nhận view từ lab hoặc characterize từ netlist transistor với PDK tương ứng, đối chiếu master, PVT, pin/arc, release vật lý và ghi SHA-256. [Manifest](manifest.json) · [Hai wrapper RTL](../../front-end/rtl/macros) · [Bộ view standard-cell](../tech/sky130/README.md)
+
+## Kiểm tra bộ PDK từ lab
+
+Gói `pdk130.zip` có SHA-256 `2585963aef42a0d7915953898a693fab2ad22553291446327f5ca6d8e4b133cf`. Cả bảy thành viên trùng byte với manifest SKY130 9T. Mỗi Liberty FF, TT, SS có 112 standard cell. Hai master SRAM đang chờ Liberty SS 1,62 V / 125 °C đúng release. Gói Viterbi cũng dùng cùng bảy tệp. Log của dự án Viterbi ghi tQuantus tìm thấy CAPMODEL và RESMODEL của `qrcTechFile_RCgen` ở RC 25 °C. SPEF ứng dụng này gắn với dây của `viterbi_decoder_top`. [Manifest bảy tệp](../tech/sky130/manifest.tsv)
+
+Để bắt đầu characterization, phép thử ngspice dùng model thiết bị ở section `ss` của bản Volare `0fe599b2`, nguồn 1,62 V và nhiệt độ 125 °C. Nó dùng một bitcell từ mỗi netlist, ghi hai giá trị và đo điện áp lưu cùng chênh lệch bitline khi đọc. Fixture SRAM22 dùng tên PMOS latch chính thức thay alias legacy trong đúng bản PDK. Bộ giải mã, sense amplifier, tải thực và ký sinh của macro cần được đưa vào đợt đo timing toàn macro. [Phép thử bitcell](bitcell_smoke.py) · [Bằng chứng thực chạy](../../evidence/compact/layout/README.md)
+
+Một lệnh chạy lại phép thử, khi thư mục `views` chứa hai netlist gốc và cây device model đã đủ include, là
+
+```sh
+python3 back-end/macros/bitcell_smoke.py --sram-views "/path/to/views" \
+    --device-lib "/path/to/sky130A/libs.tech/ngspice/sky130.lib.spice" --out build/bitcells-01
+```

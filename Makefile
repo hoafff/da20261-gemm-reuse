@@ -18,6 +18,7 @@ endif
 .PHONY: _ocr-full-runs
 .PHONY: compact-blocks compact-formal compact-syn compact-regression
 help:
+	@echo 'compact-layout      Whole-SoC floorplan, placement, CTS and global route; set SRAM_VIEWS and MAPPED_NETLIST'
 	@echo 'compact-regression  Physical SRAM models, Compact native/DMA/SoC tests, packing proof and SS logic mapping'
 	@echo 'Targets: check audit lint blocks formal syn sky130-dot4 sdk-tests sdk-smoke ocr-tests ocr-build ocr-smoke ocr-full ocr-functional regression'
 	@echo 'RUN=/path/to/new-dir  JOBS=2 (positive, capped at 3 profiles)  WORKERS=4 (simulation workers)'
@@ -86,3 +87,12 @@ ocr-full: _ocr-full-runs
 ocr-functional: _ocr-full-runs
 	$(PY) tools/compare_ocr.py --runs "$(RUN)" --batches $(BATCHES) --functional
 regression: check audit lint blocks formal syn sky130-dot4 sdk-tests sdk-smoke ocr-tests ocr-full
+
+.PHONY: compact-layout
+OPENROAD ?= openroad
+LAYOUT_THROUGH ?= global_route
+LAYOUT_THREADS ?= 1
+LAYOUT_REPAIR ?= none
+MAPPED_NETLIST ?= $(RUN)/compact/syn/r4_soc.v
+compact-layout:
+	$(PY) back-end/layout/compact.py --netlist "$(MAPPED_NETLIST)" --sram-views "$(SRAM_VIEWS)" --openroad "$(OPENROAD)" --threads "$(LAYOUT_THREADS)" --repair "$(LAYOUT_REPAIR)" --through "$(LAYOUT_THROUGH)" --out "$(RUN)/compact/layout"

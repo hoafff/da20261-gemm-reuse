@@ -10,4 +10,28 @@ Layout nghiệm thu bao phủ toàn `r4_soc` A1-Compact với một SRAM toán h
 | CTS và route | Floorplan, clock tree cells, RC corner, PDN và rule deck | DEF/GDS, SPEF, báo cáo clock và congestion |
 | Handoff | GDS/LEF/Liberty theo từng corner, netlist logic, CDL/SPICE nếu flow LVS yêu cầu, pin/PG map | STA setup/hold, DRC/LVS, báo cáo theo revision và hồ sơ test |
 
-Script import của OpenROAD nhận danh sách LEF/Liberty, netlist đã map, tên top và SDC qua biến môi trường. Bước này dừng sau khi link và report area. Phương án đặt macro và kích thước die phụ thuộc vào view của macro đã chọn. [Script import](floorplan/read_design.tcl) · [Hồ sơ DFT](dft/README.md) · [Các mục signoff](signoff/README.md)
+Flow Compact đọc netlist và summary từ `make compact-syn`, Liberty standard-cell SS, các LEF 9T và hai abstract SRAM đã khóa hash. Với bộ macro unpack dưới `SRAM_VIEWS/<master>/<master>.lef`, lệnh dưới đây chạy từ gốc repo.
+
+```sh
+make compact-layout RUN=build/layout-reset LAYOUT_REPAIR=reset \
+    MAPPED_NETLIST=build/integration-release/compact/syn/r4_soc.v \
+    SRAM_VIEWS="/path/to/sram-views" OPENROAD=/path/to/openroad
+```
+
+`LAYOUT_REPAIR=none` tạo đối chứng. `reset` phân nhánh tín hiệu reset đồng bộ trước CTS. `all` thử sửa cả fanout, slew, tải điện dung và chiều dài dây toàn thiết kế. Mặc định chạy đến global route. `LAYOUT_THROUGH=detailed_route` chạy thêm TritonRoute. Các DEF/ODB, danh sách macro theo DBU, guide và log nằm trong `RUN/compact/layout/`. Die 3.000 × 1.550 µm là kích thước thử nghiệm. Hai dãy bank quay mặt có nhiều chân tín hiệu về vùng standard cell ở giữa. [Bằng chứng và giới hạn STA](../../evidence/compact/layout/README.md) · [Flow Compact](compact.tcl). [Script import](floorplan/read_design.tcl) · [Hồ sơ DFT](dft/README.md) · [Các mục signoff](signoff/README.md)
+
+Để tiếp tục detailed route từ checkpoint đã kiểm, sao chép `global_route.odb` vào một thư mục chạy mới. Từ gốc repo, lệnh sau nạp lại kết nối và guide đã lưu trong ODB. Dùng cùng phiên bản OpenROAD đã ghi trong summary và giữ bản checkpoint ban đầu.
+
+```sh
+mkdir -p build/layout-lab
+cp build/layout-reset/compact/layout/global_route.odb build/layout-lab/
+LAYOUT_RUN="$PWD/build/layout-lab" LAYOUT_STAGE=detailed_route \
+    openroad -no_init -exit -threads 3 back-end/layout/compact.tcl >build/layout-lab/detailed_route.log 2>&1
+```
+
+Để kiểm nguồn lái của các chân logic gốc sau ECO và CTS, đối chiếu hai DEF bằng checker. Mỗi buffer mới phải có hàm Liberty Y=A, hai TIEHI phải giữ giá trị hằng và master gốc đổi drive strength phải giữ hàm chân và hàm FF.
+
+```sh
+python3 back-end/layout/check_eco.py build/layout-reset/compact/layout/floorplan.def \
+    build/layout-reset/compact/layout/cts.def --sram-views "/path/to/sram-views"
+```

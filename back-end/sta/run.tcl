@@ -13,6 +13,16 @@ foreach lib $::env(LIBS) {
     read_liberty $lib
 }
 if {[info exists ::env(CHECK_SS_VT)] && $::env(CHECK_SS_VT)} {
+    if {$::env(TOP) eq "r4_soc"} {
+        set missing {}
+        foreach master {sram22_128x32m4w8 sky130_sram_2kbyte_1rw1r_32x512_8} {
+            if {![llength [get_lib_cells -quiet */$master]]} {lappend missing $master}
+        }
+        if {[llength $missing]} {
+            puts stderr "Missing SRAM timing master(s) for r4_soc at SS: [join $missing {, }]"
+            exit 2
+        }
+    }
     foreach library [get_libs *] {
         set name [get_full_name $library]
         set pvt [$library default_operating_conditions]

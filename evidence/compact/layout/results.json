@@ -1,0 +1,137 @@
+{
+  "top": "r4_soc",
+  "profile": "A1-Compact",
+  "mapped_logic_revision": "e5b64f989419c4a20b4631ea5180143848cdfc81",
+  "netlist_sha256": "a1dcf3cc8851852fccb0df05706db8b14a9d293f208a3aa3401d2a7169648a6a",
+  "openroad": "v2.0-17598-ga008522d8",
+  "standard_cell_pvt": {
+    "process": "SS",
+    "voltage_v": 1.62,
+    "temperature_c": 125
+  },
+  "macro_ss_liberty_loaded": [],
+  "signoff_clock_ns": 12,
+  "die_um": [
+    3000,
+    1550
+  ],
+  "macro_area_um2": 2369795.3952,
+  "floorplan": {
+    "mapped_stdcells": "55391",
+    "hard_macros": "9",
+    "cut_rows": "1275",
+    "macro_signal_pins": "1063",
+    "macro_supply_pins": "18"
+  },
+  "pdn_candidates_without_via": 37,
+  "baseline": {
+    "routed_nets": 57374,
+    "guide_wirelength_um": 5362935,
+    "global_overflow_h_v_total": [
+      0,
+      0,
+      0
+    ],
+    "estimated_reg_paths_ns": {
+      "min": {
+        "asynchronous": 82.75,
+        "clk": 0.48
+      },
+      "max": {
+        "asynchronous": -246.92,
+        "clk": -313.03
+      }
+    },
+    "cts": [
+      "Total number of Clock Roots: 1.",
+      "Total number of Buffers Inserted: 655.",
+      "Total number of Clock Subnets: 655.",
+      "Total number of Sinks: 7333."
+    ],
+    "sha256": {
+      "cts.def": "d1ebad4ec3dd59ed5a63ff8a7182f9dae4010cc128c15eb02a2f525d960fb53f",
+      "cts.v": "6cf89531295f29213953f56987c7e323d2697e97def0dc38ecc3ebedc73b6bce",
+      "global_route.odb": "04da63a03880565a44e3f1d95ec495e60e4849c175799952b081f9a57093f035",
+      "route.guide": "265461350b0c08e4293a9e0864ddf6c8f6a943b5ece3156920c22b821bb8fed4",
+      "global_route.log": "35940a614dadac9b23d6768f9026ee60c336d6fb05f21a4249b8e69804061e7c"
+    }
+  },
+  "reset_only": {
+    "routed_nets": 57496,
+    "guide_wirelength_um": 5387081,
+    "global_overflow_h_v_total": [
+      0,
+      0,
+      0
+    ],
+    "estimated_reg_paths_ns": {
+      "min": {
+        "asynchronous": 0.88,
+        "clk": 0.48
+      },
+      "max": {
+        "asynchronous": 8.67,
+        "clk": -138.91
+      }
+    },
+    "cts": [
+      "Total number of Clock Roots: 1.",
+      "Total number of Buffers Inserted: 655.",
+      "Total number of Clock Subnets: 655.",
+      "Total number of Sinks: 7333."
+    ],
+    "sha256": {
+      "cts.def": "d544b063e7f9cfb2965d564418e8f205ba8883d6cab50047f68d98a452c18062",
+      "cts.v": "f1bf524d4763bbba6fa6d04dd93a294743c980994cbbb3af8e26ce98c6d49316",
+      "global_route.odb": "93183b952349bb18711cd858c07769a5145f41b8b7ae0f2061eaa51da56f15b1",
+      "route.guide": "491f4fbee430a4b7aeaf862ffb0659e2b9ff4bc54afc304e03f1c7b8c158337d",
+      "global_route.log": "09d40f1cf1c25863e429d8eadd5ca38a762d6318d21a0a6c065b6577567208a9"
+    }
+  },
+  "eco_check": {
+    "original_instances": 55400,
+    "result_instances": 56179,
+    "verified_sinks": 151007,
+    "changed_original_masters": {
+      "_102775_": [
+        "DFFRX1",
+        "DFFRX4"
+      ]
+    },
+    "canonical_driver_sha256": "1aee60647e458c2798148d0f8d765e04c698810f64f0d8d5715c2d533be1a11b"
+  },
+  "negative_eco_pin_swap": "different driver for ('core.u_operand.ram', 'din[0]'): ('_081545_', 'Y') vs ('constant', '1')",
+  "missing_macro_sta_gate_exit": 2,
+  "wrong_pvt_sta_gate_exit": 1,
+  "reset_loads_before": 3020,
+  "reset_loads_after": 1,
+  "reset_buffers": 122,
+  "verification_scope": "real physical SRAM abstracts, no macro timing models; global-route RC estimates",
+  "device_primitive_release": "sky130-0fe599b2afb6708d281543108caf8310912f54af",
+  "device_asset_sha256": "c1cee2a6c1c40fb9dc652cfdbf917a1dee19e18ee071fad85a41c52befd5b7a6",
+  "full_soc_postroute_ss_acceptance": "open",
+  "all_net_repair": {
+    "inserted_buffers": 3664,
+    "resize_operations_reported": 22223,
+    "last_completed_stage": "cts",
+    "global_route": "interrupted by host restart",
+    "slack_ns": null
+  },
+  "open_db_independent_logic_sink_count": 151007,
+  "repeated_reset_run": {
+    "identical": [
+      "cts.v",
+      "cts.def",
+      "route.guide",
+      "global_route.odb"
+    ],
+    "command": "make compact-layout LAYOUT_REPAIR=reset",
+    "total_overflow": 0
+  },
+  "critical_path_after_reset": {
+    "launch": "core.p1_tag[2]",
+    "capture": "core.accum[9][76]",
+    "launch_fanout": 276,
+    "following_nor2_fanout": 128
+  }
+}

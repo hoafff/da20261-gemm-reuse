@@ -1,0 +1,12 @@
+{
+  "original_instances": 55400,
+  "result_instances": 56179,
+  "verified_sinks": 151007,
+  "changed_original_masters": {
+    "_102775_": [
+      "DFFRX1",
+      "DFFRX4"
+    ]
+  },
+  "canonical_driver_sha256": "1aee60647e458c2798148d0f8d765e04c698810f64f0d8d5715c2d533be1a11b"
+}

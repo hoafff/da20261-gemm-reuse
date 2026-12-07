@@ -1,0 +1,10 @@
+instance	master	orient	x_dbu	y_dbu	width_dbu	height_dbu
+core.u_operand.ram	sram22_128x32m4w8	R0	68000	676000	416760	224320
+fabric.u_sysram.banks\[0\].ram	sky130_sram_2kbyte_1rw1r_32x512_8	MX	64000	76000	683100	416540
+fabric.u_sysram.banks\[1\].ram	sky130_sram_2kbyte_1rw1r_32x512_8	MX	792000	76000	683100	416540
+fabric.u_sysram.banks\[2\].ram	sky130_sram_2kbyte_1rw1r_32x512_8	MX	1520000	76000	683100	416540
+fabric.u_sysram.banks\[3\].ram	sky130_sram_2kbyte_1rw1r_32x512_8	MX	2248000	76000	683100	416540
+fabric.u_sysram.banks\[4\].ram	sky130_sram_2kbyte_1rw1r_32x512_8	R0	64000	1044000	683100	416540
+fabric.u_sysram.banks\[5\].ram	sky130_sram_2kbyte_1rw1r_32x512_8	R0	792000	1044000	683100	416540
+fabric.u_sysram.banks\[6\].ram	sky130_sram_2kbyte_1rw1r_32x512_8	R0	1520000	1044000	683100	416540
+fabric.u_sysram.banks\[7\].ram	sky130_sram_2kbyte_1rw1r_32x512_8	R0	2248000	1044000	683100	416540
