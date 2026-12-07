@@ -2,7 +2,7 @@
 // Direct r4.5 native port. Default runs golden jobs, fault injection and reset
 // recovery. +CASE=0 selects golden jobs, 1..17 selects one fault, and +SWEEP
 // exercises every baseline rm/rn/rk with a separate job per shape.
-module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0);
+module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0, COMPACT=0);
     localparam int TK=A_ONLY ? 64 : 32;
     bit clk;
     always #6 clk=!clk;
@@ -27,6 +27,12 @@ module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0);
     bit checking, sweep;
     function automatic int imin(input int a,b);
         return a<b ? a : b;
+    endfunction
+    function automatic bit retain_strip(input int rows);
+        return A_ONLY && RETAIN_A && (COMPACT ? rows*dk <= 512 : dk <= TK);
+    endfunction
+    function automatic int a_offset(input int rows, chunk);
+        return COMPACT && retain_strip(rows) && chunk!=0 ? (rows*TK)/4 : 0;
     endfunction
     // Global matrix coordinates are independent of the SRAM layout and Dot4.
     function automatic int aval(input int row,t);
@@ -117,7 +123,7 @@ module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0);
             end
             if(corrupt && job_last && base+4>=rows*cols) keep='0;
             send_word(data,keep,job_last && base+4>=rows*cols,
-                      !is_b || !A_ONLY,(is_b ? 64 : 0)+base/4);
+                      !is_b || !A_ONLY,(is_b ? 64 : a_offset(rows,kstart/TK))+base/4);
         end
     endtask
     task automatic feed_job(input bit corrupt);
@@ -127,7 +133,7 @@ module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0);
             rm=imin(8,dm-row); rn=imin(8,dn-col);
             for(int t=0;t<dk;t+=TK) begin
                 rk=imin(TK,dk-t);
-                if(!(A_ONLY && RETAIN_A && dk<=TK && col!=0))
+                if(!(retain_strip(rm) && col!=0))
                     send_frame(0,row,col,t,rm,rk,0,0);
                 final_chunk=(row+rm==dm && col+rn==dn && t+rk==dk);
                 step=A_ONLY ? 4 : rk;
@@ -225,7 +231,8 @@ module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0);
             if(ram_re) begin
                 wanted=-1;
                 for(int w=127;w>=0;w--) if(words[w]) wanted=w;
-                if(!group_open || wanted<0 || dut.operand_addr!=wanted || cycle!=descriptor_edge+nreads+1)
+                if(!group_open || wanted<0 || dut.operand_addr!=wanted+a_offset(srm,sc) ||
+                   cycle!=descriptor_edge+nreads+1)
                     $fatal(1,"SRAM read missing/duplicate/order/latency");
                 words[wanted]=0; nreads++; prev_word=wanted;
             end
@@ -492,7 +499,7 @@ module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0);
         end else begin
             if(selected<=0) begin
                 reject_dimensions();
-                for(int job=0;job<12;job++) begin
+                for(int job=0;job<(COMPACT ? 16 : 12);job++) begin
                     pattern=0; sink_mode=2;
                     case(job)
                         0: begin dm=1; dn=1; dk=1; pattern=2; end
@@ -507,6 +514,10 @@ module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0);
                         9: begin dm=9; dn=17; dk=63; end
                         10: begin dm=32; dn=1; dk=128; end
                         11: begin dm=1; dn=32; dk=128; end
+                        12: begin dm=7; dn=32; dk=73; end
+                        13: begin dm=7; dn=32; dk=74; end
+                        14: begin dm=6; dn=32; dk=80; end
+                        15: begin dm=29; dn=16; dk=85; end
                     endcase
                     good_job(job==3);
                 end

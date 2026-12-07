@@ -1,2 +1,4 @@
 # Firmware, vendor blobs and execution logs are verified byte for byte.
 * -text
+# Preserve upstream whitespace in the two byte-pinned SRAM models.
+vendor/sky130-sram/*/*.v -whitespace

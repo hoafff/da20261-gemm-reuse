@@ -41,3 +41,5 @@ Mẫu GEMM nhân ma trận signed INT8, đợi bằng polling ở lượt đầu
 `build` và `run` in đường dẫn `Output` của lần chạy. Thư mục này chứa manifest, `build.log`, ELF và ảnh RAM 16 KiB sau khi build thành công. `run` ghi thêm `rtl.log` khi thực thi mô phỏng. Dùng `--out DIR` để chọn thư mục mẹ, `run --cache DIR` để dùng cache Verilator riêng và `--max-cycles N` để đặt giới hạn chu kỳ sau reset.
 
 BSP kiểm tra giới hạn firmware và stack khi link. Hàm `da20261_put_i32` ghi một word signed ra mailbox. Kiểu descriptor, mã kết quả GEMM và giao diện polling/IRQ nằm trong hai header. [API ứng dụng](include/da20261.h) · [Driver GEMM](bsp/gemm.h)
+
+Firmware chạy trên `r4_soc` A1-Compact dùng ABI TK64. Từ gốc repo, `python3 software/sdk/da20261.py build --research-abi front-end/dv/sequences/compact_jobs.c --out build/fw` tạo ELF, ảnh RAM và manifest. `make compact-blocks RUN=build/compact-fw-test` boot ảnh kiểm chứng bằng model của chín instance SRAM. [Chương trình đối chiếu từng phần tử C](../../front-end/dv/sequences/compact_jobs.c)

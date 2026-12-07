@@ -31,13 +31,24 @@ def check():
     if filelist.count(inc) != 1:
         raise ValueError("MCU header directory missing or duplicated")
     sources = [p for p in filelist if p != inc]
+    replacements = {
+        "rtl/gemm/compute/r4_core.sv": "rtl/compact/r4_core.sv",
+        "rtl/gemm/dma/reader/r4_reader.sv": "rtl/compact/r4_reader.sv",
+        "rtl/macros/r4_operand_sram.sv": "rtl/sky130/r4_operand_sram.sv",
+        "rtl/macros/r4_system_sram.sv": "rtl/sky130/r4_system_sram.sv",
+    }
+    compact = (FRONT_END / "rtl/compact.f").read_text().splitlines()
+    if compact != ["+incdir+rtl/compact", *(replacements.get(p, p) for p in filelist)]:
+        raise ValueError("Compact filelist differs from the four intended substitutions")
     expected = {p.relative_to(FRONT_END).as_posix() for ext in ("*.v","*.sv") for p in (FRONT_END/"rtl").rglob(ext)}
-    if len(sources) != len(expected) or set(sources) != expected:
+    if (len(sources) != len(set(sources)) or set(replacements) - set(sources)
+            or not set(replacements.values()).issubset(expected)
+            or set(sources) != expected - set(replacements.values())):
         raise ValueError("RTL filelist omits or duplicates an active module")
     app = ROOT / "software/apps/optdigits_mlp"
     stock = (ROOT / "software/sdk/bsp/job.c").read_text()
-    guard = "#ifndef R4_DEMO45\n    /* Explicitly supported by the historical reload/hold experiment runner. */"
-    updated = guard.replace("#ifndef R4_DEMO45", "#if !defined(R4_DEMO45) || defined(MLP_RESEARCH_ABI)")
+    guard = "#if !defined(R4_DEMO45) || defined(DA20261_RESEARCH_ABI)\n    /* Explicitly supported by the historical reload/hold experiment runner. */"
+    updated = guard.replace("DA20261_RESEARCH_ABI", "MLP_RESEARCH_ABI")
     if stock.count(guard) != 1 or (app / "job-identified.c").read_text() != stock.replace(guard, updated):
         raise ValueError("OCR firmware driver drifted from the one opt-in ABI guard")
     for name, key in (("model.json","model_sha256"),("data/uci.zip","uci_sha256")):

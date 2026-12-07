@@ -19,6 +19,8 @@ Third-party components retain their own rights and notices.
   rights for those files must be established with their rights holders.
 * The UCI Optdigits data is attributed to E. Alpaydin and C. Kaynak and
   provided under CC BY 4.0. See software/apps/optdigits_mlp/data/README.md.
+* The two SKY130 SRAM functional models are distributed under their
+  upstream BSD-3-Clause and Apache-2.0 licenses. See vendor/sky130-sram/README.md.
 
 Publication of these third-party materials in this project does not grant
 a sublicense from hoaf on behalf of their rights holders.

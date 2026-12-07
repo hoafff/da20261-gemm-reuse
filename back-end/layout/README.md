@@ -1,6 +1,6 @@
 # Physical implementation và layout
 
-Layout nghiệm thu bao phủ toàn `r4_soc` A1-Compact với một SRAM toán hạng 512 B và tám bank hệ thống 2 KiB. Sau CTS và route, chạy STA trên netlist của layout tại **SS 1,62 V / 125 °C, 12 ns**. Để import vào floorplan, cần netlist mapped và các view vật lý khớp cổng của hai master. [Bộ view Sky130](../tech/sky130/README.md) · [Hợp đồng macro](../macros/README.md) · [Manifest giao diện và đích vật lý](../macros/manifest.json)
+Layout nghiệm thu bao phủ toàn `r4_soc` A1-Compact với một SRAM toán hạng 512 B và tám bank hệ thống 2 KiB. Sau CTS và route, chạy STA trên netlist của layout tại **SS 1,62 V / 125 °C, 12 ns**. Dùng netlist từ `make compact-syn` và các LEF cùng release của hai master để bắt đầu floorplan. Lưu ánh xạ chân nguồn, đất và vị trí của từng bank. [Bộ view Sky130](../tech/sky130/README.md) · [Hợp đồng macro](../macros/README.md) · [Manifest giao diện và đích vật lý](../macros/manifest.json)
 
 | Bước | Đầu vào | Bàn giao cho bước sau |
 | --- | --- | --- |

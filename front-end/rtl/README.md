@@ -1,5 +1,7 @@
 # Bản đồ RTL dùng để build
 
+Filelist [Compact](compact.f) chọn hai biến thể [core và reader](compact) cùng [hai adapter SKY130](sky130). Top `r4_soc` dùng `A_ONLY=1, RETAIN_A=1, DMA_E1=1`. MCU, fabric, control, issuer và writer dùng cùng mã với [baseline](soc.f). `make check` đối chiếu từng dòng của hai filelist.
+
 Verilator và Yosys dùng [front-end/rtl/soc.f](soc.f). Các mục `rtl/…` và `+incdir+rtl/mcu/defines` tính từ thư mục `front-end/`. Từ gốc repo, lệnh sau kiểm profile Base trực tiếp qua filelist.
 
 ```sh

@@ -15,7 +15,7 @@ static int identified(void) {
     unsigned id=REG(0), abi=REG(4), caps=REG(8), geometry=REG(12);
     unsigned limits=REG(16), memory=REG(20);
     if (id!=0x44413236 || limits!=0x00802020 || memory!=0x10048001) return 0;
-#ifndef R4_DEMO45
+#if !defined(R4_DEMO45) || defined(DA20261_RESEARCH_ABI)
     /* Explicitly supported by the historical reload/hold experiment runner. */
     if (abi==0x80030001) return caps==0x707f && geometry==0x40080802;
 #endif

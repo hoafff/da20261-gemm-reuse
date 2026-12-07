@@ -16,7 +16,9 @@ endif
 endif
 .PHONY: help check audit lint blocks formal syn sky130-dot4 sdk-tests sdk-smoke ocr-tests ocr-build ocr-smoke ocr-full ocr-functional regression
 .PHONY: _ocr-full-runs
+.PHONY: compact-blocks compact-formal compact-syn compact-regression
 help:
+	@echo 'compact-regression  Physical SRAM models, Compact native/DMA/SoC tests, packing proof and SS logic mapping'
 	@echo 'Targets: check audit lint blocks formal syn sky130-dot4 sdk-tests sdk-smoke ocr-tests ocr-build ocr-smoke ocr-full ocr-functional regression'
 	@echo 'RUN=/path/to/new-dir  JOBS=2 (positive, capped at 3 profiles)  WORKERS=4 (simulation workers)'
 	@echo 'ocr-smoke       Run the first 32 images through all six modes.'
@@ -32,6 +34,7 @@ help:
 check:
 	$(PY) tools/check_sources.py
 audit:
+	cd vendor/sky130-sram && sha256sum --strict --check --quiet SHA256SUMS
 	cd back-end/tech/sky130 && awk -F '\t' 'NR > 1 {print $$4 "  " $$1}' manifest.tsv | sha256sum --strict --check --quiet -
 	cd reference/r4.5/spec/figures && sha256sum --check --quiet SHA256SUMS
 	cd evidence/standalone && sha256sum --check --quiet SHA256SUMS
@@ -45,6 +48,15 @@ lint:
 	done
 blocks:
 	$(PY) front-end/dv/tests/blocks.py --out "$(RUN)/blocks"
+compact-blocks:
+	$(PY) front-end/dv/tests/blocks.py --compact --out "$(RUN)/compact/blocks"
+compact-formal:
+	@mkdir -p "$(RUN)/compact/formal"
+	cd front-end/formal && ../../tools/eda sby -d "$(RUN)/compact/formal/prove" compact_addr.sby prove
+	cd front-end/formal && ../../tools/eda sby -d "$(RUN)/compact/formal/cover" compact_addr.sby cover
+compact-syn:
+	$(PY) back-end/syn/compact.py --out "$(RUN)/compact/syn"
+compact-regression: check audit compact-blocks compact-formal compact-syn
 formal:
 	@mkdir -p "$(RUN)/formal"
 	cd front-end/formal && ../../tools/eda sby -d "$(RUN)/formal/prove" issuer_e2.sby prove

@@ -3,6 +3,8 @@
   "clock": "clk",
   "physical_target": {
     "profile": "A1-Compact",
+    "filelist": "front-end/rtl/compact.f",
+    "parameters": {"A_ONLY": 1, "RETAIN_A": 1, "DMA_E1": 1},
     "stage": "post-route",
     "clock_period_ns": 12.0,
     "pvt": {"process": "SS", "voltage_v": 1.62, "temperature_c": 125},
@@ -19,6 +21,8 @@
       "physical_target": {
         "master": "sram22_128x32m4w8",
         "instances": 1,
+        "adapter": "front-end/rtl/sky130/r4_operand_sram.sv",
+        "verilog_model": "vendor/sky130-sram/sram22/sram22_128x32m4w8.v",
         "source": "https://github.com/rahulk29/sram22_sky130_macros/tree/de0a9a7cdabf941c807a5ab35864f80d97fccfea/sram22_128x32m4w8",
         "ss_liberty_at_target_pvt": null
       },
@@ -34,6 +38,8 @@
       "physical_target": {
         "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
         "instances": 8,
+        "adapter": "front-end/rtl/sky130/r4_system_sram.sv",
+        "verilog_model": "vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v",
         "source": "https://github.com/chipfoundry/volare/releases/download/sky130-0fe599b2afb6708d281543108caf8310912f54af/sky130_sram_macros.tar.zst",
         "ss_liberty_at_target_pvt": null
       },
