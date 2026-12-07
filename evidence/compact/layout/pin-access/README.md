@@ -25,3 +25,5 @@ Các slack trong bảng dùng RC ước tính từ global route và clock sau CT
 ## Detailed route của bản đối chứng
 
 TritonRoute trên bản cũ (y = 676,000 µm, chỉ sửa reset) ghi 266.350 marker ở cuối lượt 0 và 148.972 ở cuối lượt 1. Lượt 1 còn 91.328 short trên met2. Đã dừng bản này khi bắt đầu lượt 2 để đo bản đã căn chân và sửa lưới nguồn. Số liệu là bộ đếm cuối từng lượt của DRT. Bản OpenROAD này cũng báo tám cảnh báo bỏ qua LEF58_ENCLOSURE thiếu CUTCLASS trên các lớp via. [Log nguyên bản](reset-detailed.log)
+
+Bản đã căn chân SRAM22 và sửa fanout có DEF detailed route. Hồ sơ ghi riêng số vi phạm của router và kết quả quét lại từng vùng trên ODB. [DEF và bản đồ vi phạm](../route-trial/README.md)

@@ -1,0 +1,708 @@
+{
+  "scope": "independent DRT geometry check on the final ODB; rectangular windows cover the entire die",
+  "die_um": [
+    3000,
+    1550
+  ],
+  "odb_sha256": "541b9ca8305fa3f2880eeebe307eeb8b2a3ad300702781fc6bae3e4190c978ba",
+  "individual_rule_reporting_cap": 10000,
+  "tiles": [
+    {
+      "box_um": [
+        0,
+        0,
+        375,
+        310
+      ],
+      "reported": 0,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        375,
+        0,
+        750,
+        310
+      ],
+      "reported": 0,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        750,
+        0,
+        1125,
+        310
+      ],
+      "reported": 1,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1125,
+        0,
+        1500,
+        310
+      ],
+      "reported": 0,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1500,
+        0,
+        1875,
+        310
+      ],
+      "reported": 0,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1875,
+        0,
+        2250,
+        310
+      ],
+      "reported": 0,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        2250,
+        0,
+        2625,
+        310
+      ],
+      "reported": 0,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        2625,
+        0,
+        3000,
+        310
+      ],
+      "reported": 0,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        0,
+        310,
+        375,
+        620
+      ],
+      "reported": 845,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        375,
+        310,
+        750,
+        620
+      ],
+      "reported": 2496,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        750,
+        310,
+        1125,
+        620
+      ],
+      "reported": 1953,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1125,
+        310,
+        1500,
+        620
+      ],
+      "reported": 2899,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1500,
+        310,
+        1875,
+        620
+      ],
+      "reported": 2748,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1875,
+        310,
+        2250,
+        620
+      ],
+      "reported": 2056,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        2250,
+        310,
+        2625,
+        620
+      ],
+      "reported": 1299,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        2625,
+        310,
+        3000,
+        620
+      ],
+      "reported": 635,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        0,
+        620,
+        375,
+        930
+      ],
+      "reported": 986,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        375,
+        620,
+        750,
+        930
+      ],
+      "reported": 13928,
+      "subdivided": true
+    },
+    {
+      "box_um": [
+        375,
+        620,
+        562,
+        930
+      ],
+      "reported": 4613,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        562,
+        620,
+        750,
+        930
+      ],
+      "reported": 9871,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        750,
+        620,
+        1125,
+        930
+      ],
+      "reported": 8477,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1125,
+        620,
+        1500,
+        930
+      ],
+      "reported": 13426,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1500,
+        620,
+        1875,
+        930
+      ],
+      "reported": 15160,
+      "subdivided": true
+    },
+    {
+      "box_um": [
+        1500,
+        620,
+        1687,
+        930
+      ],
+      "reported": 11316,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1687,
+        620,
+        1875,
+        930
+      ],
+      "reported": 7177,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1875,
+        620,
+        2250,
+        930
+      ],
+      "reported": 8745,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        2250,
+        620,
+        2625,
+        930
+      ],
+      "reported": 12578,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        2625,
+        620,
+        3000,
+        930
+      ],
+      "reported": 5674,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        0,
+        930,
+        375,
+        1240
+      ],
+      "reported": 8307,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        375,
+        930,
+        750,
+        1240
+      ],
+      "reported": 17765,
+      "subdivided": true
+    },
+    {
+      "box_um": [
+        375,
+        930,
+        562,
+        1240
+      ],
+      "reported": 14141,
+      "subdivided": true
+    },
+    {
+      "box_um": [
+        375,
+        930,
+        562,
+        1085
+      ],
+      "reported": 14141,
+      "subdivided": true
+    },
+    {
+      "box_um": [
+        375,
+        930,
+        468,
+        1085
+      ],
+      "reported": 9338,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        468,
+        930,
+        562,
+        1085
+      ],
+      "reported": 10990,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        375,
+        1085,
+        562,
+        1240
+      ],
+      "reported": 0,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        562,
+        930,
+        750,
+        1240
+      ],
+      "reported": 13630,
+      "subdivided": true
+    },
+    {
+      "box_um": [
+        562,
+        930,
+        750,
+        1085
+      ],
+      "reported": 13630,
+      "subdivided": true
+    },
+    {
+      "box_um": [
+        562,
+        930,
+        656,
+        1085
+      ],
+      "reported": 9680,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        656,
+        930,
+        750,
+        1085
+      ],
+      "reported": 6208,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        562,
+        1085,
+        750,
+        1240
+      ],
+      "reported": 0,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        750,
+        930,
+        1125,
+        1240
+      ],
+      "reported": 2833,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1125,
+        930,
+        1500,
+        1240
+      ],
+      "reported": 4093,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1500,
+        930,
+        1875,
+        1240
+      ],
+      "reported": 3459,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1875,
+        930,
+        2250,
+        1240
+      ],
+      "reported": 3158,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        2250,
+        930,
+        2625,
+        1240
+      ],
+      "reported": 3397,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        2625,
+        930,
+        3000,
+        1240
+      ],
+      "reported": 1635,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        0,
+        1240,
+        375,
+        1550
+      ],
+      "reported": 0,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        375,
+        1240,
+        750,
+        1550
+      ],
+      "reported": 0,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        750,
+        1240,
+        1125,
+        1550
+      ],
+      "reported": 15,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1125,
+        1240,
+        1500,
+        1550
+      ],
+      "reported": 38,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1500,
+        1240,
+        1875,
+        1550
+      ],
+      "reported": 29,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        1875,
+        1240,
+        2250,
+        1550
+      ],
+      "reported": 155,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        2250,
+        1240,
+        2625,
+        1550
+      ],
+      "reported": 4,
+      "subdivided": false
+    },
+    {
+      "box_um": [
+        2625,
+        1240,
+        3000,
+        1550
+      ],
+      "reported": 0,
+      "subdivided": false
+    }
+  ],
+  "accepted_leaf_boxes": 47,
+  "accepted_leaf_area_um2": 4650000,
+  "unique_markers": 160811,
+  "key": "type, sorted sources, bbox, layer",
+  "rule_layers": [
+    {
+      "layer": "met2",
+      "rule": "Short",
+      "count": 99976
+    },
+    {
+      "layer": "met1",
+      "rule": "Metal Spacing",
+      "count": 33426
+    },
+    {
+      "layer": "met1",
+      "rule": "Short",
+      "count": 13886
+    },
+    {
+      "layer": "met2",
+      "rule": "Metal Spacing",
+      "count": 5311
+    },
+    {
+      "layer": "met3",
+      "rule": "Short",
+      "count": 5051
+    },
+    {
+      "layer": "met4",
+      "rule": "Short",
+      "count": 1673
+    },
+    {
+      "layer": "met3",
+      "rule": "Metal Spacing",
+      "count": 1049
+    },
+    {
+      "layer": "met4",
+      "rule": "Metal Spacing",
+      "count": 153
+    },
+    {
+      "layer": "met5",
+      "rule": "Metal Spacing",
+      "count": 121
+    },
+    {
+      "layer": "met5",
+      "rule": "Short",
+      "count": 116
+    },
+    {
+      "layer": "via2",
+      "rule": "Cut Short",
+      "count": 22
+    },
+    {
+      "layer": "via",
+      "rule": "Cut Short",
+      "count": 9
+    },
+    {
+      "layer": "via3",
+      "rule": "Cut Short",
+      "count": 6
+    },
+    {
+      "layer": "via2",
+      "rule": "Cut Spacing",
+      "count": 3
+    },
+    {
+      "layer": "via4",
+      "rule": "Cut Spacing",
+      "count": 2
+    },
+    {
+      "layer": "via",
+      "rule": "Cut Spacing",
+      "count": 2
+    },
+    {
+      "layer": "met1",
+      "rule": "Min Hole",
+      "count": 2
+    },
+    {
+      "layer": "met1",
+      "rule": "NS Metal",
+      "count": 2
+    },
+    {
+      "layer": "via4",
+      "rule": "Cut Short",
+      "count": 1
+    }
+  ],
+  "met2_short_source_types": {
+    "net+net": 99976
+  },
+  "top_100um_boxes": [
+    {
+      "x_um": 500,
+      "y_um": 900,
+      "count": 12150
+    },
+    {
+      "x_um": 600,
+      "y_um": 900,
+      "count": 10309
+    },
+    {
+      "x_um": 400,
+      "y_um": 900,
+      "count": 10108
+    },
+    {
+      "x_um": 300,
+      "y_um": 900,
+      "count": 6010
+    },
+    {
+      "x_um": 700,
+      "y_um": 900,
+      "count": 5067
+    },
+    {
+      "x_um": 1400,
+      "y_um": 800,
+      "count": 2922
+    },
+    {
+      "x_um": 600,
+      "y_um": 800,
+      "count": 2861
+    },
+    {
+      "x_um": 1500,
+      "y_um": 800,
+      "count": 2857
+    },
+    {
+      "x_um": 2500,
+      "y_um": 800,
+      "count": 2765
+    },
+    {
+      "x_um": 1400,
+      "y_um": 700,
+      "count": 2740
+    }
+  ],
+  "marker_list_sha256": "858df12f4a37239823dcb7d1e7ae4b49dd8a2dd0c35165be0c4519a0f65fed66"
+}

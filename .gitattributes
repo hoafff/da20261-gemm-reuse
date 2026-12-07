@@ -5,3 +5,4 @@ vendor/sky130-sram/*/*.v -whitespace
 # OpenROAD includes a trailing space in its version banner; the raw logs are hashed.
 evidence/compact/layout/*-global.log -whitespace
 evidence/compact/layout/pin-access/*.log -whitespace
+evidence/compact/layout/route-trial/*.log -whitespace

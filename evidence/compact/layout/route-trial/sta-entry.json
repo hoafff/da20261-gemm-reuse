@@ -1,0 +1,29 @@
+{
+  "tool": "OpenSTA 2.6.0",
+  "entry_point": "back-end/sta/run.tcl",
+  "different_working_directory": true,
+  "scope": "Control-flow fixtures. A pair of temporary reference views with synthetic operating-condition fields exercised the structural positive path. The SDC stopped immediately after link. No functional timing or slack was measured or used.",
+  "postroute_netlist_sha256": "80a354c849651fbd22da6d274efdba10d720f652fc019e9c96b0121f7718f7ae",
+  "cases": {
+    "structural-sta": {
+      "exit": 0,
+      "expected": "LINK_FIXTURE_COMPLETE"
+    },
+    "wrong_pvt-sta": {
+      "exit": 1,
+      "expected": "Expected SS view"
+    },
+    "no_bank-sta": {
+      "exit": 1,
+      "expected": "linked 7"
+    },
+    "missing_arcs-sta": {
+      "exit": 1,
+      "expected": "missing setup"
+    },
+    "missing_master-sta": {
+      "exit": 2,
+      "expected": "Missing SRAM timing master(s)"
+    }
+  }
+}

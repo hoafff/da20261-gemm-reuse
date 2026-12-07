@@ -1,0 +1,252 @@
+{
+  "openroad": "v2.0-17598-ga008522d8",
+  "top": "r4_soc",
+  "mapped_logic": "e5b64f989419c4a20b4631ea5180143848cdfc81",
+  "physical_flow_commit": "936e8f6",
+  "start_global_odb_sha256": "ab6b4e174586a5c7f277a7a774c938235ef347c62895a7a24caa495ae907c5fd",
+  "routing_layers": {
+    "signal": "met1-met5",
+    "clock": "met2-met5"
+  },
+  "threads": 4,
+  "last_requested_iteration": 1,
+  "iteration_markers": [
+    286052,
+    160755
+  ],
+  "reported_final_markers": 160755,
+  "physically_routed_flag": true,
+  "def_nets_with_ROUTED": 58488,
+  "original_pin_drivers_verified": 151007,
+  "readback": "CHECKPOINT top=r4_soc insts=57171 macros=9 unplaced=0 nets=65488 guided=58488 guides=309959 wires=58488",
+  "extracted_spef": null,
+  "full_chip_ss_sta": null,
+  "postroute_ss_acceptance": "open",
+  "marker_file_count": 20062,
+  "sha256": {
+    "detailed_route.odb": "541b9ca8305fa3f2880eeebe307eeb8b2a3ad300702781fc6bae3e4190c978ba",
+    "detailed_route.def": "240a5a68ed553e155502351ba66452211763b1255573ffe0e1c8fc0c75b145ed",
+    "detailed_route.v": "80a354c849651fbd22da6d274efdba10d720f652fc019e9c96b0121f7718f7ae",
+    "detailed_route.log": "dae373cfe45f6622cf42b61df8f7d6d12f296b0424c274c72089b9de0020644b",
+    "detailed-drc.rpt": "445c5cecd20eeb4392bb5da264ebebfd89aea430b87457a2a341b343430ecf41",
+    "guide-coverage.csv": "442913591c71f49d411e84649795391c2739fc8f470d3c75c90cbcc1346eed6a",
+    "bounded.tcl": "74b4671497d1dfcc7ea9a96811b193f8549f03bbe1867f45bc962868ad165e7a",
+    "final-check.log": "465f9fdc3455ef02bc1eb8e5b489dfeb49b8c0e64e4b038fb26df904d8a40dab"
+  },
+  "marker_rule_layer_all": {
+    "Cut Spacing": {
+      "met1": 0,
+      "via": 2,
+      "met2": 0,
+      "via2": 3,
+      "met3": 0,
+      "via3": 0,
+      "met4": 0,
+      "via4": 2,
+      "met5": 0
+    },
+    "Metal Spacing": {
+      "met1": 33425,
+      "via": 0,
+      "met2": 5307,
+      "via2": 0,
+      "met3": 1048,
+      "via3": 0,
+      "met4": 152,
+      "via4": 0,
+      "met5": 121
+    },
+    "Min Hole": {
+      "met1": 2,
+      "via": 0,
+      "met2": 1,
+      "via2": 0,
+      "met3": 0,
+      "via3": 0,
+      "met4": 0,
+      "via4": 0,
+      "met5": 0
+    },
+    "NS Metal": {
+      "met1": 2,
+      "via": 0,
+      "met2": 0,
+      "via2": 0,
+      "met3": 0,
+      "via3": 0,
+      "met4": 0,
+      "via4": 0,
+      "met5": 0
+    },
+    "Recheck": {
+      "met1": 5,
+      "via": 0,
+      "met2": 7,
+      "via2": 0,
+      "met3": 0,
+      "via3": 0,
+      "met4": 0,
+      "via4": 0,
+      "met5": 0
+    },
+    "Short": {
+      "met1": 13885,
+      "via": 9,
+      "met2": 99947,
+      "via2": 22,
+      "met3": 5035,
+      "via3": 6,
+      "met4": 1671,
+      "via4": 1,
+      "met5": 102
+    }
+  },
+  "marker_file_count_limit_per_category": 10000,
+  "capped_report_leading_marker_rule_layer": [
+    {
+      "layer": "met1",
+      "rule": "Metal Spacing",
+      "count": 8542
+    },
+    {
+      "layer": "met2",
+      "rule": "Short",
+      "count": 8399
+    },
+    {
+      "layer": "met2",
+      "rule": "Metal Spacing",
+      "count": 1202
+    },
+    {
+      "layer": "met1",
+      "rule": "Short",
+      "count": 919
+    },
+    {
+      "layer": "met3",
+      "rule": "Short",
+      "count": 478
+    },
+    {
+      "layer": "met3",
+      "rule": "Metal Spacing",
+      "count": 206
+    },
+    {
+      "layer": "met4",
+      "rule": "Short",
+      "count": 193
+    },
+    {
+      "layer": "met4",
+      "rule": "Metal Spacing",
+      "count": 27
+    },
+    {
+      "layer": "met5",
+      "rule": "Metal Spacing",
+      "count": 23
+    },
+    {
+      "layer": "via2",
+      "rule": "Cut Short",
+      "count": 22
+    },
+    {
+      "layer": "met5",
+      "rule": "Short",
+      "count": 11
+    },
+    {
+      "layer": "via",
+      "rule": "Cut Short",
+      "count": 9
+    }
+  ],
+  "capped_report_leading_source_types": {
+    "net+net": 16318,
+    "inst+net": 3263,
+    "net": 481
+  },
+  "capped_report_leading_short_nets": {
+    "_031437_": 79,
+    "core.response_index[4]": 69,
+    "net7": 68,
+    "_024244_": 67,
+    "_021318_": 67,
+    "core.response_index[5]": 65,
+    "_029808_": 64,
+    "core.response_index[6]": 58,
+    "_022512_": 53,
+    "_022549_": 52
+  },
+  "capped_report_most_marked_100um_squares": [
+    {
+      "x_um": 400,
+      "y_um": 900,
+      "count": 1659
+    },
+    {
+      "x_um": 400,
+      "y_um": 1000,
+      "count": 1137
+    },
+    {
+      "x_um": 500,
+      "y_um": 900,
+      "count": 834
+    },
+    {
+      "x_um": 500,
+      "y_um": 800,
+      "count": 817
+    },
+    {
+      "x_um": 600,
+      "y_um": 800,
+      "count": 797
+    },
+    {
+      "x_um": 600,
+      "y_um": 900,
+      "count": 725
+    },
+    {
+      "x_um": 700,
+      "y_um": 900,
+      "count": 595
+    },
+    {
+      "x_um": 300,
+      "y_um": 900,
+      "count": 548
+    }
+  ],
+  "global_report_count_scope": "OpenDB text report stores at most 10000 records per rule category. Full totals by layer and rule are taken from DRT, including cut shorts in the Short row.",
+  "elapsed_wirelength_um_and_vias": {
+    "wirelength_um": 4326412,
+    "vias": 494705
+  },
+  "tool_exit_code": 2,
+  "def_round_trip": {
+    "fresh_openroad_process": true,
+    "instances": 57171,
+    "macros": {
+      "sram22_128x32m4w8": 1,
+      "sky130_sram_2kbyte_1rw1r_32x512_8": 8
+    },
+    "nets_with_wires": 58488,
+    "connected_supply_nets": [
+      "VDD",
+      "VSS"
+    ],
+    "rechecked_marker_list_sha256": "858df12f4a37239823dcb7d1e7ae4b49dd8a2dd0c35165be0c4519a0f65fed66"
+  },
+  "openrcx_probe": {
+    "input": "same detailed route ODB",
+    "command": "extract_parasitics -lef_res",
+    "missing_rc_model": "RCX-0468",
+    "spef_generated": false
+  }
+}

@@ -35,13 +35,17 @@ if {[info exists ::env(CHECK_SS_VT)] && $::env(CHECK_SS_VT)} {
         }
     }
     if {$::env(TOP) eq "r4_soc"} {
-        source [file join [file dirname [info script]] sram_arcs.tcl]
+        # OpenSTA's source reader tracks its file separately from Tcl's info script.
+        set sta_script [info script]
+        if {[info exists ::sta::sdc_file]} {set sta_script $::sta::sdc_file}
+        set sta_dir [file dirname [file normalize $sta_script]]
+        source [file join $sta_dir sram_arcs.tcl]
         check_sram_arcs
     }
 }
 read_verilog $::env(NETLIST)
 if {$::env(TOP) eq "r4_soc" && [info exists ::env(CHECK_SS_VT)] && $::env(CHECK_SS_VT)} {
-    link_compact_timing [file join [file dirname [info script]] tiehi.v]
+    link_compact_timing [file join $sta_dir tiehi.v]
 } else {
     link_design $::env(TOP)
 }

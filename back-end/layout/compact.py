@@ -70,7 +70,7 @@ def main():
         hashes[name] = digest(views/master/name)
         if hashes[name] != expected:
             parser.error(f"SRAM abstract mismatch: {name}")
-    for path in (HERE/"compact.tcl", HERE/"floorplan/read_design.tcl", ROOT/"back-end/constraints/r4_soc.sdc", Path(__file__).resolve()):
+    for path in (HERE/"compact.tcl", HERE/"floorplan/read_design.tcl", HERE/"floorplan/read_lefs.tcl", ROOT/"back-end/constraints/r4_soc.sdc", Path(__file__).resolve()):
         hashes[str(path.relative_to(ROOT))] = digest(path)
     if out.exists() and any(out.iterdir()):
         parser.error(f"choose an empty results directory: {out}")

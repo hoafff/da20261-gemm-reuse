@@ -8,7 +8,7 @@ SoC gồm MCU RISC-V, DMA và bộ tăng tốc nhân ma trận INT8, tích lũy 
 
 **Mốc nghiệm thu** là layout sau route và STA toàn `r4_soc` với A1-Compact tại **SS, 1,62 V, 125 °C, chu kỳ 12 ns**. Cấu hình đích dùng một SRAM toán hạng 512 B và tám bank 2 KiB. Repo đã có Liberty standard-cell 9T đúng SS. Hai master SRAM còn thiếu Liberty ở đúng PVT này. [Tiêu chí IC-PHY-01](SPEC.md#nghiệm-thu-vật-lý-toàn-soc) · [Trạng thái view SRAM](back-end/macros/README.md)
 
-Floorplan thử nghiệm toàn SoC đã có DEF, placement, CTS và global route với 9 macro. Ba cấu hình global route có overflow bằng 0. Slack trên đường logic vẫn âm theo RC ước tính. [Layout và kết quả trên mạng reset](evidence/compact/layout/README.md)
+Đã xuất và đọc lại DEF detailed route toàn SoC có đủ chín macro. Sau một lượt sửa, router còn 160.755 vi phạm. Setup giữa thanh ghi ở global route của bản này là −73,17 ns theo RC ước tính. [DEF, phép kiểm hình học và tình trạng nghiệm thu](evidence/compact/layout/route-trial/README.md)
 
 A1-Compact đã có filelist riêng. Chạy `make compact-regression RUN=build/compact-01` trên thư mục kết quả mới để kiểm hai model SRAM, DMA, native core, firmware polling/IRQ, đủ 1.797 ảnh Optdigits, formal địa chỉ và mapping logic 9T SS. Netlist đọc lại nằm ở `build/compact-01/compact/syn/r4_soc.v`. [Filelist Compact](front-end/rtl/compact.f) · [Bằng chứng tích hợp](evidence/compact/README.md)
 

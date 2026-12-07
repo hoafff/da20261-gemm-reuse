@@ -61,3 +61,5 @@ for stage in cts global_route; do
     LAYOUT_STAGE="$stage" openroad -no_init -exit -threads 1 back-end/layout/compact.tcl >"$LAYOUT_RUN/$stage.log" 2>&1 || exit 1
 done
 ```
+
+Đã lưu DEF đi dây của bản fanout cùng script đọc lại từ các abstract và lệnh quét vi phạm trên từng vùng của die. [Checkpoint detailed route](../../evidence/compact/layout/route-trial/README.md)

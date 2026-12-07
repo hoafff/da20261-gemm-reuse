@@ -41,3 +41,5 @@ Gói model transistor dùng cùng bản Volare 0fe599b2 với bank OpenRAM. Cầ
 ## Dữ liệu bàn giao vật lý
 
 Để bàn giao GDS cần bộ layout standard cell khớp với abstract dùng để route. Kiểm tra bộ Cornell tại commit 7be5f297 cho thấy chín master logic liên quan có hình học chân met1 khác khi so hợp các hình chữ nhật theo từng chân, kể cả CK/RN của DFFRX1. Bộ OpenRCX SKY130A tham khảo khai báo sáu routing layer, trong khi tech LEF 9T ở đây có năm. Cần xác nhận quy tắc trích đúng stack hoặc dùng flow Quantus của lab trước khi lập SPEF nghiệm thu. [LEF Cornell đã đối chiếu](https://github.com/cornell-c2s2/SKY130_PDK/blob/7be5f297762929abe04e13510d7923f3e97204a7/sky130_scl_9T/lef/sky130_scl_9T.lef) · [STA](../../../back-end/sta/README.md)
+
+Đã xuất DEF detailed route của bản sửa fanout, đọc lại chín macro và quét lỗi theo tọa độ trên toàn die. [DEF và kết quả](route-trial/README.md)
