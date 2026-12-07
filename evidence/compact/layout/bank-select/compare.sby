@@ -1,0 +1,12 @@
+[options]
+mode prove
+depth 4
+[engines]
+smtbmc yices
+[script]
+read -formal -sv reference.sv candidate.sv compare.sv
+prep -top compare
+[files]
+reference.sv
+candidate.sv
+compare.sv

@@ -1,0 +1,327 @@
+OpenROAD v2.0-17598-ga008522d8 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0043] No OR_DEFAULT vias defined.
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6900  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.6900  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.2200  line-2-Via Pitch: 3.1100
+[INFO GRT-0019] Found 653 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 64
+[INFO GRT-0003] Macros: 9
+[INFO GRT-0043] No OR_DEFAULT vias defined.
+[INFO GRT-0004] Blockages: 294316
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+met1       Horizontal     955335        358644          62.46%
+met2       Vertical       947093        381280          59.74%
+met3       Horizontal     651194        279472          57.08%
+met4       Vertical       388971        134639          65.39%
+met5       Horizontal     130181         56464          56.63%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove overflow.
+[INFO GRT-0197] Via related to pin nodes: 142005
+[INFO GRT-0198] Via related Steiner nodes: 7989
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 189277
+[INFO GRT-0112] Final usage 3D: 962386
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+met1            358644        136443           38.04%             0 /  0 /  0
+met2            381280        115239           30.22%             0 /  0 /  0
+met3            279472        106455           38.09%             0 /  0 /  0
+met4            134639         20457           15.19%             0 /  0 /  0
+met5             56464         15961           28.27%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total          1210499        394555           32.59%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 5620029 um
+[INFO GRT-0014] Routed nets: 58576
+REGISTER_TO_REGISTER_ESTIMATE min
+Startpoint: _102853_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _104644_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   1.35    1.35   clock network delay (propagated)
+   0.00    1.35 ^ _102853_/CK (DFFRX4)
+   0.67    2.02 ^ _102853_/Q (DFFRX4)
+   0.24    2.26 ^ fanout44/Y (CLKBUFX8)
+   0.24    2.50 ^ wire46/Y (BUFX16)
+   0.01    2.51 ^ _104644_/RN (DFFRX1)
+           2.51   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   1.45    1.45   clock network delay (propagated)
+  -0.01    1.45   clock reconvergence pessimism
+           1.45 ^ _104644_/CK (DFFRX1)
+   0.30    1.75   library removal time
+           1.75   data required time
+---------------------------------------------------------
+           1.75   data required time
+          -2.51   data arrival time
+---------------------------------------------------------
+           0.77   slack (MET)
+
+
+Startpoint: _110005_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _110006_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   1.44    1.44   clock network delay (propagated)
+   0.00    1.44 ^ _110005_/CK (DFFRX1)
+   0.52    1.96 v _110005_/Q (DFFRX1)
+   0.00    1.96 v _110006_/D (DFFRX1)
+           1.96   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   1.50    1.50   clock network delay (propagated)
+  -0.02    1.48   clock reconvergence pessimism
+           1.48 ^ _110006_/CK (DFFRX1)
+   0.04    1.52   library hold time
+           1.52   data required time
+---------------------------------------------------------
+           1.52   data required time
+          -1.96   data arrival time
+---------------------------------------------------------
+           0.44   slack (MET)
+
+
+REGISTER_TO_REGISTER_ESTIMATE max
+Startpoint: _102853_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _102889_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   1.38    1.38   clock network delay (propagated)
+   0.00    1.38 ^ _102853_/CK (DFFRX4)
+   0.68    2.05 ^ _102853_/Q (DFFRX4)
+   0.21    2.27 ^ max_length122/Y (BUFX8)
+   0.20    2.46 ^ wire121/Y (BUFX8)
+   0.20    2.66 ^ wire120/Y (BUFX8)
+   0.23    2.89 ^ wire119/Y (CLKBUFX8)
+   0.24    3.14 ^ wire118/Y (BUFX8)
+   0.28    3.42 ^ fanout93/Y (BUFX16)
+   0.34    3.75 ^ fanout86/Y (BUFX16)
+   0.29    4.04 ^ fanout85/Y (BUFX16)
+   0.30    4.34 ^ fanout82/Y (BUFX16)
+   0.31    4.65 ^ fanout81/Y (BUFX16)
+   0.01    4.65 ^ _102889_/RN (DFFRX1)
+           4.65   data arrival time
+
+  12.00   12.00   clock clk (rise edge)
+   1.39   13.39   clock network delay (propagated)
+   0.00   13.39   clock reconvergence pessimism
+          13.39 ^ _102889_/CK (DFFRX1)
+   0.20   13.60   library recovery time
+          13.60   data required time
+---------------------------------------------------------
+          13.60   data required time
+          -4.65   data arrival time
+---------------------------------------------------------
+           8.94   slack (MET)
+
+
+Startpoint: _104903_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _110038_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   1.36    1.36   clock network delay (propagated)
+   0.00    1.36 ^ _104903_/CK (DFFRX1)
+   0.76    2.12 ^ _104903_/Q (DFFRX1)
+   0.28    2.40 v _101201_/Y (CLKINVX1)
+   0.41    2.81 ^ _070007_/Y (NOR3X1)
+   0.34    3.15 ^ _070585_/Y (AND2X1)
+   0.57    3.72 v _070608_/Y (CLKXOR2X1)
+   0.42    4.15 v _070663_/Y (OR2X1)
+   0.35    4.49 ^ _070674_/Y (NOR3X1)
+   0.47    4.96 ^ _070708_/Y (AND3X2)
+   0.14    5.10 v _070719_/Y (OAI21X1)
+   0.47    5.57 v _070763_/Y (OR2X1)
+   3.08    8.65 ^ _072018_/Y (NOR2X1)
+   1.53   10.18 v _072140_/Y (NAND2X1)
+   0.49   10.67 ^ _072585_/Y (AOI21X1)
+   0.32   11.00 ^ _072597_/Y (OR2X1)
+   0.09   11.09 v _072608_/Y (AOI21X1)
+   0.14   11.23 ^ _072619_/Y (CLKINVX1)
+   0.21   11.44 v _072630_/Y (OAI21X1)
+   0.20   11.64 ^ _072641_/Y (NOR2X1)
+   0.15   11.79 v _072674_/Y (AOI211X1)
+   0.48   12.27 v _072696_/Y (CLKXOR2X1)
+   0.32   12.59 v _072752_/Y (OR2X1)
+   1.58   14.17 ^ _072819_/Y (NOR2X1)
+   0.96   15.14 v _073540_/Y (AOI21X1)
+   0.60   15.73 ^ _073551_/Y (NOR2X1)
+   0.31   16.04 v _073719_/Y (NAND2X1)
+   0.57   16.61 ^ _073807_/Y (NOR3X1)
+   0.34   16.95 v _073819_/Y (OAI22X1)
+   0.34   17.29 ^ _073841_/Y (AOI21X1)
+   0.21   17.50 v _073974_/Y (OAI21X1)
+   0.16   17.65 ^ _074052_/Y (OAI21X1)
+   0.34   17.99 ^ _074063_/Y (AND2X1)
+   0.13   18.13 v _074074_/Y (NAND2X1)
+   0.34   18.46 v _074085_/Y (OR2X1)
+   0.52   18.99 ^ _074163_/Y (XNOR2X1)
+   0.30   19.29 ^ _074174_/Y (OR2X1)
+   0.17   19.46 v _074218_/Y (NAND3X1)
+   0.50   19.96 v _074285_/Y (OR3X1)
+   0.13   20.09 ^ _074307_/Y (NAND3X1)
+   0.15   20.24 v _074340_/Y (OAI21X1)
+   0.10   20.34 ^ _074351_/Y (NAND2X1)
+   0.12   20.46 v _074485_/Y (NAND2X1)
+   0.20   20.66 ^ _074507_/Y (OAI211X1)
+   0.20   20.86 v _074518_/Y (NAND2X1)
+   0.24   21.10 ^ _074529_/Y (NAND2X1)
+   0.26   21.36 v _074662_/Y (NOR3X1)
+   0.26   21.62 ^ _075140_/Y (OAI21X1)
+   0.60   22.22 v _075240_/Y (AOI211X1)
+   0.31   22.53 ^ _081340_/Y (NAND2X1)
+   0.29   22.82 ^ wire223/Y (BUFX8)
+   0.25   23.07 ^ fanout219/Y (BUFX16)
+   0.27   23.34 ^ fanout218/Y (BUFX16)
+   0.36   23.70 v _081362_/Y (AOI21X1)
+   1.10   24.80 ^ _081741_/Y (NOR4X1)
+   0.40   25.20 v _097226_/Y (AOI21X1)
+   0.25   25.45 ^ _097305_/Y (OAI211X1)
+   0.24   25.69 v _097311_/Y (NAND3X1)
+   1.64   27.33 ^ _097326_/Y (AOI221X1)
+   0.40   27.73 v _097552_/Y (NAND2X1)
+   3.52   31.25 ^ _097554_/Y (NOR3X1)
+   2.64   33.90 v _100195_/Y (AOI22X1)
+   0.53   34.43 ^ _102244_/Y (OAI22X1)
+   0.61   35.04 v _102246_/Y (OAI21X1)
+   1.67   36.71 ^ _102253_/Y (OAI211X1)
+   2.36   39.08 v _102298_/Y (AOI22X1)
+   5.99   45.06 ^ _102304_/Y (AOI211X1)
+   1.83   46.89 ^ _102306_/Y (CLKXOR2X1)
+   0.40   47.29 ^ _102410_/Y (CLKXOR2X1)
+   0.16   47.45 v _102411_/Y (OAI21X1)
+   0.24   47.69 v _102414_/Y (AND2X1)
+   0.31   47.99 ^ _102415_/Y (NOR2X1)
+   0.23   48.22 v _102417_/Y (OAI21X1)
+   0.20   48.42 v _102419_/Y (AND2X1)
+   0.32   48.74 ^ _102420_/Y (OAI21X1)
+   0.34   49.08 v _102421_/Y (OAI21X1)
+   0.27   49.35 v _102422_/Y (AND2X1)
+   0.23   49.58 ^ _102424_/Y (NOR2X1)
+   0.16   49.74 v _102425_/Y (NOR2X1)
+   0.25   49.99 ^ _102426_/Y (OAI21X1)
+   0.20   50.19 v _102427_/Y (NAND2X1)
+   0.24   50.43 ^ _102428_/Y (AOI21X1)
+   0.28   50.72 ^ _102429_/Y (OR3X1)
+   0.11   50.82 v _102430_/Y (CLKINVX1)
+   0.34   51.17 ^ _102432_/Y (AOI221X1)
+   0.35   51.51 ^ _102433_/Y (OR3X1)
+   0.17   51.68 v _102435_/Y (OAI21X1)
+   0.31   51.99 ^ _102436_/Y (OAI21X1)
+   0.18   52.17 v _102437_/Y (NOR2X1)
+   0.39   52.56 ^ _102439_/Y (AOI221X1)
+   0.33   52.89 ^ _102440_/Y (OR3X1)
+   0.29   53.19 ^ _102442_/Y (AND2X1)
+   0.23   53.42 v _102443_/Y (OAI21X1)
+   0.12   53.54 ^ _102444_/Y (NAND2X1)
+   0.19   53.73 v _102446_/Y (OAI21X1)
+   0.25   53.98 v _102447_/Y (AND2X1)
+   0.22   54.20 ^ _102448_/Y (OAI21X1)
+   0.35   54.54 ^ _102449_/Y (AND2X1)
+   0.17   54.71 v _102450_/Y (NAND2X1)
+   0.15   54.87 ^ _102451_/Y (NAND3X1)
+   0.20   55.06 v _102452_/Y (OAI21X1)
+   0.30   55.36 ^ _102453_/Y (OAI21X1)
+   0.31   55.67 ^ _102454_/Y (OR2X1)
+   0.26   55.93 v _102457_/Y (OAI221X1)
+   0.33   56.27 v _102458_/Y (AND3X2)
+   0.16   56.42 ^ _102460_/Y (OAI21X1)
+   0.23   56.65 v _102461_/Y (OAI21X1)
+   0.28   56.93 v _102462_/Y (AND2X1)
+   0.20   57.14 ^ _102465_/Y (OAI211X1)
+   0.27   57.41 ^ _102466_/Y (AND2X1)
+   0.29   57.70 ^ _102468_/Y (CLKXOR2X1)
+   0.17   57.87 v _102585_/Y (OAI21X1)
+   0.12   57.99 ^ _102586_/Y (NAND3X1)
+   0.46   58.45 v _102654_/Y (NAND3X1)
+   0.79   59.24 v _055198_/Y (OR4X1)
+   0.37   59.61 v _055199_/Y (CLKMX2X2)
+   0.19   59.80 ^ _055200_/Y (AOI22X1)
+   0.38   60.18 v _055278_/Y (CLKXOR2X1)
+   0.75   60.94 v _055279_/Y (AND3X2)
+   0.92   61.85 ^ _055280_/Y (CLKINVX1)
+   3.60   65.45 v _055282_/Y (NAND3X1)
+   5.16   70.61 ^ _055683_/Y (NOR2X1)
+   3.02   73.63 v _056066_/Y (NOR2X1)
+  11.29   84.91 ^ _056350_/Y (OAI21X1)
+   5.87   90.78 v _056351_/Y (CLKINVX1)
+   0.78   91.57 ^ _057244_/Y (OAI211X1)
+   0.42   91.99 v _057245_/Y (OAI221X1)
+   0.47   92.46 ^ _057248_/Y (AOI21X1)
+   0.20   92.65 v _057249_/Y (AOI221X1)
+   0.72   93.37 ^ _057254_/Y (OAI221X1)
+   0.34   93.71 v _057256_/Y (OAI211X1)
+   0.28   93.99 ^ _057257_/Y (OAI211X1)
+   0.33   94.32 v _057269_/Y (NAND4X1)
+   0.34   94.66 ^ _057272_/Y (NAND4X1)
+   0.35   95.01 v _057325_/Y (NAND4X1)
+   0.29   95.30 v _057326_/Y (AND3X2)
+   0.12   95.42 ^ _057327_/Y (OAI21X1)
+   0.25   95.66 v _057329_/Y (NAND4X1)
+   0.13   95.80 ^ _057678_/Y (OAI211X1)
+   0.27   96.07 v _057687_/Y (AOI211X1)
+   0.54   96.61 ^ _069157_/Y (NOR2X1)
+   1.74   98.35 ^ _069158_/Y (OR2X1)
+   1.08   99.43 ^ _069173_/Y (AND4X1)
+   0.33   99.76 ^ _069174_/Y (AND2X1)
+   0.14   99.90 v _069176_/Y (NAND2X1)
+   0.21  100.11 ^ _069177_/Y (CLKINVX1)
+   0.13  100.24 v _069178_/Y (NAND2X1)
+   0.21  100.45 ^ _069179_/Y (CLKINVX1)
+   0.18  100.63 v _069180_/Y (NAND2X1)
+   0.29  100.91 ^ _069181_/Y (NOR2X1)
+   0.36  101.27 ^ _069182_/Y (AND2X1)
+   0.29  101.56 ^ _069183_/Y (AND2X1)
+   0.25  101.81 ^ _069184_/Y (AND2X1)
+   0.34  102.15 v _069185_/Y (CLKXOR2X1)
+   0.00  102.15 v _110038_/D (DFFRX1)
+         102.15   data arrival time
+
+  12.00   12.00   clock clk (rise edge)
+   1.39   13.39   clock network delay (propagated)
+   0.00   13.39   clock reconvergence pessimism
+          13.39 ^ _110038_/CK (DFFRX1)
+  -0.13   13.26   library setup time
+          13.26   data required time
+---------------------------------------------------------
+          13.26   data required time
+        -102.15   data arrival time
+---------------------------------------------------------
+         -88.89   slack (VIOLATED)
+
+
+COMPACT_LAYOUT_COMPLETED global_route

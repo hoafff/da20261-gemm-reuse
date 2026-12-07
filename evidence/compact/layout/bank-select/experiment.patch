@@ -1,0 +1,15 @@
+diff --git a/front-end/rtl/sky130/r4_system_sram.sv b/front-end/rtl/sky130/r4_system_sram.sv
+index 9b79376..451ce52 100644
+--- a/front-end/rtl/sky130/r4_system_sram.sv
++++ b/front-end/rtl/sky130/r4_system_sram.sv
+@@ -29,8 +29,8 @@ module r4_system_sram (
+     always_ff @(posedge clk) begin
+         read0 <= ce0 && !we0;
+         read1 <= ce1;
+-        if (ce0 && !we0) bank0 <= addr0[11:9];
+-        if (ce1) bank1 <= addr1[11:9];
++        bank0 <= addr0[11:9];
++        bank1 <= addr1[11:9];
+         if (read0) held0 <= q0[bank0];
+         if (read1) held1 <= q1[bank1];
+     end

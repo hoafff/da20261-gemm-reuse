@@ -6,3 +6,5 @@ vendor/sky130-sram/*/*.v -whitespace
 evidence/compact/layout/*-global.log -whitespace
 evidence/compact/layout/pin-access/*.log -whitespace
 evidence/compact/layout/route-trial/*.log -whitespace
+evidence/compact/layout/bank-select/*.log -whitespace
+evidence/compact/layout/bank-select/*.patch -whitespace

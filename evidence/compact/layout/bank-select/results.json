@@ -1,0 +1,175 @@
+{
+  "top": "r4_soc",
+  "corner": "SS, 1.62 V, 125 C for standard cells only; global-route RC estimates",
+  "clock_ns": 12,
+  "rtl_base_commit": "f5ea4cdf66a2fc16a7415312c52ea6f2c199042f",
+  "scope": "Isolated bank-select change; both designs independently mapped and placed with reset, tag and fanout ECOs. Macro SS timing excluded.",
+  "reference": {
+    "macro_count": {
+      "sram22_128x32m4w8": 1,
+      "sky130_sram_2kbyte_1rw1r_32x512_8": 8
+    },
+    "mapped_cells": 55391,
+    "mapped_area_um2": 799477.953,
+    "mapped_netlist_sha256": "a1dcf3cc8851852fccb0df05706db8b14a9d293f208a3aa3401d2a7169648a6a",
+    "cts_netlist_sha256": "80a354c849651fbd22da6d274efdba10d720f652fc019e9c96b0121f7718f7ae",
+    "guided_odb_sha256": "ab6b4e174586a5c7f277a7a774c938235ef347c62895a7a24caa495ae907c5fd",
+    "global_guide_um": 5592612,
+    "global_overflow": [
+      0,
+      0,
+      0
+    ],
+    "clk_slack_ns": {
+      "min": 0.47,
+      "max": -73.17
+    },
+    "worst_ten": [
+      {
+        "launch_q": "core.nd[5]",
+        "capture_q": "fabric.u_sysram.bank1[1]",
+        "slack_ns": -73.17
+      },
+      {
+        "launch_q": "core.nd[5]",
+        "capture_q": "fabric.u_sysram.bank1[2]",
+        "slack_ns": -73.15
+      },
+      {
+        "launch_q": "core.nd[5]",
+        "capture_q": "fabric.u_sysram.bank1[0]",
+        "slack_ns": -73.15
+      },
+      {
+        "launch_q": "core.nd[5]",
+        "capture_q": "fabric.u_sysram.read1",
+        "slack_ns": -72.96
+      },
+      {
+        "launch_q": "core.nd[5]",
+        "capture_q": "cpu.u_stage_if.next_lookup[5]",
+        "slack_ns": -72.83
+      },
+      {
+        "launch_q": "core.nd[5]",
+        "capture_q": "cpu.u_stage_if.next_lookup[4]",
+        "slack_ns": -72.68
+      },
+      {
+        "launch_q": "core.nd[5]",
+        "capture_q": "cpu.u_stage_if.next_lookup[16]",
+        "slack_ns": -72.64
+      },
+      {
+        "launch_q": "core.nd[5]",
+        "capture_q": "cpu.u_stage_if.next_lookup[3]",
+        "slack_ns": -72.51
+      },
+      {
+        "launch_q": "core.nd[5]",
+        "capture_q": "cpu.u_stage_if.next_lookup[15]",
+        "slack_ns": -72.45
+      },
+      {
+        "launch_q": "core.nd[5]",
+        "capture_q": "cpu.u_stage_if.next_lookup[20]",
+        "slack_ns": -72.35
+      }
+    ]
+  },
+  "unconditional_bank_select": {
+    "macro_count": {
+      "sram22_128x32m4w8": 1,
+      "sky130_sram_2kbyte_1rw1r_32x512_8": 8
+    },
+    "mapped_cells": 55433,
+    "mapped_area_um2": 800817.188,
+    "mapped_netlist_sha256": "03e4f8d3739dc8a7770f82fcef3bbc4f82b6be76ff8530cc32d3be1d024ddd62",
+    "cts_netlist_sha256": "4032012af3ad7e4eeb9ae4891676324be88a92b0921e77b2ff9221eda9cd9415",
+    "guided_odb_sha256": "052b777a8f9ac4b3039c14f9f309617095accf3c2228178552f25471b71c17cc",
+    "global_guide_um": 5620029,
+    "global_overflow": [
+      0,
+      0,
+      0
+    ],
+    "clk_slack_ns": {
+      "min": 0.44,
+      "max": -88.89
+    },
+    "worst_ten": [
+      {
+        "launch_q": "core.kd[1]",
+        "capture_q": "cpu.u_stage_if.next_lookup[31]",
+        "slack_ns": -88.89
+      },
+      {
+        "launch_q": "core.kd[1]",
+        "capture_q": "cpu.u_stage_if.next_lookup[30]",
+        "slack_ns": -88.64
+      },
+      {
+        "launch_q": "core.kd[1]",
+        "capture_q": "cpu.u_stage_if.next_lookup[29]",
+        "slack_ns": -88.37
+      },
+      {
+        "launch_q": "core.kd[1]",
+        "capture_q": "cpu.u_stage_if.next_lookup[22]",
+        "slack_ns": -88.2
+      },
+      {
+        "launch_q": "core.kd[1]",
+        "capture_q": "cpu.u_stage_if.next_lookup[21]",
+        "slack_ns": -88.14
+      },
+      {
+        "launch_q": "core.kd[1]",
+        "capture_q": "cpu.u_stage_if.next_lookup[28]",
+        "slack_ns": -88.04
+      },
+      {
+        "launch_q": "core.kd[1]",
+        "capture_q": "cpu.u_stage_if.next_lookup[20]",
+        "slack_ns": -87.84
+      },
+      {
+        "launch_q": "core.kd[1]",
+        "capture_q": "cpu.u_stage_if.next_lookup[27]",
+        "slack_ns": -87.73
+      },
+      {
+        "launch_q": "core.kd[1]",
+        "capture_q": "cpu.u_stage_if.next_lookup[19]",
+        "slack_ns": -87.64
+      },
+      {
+        "launch_q": "core.kd[1]",
+        "capture_q": "cpu.u_stage_if.next_lookup[26]",
+        "slack_ns": -87.55
+      }
+    ],
+    "original_sinks_matched_after_eco": 150839
+  },
+  "formal": {
+    "scope": "Two read-data outputs for arbitrary shared macro Q streams and matched initial adapter state",
+    "result": "induction PASS",
+    "negative_control": "flip low bit of bank1, observable output mismatch at step 1"
+  },
+  "functional": {
+    "physical-ports": "COMPACT_PORTS_PASS banks=8 masks=16 samples=87 collision_retry=1 held=7",
+    "compact-soc": "COMPACT_SOC_PASS jobs=16 irqs=8 cycles=18524350"
+  },
+  "agu_fault": "COMPACT_AGU_PASS code=14 accepted=0 debt=0",
+  "ocr": {
+    "images": 1797,
+    "batches": 57,
+    "max_batch": 32,
+    "tensors_per_batch": 5,
+    "labels_matching_oracle": 1797,
+    "correct_classifications": 1733,
+    "marker_1_to_6_cycles": 4000450,
+    "firmware_bin_sha256": "6c8fb9feb3ad3ce4229cc54f7641bff63cf7925036b9f047c47894a3efb03458",
+    "mutated_weight_detected_at": "FC1"
+  }
+}
