@@ -1,0 +1,18 @@
+diff --git a/front-end/rtl/compact/r4_reader.sv b/front-end/rtl/compact/r4_reader.sv
+index 2079120..42c70be 100644
+--- a/front-end/rtl/compact/r4_reader.sv
++++ b/front-end/rtl/compact/r4_reader.sv
+@@ -44,11 +44,8 @@ module r4_reader #(parameter bit A_ONLY=0, RETAIN_A=0)(
+     wire hit = cache_valid && !ra_overflow && tag==read_addr;
+     wire fast_hit = (state == GATHER) && fast_word && (hit || (response && waiting));
+ 
+-    wire emit_prefetch = (state == EMIT) && ir && !end_frame && !waiting && !hit;
+-    // The issuer checks this candidate before control selects the first fault.
+-    // A registered halt blocks new work in drain. Cancel state at the edge.
+-    assign want = rst_n && !halt &&
+-                  (((state == GATHER) && !waiting && !hit) || emit_prefetch);
++    // Diagnostic variant: issue the next miss in GATHER after accepting EMIT.
++    assign want = rst_n && !halt && state == GATHER && !waiting && !hit;
+ 
+     assign iv = rst_n && (state==EMIT || state==DRAIN_EMIT);
+     assign idata = pack_data;

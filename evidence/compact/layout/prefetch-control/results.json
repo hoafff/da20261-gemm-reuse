@@ -1,0 +1,94 @@
+{
+  "logic_revision": "1f7368d6751c2fb65087e2e35e639f482c4235b3",
+  "scope": "Only the EMIT-cycle prefetch offer was removed. Same firmware, test seeds, synthesis and floorplan/CTS/guide recipe. Both netlists were independently mapped and placed. Neither SRAM had target-SS timing.",
+  "mapped_cells": 55200,
+  "mapped_area_um2": 798346.529,
+  "mapped_netlist_sha256": "e3d0e5ee2f8e637185daf209f17591bb3fc00d6dcff73684be198beb740e5f43",
+  "macro_inventory": {
+    "sram22_128x32m4w8": 1,
+    "sky130_sram_2kbyte_1rw1r_32x512_8": 8
+  },
+  "global_route": {
+    "guide_um": 5501490,
+    "overflow": [
+      0,
+      0,
+      0
+    ],
+    "min_max_clk_ns": {
+      "min": 0.46,
+      "max": -78.55
+    },
+    "worst_ten": [
+      {
+        "launch": "control.cfg[131]",
+        "capture": "cpu.u_stage_if.next_lookup[15]",
+        "ns": -78.55
+      },
+      {
+        "launch": "control.cfg[131]",
+        "capture": "cpu.u_stage_if.next_lookup[31]",
+        "ns": -78.52
+      },
+      {
+        "launch": "control.cfg[131]",
+        "capture": "cpu.u_stage_if.next_lookup[14]",
+        "ns": -78.44
+      },
+      {
+        "launch": "control.cfg[131]",
+        "capture": "cpu.u_stage_if.next_lookup[30]",
+        "ns": -78.28
+      },
+      {
+        "launch": "control.cfg[131]",
+        "capture": "cpu.u_stage_if.next_lookup[13]",
+        "ns": -78.13
+      },
+      {
+        "launch": "control.cfg[131]",
+        "capture": "cpu.u_stage_if.next_lookup[12]",
+        "ns": -77.99
+      },
+      {
+        "launch": "control.cfg[131]",
+        "capture": "cpu.u_stage_if.next_lookup[29]",
+        "ns": -77.96
+      },
+      {
+        "launch": "control.cfg[131]",
+        "capture": "cpu.u_stage_if.next_lookup[11]",
+        "ns": -77.89
+      },
+      {
+        "launch": "control.cfg[131]",
+        "capture": "cpu.u_stage_if.next_lookup[28]",
+        "ns": -77.74
+      },
+      {
+        "launch": "control.cfg[131]",
+        "capture": "cpu.u_stage_if.next_lookup[27]",
+        "ns": -77.41
+      }
+    ]
+  },
+  "original_sinks_verified": 150066,
+  "dv": {
+    "fast-e2": "R45_DMA_PASS TK=32 E1=0 checks=441",
+    "fast-e1": "R45_DMA_PASS TK=64 E1=1 checks=441",
+    "compact-soc": "COMPACT_SOC_PASS jobs=16 irqs=8 cycles=18555030"
+  },
+  "traffic_matches_reference_for_16_jobs": true,
+  "agu_fault": "COMPACT_AGU_PASS code=14 accepted=0 debt=0",
+  "optdigits": {
+    "images": 1797,
+    "batches": 57,
+    "max_batch": 32,
+    "tensors_per_batch": 5,
+    "labels_matching_oracle": 1797,
+    "correct_classifications": 1733,
+    "marker_1_to_6_cycles": 4147977,
+    "firmware_bin_sha256": "6c8fb9feb3ad3ce4229cc54f7641bff63cf7925036b9f047c47894a3efb03458",
+    "mutated_weight_detected_at": "FC1"
+  }
+}
