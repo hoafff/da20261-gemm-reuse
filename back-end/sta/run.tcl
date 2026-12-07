@@ -34,6 +34,10 @@ if {[info exists ::env(CHECK_SS_VT)] && $::env(CHECK_SS_VT)} {
             error "Expected SS view at 1.62 V and 125 C for $name"
         }
     }
+    if {$::env(TOP) eq "r4_soc"} {
+        source [file join [file dirname [info script]] sram_arcs.tcl]
+        check_sram_arcs
+    }
 }
 read_verilog $::env(NETLIST)
 link_design $::env(TOP)

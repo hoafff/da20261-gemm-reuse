@@ -47,3 +47,17 @@ for stage in cts global_route; do
     LAYOUT_STAGE="$stage" openroad -no_init -exit -threads 1 back-end/layout/compact.tcl >"$LAYOUT_RUN/$stage.log" 2>&1 || exit 1
 done
 ```
+
+Floorplan hiện đặt SRAM22 tại x = 68,000 µm và y = 676,130 µm để tâm các chân data/mask nằm trên track met1. Stripe met4 có offset 8,28 µm và stripe met5 có offset 19,32 µm. [Pin access, PDN và timing ước tính](../../evidence/compact/layout/pin-access/README.md)
+
+Để tái tạo bản sửa fanout từ placement sau bước tag ở trên, dùng checkpoint đó làm đầu vào cho resizer rồi chạy lại CTS và global route. Resizer chọn các net SIGNAL nội bộ có ít nhất 64 tải trước CTS.
+
+```sh
+export BASE_PLACEMENT="$LAYOUT_RUN/placement.odb"
+export LAYOUT_RUN="$PWD/build/layout-reset-tag-fanout"
+mkdir -p "$LAYOUT_RUN"
+ECO_SCOPE=fanout openroad -no_init -exit -threads 1 back-end/layout/repair_tag.tcl >"$LAYOUT_RUN/fanout.log" 2>&1
+for stage in cts global_route; do
+    LAYOUT_STAGE="$stage" openroad -no_init -exit -threads 1 back-end/layout/compact.tcl >"$LAYOUT_RUN/$stage.log" 2>&1 || exit 1
+done
+```

@@ -4,6 +4,8 @@ A1-Compact dùng một SRAM22 512 B và tám bank OpenRAM 2 KiB. OpenROAD v2.0-1
 
 ![Placement sau CTS, với các bank ở hai phía của vùng logic](placement.png)
 
+[Đợt tiếp theo đã căn chân SRAM, chỉnh stripe nguồn và đo ECO fanout.](pin-access/README.md) Các số liệu bên dưới sử dụng floorplan ban đầu tại commit `055f414`.
+
 ## Floorplan và kết nối
 
 Die thử nghiệm 3.000 × 1.550 µm (4,65 mm²). Tổng diện tích abstract của chín macro là 2,369795 mm². Netlist nhập vào có 55.391 standard cell, được đối chiếu với số cell sau tổng hợp. Hai hàng bank dành hành lang giữa cho logic. Vùng chừa 10 µm quanh mỗi macro để lại 1.275 đoạn hàng standard cell. Đã đặt ba chân tín hiệu cấp top. Mở lại ODB từ gói checkpoint bằng một tiến trình mới cho 56.179 instance đã đặt và 302.235 guide trên 57.496 net của bản sửa reset. Hai TIEHI riêng lái hai đầu vào hằng 1, kể cả chân rstb của SRAM toán hạng.

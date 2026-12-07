@@ -103,7 +103,9 @@ switch -- $stage {
                 set x [expr {64+728*($i%4)}]; set y [expr {$i<4 ? 76 : 1044}]
                 set orientation [expr {$i<4 ? "MX" : "R0"}]
             } elseif {$master eq $operand} {
-                set x 68; set y 676; set orientation R0
+                # The 0.14 um signal pins start at the lower edge of this macro.
+                # Their centers land on met1 track 1470 (1470 * 0.46 um).
+                set x 68; set y 676.130; set orientation R0
             } else {error "unexpected macro $master"}
             $inst setOrient $orientation
             $inst setLocation [ord::microns_to_dbu $x] [ord::microns_to_dbu $y]
@@ -141,8 +143,8 @@ switch -- $stage {
         set_voltage_domain -name CORE -power VDD -ground VSS
         define_pdn_grid -name logic -voltage_domains CORE -pins met5
         add_pdn_stripe -grid logic -layer met1 -followpins -width 0.40
-        add_pdn_stripe -grid logic -layer met4 -width 1.60 -pitch 48.3 -offset 6.9 -snap_to_grid
-        add_pdn_stripe -grid logic -layer met5 -width 3.20 -pitch 64.4 -offset 9.66 -snap_to_grid
+        add_pdn_stripe -grid logic -layer met4 -width 1.60 -pitch 48.3 -offset 8.28 -snap_to_grid
+        add_pdn_stripe -grid logic -layer met5 -width 3.20 -pitch 64.4 -offset 19.32 -snap_to_grid
         add_pdn_connect -grid logic -layers {met1 met4}
         add_pdn_connect -grid logic -layers {met4 met5}
         define_pdn_grid -name banks -macro -cells [list $bank] -grid_over_boundary -voltage_domains CORE
@@ -223,7 +225,10 @@ if {$stage in {floorplan placement cts}} {
 }
 write_db [file join $out $stage.odb]
 if {$stage ne "global_route"} {write_def [file join $out $stage.def]}
-if {$stage eq "detailed_route" && (!$routed || $markers != 0)} {
-    error "review detailed route opens and markers in the saved DEF"
+if {$stage eq "detailed_route"} {
+    write_verilog [file join $out detailed_route.v]
+    if {!$routed || $markers != 0} {
+        error "review detailed route opens and markers in the saved DEF"
+    }
 }
 puts "COMPACT_LAYOUT_COMPLETED $stage"

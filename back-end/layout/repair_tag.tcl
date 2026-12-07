@@ -7,10 +7,20 @@ set_wire_rc -clock -layer met4
 set_max_fanout 32 [current_design]
 estimate_parasitics -placement
 set b [ord::get_db_block]
+set mode tag
+if {[info exists ::env(ECO_SCOPE)]} {set mode $::env(ECO_SCOPE)}
+if {$mode ni {tag fanout}} {error "expected tag or fanout for ECO_SCOPE"}
 set selected {}
 foreach n [$b getNets] {
     set name [$n getName]
-    if {![regexp {^core\.p1_tag\[[0-9]+\]$} $name] || [llength [$n getITerms]] < 65} continue
+    if {[llength [$n getITerms]] < 65} continue
+    if {$mode eq "fanout"} {
+        if {[$n getSigType] eq "SIGNAL" && ![llength [$n getBTerms]]} {
+            dict set selected $name $n
+        }
+        continue
+    }
+    if {![regexp {^core\.p1_tag\[[0-9]+\]$} $name]} continue
     dict set selected $name $n
     foreach pin [$n getITerms] {
         if {[[$pin getMTerm] getIoType] ne "INPUT"} continue
@@ -30,13 +40,14 @@ foreach net [get_nets *] {
 }
 if {![dict size $selected] || [dict size $handles] != [dict size $selected]} {error "unmatched ECO nets"}
 set before [llength [$b getInsts]]
+set label [string toupper $mode]
 foreach name [lsort [dict keys $selected]] {
     set n [dict get $selected $name]
     set loads [expr {[llength [$n getITerms]]-1}]
     rsz::repair_net_cmd [dict get $handles $name] 0.0005 0 0
-    puts "TAG_LOAD $name $loads [expr {[llength [$n getITerms]]-1}]"
+    puts "${label}_LOAD $name $loads [expr {[llength [$n getITerms]]-1}]"
 }
-puts "TAG_ECO nets=[dict size $selected] added=[expr {[llength [$b getInsts]]-$before}]"
+puts "${label}_ECO nets=[dict size $selected] added=[expr {[llength [$b getInsts]]-$before}]"
 global_connect
 detailed_placement
 check_placement

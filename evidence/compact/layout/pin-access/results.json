@@ -1,0 +1,231 @@
+{
+  "top": "r4_soc",
+  "profile": "A1-Compact",
+  "logic_revision": "e5b64f989419c4a20b4631ea5180143848cdfc81",
+  "openroad": "v2.0-17598-ga008522d8",
+  "clock_ns": 12,
+  "loaded_liberty": "SKY130 9T standard cells at SS, 1.62 V, 125 C",
+  "macro_ss_liberty_loaded": [],
+  "postroute_ss_acceptance": "open",
+  "mapped_netlist_sha256": "a1dcf3cc8851852fccb0df05706db8b14a9d293f208a3aa3401d2a7169648a6a",
+  "floorplan": {
+    "operand_origin_um": [
+      68,
+      676.13
+    ],
+    "original_origin_um": [
+      68,
+      676
+    ],
+    "met1_pin_center_y_um": 676.2,
+    "routing_pitch_met1_um": 0.46,
+    "signal_pin_widths_um": {
+      "0.14": 68,
+      "0.32": 11
+    },
+    "stripe_offsets_um_met4_met5": [
+      8.28,
+      19.32
+    ],
+    "stripe_widths_um_met4_met5": [
+      1.6,
+      3.2
+    ],
+    "stripe_pitches_um_met4_met5": [
+      48.3,
+      64.4
+    ],
+    "distinct_pdn_cases": 159,
+    "connected_cases": 151,
+    "min_failed_via_candidates_in_connected_cases": 1,
+    "unplaced_via": {
+      "net": "VDD",
+      "macro": "core.u_operand.ram",
+      "connection": "met2-met4",
+      "bbox_um": [
+        158.59,
+        820.485,
+        158.905,
+        885.265
+      ]
+    },
+    "post_cts_sram_clock_pins": 17,
+    "macro_signal_pins": 1063,
+    "macro_supply_pins": 18
+  },
+  "pin_access": {
+    "original": {
+      "warnings": {
+        "0418": 48,
+        "0419": 18,
+        "0349": 8
+      },
+      "stdCellPinNoAp": 0,
+      "stdCellPinCnt": 214748,
+      "macroValidPlanarAp": 1920,
+      "macroNoAp": 0
+    },
+    "y_aligned": {
+      "warnings": {
+        "0418": 0,
+        "0419": 0,
+        "0349": 8
+      },
+      "stdCellPinNoAp": 0,
+      "stdCellPinCnt": 214754,
+      "macroValidPlanarAp": 1789,
+      "macroNoAp": 0
+    },
+    "y_aligned_pdn_and_fanout": {
+      "warnings": {
+        "0418": 0,
+        "0419": 0,
+        "0349": 8
+      },
+      "stdCellPinNoAp": 0,
+      "stdCellPinCnt": 216732,
+      "macroValidPlanarAp": 1789,
+      "macroNoAp": 0
+    }
+  },
+  "global_route": {
+    "aligned_only_reset": {
+      "estimated_register_slack_ns": {
+        "min": {
+          "asynchronous": 0.93,
+          "clk": 0.47
+        },
+        "max": {
+          "asynchronous": 8.96,
+          "clk": -138.57
+        }
+      },
+      "nets": 57499,
+      "guide_wirelength_um": 5398694,
+      "overflow_h_v_total": [
+        0,
+        0,
+        0
+      ],
+      "global_odb_sha256": "961e4755e573aa4e7148e265ca6150faf4aee5f125c9c615d970440db4cd6e88",
+      "cts_def_sha256": "f14306b1eca308203036d5310e0083bf393aceff7379a1f6f1f4ff2b5c80e9d6",
+      "cts_netlist_sha256": "8ce8ebd03de25da8dd34da25c376b2e23a090d93b42802e9a7c2cc2e1eef8217",
+      "guide_sha256": "65c842305e3330fc47d90b159aa27a6aeca55801d0bf433db437e23c13e66391"
+    },
+    "aligned_pdn_reset": {
+      "estimated_register_slack_ns": {
+        "min": {
+          "asynchronous": 0.93,
+          "clk": 0.47
+        },
+        "max": {
+          "asynchronous": 8.95,
+          "clk": -138.51
+        }
+      },
+      "nets": 57499,
+      "guide_wirelength_um": 5398777,
+      "overflow_h_v_total": [
+        0,
+        0,
+        0
+      ],
+      "global_odb_sha256": "204a446cae5b158f3ed6ad6a442b08dd335c78f62738589c6a41a3cc3a562318",
+      "cts_def_sha256": "b4430ceef21c779bdddf80b019cdbfe154677c19e469df22168079f526afe1f2",
+      "cts_netlist_sha256": "8ce8ebd03de25da8dd34da25c376b2e23a090d93b42802e9a7c2cc2e1eef8217",
+      "guide_sha256": "98f2383bb8f407897ea2fe77229ec3d66cf63486db2057e402fcdbc3744fb261"
+    },
+    "aligned_pdn_tag": {
+      "estimated_register_slack_ns": {
+        "min": {
+          "asynchronous": 0.93,
+          "clk": 0.47
+        },
+        "max": {
+          "asynchronous": 8.94,
+          "clk": -104.27
+        }
+      },
+      "nets": 57691,
+      "guide_wirelength_um": 5433894,
+      "overflow_h_v_total": [
+        0,
+        0,
+        0
+      ],
+      "global_odb_sha256": "24a97e49a6a61a4231c90d3b2fe115abc3872feb628487543dbbafe53828db91",
+      "cts_def_sha256": "40d2370bc7526547b79e28aba7b05278747de0783efaf944a2250a1bb93b4dd2",
+      "cts_netlist_sha256": "5c8cb34fa667c8467b3ddbbe2c1b9e3549ce3f913321f148fad0ace7c8f8d6aa",
+      "guide_sha256": "d0001d7bdb47249de29dc10ff7d908c58197810bb56387f6e8294a1f03f26c28"
+    },
+    "aligned_pdn_fanout": {
+      "estimated_register_slack_ns": {
+        "min": {
+          "asynchronous": 0.89,
+          "clk": 0.47
+        },
+        "max": {
+          "asynchronous": 8.9,
+          "clk": -73.17
+        }
+      },
+      "nets": 58488,
+      "guide_wirelength_um": 5592612,
+      "overflow_h_v_total": [
+        0,
+        0,
+        0
+      ],
+      "global_odb_sha256": "ab6b4e174586a5c7f277a7a774c938235ef347c62895a7a24caa495ae907c5fd",
+      "cts_def_sha256": "f30eed02ad52423b0c022a76fbd9535ed6d07d2f56d0417a33eba76ecd4ef9ba",
+      "cts_netlist_sha256": "80a354c849651fbd22da6d274efdba10d720f652fc019e9c96b0121f7718f7ae",
+      "guide_sha256": "452d8d46d061cf96c6504f532d5994e16d7421176477d108b955bb80dfeb07a2"
+    }
+  },
+  "fanout_eco": {
+    "added_tag_buffers": 192,
+    "additional_high_fanout_nets": 91,
+    "additional_buffers": 797,
+    "oj1_loads_before_after": [
+      514,
+      3
+    ],
+    "stage_before_detailed_route": "aligned_pdn_fanout",
+    "tag_placement_replay_byte_identical": true,
+    "fanout_placement_replay_byte_identical": true,
+    "verified_original_sinks": 151007
+  },
+  "original_reset_route": {
+    "input_odb_sha256": "93183b952349bb18711cd858c07769a5145f41b8b7ae0f2061eaa51da56f15b1",
+    "completed_iteration_markers": [
+      266350,
+      148972
+    ],
+    "short_met2_after_iteration_1": 91328,
+    "length_um_after_iteration_1": 4147092,
+    "vias_after_iteration_1": 483396,
+    "exit_code": 143,
+    "detail": "Superseded floorplan. Stopped manually after iteration 1 and its connectivity check; no detailed DEF exported."
+  },
+  "evidence_sha256": {
+    "aligned-pin-access.log": "0ce76c80d75f80c2a1869fc7a26dc5d73fbf0f8a37c10c95f988fb61091ee0ae",
+    "fanout-eco.json": "fda5b0a6f3ceb7ef142d31cf69fb20e25559139f08e0f9b4d7678726b2cbbfcb",
+    "fanout-global.log": "22fe08db5896624113ba0931b848ceb28d57b6ba3773b2b3def01cf63d7a24ae",
+    "fanout-pin-access.log": "932610b363a2ae8ebe4bd576ca77f16f417e04cfcd39221ede7ed11240cf5acd",
+    "floorplan.log": "b5070e99307b9575834336305759fe3bc66893795da856cb5b798467458ae640",
+    "pdn-sweep.csv": "1e832913bad6e58740e8cff749b14ce6e5783cd4d5854bb5ef4b681a5de62d1c",
+    "pdn-vias.rpt": "d6dcffddba7aa4a25bc355146f2999f4bc6998b7dec05fd83e8563a180a607cc",
+    "reset-detailed.log": "58fb78d02fd2c5e87903e06a3079ff9a811ea1f0623f110d3c738311f674098d",
+    "reset-global.log": "5b22704b2cc6cd6d337958f25ae4a8e38a6b3a05732eaa91d9fa28748f252fb7",
+    "sram-arc-validation.json": "5a04f0b84c4eea06d87060435e720ad8e7aa003692787926488ada1ec5cbe377",
+    "tag-global.log": "d7806abd79f66b9562e12df48db160fd38ab07e1606d0c24e84104fb662b25db"
+  },
+  "latest_critical_register_path_global_estimate": {
+    "from": "core.nd[5]",
+    "to": "fabric.u_sysram.bank1[1]",
+    "launch_q": "_104850_/Q",
+    "capture_d": "_103500_/D",
+    "reported_instances_between_launch_and_capture": 138,
+    "scope": "combinational stages between launching Q and capturing D on the worst clk path in fanout-global.log"
+  }
+}

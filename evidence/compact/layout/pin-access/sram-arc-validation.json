@@ -1,0 +1,45 @@
+{
+  "reference_arcs": {
+    "exit_code": 0,
+    "expected_messages": [
+      "input_bits=46",
+      "input_bits=47",
+      "input_bits=10"
+    ]
+  },
+  "wrong_read_edge": {
+    "exit_code": 1,
+    "expected_messages": [
+      "missing clock-to-Q",
+      "clk1 fall"
+    ]
+  },
+  "missing_input_bit": {
+    "exit_code": 1,
+    "expected_messages": [
+      "missing setup",
+      "addr[3]"
+    ]
+  },
+  "missing_master": {
+    "exit_code": 2,
+    "expected_messages": [
+      "Missing SRAM timing master(s)",
+      "sky130_sram_2kbyte_1rw1r_32x512_8"
+    ]
+  },
+  "wrong_pvt": {
+    "exit_code": 1,
+    "expected_messages": [
+      "Expected SS view at 1.62 V and 125 C"
+    ]
+  },
+  "reference_sha256": {
+    "sram22_128x32m4w8_ss_100C_1v60.lib": "c3319b9993daf6f4ac46299e4c0ce51c697436b3fba4728aed7f0c1d8679e2e1",
+    "sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib": "8656384775f5e10b44bed97b7193dd3188ce8cd60b7c8e02a5a4ad9e35ed03ba"
+  },
+  "tools": [
+    "OpenSTA 2.6.0",
+    "OpenROAD v2.0-17598-ga008522d8"
+  ]
+}

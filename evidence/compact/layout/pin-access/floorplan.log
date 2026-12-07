@@ -1,0 +1,38 @@
+OpenROAD v2.0-17598-ga008522d8 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+[INFO ODB-0227] LEF file: back-end/tech/sky130/lef/sky130_scl_9T.tlef, created 13 layers, 20 vias
+[INFO ODB-0227] LEF file: /tmp/tcl_s30EVQ.views/view1_sky130_scl_9T.lef, created 112 library cells
+[INFO ODB-0227] LEF file: back-end/tech/sky130/lef/sky130_scl_9T_phyCells.lef, created 12 library cells
+[INFO ODB-0227] LEF file: /home/hoaff/Downloads/antigra- da2026/sram-views-kiem-tra/sram22_128x32m4w8/sram22_128x32m4w8.lef, created 1 library cells
+[INFO ODB-0227] LEF file: /home/hoaff/Downloads/antigra- da2026/sram-views-kiem-tra/sky130_sram_2kbyte_1rw1r_32x512_8/sky130_sram_2kbyte_1rw1r_32x512_8.lef, created 1 library cells
+[WARNING ORD-2011] LEF master sram22_128x32m4w8 has no liberty cell.
+[WARNING ORD-2011] LEF master sky130_sram_2kbyte_1rw1r_32x512_8 has no liberty cell.
+Design area 3169280 u^2 100% utilization.
+LAYOUT_METRIC mapped_stdcells 55391
+[WARNING IFP-0028] Core area lower left (30.000, 30.000) snapped to (30.360, 33.120).
+[INFO IFP-0001] Added 359 rows of 6390 site CoreSite.
+LAYOUT_METRIC hard_macros 9
+[INFO ODB-0303] The initial 359 rows (2294010 sites) were cut with 9 shapes for a total of 1275 rows (927972 sites).
+LAYOUT_METRIC cut_rows 1275
+[INFO PPL-0070] Pin clk placed at (0.40um, 790.05um).
+[INFO PPL-0070] Pin sys_rst_n placed at (0.40um, 799.71um).
+[INFO PPL-0070] Pin irq_gemm placed at (2999.60um, 785.22um).
+LAYOUT_METRIC macro_signal_pins 1063
+LAYOUT_METRIC macro_supply_pins 18
+[INFO PDN-0001] Inserting grid: logic
+[INFO PDN-0001] Inserting grid: banks - fabric.u_sysram.banks\[0\].ram
+[INFO PDN-0001] Inserting grid: banks - fabric.u_sysram.banks\[1\].ram
+[INFO PDN-0001] Inserting grid: banks - fabric.u_sysram.banks\[2\].ram
+[INFO PDN-0001] Inserting grid: banks - fabric.u_sysram.banks\[3\].ram
+[INFO PDN-0001] Inserting grid: banks - fabric.u_sysram.banks\[4\].ram
+[INFO PDN-0001] Inserting grid: banks - fabric.u_sysram.banks\[5\].ram
+[INFO PDN-0001] Inserting grid: banks - fabric.u_sysram.banks\[6\].ram
+[INFO PDN-0001] Inserting grid: banks - fabric.u_sysram.banks\[7\].ram
+[INFO PDN-0001] Inserting grid: operand - core.u_operand.ram
+[WARNING PDN-0110] No via inserted between met2 and met4 at (158.5900, 820.4850) - (158.9050, 885.2650) on VDD
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
+COMPACT_LAYOUT_COMPLETED floorplan
