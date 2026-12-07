@@ -112,6 +112,11 @@ def main():
         if stage == "floorplan":
             item["pdn_via_warnings"] = output.count("[WARNING PDN-0110]")
         artifacts = (out/f"{stage}.odb", out/f"{stage}.def")
+        if stage == "cts":
+            constraints = out/"post_cts.sdc"
+            artifacts += (constraints,)
+            if not constraints.is_file():
+                raise ValueError("missing constraints for the built clock tree")
         item["artifacts_sha256"] = {p.name: digest(p) for p in artifacts if p.is_file()}
         item["complete"] = True
         summary.write_text(json.dumps(record, indent=2)+"\n")

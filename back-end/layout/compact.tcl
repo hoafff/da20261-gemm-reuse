@@ -192,6 +192,8 @@ switch -- $stage {
         detailed_placement
         check_placement
         check_macro_clocks [ord::get_db_block]
+        set_propagated_clock [all_clocks]
+        write_sdc -no_timestamp [file join $out post_cts.sdc]
         report_cts -out_file [file join $out cts.rpt]
         write_verilog [file join $out cts.v]
     }

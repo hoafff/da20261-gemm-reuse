@@ -62,4 +62,4 @@ for stage in cts global_route; do
 done
 ```
 
-Đã lưu DEF đi dây của bản fanout cùng script đọc lại từ các abstract và lệnh quét vi phạm trên từng vùng của die. [Checkpoint detailed route](../../evidence/compact/layout/route-trial/README.md)
+Bước CTS cũng xuất post_cts.sdc với clock propagated để đối chiếu khi đọc lại netlist. Đã lưu DEF đi dây của bản fanout cùng script đọc lại từ các abstract và lệnh quét vi phạm trên từng vùng của die. [Checkpoint detailed route](../../evidence/compact/layout/route-trial/README.md)

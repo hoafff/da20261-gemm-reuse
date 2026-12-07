@@ -248,5 +248,21 @@
     "command": "extract_parasitics -lef_res",
     "missing_rc_model": "RCX-0468",
     "spef_generated": false
+  },
+  "functional_clock_checkpoint": {
+    "file": "post_cts.sdc",
+    "sha256": "45ab4988571dc99e0b4f0340262cc7a9d2ed31dd3d4b19fa0c68c138a010a8c1",
+    "period_ns": 12.0,
+    "propagated": true,
+    "reads_back_in": [
+      "OpenROAD v2.0-17598",
+      "OpenSTA 2.6.0"
+    ],
+    "same_cts_odb_def_v_on_replay": true,
+    "missing_system_budgets": [
+      "clock uncertainty",
+      "external reset timing",
+      "IRQ output timing and load"
+    ]
   }
 }
