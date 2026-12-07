@@ -1,0 +1,60 @@
+{
+  "original_instances": 55400,
+  "result_instances": 56388,
+  "verified_sinks": 151007,
+  "changed_original_masters": {
+    "_056116_": [
+      "CLKINVX1",
+      "INVX8"
+    ],
+    "_063317_": [
+      "NOR2X1",
+      "NOR2X4"
+    ],
+    "_063319_": [
+      "AND2X1",
+      "CLKAND2X2"
+    ],
+    "_079308_": [
+      "NAND4X1",
+      "NAND4X4"
+    ],
+    "_079326_": [
+      "NAND4X1",
+      "NAND4X4"
+    ],
+    "_079335_": [
+      "NAND4X1",
+      "NAND4X4"
+    ],
+    "_079345_": [
+      "NAND4X1",
+      "NAND4X4"
+    ],
+    "_079354_": [
+      "NAND4X1",
+      "NAND4X4"
+    ],
+    "_079363_": [
+      "NAND4X1",
+      "NAND4X4"
+    ],
+    "_079370_": [
+      "NAND4X1",
+      "NAND4X4"
+    ],
+    "_102775_": [
+      "DFFRX1",
+      "DFFRX4"
+    ],
+    "_103425_": [
+      "DFFRX1",
+      "DFFRX4"
+    ],
+    "_103427_": [
+      "DFFRX1",
+      "DFFRX4"
+    ]
+  },
+  "canonical_driver_sha256": "1aee60647e458c2798148d0f8d765e04c698810f64f0d8d5715c2d533be1a11b"
+}

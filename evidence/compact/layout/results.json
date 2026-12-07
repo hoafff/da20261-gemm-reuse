@@ -133,5 +133,52 @@
     "capture": "core.accum[9][76]",
     "launch_fanout": 276,
     "following_nor2_fanout": 128
+  },
+  "ngspice_pdk_common_asset_sha256": "970d671d28ffcc4dcc9bc9c22d5ed3924c4ec308751fa8536b195eb2d60c3209",
+  "global_checkpoint_readback": {
+    "instances": 56179,
+    "sram_instances": 9,
+    "unplaced_instances": 0,
+    "guided_nets": 57496,
+    "guide_rectangles": 302235,
+    "connected_power_grids": [
+      "VDD",
+      "VSS"
+    ]
+  },
+  "reset_and_tag": {
+    "input": "reset-only placement checkpoint",
+    "extra_logic_nets": 13,
+    "extra_buffers": 209,
+    "routed_nets": 57705,
+    "guide_wirelength_um": 5422189,
+    "global_overflow_h_v_total": [
+      0,
+      0,
+      0
+    ],
+    "estimated_reg_paths_ns": {
+      "min": {
+        "asynchronous": 0.88,
+        "clk": 0.48
+      },
+      "max": {
+        "asynchronous": 8.66,
+        "clk": -101.53
+      }
+    },
+    "eco_sinks": 151007,
+    "canonical_driver_sha256": "1aee60647e458c2798148d0f8d765e04c698810f64f0d8d5715c2d533be1a11b",
+    "critical_launch": "core.oj[1]",
+    "critical_capture": "core.remain[112]",
+    "critical_launch_fanout": 514,
+    "detailed_route": "not run for this variant",
+    "sha256": {
+      "cts.def": "da4c5e669da1037a443101a7b897326e7950f5e83698c5d6895752c2ee010912",
+      "cts.v": "bb58ebc6a83f4fe69d9c51e6256d1eb1496c53ad1dc846143239ab9f6859cddc",
+      "global_route.odb": "8d548d7b9d2006d8052fb8f360764249371a5e997d93ece382f21ea37d5b6c63",
+      "route.guide": "4eb0648f141ffe689bb29730e3fdfa4d7cfc759feab81048ace6fd8ee1a3081f",
+      "global_route.log": "5a3ffee1228379adc12bbc18de57bf5474e8edf50e912b4179e6894f58c3b481"
+    }
   }
 }

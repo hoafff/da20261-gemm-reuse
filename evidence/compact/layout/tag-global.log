@@ -1,0 +1,192 @@
+OpenROAD v2.0-17598-ga008522d8 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0043] No OR_DEFAULT vias defined.
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6900  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.6900  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.2200  line-2-Via Pitch: 3.1100
+[INFO GRT-0019] Found 656 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 544
+[INFO GRT-0003] Macros: 9
+[INFO GRT-0043] No OR_DEFAULT vias defined.
+[INFO GRT-0004] Blockages: 287223
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+met1       Horizontal     955335        360071          62.31%
+met2       Vertical       947093        381641          59.70%
+met3       Horizontal     651194        279344          57.10%
+met4       Vertical       388971        134109          65.52%
+met5       Horizontal     130181         57639          55.72%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove overflow.
+[INFO GRT-0197] Via related to pin nodes: 140653
+[INFO GRT-0198] Via related Steiner nodes: 7648
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 184800
+[INFO GRT-0112] Final usage 3D: 933294
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+met1            360071        135465           37.62%             0 /  0 /  0
+met2            381641        110054           28.84%             0 /  0 /  0
+met3            279344         98483           35.26%             0 /  0 /  0
+met4            134109         23034           17.18%             0 /  0 /  0
+met5             57639         11858           20.57%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total          1212804        378894           31.24%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 5422189 um
+[INFO GRT-0014] Routed nets: 57705
+REGISTER_TO_REGISTER_ESTIMATE min
+Startpoint: _102775_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _104765_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   1.46    1.46   clock network delay (propagated)
+   0.00    1.46 ^ _102775_/CK (DFFRX4)
+   0.64    2.10 ^ _102775_/Q (DFFRX4)
+   0.20    2.30 ^ wire122/Y (BUFX8)
+   0.19    2.50 ^ fanout42/Y (BUFX8)
+   0.21    2.70 ^ wire46/Y (BUFX8)
+   0.01    2.71 ^ _104765_/RN (DFFRX1)
+           2.71   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   1.55    1.55   clock network delay (propagated)
+  -0.02    1.53   clock reconvergence pessimism
+           1.53 ^ _104765_/CK (DFFRX1)
+   0.30    1.83   library removal time
+           1.83   data required time
+---------------------------------------------------------
+           1.83   data required time
+          -2.71   data arrival time
+---------------------------------------------------------
+           0.88   slack (MET)
+
+
+Startpoint: _102774_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _102775_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   1.46    1.46   clock network delay (propagated)
+   0.00    1.46 ^ _102774_/CK (DFFRX1)
+   0.53    1.98 v _102774_/Q (DFFRX1)
+   0.00    1.98 v _102775_/D (DFFRX4)
+           1.98   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   1.49    1.49   clock network delay (propagated)
+  -0.03    1.46   clock reconvergence pessimism
+           1.46 ^ _102775_/CK (DFFRX4)
+   0.05    1.51   library hold time
+           1.51   data required time
+---------------------------------------------------------
+           1.51   data required time
+          -1.98   data arrival time
+---------------------------------------------------------
+           0.48   slack (MET)
+
+
+REGISTER_TO_REGISTER_ESTIMATE max
+Startpoint: _102775_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _102781_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   1.49    1.49   clock network delay (propagated)
+   0.00    1.49 ^ _102775_/CK (DFFRX4)
+   0.64    2.13 ^ _102775_/Q (DFFRX4)
+   0.21    2.33 ^ wire122/Y (BUFX8)
+   0.21    2.55 ^ wire121/Y (BUFX4)
+   0.21    2.76 ^ wire120/Y (BUFX8)
+   0.24    2.99 ^ wire119/Y (CLKBUFX8)
+   0.24    3.24 ^ wire118/Y (BUFX16)
+   0.22    3.46 ^ wire117/Y (BUFX8)
+   0.23    3.69 ^ fanout114/Y (BUFX8)
+   0.23    3.91 ^ wire116/Y (BUFX16)
+   0.27    4.18 ^ wire115/Y (BUFX16)
+   0.28    4.46 ^ fanout111/Y (BUFX16)
+   0.29    4.75 ^ fanout110/Y (BUFX16)
+   0.01    4.76 ^ _102781_/SN (DFFSX1)
+           4.76   data arrival time
+
+  12.00   12.00   clock clk (rise edge)
+   1.43   13.43   clock network delay (propagated)
+   0.00   13.44   clock reconvergence pessimism
+          13.44 ^ _102781_/CK (DFFSX1)
+  -0.01   13.43   library recovery time
+          13.43   data required time
+---------------------------------------------------------
+          13.43   data required time
+          -4.76   data arrival time
+---------------------------------------------------------
+           8.66   slack (MET)
+
+
+Startpoint: _104511_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _104753_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   1.44    1.44   clock network delay (propagated)
+   0.00    1.44 ^ _104511_/CK (DFFRX1)
+  26.63   28.08 ^ _104511_/Q (DFFRX1)
+  34.57   62.65 v _069116_/Y (CLKINVX1)
+   0.82   63.47 ^ _066225_/Y (AOI22X1)
+   0.26   63.73 v _066229_/Y (AOI221X1)
+   0.92   64.65 ^ _066230_/Y (OAI221X1)
+   0.27   64.92 v _066231_/Y (AOI21X1)
+   0.29   65.21 ^ _066232_/Y (NOR2X1)
+   0.18   65.39 v _066298_/Y (NOR2X1)
+   0.15   65.54 ^ _066299_/Y (NAND3X1)
+   0.21   65.75 ^ _066479_/Y (OR4X1)
+   0.10   65.85 v _066480_/Y (NOR2X1)
+  10.89   76.74 ^ _066500_/Y (AOI21X1)
+  10.53   87.27 v _068759_/Y (NOR2X1)
+  23.43  110.70 ^ _068761_/Y (OAI21X1)
+   3.90  114.60 ^ _086362_/Y (CLKMX2X2)
+   0.00  114.60 ^ _104753_/D (DFFRX1)
+         114.60   data arrival time
+
+  12.00   12.00   clock clk (rise edge)
+   1.39   13.39   clock network delay (propagated)
+   0.01   13.39   clock reconvergence pessimism
+          13.39 ^ _104753_/CK (DFFRX1)
+  -0.32   13.07   library setup time
+          13.07   data required time
+---------------------------------------------------------
+          13.07   data required time
+        -114.60   data arrival time
+---------------------------------------------------------
+        -101.53   slack (VIOLATED)
+
+
+COMPACT_LAYOUT_COMPLETED global_route

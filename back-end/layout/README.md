@@ -35,3 +35,15 @@ LAYOUT_RUN="$PWD/build/layout-lab" LAYOUT_STAGE=detailed_route \
 python3 back-end/layout/check_eco.py build/layout-reset/compact/layout/floorplan.def \
     build/layout-reset/compact/layout/cts.def --sram-views "/path/to/sram-views"
 ```
+
+Phép đối chứng tag khởi đầu từ `placement.odb` của bản `LAYOUT_REPAIR=reset`. Script chọn theo tên tín hiệu RTL, số tải và kết nối qua đúng một tầng logic. Lưu checkpoint mới trước khi chạy lại CTS và global route.
+
+```sh
+export BASE_PLACEMENT="$PWD/build/layout-reset/compact/layout/placement.odb"
+export LAYOUT_RUN="$PWD/build/layout-reset-tag"
+mkdir -p "$LAYOUT_RUN"
+openroad -no_init -exit -threads 1 back-end/layout/repair_tag.tcl >"$LAYOUT_RUN/tag.log" 2>&1
+for stage in cts global_route; do
+    LAYOUT_STAGE="$stage" openroad -no_init -exit -threads 1 back-end/layout/compact.tcl >"$LAYOUT_RUN/$stage.log" 2>&1 || exit 1
+done
+```
