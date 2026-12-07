@@ -8,6 +8,13 @@
 
 Bộ nhớ nằm trong hai module tên ổn định. Khi có cell của lab, thêm filelist ASIC chọn adapter công nghệ cho cùng chữ ký cổng, giữ bản behavioral cho RTL simulation. Đối chiếu polarity CS/WE, mask active-low nếu có, độ trễ đúng một cạnh, read-enable, Q-hold, hướng bus và PG/test pins. Core giữ pipeline register ở phía ngoài Dot4. Tăng latency tại biên SRAM hoặc thêm pipeline ở Dot4 là thay đổi kiến trúc và cần chạy lại vPlan.
 
-Ngân sách hiện tại gồm 16 KiB RAM hệ thống và 512 B SRAM riêng trong IP. Việc bank RAM 16 KiB phụ thuộc kích thước macro và khả năng phục vụ đồng thời P0/P1 khi chúng cùng bank. Lịch lấy lệnh có thể sai nếu ghép nhiều macro 1RW chỉ dựa vào tổng dung lượng.
+## Hai master cho layout của A1-Compact
 
-Đối chiếu trong [manifest](manifest.json), [hai wrapper RTL](../../front-end/rtl/macros) và [test cổng](../../front-end/dv/tb/tb_macro_ports.sv). Manifest hiện ghi `technology_master: null` và `views: {}` cho cả hai SRAM. Khi có macro từ compiler, ghi tên cell, PDK, corner và SHA-256 của từng view. Chân và kích thước vật lý lấy theo macro LEF. [View công nghệ Sky130 hiện có](../tech/sky130/README.md)
+| Master vật lý | Cách dùng | Tình trạng Liberty ở SS 1,62 V / 125 °C |
+| --- | --- | --- |
+| `sram22_128x32m4w8` | 1 instance, 512 B, 1RW, bốn byte-enable, Q đọc sau cạnh lên. | Còn thiếu. View SS công bố ở 1,60 V / 100 °C. [Bộ view SRAM22 đã đối chiếu](https://github.com/rahulk29/sram22_sky130_macros/tree/de0a9a7cdabf941c807a5ab35864f80d97fccfea/sram22_128x32m4w8) |
+| `sky130_sram_2kbyte_1rw1r_32x512_8` | 8 bank, tổng 16 KiB. Mỗi bank có P0 1RW và P1 1R. Hai cổng nhận địa chỉ tại cạnh lên, trả Q sau cạnh xuống. | Còn thiếu. Gói Volare `0fe599b2` cung cấp Liberty TT 1,80 V / 25 °C. [Gói PDK](https://github.com/chipfoundry/volare/releases/download/sky130-0fe599b2afb6708d281543108caf8310912f54af/sky130_sram_macros.tar.zst) · [Log tạo Liberty TT bằng mô hình giải tích](https://github.com/VLSIDA/sky130_sram_macros/blob/965df150c754fe2b3f93a0bd1f9883eb114279b2/sky130_sram_2kbyte_1rw1r_32x512_8/sky130_sram_2kbyte_1rw1r_32x512_8.log#L40) |
+
+Với địa chỉ word 12 bit, `[11:9]` chọn bank, `[8:0]` chọn word. Adapter phải chốt bank đọc riêng cho từng cổng, bảo toàn Q ở biên wrapper khi idle/ghi và trả đúng dữ liệu tại cạnh bên nhận lấy response. Với backpressure, đối chiếu dữ liệu với giao dịch đã nhận trước đó. Thử nghiệm ở `posedge + 1 ns` quan sát bank OpenRAM trước cạnh phát Q. Kiểm tích hợp phải theo đúng handshake của CPU, DMA và fetch. [Fabric](../../front-end/rtl/soc/fabric/r4_fabric.sv) · [vPlan](../../report/verification-plan.md)
+
+Trong manifest, `technology_master` và `views` mô tả binding của RTL hiện tại. `physical_target` ghi hai master dự kiến, số instance và PVT nghiệm thu. `ss_liberty_at_target_pvt: null` nghĩa là đang chờ Liberty ở đúng SS cho master đó. Khi nhận view từ lab hoặc characterize từ netlist transistor với PDK tương ứng, đối chiếu master, PVT, pin/arc, release vật lý và ghi SHA-256. [Manifest](manifest.json) · [Hai wrapper RTL](../../front-end/rtl/macros) · [Bộ view standard-cell](../tech/sky130/README.md)

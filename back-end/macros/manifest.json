@@ -1,6 +1,13 @@
 {
   "top": "r4_soc",
   "clock": "clk",
+  "physical_target": {
+    "profile": "A1-Compact",
+    "stage": "post-route",
+    "clock_period_ns": 12.0,
+    "pvt": {"process": "SS", "voltage_v": 1.62, "temperature_c": 125},
+    "standard_cell_liberty": "back-end/tech/sky130/lib/sky130_ss_1.62_125_nldm.lib"
+  },
   "candidates": [
     {
       "instance": "r4_soc.core.u_operand",
@@ -9,6 +16,12 @@
       "kind": "SRAM 128x32, 1RW, 4 byte write enables",
       "pins": {"clk":1,"re":1,"we":1,"addr":7,"wmask":4,"wdata":32,"rdata":32},
       "output_pins": ["rdata"],
+      "physical_target": {
+        "master": "sram22_128x32m4w8",
+        "instances": 1,
+        "source": "https://github.com/rahulk29/sram22_sky130_macros/tree/de0a9a7cdabf941c807a5ab35864f80d97fccfea/sram22_128x32m4w8",
+        "ss_liberty_at_target_pvt": null
+      },
       "status": "behavioral RTL", "technology_master": null, "views": {}
     },
     {
@@ -18,6 +31,12 @@
       "kind": "SRAM 4096x32, shared P0 1RW and P1 fetch 1R on same rising edge",
       "pins": {"clk":1,"ce0":1,"we0":1,"addr0":12,"wmask0":4,"wdata0":32,"rdata0":32,"ce1":1,"addr1":12,"rdata1":32},
       "output_pins": ["rdata0", "rdata1"],
+      "physical_target": {
+        "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+        "instances": 8,
+        "source": "https://github.com/chipfoundry/volare/releases/download/sky130-0fe599b2afb6708d281543108caf8310912f54af/sky130_sram_macros.tar.zst",
+        "ss_liberty_at_target_pvt": null
+      },
       "status": "behavioral RTL", "technology_master": null, "views": {}
     },
     {

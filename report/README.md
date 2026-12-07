@@ -58,6 +58,6 @@ Từ Reload sang Retain, FC1 giảm 605.422 chu kỳ và FC2 giảm 100.977. Hai
 
 ## Phạm vi vật lý
 
-Hai SRAM ở mức wrapper RTL hành vi, còn thiếu view từ SRAM compiler cho bộ nhớ toán hạng 128×32 và RAM hệ thống 4096×32. Chu kỳ 12 ns là mục tiêu SDC. STA theo corner và signoff toàn SoC còn mở. [Hợp đồng macro](../back-end/macros/README.md) · [Mục bàn giao sau route](../back-end/layout/signoff/README.md)
+Các phép đo trên dùng hai wrapper RAM hành vi. Đích nghiệm thu là layout và STA hậu route của toàn `r4_soc` A1-Compact ở SS 1,62 V / 125 °C, 12 ns. Còn thiếu Liberty ở đúng PVT cho một SRAM toán hạng 128×32 và master dùng cho tám bank 512×32 của RAM hệ thống. [Hợp đồng macro](../back-end/macros/README.md) · [Mục bàn giao sau route](../back-end/layout/signoff/README.md)
 
 hoaf xác nhận nhóm có quyền đưa MCU từ `ngobinh1/AI_ACCELATOR` cùng bảy tệp Sky130 9T nguyên bản từ `binhkbb2004-hash/APB_SPI` (ba LEF, ba Liberty, một QRC) vào repo công khai này để bàn giao và báo cáo đồ án. Các thành phần bên thứ ba giữ điều khoản riêng. Với phần do mình sở hữu, hoaf giữ toàn quyền và chưa cấp giấy phép nguồn mở. [Phạm vi quyền của dự án](../LICENSE) · [Hồ sơ MCU](../vendor/mcu-8355/README.md) · [Nguồn và phạm vi của bảy tệp 9T](../back-end/tech/sky130/README.md)

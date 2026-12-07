@@ -21,7 +21,7 @@ awk -F '\t' 'NR > 1 {print $4 "  " $1}' manifest.tsv | sha256sum --strict --chec
 | `lef/sky130_scl_9T_phyCells.lef` | Thêm 12 abstract cho antenna, filler, decap và tie. Cả ba Liberty đi kèm đều thiếu model cho 12 master này, kể cả `TIEHI` và `TIELO`. |
 | `qrc/qrcTechFile_RCgen` | Tệp công nghệ nhị phân tìm thấy trong thư viện PGV `techonly.cl`. Mục đích và giới hạn đối chiếu ghi bên dưới. |
 
-Để harden SoC còn cần view SRAM toán hạng 128×32 1RW và SRAM hệ thống 4096×32 1RW+1R, gồm model chức năng, Liberty theo corner, LEF, GDS và CDL. Ở mức standard-cell còn thiếu model Verilog, layout GDS và netlist CDL. Signoff của SoC cần thêm deck DRC/LVS và parasitic SPEF của thiết kế sau route. [Hợp đồng hai macro SRAM](../../macros/README.md)
+Đích layout của toàn SoC dùng một master 128×32 1RW và tám bank 512×32 1RW+1R. Hai bộ macro đã có nguồn cho model Verilog, LEF, GDS và netlist transistor. Còn thiếu Liberty của cả hai master ở **SS 1,62 V / 125 °C** dùng để nghiệm thu. Ở mức standard-cell, repo còn thiếu model Verilog, layout GDS và netlist CDL của release tương ứng. Signoff của SoC cần thêm deck DRC/LVS và parasitic SPEF của thiết kế sau route. [Hợp đồng hai macro SRAM](../../macros/README.md) · [Đầu vào STA](../../sta/README.md)
 
 ## Attribution và phạm vi giấy phép
 

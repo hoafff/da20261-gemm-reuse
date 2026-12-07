@@ -8,13 +8,35 @@ foreach var {LIBS NETLIST SDC TOP} {
 foreach file [concat $::env(LIBS) [list $::env(NETLIST) $::env(SDC)]] {
     if {![file readable $file]} {error "Unreadable timing input: $file"}
 }
-foreach lib $::env(LIBS) {read_liberty $lib}
+foreach lib $::env(LIBS) {
+    puts "Liberty [file normalize $lib]"
+    read_liberty $lib
+}
+if {[info exists ::env(CHECK_SS_VT)] && $::env(CHECK_SS_VT)} {
+    foreach library [get_libs *] {
+        set name [get_full_name $library]
+        set pvt [$library default_operating_conditions]
+        if {$pvt eq "NULL"} {error "Missing default operating conditions for $name"}
+        set v [$pvt voltage]
+        set t [$pvt temperature]
+        puts [format "Liberty %s operating at %.4f V and %.2f C" $name $v $t]
+        if {abs($v - 1.62) > 0.00001 || abs($t - 125.0) > 0.00001} {
+            error "Expected SS view at 1.62 V and 125 C for $name"
+        }
+    }
+}
 read_verilog $::env(NETLIST)
 link_design $::env(TOP)
 read_sdc $::env(SDC)
-if {[info exists ::env(SPEF)] && $::env(SPEF) ne ""} {read_spef $::env(SPEF)}
+if {[info exists ::env(SPEF)] && $::env(SPEF) ne ""} {
+    if {![file readable $::env(SPEF)]} {error "Unreadable SPEF: $::env(SPEF)"}
+    puts "SPEF [file normalize $::env(SPEF)]"
+    read_spef $::env(SPEF)
+}
 check_setup -verbose
 report_checks -path_delay min_max -group_path_count 10
 report_worst_slack -min
 report_worst_slack -max
+report_tns -min
+report_tns -max
 exit

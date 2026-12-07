@@ -6,6 +6,8 @@ SoC gồm MCU RISC-V, DMA và bộ tăng tốc nhân ma trận INT8, tích lũy 
 
 **Kết quả trên RTL.** Với lô tối đa 32 ảnh, giữ A qua các panel cột giảm 12,94% tổng chu kỳ ứng dụng so với nạp lại A trên cùng cấu hình TK64/E1. Với lô đơn, CPU Dot4 dùng trọng số xếp sẵn nhanh nhất trong sáu đường đã đo. [Báo cáo cho đối tác, số đo và cách kiểm nhanh](report/README.md)
 
+**Mốc nghiệm thu** là layout sau route và STA toàn `r4_soc` với A1-Compact tại **SS, 1,62 V, 125 °C, chu kỳ 12 ns**. Cấu hình đích dùng một SRAM toán hạng 512 B và tám bank 2 KiB. Repo đã có Liberty standard-cell 9T đúng SS. Hai master SRAM còn thiếu Liberty ở đúng PVT này. [Tiêu chí IC-PHY-01](SPEC.md#nghiệm-thu-vật-lý-toàn-soc) · [Trạng thái view SRAM](back-end/macros/README.md)
+
 ![Cây instance của r4_soc, bốn lane Dot4 và hai bộ nhớ](front-end/diagrams/soc-hierarchy.svg)
 
 ## Đọc theo công việc
