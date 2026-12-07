@@ -25,5 +25,30 @@
       "exit": 2,
       "expected": "Missing SRAM timing master(s)"
     }
+  },
+  "reporting_regression": {
+    "standalone": "OpenSTA 2.6.0",
+    "full_entry_fixture": "All report commands reached, fixture SoC timing discarded.",
+    "two_flip_flop_tests_actual_stdcell_SS_lib": {
+      "both-fail": {
+        "min": -1.119884,
+        "max": -0.932415
+      },
+      "both-pass": {
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "partial_spef_test": {
+      "annotated_driver": "u1/Q",
+      "unannotated_drivers": [
+        "clk",
+        "u1/QN",
+        "u2/Q",
+        "u2/QN",
+        "u3/Y"
+      ],
+      "partially_unannotated_drivers": 0
+    }
   }
 }

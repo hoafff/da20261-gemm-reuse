@@ -54,11 +54,19 @@ if {[info exists ::env(SPEF)] && $::env(SPEF) ne ""} {
     if {![file readable $::env(SPEF)]} {error "Unreadable SPEF: $::env(SPEF)"}
     puts "SPEF [file normalize $::env(SPEF)]"
     read_spef $::env(SPEF)
+    report_parasitic_annotation -report_unannotated
 }
 check_setup -verbose
-report_checks -path_delay min_max -group_path_count 10
+# The path-count option was renamed after OpenSTA 2.6.
+set count_flag -group_path_count
+if {[info exists ::sta::cmd_args(report_checks)] &&
+    [string first "-group_count " $::sta::cmd_args(report_checks)] >= 0} {
+    set count_flag -group_count
+}
+report_checks -path_delay min_max $count_flag 10
 report_worst_slack -min
 report_worst_slack -max
-report_tns -min
-report_tns -max
+foreach mode {min max} {
+    puts [format "TNS %s %.6f" $mode [sta::total_negative_slack -$mode]]
+}
 exit
