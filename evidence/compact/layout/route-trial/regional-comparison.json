@@ -1,0 +1,69 @@
+{
+  "design": "r4_soc A1-Compact",
+  "tool": "v2.0-17598-ga008522d8",
+  "logic_revision": "e5b64f989419c4a20b4631ea5180143848cdfc81",
+  "comparison": "same CTS ODB, power grid, placement, netlist, tool, threads and DRT iteration limit; change only met2 guide capacity in the indicated box",
+  "region_um": [
+    500,
+    920,
+    700,
+    1000
+  ],
+  "capacity_adjustment": 0.5,
+  "droute_end_iter": 1,
+  "threads": 4,
+  "shared_cts_odb_sha256": "6ac022a19318dace244dcf6f68ac147b746299c4ea3d3722f543a9658a67a0d8",
+  "shared_postroute_verilog_sha256": "80a354c849651fbd22da6d274efdba10d720f652fc019e9c96b0121f7718f7ae",
+  "identical_DEF_sections_sha256": {
+    "COMPONENTS": "42a16a954b2b4836f9c998a6f9db10e909ad656d5bd9370679c9bc77ae5923e8",
+    "SPECIALNETS": "75e8fbbb64a57b4d1954eb56f78992d113d137f964d10048be9d8386a78bbdc4"
+  },
+  "wires_both": 58488,
+  "reference_iteration_markers": [
+    286052,
+    160755
+  ],
+  "candidate_iteration_markers": [
+    287157,
+    161231
+  ],
+  "reference_router_met2_shorts": 99947,
+  "candidate_router_met2_shorts": 100360,
+  "independent_region_checks": {
+    "reference": {
+      "die": {
+        "markers": 160811,
+        "met2_shorts": 99976
+      },
+      "adjusted_box": {
+        "markers": 19701,
+        "met2_shorts": 12041
+      },
+      "original_worst_square": {
+        "markers": 12150,
+        "met2_shorts": 7366
+      }
+    },
+    "candidate": {
+      "die": {
+        "markers": 161301,
+        "met2_shorts": 100402
+      },
+      "adjusted_box": {
+        "markers": 13542,
+        "met2_shorts": 8094
+      },
+      "original_worst_square": {
+        "markers": 7828,
+        "met2_shorts": 4554
+      }
+    }
+  },
+  "candidate_detail_odb_sha256": "4a79c5d96c1a90be316a2113685880447db9a6ffa33ce18a973a5586e2adf9b9",
+  "candidate_detail_def_sha256": "fba63f201e0ecfb335cd53a89926de34d1355b37784c822811f5cc36c3cde352",
+  "candidate_region_list_sha256": "ea82ad7464a10ec4686890e22531e01f79fe8803dca36fad55678fe31431bbc9",
+  "candidate_region_boxes": 47,
+  "candidate_wirelength_um": 4364292,
+  "candidate_vias": 497523,
+  "postroute_ss_acceptance": "open"
+}

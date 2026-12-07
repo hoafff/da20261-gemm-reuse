@@ -10,7 +10,22 @@ Trong phép quét vùng, cả 99.976 short met2 đều liên quan đến hai net
 
 ## Đổi guide met2 trên cùng placement và CTS
 
-Giữ nguyên CTS ODB của bản fanout và giảm 50% dung lượng met2 do global router dùng trong vùng (500, 920) đến (700, 1.000) µm. Số net có guide met2 đi qua vùng giảm từ 1.260 xuống 1.233, số hình chữ nhật guide từ 3.093 xuống 2.981. Tổng chiều dài guide trên cả die tăng từ 5.592.612 lên 5.643.565 µm (+0,91%). Cả hai bản đều có 58.488 net, zero overflow và hold giữa thanh ghi ước tính +0,47 ns. Setup ước tính lần lượt là −73,17 và −73,09 ns. Cần chạy detailed route cùng số lượt sửa để so mức chập thật trên phương án này. Ô rộng hơn từ (400, 900) đến (700, 1.000) tạo tám cảnh báo GRT-0114 (giá trị 0 thành 65.532) và số tài nguyên met2 của chip tăng từ 381.280 lên 902.658. Đã loại phép thử đó ở bước global route. [Script thử vùng met2](met2-region.tcl) · [Vùng nhỏ](regional-global.log) · [Cảnh báo ở vùng rộng](regional-underflow.log)
+Giữ nguyên CTS ODB của bản fanout và giảm 50% dung lượng met2 do global router dùng trong vùng (500, 920) đến (700, 1.000) µm. Số net có guide met2 đi qua vùng giảm từ 1.260 xuống 1.233, số hình chữ nhật guide từ 3.093 xuống 2.981. Tổng chiều dài guide trên cả die tăng từ 5.592.612 lên 5.643.565 µm (+0,91%). Cả hai bản đều có 58.488 net, zero overflow và hold giữa thanh ghi ước tính +0,47 ns. Setup ước tính lần lượt là −73,17 và −73,09 ns. Đã chạy detailed route của cả hai đến hết lượt sửa 1 bằng bốn luồng, rồi quét lại từng ODB trên toàn die. Ô rộng hơn từ (400, 900) đến (700, 1.000) tạo tám cảnh báo GRT-0114 (giá trị 0 thành 65.532) và số tài nguyên met2 của chip tăng từ 381.280 lên 902.658. Đã loại phép thử đó ở bước global route. [Script thử vùng met2](met2-region.tcl) · [Vùng nhỏ](regional-global.log) · [Cảnh báo ở vùng rộng](regional-underflow.log)
+
+| Cùng placement, CTS và netlist | Guide gốc | Guide chỉnh met2 |
+| --- | ---: | ---: |
+| Bộ đếm router sau lượt đi dây đầu | 286.052 | 287.157 |
+| Bộ đếm router sau lượt sửa 1 | 160.755 | 161.231 |
+| Tổng chiều dài dây detailed route (µm) | 4.326.412 | 4.364.292 |
+| Số via detailed route | 494.705 | 497.523 |
+| Quét riêng, marker mọi lớp trong vùng chỉnh | 19.701 | 13.542 |
+| Quét riêng, short met2 trong vùng chỉnh | 12.041 | 8.094 |
+| Quét riêng, short met2 ngoài vùng chỉnh | 87.935 | 92.308 |
+| Quét riêng, marker mọi lớp toàn die | 160.811 | 161.301 |
+
+Vùng chỉnh giảm 3.947 marker chập met2 (−32,78%). Phần còn lại của die tăng 4.373 marker chập met2. Tổng DRT sau cùng tăng 476 vi phạm (+0,30%). Kết quả ủng hộ giữ guide gốc làm checkpoint đối chứng cho lần sửa tiếp theo. Kiểm lại hai DEF cho cùng bố trí instance và special net, cả hai netlist sau route trùng byte và đều có 58.488 net có dây. Chạy lại DRT theo vùng dùng một định danh marker thống nhất cho cả hai ODB. [Số liệu và hash](regional-comparison.json) · [Log DRT của phương án thử](regional-detailed.log) · [Marker của phương án thử](regional-markers.tsv.gz)
+
+![Phân bố short met2 trên hai bản sau cùng một lượt sửa dây](met2-shorts.png)
 
 Để chạy lại global route của phương án vùng nhỏ, đặt CTS_ODB đến cts.odb của bản fanout và LAYOUT_RUN đến thư mục kết quả mới. Từ gốc repo chạy lệnh sau.
 
