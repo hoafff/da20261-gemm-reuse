@@ -1,0 +1,28 @@
+{
+  "tool": "OpenSTA 2.6.0",
+  "stage": "post-CTS structural link with two off-target reference libraries; no slack measured",
+  "cts_netlist_sha256": "80a354c849651fbd22da6d274efdba10d720f652fc019e9c96b0121f7718f7ae",
+  "tests": {
+    "nominal": {
+      "exit": 0,
+      "markers": [
+        "SRAM_INSTANCES sram22_128x32m4w8 1",
+        "SRAM_INSTANCES sky130_sram_2kbyte_1rw1r_32x512_8 8",
+        "rstb 1"
+      ]
+    },
+    "one_bank_removed": {
+      "exit": 1,
+      "markers": [
+        "SRAM_INSTANCES sram22_128x32m4w8 1",
+        "Error: test-strict.tcl, 5 expected 8 instances of sky130_sram_2kbyte_1rw1r_32x512_8, linked 7"
+      ]
+    },
+    "undefined_cell": {
+      "exit": 1,
+      "markers": [
+        "Error: test-strict.tcl, 5 unresolved cell in SS netlist"
+      ]
+    }
+  }
+}

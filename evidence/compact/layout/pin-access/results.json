@@ -218,7 +218,8 @@
     "reset-detailed.log": "58fb78d02fd2c5e87903e06a3079ff9a811ea1f0623f110d3c738311f674098d",
     "reset-global.log": "5b22704b2cc6cd6d337958f25ae4a8e38a6b3a05732eaa91d9fa28748f252fb7",
     "sram-arc-validation.json": "5a04f0b84c4eea06d87060435e720ad8e7aa003692787926488ada1ec5cbe377",
-    "tag-global.log": "d7806abd79f66b9562e12df48db160fd38ab07e1606d0c24e84104fb662b25db"
+    "tag-global.log": "d7806abd79f66b9562e12df48db160fd38ab07e1606d0c24e84104fb662b25db",
+    "strict-link.json": "dd1b02b5fa48dc89a480ef7b03b5fc29fb7880d6366de78af07af442609b1111"
   },
   "latest_critical_register_path_global_estimate": {
     "from": "core.nd[5]",

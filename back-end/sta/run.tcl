@@ -40,7 +40,11 @@ if {[info exists ::env(CHECK_SS_VT)] && $::env(CHECK_SS_VT)} {
     }
 }
 read_verilog $::env(NETLIST)
-link_design $::env(TOP)
+if {$::env(TOP) eq "r4_soc" && [info exists ::env(CHECK_SS_VT)] && $::env(CHECK_SS_VT)} {
+    link_compact_timing [file join [file dirname [info script]] tiehi.v]
+} else {
+    link_design $::env(TOP)
+}
 read_sdc $::env(SDC)
 if {[info exists ::env(SPEF)] && $::env(SPEF) ne ""} {
     if {![file readable $::env(SPEF)]} {error "Unreadable SPEF: $::env(SPEF)"}
