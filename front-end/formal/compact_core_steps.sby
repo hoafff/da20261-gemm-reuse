@@ -1,0 +1,23 @@
+[tasks]
+prove
+cover
+[options]
+prove: mode prove
+cover: mode cover
+cover: depth 5
+[engines]
+prove: abc pdr
+cover: smtbmc yices
+[script]
+read_slang --top r4_core -G A_ONLY=1 -G RETAIN_A=1 r4_core.sv rv_fifo.sv r4_dot4.sv r4_operand_sram.sv compact_core_steps.sv
+select -assert-count 1 r4_core/w:required
+cutpoint r4_core/w:required
+delete -output r4_core/o:*
+prep -top r4_core -flatten
+[files]
+../rtl/compact/r4_core.sv
+../rtl/compact/r4_a_pack.svh
+../rtl/common/rv_fifo.sv
+../rtl/gemm/compute/r4_dot4.sv
+../rtl/macros/r4_operand_sram.sv
+compact_core_steps.sv

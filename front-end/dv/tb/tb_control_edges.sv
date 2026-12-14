@@ -1,7 +1,9 @@
 `timescale 1ns/1ps
 // Controller boundary. The RAM peer below accounts for the pre-edge offer and
 // debt independently. Writer ACKs and metadata are stimuli, not DUT probes.
-module tb_control_edges;
+module tb_control_edges #(parameter bit EXPERIMENT=0);
+    // K=65 ends in chunk 2 for TK32, chunk 1 for TK64.
+    localparam int END_CHUNK = EXPERIMENT ? 1 : 2;
     bit clk;
     always #5 clk = !clk;
     bit rst_n, sel, enable, wr;
@@ -52,7 +54,7 @@ module tb_control_edges;
             end
         end
     end
-    r4_control ctl(.*);
+    r4_control #(.EXPERIMENT(EXPERIMENT)) ctl(.*);
 
     int incidents=0, completions=0, phase_mask=0, cmd_fires=0, jobs=0;
     always @(posedge clk) begin
@@ -86,11 +88,11 @@ module tb_control_edges;
         rst_n=0; idle_bus();
         cmd_ready=1; core_busy=0; native_done=0; native_err=0; native_code=0;
         native_tag_valid=0; native_panel=4; native_chunk=1;
-        stream_panel=0; in_panel=5; in_chunk=2; cpu_debt=0;
+        stream_panel=0; in_panel=5; in_chunk=8'(END_CHUNK); cpu_debt=0;
         slot_full=0; reader_end=0; reader_b=0; infire=0; outfire=0; olast=0;
         in_stall=0; out_stall=0; ikeep=0; okeep=15;
         dreq=0; dready=1; dwr=0; drv=0; rsp_error=0; ambiguous=0; raw_error_injection=0;
-        bus_addr='h1010; bus_panel=2; bus_chunk=2; agu_addr_valid=0; dma_agu_bad=0;
+        bus_addr='h1010; bus_panel=2; bus_chunk=8'(END_CHUNK); agu_addr_valid=0; dma_agu_bad=0;
         last_ack=0; panel_ack=0; committed=0; meta_bad=0;
         tick(); tick(); rst_n=1;
     endtask
@@ -174,7 +176,7 @@ module tb_control_edges;
         admit(4096); activate();
         reader_b=1; committed=1; stream_panel=3;
         address=is_write ? 'h3020 : 'h1010;
-        bus_addr=address; dwr=is_write; bus_panel=2; bus_chunk=2;
+        bus_addr=address; dwr=is_write; bus_panel=2; bus_chunk=8'(END_CHUNK);
         dreq=1; dready=accepted;
         if (accepted) begin
             tick(); dreq=0;
@@ -183,7 +185,7 @@ module tb_control_edges;
         end
         wait_min_minus_one();
         expect_fatal_edge();
-        detail=info(5,0,1+2*int'(is_write)+4*int'(accepted),is_write ? 7 : 2,2,is_write ? 255 : 2);
+        detail=info(5,0,1+2*int'(is_write)+4*int'(accepted),is_write ? 7 : 2,2,is_write ? 255 : END_CHUNK);
         check_fault('h15,address,detail,1);
         if (ctl.watch_count!==4096 || ctl.counters[5]!==4096 ||
             ctl.counters[is_write ? 2 : 1] !== (accepted ? 64'd4 : 64'd0))
@@ -243,7 +245,7 @@ module tb_control_edges;
             native_tag_valid=1; native_err=1; native_code=2; meta_bad=1; drv=1; rsp_error=1;
             if (!dma_debt) $fatal(1,"missing response owner");
             expect_fatal_edge(); idle_bus(); drv=0;
-            expect_detail=info(2,0,w!=0 ? 7 : 5,w!=0 ? 7 : 2,2,w!=0 ? 255 : 2);
+            expect_detail=info(2,0,w!=0 ? 7 : 5,w!=0 ? 7 : 2,2,w!=0 ? 255 : END_CHUNK);
             check_fault('h10+w,w!=0 ? 'h3020 : 'h1010,expect_detail,0);
             if (ctl.watch_count!==0 || ctl.counters[5]!==1) $fatal(1,"matched response progress");
             read32(64,2); write32(64,2); read32(80,expect_detail); read32(64,0);
@@ -302,10 +304,10 @@ module tb_control_edges;
         for (int mode=0; mode<3; mode++) begin
             admit(); activate(); committed=1; reader_b=1;
             dma_agu_bad=1; agu_addr_valid=mode!=2; dwr=mode==1;
-            bus_panel=mode==2 ? 'hff : 2; bus_chunk=2; bus_addr='h4004;
+            bus_panel=mode==2 ? 'hff : 2; bus_chunk=8'(END_CHUNK); bus_addr='h4004;
             expect_fatal_edge();
             case (mode)
-                0: check_fault('h14,'h4004,info(4,0,1,2,2,2),0);
+                0: check_fault('h14,'h4004,info(4,0,1,2,2,END_CHUNK),0);
                 1: check_fault('h14,'h4004,info(4,0,3,2,2,255),0);
                 2: check_fault('h14,0,info(4,0,0,2,1,255),0);
             endcase
@@ -463,6 +465,38 @@ module tb_control_edges;
         if (!live || !lock || complete) $fatal(1,"last_ack alone counted as panel commit");
     endtask
 
+    // Exercise real idle edges at the reset-default limit, with no preload.
+    task automatic default_limit;
+        for(int scenario=0;scenario<3;scenario++) begin
+            admit(8192); activate(); dreq=1; tick(); dreq=0;
+            repeat(8191) tick();
+            if (ctl.watch_count!=8191 || !dma_debt) $fatal(1,"default boundary");
+            drv=scenario!=0; rsp_error=scenario==2;
+            #1;
+            if (fatal_edge!==(scenario!=1)) $fatal(1,"threshold response");
+            tick(); drv=0;
+            case(scenario)
+                0: begin
+                    check_fault('h15,'h1010,info(5,0,5,1,2,END_CHUNK),1);
+                    if(ctl.watch_count!=8192 || ctl.counters[5]!=8192) $fatal(1,"timeout edge");
+                    drv=1; tick(); drv=0;
+                    if(ctl.state!=6 || ctl.watch_count!=8192 || ctl.counters[5]!=8192)
+                        $fatal(1,"drain changed frozen timeout");
+                end
+                1: if(ctl.watch_count!=0 || !live || dma_debt) $fatal(1,"OK progress");
+                2: begin
+                    check_fault('h10,'h1010,info(2,0,5,1,2,END_CHUNK),0);
+                    if(ctl.watch_count!=0) $fatal(1,"error response is progress");
+                end
+            endcase
+        end
+        // Invalid chunk 2 on TK64 is not allowed to alias a valid diagnostic tag.
+        admit(); activate(); bus_chunk=2; dreq=1; tick(); dreq=0;
+        drv=1; rsp_error=1; expect_fatal_edge(); drv=0;
+        check_fault('h10,'h1010,info(2,0,5,1,2,EXPERIMENT ? 255 : 2),0);
+        $display("DEFAULT_LIMIT experiment=%0d chunk=%0d wait=8192 progress=1 error=1 drain=1",EXPERIMENT,END_CHUNK);
+    endtask
+
     task automatic watchdog_bounds;
         admit(32'hffff_ffff); activate(); dreq=1; tick(); dreq=0;
         // The only watchdog preloads are these explicit full-width max cases.
@@ -474,7 +508,7 @@ module tb_control_edges;
         if (ctl.watch_count!==0 || !live) $fatal(1,"OK response at threshold");
         dreq=1; tick(); dreq=0; ctl.watch_count=32'hffff_fffe;
         drv=1; rsp_error=1; expect_fatal_edge(); drv=0;
-        check_fault('h10,'h1010,info(2,0,5,1,2,2),0);
+        check_fault('h10,'h1010,info(2,0,5,1,2,END_CHUNK),0);
         if (ctl.watch_count!==0) $fatal(1,"error response at threshold did not reset count");
 
         admit(32'hffff_ffff); activate(); ctl.watch_count=32'hffff_fffe;
@@ -488,7 +522,7 @@ module tb_control_edges;
         admit(4096); wait_min_minus_one(); native_err=1; #1;
         if (!fatal_edge || !cmd) $fatal(1,"reset collision setup");
         rst_n=0; #1;
-        if (cmd || fatal_edge || irq || ctl.err_code || ctl.pending || ctl.watch_count)
+        if (cmd || fatal_edge || irq || ctl.err_code!=0 || ctl.pending!=0 || ctl.watch_count!=0)
             $fatal(1,"asynchronous reset dominance");
         tick(); native_err=0; rst_n=1;
     endtask
@@ -562,6 +596,7 @@ module tb_control_edges;
         excess_at_ack();
         for (int event_kind=0; event_kind<3; event_kind++) finish_job(event_kind);
         completion_negatives();
+        if(EXPERIMENT) default_limit();
         watchdog_bounds();
         perf_edges();
         if (phase_mask!=255) $fatal(1,"phase coverage");
@@ -570,7 +605,7 @@ module tb_control_edges;
         $finish;
     end
     initial begin
-        repeat(100000) @(posedge clk);
+        repeat(140000) @(posedge clk);
         $fatal(1,"controller TB exceeded cycle budget");
     end
 endmodule

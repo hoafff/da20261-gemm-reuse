@@ -47,7 +47,7 @@ def compiler_headers(trace, work):
     return {(work / path).resolve() for path in re.findall(r"^\.+ (.+)$", trace, re.MULTILINE)}
 
 
-def build_firmware(sources, out, record):
+def build_firmware(sources, out, record, *, research_abi=False):
     inputs = [path.resolve(strict=True) for path in sources]
     for path in inputs:
         if not path.is_file() or path.suffix not in {".c", ".s", ".S"}:
@@ -58,6 +58,8 @@ def build_firmware(sources, out, record):
     compiler = ["clang", "--target=riscv32-unknown-elf", f"-march={TARGET}", "-mabi=ilp32",
                 "-Os", "-ffreestanding", "-fno-builtin", "-fno-stack-protector", "-ffunction-sections",
                 "-fdata-sections", "-msmall-data-limit=0", "-DR4_DEMO45", "-I", SDK / "include", "-I", FW]
+    if research_abi:
+        compiler.append("-DDA20261_RESEARCH_ABI")
     units = [FW / "start.S", FW / "job.c", SDK / "runtime.c", SDK / "memory.c", *inputs]
     # Clang reports real header paths with -H, including transitive headers and paths containing spaces.
     scan = [*compiler, "-H", "-E", *(unit for unit in units if unit.suffix != ".s")]
@@ -129,6 +131,9 @@ def main():
     actions = parser.add_subparsers(dest="action", required=True)
     for name, description in (("build", "compile firmware"), ("run", "build firmware and run the RTL")):
         action = actions.add_parser(name, help=description)
+        if name == "build":
+            action.add_argument("--research-abi", action="store_true",
+                                help="accept the TK64 research ABI used by A1-Compact")
         action.add_argument("sources", nargs="+", type=Path, metavar="SOURCE", help="C or assembly source (one int main(void))")
         action.add_argument("--out", type=Path, default=Path(tempfile.gettempdir()), metavar="DIR",
                             help="parent for a new, separate build/run directory (default: system temp)")
@@ -148,9 +153,11 @@ def main():
     parent.mkdir(parents=True, exist_ok=True)
     out = Path(tempfile.mkdtemp(prefix=f"da20261-{args.action}-", dir=parent))
     print(f"Output: {out}", flush=True)
-    record = {"target": "DA20261 r4.5 base", "isa": TARGET, "abi": "ilp32", "action": args.action}
+    research_abi = getattr(args, "research_abi", False)
+    record = {"target": "DA20261 TK64 research" if research_abi else "DA20261 r4.5 base",
+              "isa": TARGET, "abi": "ilp32", "action": args.action}
     try:
-        build_firmware(args.sources, out, record)
+        build_firmware(args.sources, out, record, research_abi=research_abi)
         code = simulate(out, args.cache, args.max_cycles, record) if args.action == "run" else 0
         record["status"] = "ok" if code == 0 else "application_failed"
         return int(code != 0)

@@ -1,0 +1,138 @@
+%Warning-BLKSEQ: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:52:14: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:53:14: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:54:16: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:55:15: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:56:14: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:57:21: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:71:14: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:72:15: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:75:21: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:88:37: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:90:38: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:92:39: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:94:39: Blocking assignment '=' in sequential logic process
+%Warning-DECLFILENAME: rtl/mcu/core/core_top.v:9:8: Filename 'core_top' does not match MODULE name: 'riscv_core_top'
+%Warning-DECLFILENAME: rtl/mcu/core/csr.v:3:8: Filename 'csr' does not match MODULE name: 'CSR_Unit'
+%Warning-EOFNEWLINE: rtl/mcu/bus/apb_bridge.v:125:10: Missing newline at end of file (POSIX 3.206).
+%Warning-EOFNEWLINE: rtl/mcu/core/alu.v:86:10: Missing newline at end of file (POSIX 3.206).
+%Warning-EOFNEWLINE: rtl/mcu/core/be_gen.v:37:10: Missing newline at end of file (POSIX 3.206).
+%Warning-EOFNEWLINE: rtl/mcu/core/branch_comparator.v:36:10: Missing newline at end of file (POSIX 3.206).
+%Warning-EOFNEWLINE: rtl/mcu/core/core_top.v:548:10: Missing newline at end of file (POSIX 3.206).
+%Warning-EOFNEWLINE: rtl/mcu/core/csr.v:186:10: Missing newline at end of file (POSIX 3.206).
+%Warning-EOFNEWLINE: rtl/mcu/core/hazard_unit.v:107:10: Missing newline at end of file (POSIX 3.206).
+%Warning-EOFNEWLINE: rtl/mcu/core/imm_gen.v:45:10: Missing newline at end of file (POSIX 3.206).
+%Warning-EOFNEWLINE: rtl/compact/instruction_decoder.v:320:10: Missing newline at end of file (POSIX 3.206).
+%Warning-EOFNEWLINE: rtl/mcu/core/load_align.v:64:10: Missing newline at end of file (POSIX 3.206).
+%Warning-EOFNEWLINE: rtl/mcu/core/register_file.v:54:10: Missing newline at end of file (POSIX 3.206).
+%Warning-EOFNEWLINE: rtl/mcu/core/st_align.v:39:10: Missing newline at end of file (POSIX 3.206).
+%Warning-MULTIDRIVENPROC: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:103:8: Variable written to in always block also written by another always block: 'dout0'
+%Warning-MULTIDRIVENPROC: ../vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v:111:8: Variable written to in always block also written by another always block: 'dout1'
+%Warning-PINCONNECTEMPTY: rtl/compact/r4_core.sv:100:33: Instance pin connected by name with empty reference: 'in_ready'
+%Warning-PINCONNECTEMPTY: rtl/compact/r4_core.sv:101:10: Instance pin connected by name with empty reference: 'out_valid'
+%Warning-PINCONNECTEMPTY: rtl/compact/r4_core.sv:279:10: Instance pin connected by name with empty reference: 'out_valid'
+%Warning-SYNCASYNCNET: rtl/soc/r4_soc.sv:12:46: Signal flopped as both synchronous and async: 'r4_soc.rst_n'
+%Warning-UNUSEDPARAM: rtl/mcu/core/rvc_decompressor.v:31:22: Parameter is not used: 'OP_AUIPC'
+%Warning-UNUSEDPARAM: rtl/mcu/core/rvc_decompressor.v:39:22: Parameter is not used: 'OP_SYSTEM'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:100:18: Parameter is not used: 'ALU_SRA'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:101:18: Parameter is not used: 'ALU_OR'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:102:18: Parameter is not used: 'ALU_AND'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:107:19: Parameter is not used: 'CSR_MSTATUS'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:108:19: Parameter is not used: 'CSR_MIE'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:109:19: Parameter is not used: 'CSR_MTVEC'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:110:19: Parameter is not used: 'CSR_MSCRATCH'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:111:19: Parameter is not used: 'CSR_MEPC'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:112:19: Parameter is not used: 'CSR_MCAUSE'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:113:19: Parameter is not used: 'CSR_MTVAL'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:114:19: Parameter is not used: 'CSR_MIP'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:119:19: Parameter is not used: 'EXC_INST_ADDR_MISALIGNED'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:120:19: Parameter is not used: 'EXC_ILLEGAL_INST'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:121:19: Parameter is not used: 'EXC_BREAKPOINT'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:122:19: Parameter is not used: 'EXC_LOAD_ADDR_MISALIGNED'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:123:19: Parameter is not used: 'EXC_STORE_ADDR_MISALIGNED'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:124:19: Parameter is not used: 'EXC_ECALL_FROM_MMODE'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:25:19: Parameter is not used: 'RESET_VEC'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:26:19: Parameter is not used: 'INST_NOP'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:31:18: Parameter is not used: 'OP_LUI'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:32:18: Parameter is not used: 'OP_AUIPC'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:33:18: Parameter is not used: 'OP_JAL'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:34:18: Parameter is not used: 'OP_JALR'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:35:18: Parameter is not used: 'OP_BRANCH'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:36:18: Parameter is not used: 'OP_LOAD'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:37:18: Parameter is not used: 'OP_STORE'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:38:18: Parameter is not used: 'OP_ARITHI'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:39:18: Parameter is not used: 'OP_ARITHR'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:40:18: Parameter is not used: 'OP_FENCE'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:41:18: Parameter is not used: 'OP_SYSTEM'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:47:18: Parameter is not used: 'F3_BEQ'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:48:18: Parameter is not used: 'F3_BNE'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:49:18: Parameter is not used: 'F3_BLT'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:50:18: Parameter is not used: 'F3_BGE'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:51:18: Parameter is not used: 'F3_BLTU'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:52:18: Parameter is not used: 'F3_BGEU'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:55:18: Parameter is not used: 'F3_LB'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:56:18: Parameter is not used: 'F3_LH'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:57:18: Parameter is not used: 'F3_LW'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:58:18: Parameter is not used: 'F3_LBU'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:59:18: Parameter is not used: 'F3_LHU'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:62:18: Parameter is not used: 'F3_SB'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:63:18: Parameter is not used: 'F3_SH'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:64:18: Parameter is not used: 'F3_SW'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:67:18: Parameter is not used: 'F3_ADD'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:68:18: Parameter is not used: 'F3_SLL'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:69:18: Parameter is not used: 'F3_SLT'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:70:18: Parameter is not used: 'F3_SLTU'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:71:18: Parameter is not used: 'F3_XOR'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:72:18: Parameter is not used: 'F3_SR'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:73:18: Parameter is not used: 'F3_OR'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:74:18: Parameter is not used: 'F3_AND'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:77:18: Parameter is not used: 'F7_SIMD_DOT'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:78:18: Parameter is not used: 'F3_SIMD_DOT'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:81:18: Parameter is not used: 'F3_PRIV'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:82:18: Parameter is not used: 'F3_CSRRW'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:83:18: Parameter is not used: 'F3_CSRRS'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:84:18: Parameter is not used: 'F3_CSRRC'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:85:18: Parameter is not used: 'F3_CSRRWI'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:86:18: Parameter is not used: 'F3_CSRRSI'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:87:18: Parameter is not used: 'F3_CSRRCI'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:93:18: Parameter is not used: 'ALU_ADD'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:94:18: Parameter is not used: 'ALU_SUB'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:95:18: Parameter is not used: 'ALU_SLL'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:96:18: Parameter is not used: 'ALU_SLT'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:97:18: Parameter is not used: 'ALU_SLTU'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:98:18: Parameter is not used: 'ALU_XOR'
+%Warning-UNUSEDPARAM: rtl/mcu/defines/riscv_core_defines.vh:99:18: Parameter is not used: 'ALU_SRL'
+%Warning-UNUSEDSIGNAL: rtl/gemm/control/r4_control.sv:14:23: Signal is not used: 'in_panel'
+%Warning-UNUSEDSIGNAL: rtl/gemm/control/r4_control.sv:14:33: Signal is not used: 'in_chunk'
+%Warning-UNUSEDSIGNAL: rtl/gemm/control/r4_control.sv:40:33: Bits of signal are not used: 'snap'[31:0]
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/booth_multiplier_32b.v:66:17: Bits of signal are not used: 'w_sum'[36]
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/core_top.v:123:74: Signal is not used: 'w_ex_mem_sleep_req'
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/core_top.v:179:17: Signal is not used: 'w_hz_stall_pipe'
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/core_top.v:180:17: Signal is not used: 'w_ex_branch_taken'
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/core_top.v:181:17: Signal is not used: 'w_ex_branch_mispredict'
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/core_top.v:76:32: Signal is not used: 'w_id_rs2_addr'
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/core_top.v:88:37: Signal is not used: 'w_id_ex_mem_addr'
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/csr.v:111:17: Bits of signal are not used: 'w_irq_mask'[31:12,10:8,6:0]
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/csr.v:112:17: Bits of signal are not used: 'w_trap_vector'[1:0]
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/hazard_unit.v:10:17: Signal is not used: 'i_rst_n'
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/hazard_unit.v:9:17: Signal is not used: 'i_clk'
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/imm_gen.v:4:24: Bits of signal are not used: 'i_instr'[6:0]
+%Warning-UNUSEDSIGNAL: rtl/compact/instruction_decoder.v:3:24: Bits of signal are not used: 'i_instr'[11:7]
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/rvc_decompressor.v:49:17: Bits of signal are not used: 'imm_ci'[31:12]
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/rvc_decompressor.v:58:17: Bits of signal are not used: 'imm_cj'[31:21,0]
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/rvc_decompressor.v:61:17: Bits of signal are not used: 'imm_cb'[31:13,0]
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/rvc_decompressor.v:64:17: Bits of signal are not used: 'imm_lwsp'[31:12]
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/rvc_decompressor.v:67:17: Bits of signal are not used: 'imm_swsp'[31:12]
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/stage_id_ex.v:129:17: Signal is not used: 'w_jump'
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/stage_id_ex.v:288:17: Signal is not used: 'w_mul_busy'
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/stage_if.v:15:34: Bits of signal are not used: 'i_jalr_target'[0]
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/stage_if.v:46:17: Bits of signal are not used: 'second_word'[31:16]
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/stage_mem_wb.v:17:38: Signal is not used: 'i_pc'
+%Warning-UNUSEDSIGNAL: rtl/mcu/core/stage_mem_wb.v:25:38: Signal is not used: 'i_mem_read'
+%Warning-UNUSEDSIGNAL: rtl/soc/r4_soc.sv:44:50: Signal is not used: 'ram_re'
+%Warning-UNUSEDSIGNAL: rtl/soc/r4_soc.sv:44:58: Signal is not used: 'ram_we'
+%Warning-WIDTHEXPAND: rtl/common/rv_fifo.sv:18:40: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'count' generates 2 bits.
+%Warning-WIDTHEXPAND: rtl/common/rv_fifo.sv:18:40: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'count' generates 4 bits.
+%Warning-WIDTHEXPAND: rtl/common/rv_fifo.sv:26:23: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'wr_ptr' generates 1 bits.
+%Warning-WIDTHEXPAND: rtl/common/rv_fifo.sv:26:23: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'wr_ptr' generates 3 bits.
+%Warning-WIDTHEXPAND: rtl/common/rv_fifo.sv:28:29: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'rd_ptr' generates 1 bits.
+%Warning-WIDTHEXPAND: rtl/common/rv_fifo.sv:28:29: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'rd_ptr' generates 3 bits.

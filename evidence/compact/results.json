@@ -1,0 +1,145 @@
+{
+  "upstream_before_integration": "a655de3b3e0e4b2b8efbcf2f2ebbbf021d8fb9ce",
+  "tools": {
+    "verilator": "Verilator 5.055 devel rev v5.054-129-g14bd81f66 (mod)",
+    "sby": "SBY v0.70-9-g79fc9ed",
+    "solver": "Yices 2.7.0",
+    "compiler": {
+      "clang": "clang version 23.1.4",
+      "ld.lld": "LLD 23.1.4 (compatible with GNU linkers)",
+      "llvm-objcopy": "llvm-objcopy, compatible with GNU objcopy"
+    }
+  },
+  "blocks": {
+    "physical-ports": "COMPACT_PORTS_PASS banks=8 masks=16 samples=87 collision_retry=1 held=7",
+    "fast-e2": "R45_DMA_PASS TK=32 E1=0 checks=441",
+    "fast-e1": "R45_DMA_PASS TK=64 E1=1 checks=441",
+    "compact-native": "NATIVE_R45_PASS TK=64 retain=1 sweep=0 jobs=36 C=3004 negative=1557 K4=1560 max_R=14 max_cycles=33 input_replace=62 output_replace=2075 output_stall=4557 pipe_stall=5 faults=17 reset_epochs=3",
+    "compact-soc": "COMPACT_SOC_PASS jobs=16 irqs=8 cycles=18524350",
+    "compact-ocr": "COMPACT_OCR_PASS images=1797 batches=57 correct=1733 cycles=4000450"
+  },
+  "agu_fault": "COMPACT_AGU_PASS code=14 accepted=0 debt=0",
+  "job_firmware": {
+    "image_bytes": 1928,
+    "elf_sha256": "5fc050fd532fa89cb43af9b1d66d6f96387ca5dcaadd35a77a77e230736db33a",
+    "ram_hex_sha256": "2c88d18ff54a5c53dd76ecab5f0130f0281bdb02bab8d1a3c19fb2361ed816ba"
+  },
+  "per_shape_matching_traffic_polling_and_irq": [
+    {
+      "m": 6,
+      "n": 32,
+      "k": 80,
+      "a_read_words": 120,
+      "b_read_words": 640,
+      "c_write_words": 192
+    },
+    {
+      "m": 7,
+      "n": 32,
+      "k": 73,
+      "a_read_words": 138,
+      "b_read_words": 584,
+      "c_write_words": 224
+    },
+    {
+      "m": 7,
+      "n": 32,
+      "k": 74,
+      "a_read_words": 544,
+      "b_read_words": 592,
+      "c_write_words": 224
+    },
+    {
+      "m": 6,
+      "n": 8,
+      "k": 80,
+      "a_read_words": 120,
+      "b_read_words": 160,
+      "c_write_words": 48
+    },
+    {
+      "m": 6,
+      "n": 32,
+      "k": 88,
+      "a_read_words": 528,
+      "b_read_words": 704,
+      "c_write_words": 192
+    },
+    {
+      "m": 28,
+      "n": 24,
+      "k": 72,
+      "a_read_words": 1368,
+      "b_read_words": 1728,
+      "c_write_words": 672
+    },
+    {
+      "m": 29,
+      "n": 16,
+      "k": 85,
+      "a_read_words": 1205,
+      "b_read_words": 1360,
+      "c_write_words": 464
+    },
+    {
+      "m": 32,
+      "n": 32,
+      "k": 128,
+      "a_read_words": 4096,
+      "b_read_words": 4096,
+      "c_write_words": 1024
+    }
+  ],
+  "optdigits": {
+    "images": 1797,
+    "batches": 57,
+    "max_batch": 32,
+    "tensors_per_batch": 5,
+    "labels_matching_oracle": 1797,
+    "correct_classifications": 1733,
+    "marker_1_to_6_cycles": 4000450,
+    "firmware_bin_sha256": "6c8fb9feb3ad3ce4229cc54f7641bff63cf7925036b9f047c47894a3efb03458",
+    "mutated_weight_detected_at": "FC1"
+  },
+  "formal_geometry": {
+    "prove": "PASS",
+    "cover": "PASS"
+  },
+  "negative_fixed_base_64": {
+    "formal": "counterexample in compact_addr_formal",
+    "cpu_test": "firmware exit 200",
+    "shape": [
+      6,
+      32,
+      80
+    ],
+    "a_read_words": 120
+  },
+  "baseline_regression": {
+    "exact_reference_matches": 24,
+    "m": [
+      1,
+      2,
+      3,
+      32
+    ],
+    "modes_per_batch_size": 6,
+    "images_per_batch_size": 1797
+  },
+  "physical_stage": "SS-mapped logic, no routed timing",
+  "test_inputs_sha256": {
+    "front-end/dv/sequences/compact_jobs.c": "dc0a7cba6af6facdd6e1ac25feca897251f7ed605484a5ce50bad2d69a3698e6",
+    "front-end/dv/tb/compact_boot.svh": "4dd3b57ff9a7139ab228ba752267de283d9f6fd9e993833a6fbb35000b65649f",
+    "front-end/dv/tb/tb_compact_mlp.sv": "c4a6f09159951e9bd3767f8760209412167c5964706fd251fdf262b69a8c35d1",
+    "front-end/dv/tb/tb_compact_ports.sv": "4f68d6be148b10086b4e017f908cf40fb7b43f82adf4143eaedfd7200f3c9866",
+    "front-end/dv/tb/tb_compact_soc.sv": "ddf138339035165606600c48a377376d2ab9015634a40a13e9ef8a8da717fc6f",
+    "front-end/dv/tb/tb_native_r45.sv": "89240d3c85f611c8b2e7a5e3248850bc04e67da7509457085ef48bddab479b0e",
+    "front-end/dv/tb/tb_r45_dma.sv": "53fbd57c50e3e201f0a9998959da627117099671d60114e4c6486749026ade7d",
+    "front-end/dv/tests/blocks.py": "d229a629c6d086c75874aaa416eb3031a85c34dee5e678db5e12dd329ec08bc9",
+    "front-end/dv/tests/compact_ocr.py": "8f5d45fda9ac88b14223d2544a3393a3b907fdc5c88bd1fbb3dd5a409d49b2e5",
+    "front-end/formal/compact_addr.sby": "a55b26ceac2697a4a29c3aba73869257c0c3d5dea6b7466c551e3fe7f4128acf",
+    "front-end/formal/compact_addr.sv": "5f5ad39b5affb834bd2cd5ffa6aa4c3b6808963ea43474a79e7945e78a077999",
+    "software/sdk/bsp/job.c": "803bc2f62ae490667df0ce37101fbc6f18d35c80d9330be51cd0425bb4b3e323",
+    "software/sdk/da20261.py": "dad49bedfef77e9e10c600006c8c53955fdb98b84c30a93608949ae29bd0f6c4"
+  }
+}

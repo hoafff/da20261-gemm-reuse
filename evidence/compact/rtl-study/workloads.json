@@ -1,0 +1,30 @@
+{
+  "domain": 131072,
+  "extra_over_split": 6528,
+  "original": {
+    "jobs": 698,
+    "C_words": 145156,
+    "reusable_jobs": 472,
+    "extra_over_split": 0,
+    "rows": {
+      "1": 2,
+      "16": 600,
+      "4": 48,
+      "9": 48
+    },
+    "packet_sha256": "4cc2b984aafe607e36a1cc857e4c9baed034c4ca006168777bda0757c6239618"
+  },
+  "narrow": {
+    "jobs": 566,
+    "C_words": 119828,
+    "reusable_jobs": 406,
+    "extra_over_split": 0,
+    "rows": {
+      "1": 1,
+      "16": 542,
+      "4": 19,
+      "9": 4
+    },
+    "packet_sha256": "b049fd4fb41937cde41a4485813d2bf6b6f84cf48df849b2a8d0f01f6d88464d"
+  }
+}

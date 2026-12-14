@@ -1,0 +1,24 @@
+[options]
+mode cover
+depth 60
+timeout 200
+[engines]
+btor btormc
+[script]
+read_slang --top reach reach_peers.sv r4_soc.sv r4_control.sv r4_issuer.sv r4_reader.sv r4_writer.sv r4_fabric.sv r4_core.sv rv_fifo.sv r4_dot4.sv r4_operand_sram.sv reach.sv
+prep -top reach -flatten
+check -assert
+[files]
+reach.sv
+reach_peers.sv
+../../front-end/rtl/compact/r4_a_pack.svh
+../../front-end/rtl/compact/r4_reader.sv
+../../front-end/rtl/compact/r4_core.sv
+../../front-end/rtl/common/rv_fifo.sv
+../../front-end/rtl/gemm/compute/r4_dot4.sv
+../../front-end/rtl/macros/r4_operand_sram.sv
+../../front-end/rtl/gemm/control/r4_control.sv
+../../front-end/rtl/gemm/dma/issuer/r4_issuer.sv
+../../front-end/rtl/gemm/dma/writer/r4_writer.sv
+../../front-end/rtl/soc/r4_soc.sv
+../../front-end/rtl/soc/fabric/r4_fabric.sv

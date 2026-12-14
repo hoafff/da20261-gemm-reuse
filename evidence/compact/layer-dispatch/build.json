@@ -1,0 +1,23 @@
+{
+  "compiler": "clang version 23.1.4",
+  "linker": "LLD 23.1.4 (compatible with GNU linkers)",
+  "verilator": "Verilator 5.055 devel rev v5.054-129-g14bd81f66 (mod)",
+  "simulator_sha256": "3425b9077789fb193d526c7ad256238dce3be2c23bb703e29cf2732ce2976003",
+  "archive_sha256": "f371d7d82b5b8fca47fa2822b68ff66fac38319898d819f47eddab4bccbafe01",
+  "binaries": {
+    "prior": {
+      "source_sha256": "c70eefb782363097aaca4efde1c01bd90bdcecaff5d9bd728f8a0e04a3e450ea",
+      "bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+      "elf_sha256": "a9ca37cc94a33de38373358e89549cdf0eb6617ccd83c0de0092e7b90d246a39",
+      "bin_bytes": 2688,
+      "bss_end": "ad0"
+    },
+    "candidate": {
+      "source_sha256": "9176bd9ccb64232f29fe74e6de98f1a01626dcd7927f3a4c41789d30ab04ed68",
+      "bin_sha256": "b8309d2b5c4ce38e190af29c85615b34b1ef025d70f8c1eb257f9c57c194cc82",
+      "elf_sha256": "8e35e5de22571844a7a44dd6f52d019f00e0e73191ca17b31b6faa212e8cf1c5",
+      "bin_bytes": 2712,
+      "bss_end": "ae8"
+    }
+  }
+}

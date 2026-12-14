@@ -77,7 +77,16 @@ def audit_build(folder, *, exact_reference=True):
         ROOT / "software/sdk": ("host.ld", "runtime.c", "memory.c"),
         ROOT / "software/sdk/include": ("da20261.h", "string.h"),
     }
-    require(build["source_hashes"] == {n: sha(d / n) for d, names in sources.items() for n in names},
+    expected_sources = {n: sha(d / n) for d, names in sources.items() for n in names}
+    if "activation" not in build:
+        # Historical packages were built before selectable activation traversals.
+        expected_sources["mlp.c"] = sha(ROOT / "reference/ocr-baseline/mlp.c")
+    else:
+        flag = "-DMLP_ROWWISE_ACTIVATION"
+        require(build["activation"] in ("reference","rowwise") and
+                (flag in build["commands"]["link"]) == (build["activation"] == "rowwise"),
+                "firmware activation policy and link flags")
+    require(build["source_hashes"] == expected_sources,
             "build firmware, model or testbench sources")
     require(build["profiles"] == PROFILES, "build profile parameters")
     for tool in ("verilator", "compiler", "lld"):

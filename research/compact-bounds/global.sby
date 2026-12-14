@@ -1,0 +1,32 @@
+[tasks]
+prove
+cover
+[options]
+prove: mode bmc
+prove: depth 3
+cover: mode cover
+cover: depth 3
+timeout 280
+[engines]
+smtbmc bitwuzla
+[script]
+read_slang --top global_check system.sv r4_soc.sv r4_control.sv r4_issuer.sv r4_reader.sv r4_writer.sv r4_fabric.sv r4_core.sv rv_fifo.sv r4_dot4.sv r4_operand_sram.sv global.sv
+select -assert-count 2 global_check/w:dut.core.required global_check/w:dut.core.overflow_lane
+cutpoint global_check/w:dut.core.required global_check/w:dut.core.overflow_lane
+prep -top global_check -flatten
+check -assert
+[files]
+shell.svh
+global.sv
+system.sv
+../../front-end/rtl/compact/r4_a_pack.svh
+../../front-end/rtl/compact/r4_reader.sv
+../../front-end/rtl/compact/r4_core.sv
+../../front-end/rtl/common/rv_fifo.sv
+../../front-end/rtl/gemm/compute/r4_dot4.sv
+../../front-end/rtl/macros/r4_operand_sram.sv
+../../front-end/rtl/gemm/control/r4_control.sv
+../../front-end/rtl/gemm/dma/issuer/r4_issuer.sv
+../../front-end/rtl/gemm/dma/writer/r4_writer.sv
+../../front-end/rtl/soc/r4_soc.sv
+../../front-end/rtl/soc/fabric/r4_fabric.sv

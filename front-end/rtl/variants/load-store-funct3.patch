@@ -1,0 +1,14 @@
+--- a/front-end/rtl/mcu/core/instruction_decoder.v
++++ b/front-end/rtl/mcu/core/instruction_decoder.v
+@@ -173,0 +174,6 @@
++                // Keep size 11 on the adapter error path (V2-IF-005).
++                if (w_func3 == 3'b110) begin
++                    o_mem_read      = 1'b0;
++                    o_reg_write     = 1'b0;
++                    o_illegal_instr = 1'b1;
++                end
+@@ -184,0 +191,4 @@
++                if (w_func3[2] && w_func3[1:0] != 2'b11) begin
++                    o_mem_write     = 1'b0;
++                    o_illegal_instr = 1'b1;
++                end

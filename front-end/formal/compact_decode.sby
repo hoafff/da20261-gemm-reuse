@@ -1,0 +1,16 @@
+[tasks]
+prove
+cover
+[options]
+prove: mode prove
+cover: mode cover
+depth 2
+[engines]
+smtbmc yices
+[script]
+read -formal -sv instruction_decoder.v compact_decode.sv
+prep -top compact_decode -flatten
+[files]
+instruction_decoder.v
+riscv_core_defines.vh
+compact_decode.sv

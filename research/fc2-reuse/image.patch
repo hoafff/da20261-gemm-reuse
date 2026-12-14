@@ -1,0 +1,11 @@
+--- mlp.c
++++ image.c
+@@ -131,3 +131,2 @@
+-int main(void) {
+-    unsigned rows = mailbox.m, cpu = mailbox.mode;
+-    if (!rows || rows>32 || cpu>3) return 10;
++static int run_image(unsigned cpu) {
++    const unsigned rows = 1;
+@@ -141 +140 @@
+-    int err = layer(rows,32,64,W1,CPU_W1T,cpu);
++    int err = layer(rows,32,64,W1,CPU_W1T,0);

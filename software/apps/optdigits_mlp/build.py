@@ -27,6 +27,21 @@ def positive_jobs(value):
     return jobs
 
 
+def firmware_command(opt, source=APP / "mlp.c", *, activation="reference"):
+    """Canonical linker invocation, also used for controlled firmware comparisons."""
+    fw, sdk = ROOT / "software/sdk/bsp", ROOT / "software/sdk"
+    shift = json.loads((APP / "model.json").read_text())["shift"]
+    if activation not in ("reference", "rowwise"):
+        raise ValueError(f"Unknown activation policy: {activation}")
+    flags = ["-DMLP_ROWWISE_ACTIVATION"] if activation == "rowwise" else []
+    return ["clang","--target=riscv32-unknown-elf","-fuse-ld=lld",
+        "-march=rv32ic_zicsr","-mabi=ilp32",opt,"-ffreestanding","-fno-builtin","-fno-stack-protector",
+        "-msmall-data-limit=0","-nostdlib","-ffunction-sections","-fdata-sections","-DR4_DEMO45",
+        "-DMLP_RESEARCH_ABI",*flags,f"-DHIDDEN_SHIFT={shift}","-I"+str(fw),"-I"+str(sdk/"include"),
+        "-Wl,--gc-sections,--no-relax,--wrap=main,-Map,firmware.map","-T",fw/"ram.ld","-T",sdk/"host.ld",
+        fw/"start.S",APP/"job-identified.c",sdk/"runtime.c",sdk/"memory.c",source,"-o","firmware.elf"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
@@ -34,6 +49,8 @@ def main():
                         help="positive number of concurrent profile builds (default 2, capped at 3)")
     parser.add_argument("--opt", choices=("-Os", "-Oz"), default="-Os", metavar="FLAG",
                         help="RV32 firmware optimization (default -Os, use --opt=-Oz to minimize size)")
+    parser.add_argument("--activation", choices=("reference", "rowwise"), default="reference",
+                        help="select the activation traversal in the MCU firmware")
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -47,7 +64,6 @@ def main():
             ["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True
         ).strip())
     fw, sdk = ROOT / "software/sdk/bsp", ROOT / "software/sdk"
-    shift = json.loads((APP / "model.json").read_text())["shift"]
     commands = {}
 
     def run(tag, cmd, cwd):
@@ -61,12 +77,7 @@ def main():
             raise RuntimeError(diagnostic)
         return cmd
 
-    commands["link"] = run("link", ["clang","--target=riscv32-unknown-elf","-fuse-ld=lld",
-        "-march=rv32ic_zicsr","-mabi=ilp32",args.opt,"-ffreestanding","-fno-builtin","-fno-stack-protector",
-        "-msmall-data-limit=0","-nostdlib","-ffunction-sections","-fdata-sections","-DR4_DEMO45",
-        "-DMLP_RESEARCH_ABI",f"-DHIDDEN_SHIFT={shift}","-I"+str(fw),"-I"+str(sdk/"include"),
-        "-Wl,--gc-sections,--no-relax,--wrap=main,-Map,firmware.map","-T",fw/"ram.ld","-T",sdk/"host.ld",
-        fw/"start.S",APP/"job-identified.c",sdk/"runtime.c",sdk/"memory.c",APP/"mlp.c","-o","firmware.elf"],out)
+    commands["link"] = run("link", firmware_command(args.opt, activation=args.activation), out)
     commands["objcopy"] = run("objcopy",["llvm-objcopy","-O","binary","firmware.elf","firmware.bin"],out)
     symbols = subprocess.check_output(["llvm-nm","-n",out/"firmware.elf"],text=True)
     (out/"symbols.txt").write_text(symbols)
@@ -92,7 +103,7 @@ def main():
     sources = [APP/"model.json", APP/"mlp.c", TB, APP/"job-identified.c", fw/"ram.ld",fw/"start.S",
                fw/"gemm.h",sdk/"host.ld", sdk/"runtime.c",sdk/"memory.c",sdk/"include/da20261.h",sdk/"include/string.h"]
     manifest = {"upstream_commit":lock["da20261"]["commit"],"experiment_commit":revision,
-        "experiment_tracked_dirty":dirty,"uci_sha256":lock["uci_sha256"],
+        "experiment_tracked_dirty":dirty,"activation":args.activation,"uci_sha256":lock["uci_sha256"],
         "rtl_sha256":rtl,"profiles":PROFILES,"bss_end":bss,"firmware_bytes":(out/"firmware.bin").stat().st_size,
         "tools":{"verilator":version([ROOT/"tools/eda","verilator","--version"]),
                  "compiler":version(["clang","--version"]),"lld":version(["ld.lld","--version"])},

@@ -122,6 +122,12 @@ static int layer(unsigned rows, unsigned n, unsigned k, uint32_t w, uint32_t wt,
     return (int)gemm_run(&job, DA20261_POLL);
 }
 
+static inline int8_t hidden_value(int32_t score, int32_t bias) {
+    int32_t v = score + bias;
+    v = v <= 0 ? 0 : (v + (1 << (HIDDEN_SHIFT - 1))) >> HIDDEN_SHIFT;
+    return (int8_t)(v > 127 ? 127 : v);
+}
+
 int main(void) {
     unsigned rows = mailbox.m, cpu = mailbox.mode;
     if (!rows || rows>32 || cpu>3) return 10;
@@ -135,11 +141,17 @@ int main(void) {
     int err = layer(rows,32,64,W1,CPU_W1T,cpu);
     if (err) return err;
     mark(3);
-    for (unsigned i=0; i<rows*32; ++i) {
-        int32_t v = scores[i] + bias1[i & 31];
-        v = v <= 0 ? 0 : (v + (1 << (HIDDEN_SHIFT-1))) >> HIDDEN_SHIFT;
-        hidden[i] = (int8_t)(v > 127 ? 127 : v);
+#ifdef MLP_ROWWISE_ACTIVATION
+    const volatile int32_t *next_score = scores;
+    for (unsigned row = 0; row < rows; ++row) {
+        const int32_t *next_bias = bias1;
+        for (unsigned col = 0; col < 32; ++col)
+            *hidden++ = hidden_value(*next_score++, *next_bias++);
     }
+#else
+    for (unsigned i = 0; i < rows * 32; ++i)
+        hidden[i] = hidden_value(scores[i], bias1[i & 31]);
+#endif
     mark(4);
     err = layer(rows,10,32,W2,CPU_W2T,cpu);
     if (err) return err;

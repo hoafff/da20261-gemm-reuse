@@ -1,0 +1,537 @@
+{
+  "dut": "r4_soc A_ONLY=1 RETAIN_A=1 DMA_E1=1; R4_MACRO_SIM; 1+8 SRAM",
+  "rtl_base": "b0090cae8421291e621d2e72bb6195109aa6d2f6",
+  "compiler": "Clang/LLD 23.1.4, RV32IC_Zicsr",
+  "verilator": "5.055 devel v5.054-129-g14bd81f66",
+  "simulator_sha256": "400bf3a2186c341900da36677ac9fb2f5dd7738c9daf7b89351f07d980b248ed",
+  "model_sha256": "9d7e0d98d7c0b78966ed1d29ba308fc9202bee2c62115b917b451a87248ca474",
+  "dataset_sha256": "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0",
+  "archive_sha256": "f9526e294d40295db8100e9232d839f70c0d82fc526f5abb7c67a821af9955f5",
+  "products": {
+    "Os/baseline": {
+      "status": "measured",
+      "bss_end": 2760,
+      "bytes": 2680,
+      "elf_sha256": "a899dbce9bc17247747ac50266a95dfb714dd8758f84de8766e578fc55e8efd7",
+      "bin_sha256": "6c8fb9feb3ad3ce4229cc54f7641bff63cf7925036b9f047c47894a3efb03458"
+    },
+    "Os/byte-rows": {
+      "status": "measured",
+      "bss_end": 2768,
+      "bytes": 2688,
+      "elf_sha256": "a9ca37cc94a33de38373358e89549cdf0eb6617ccd83c0de0092e7b90d246a39",
+      "bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7"
+    },
+    "Os/packed": {
+      "status": "measured",
+      "bss_end": 2804,
+      "bytes": 2724,
+      "elf_sha256": "e1d82be94062f9b2feacc258d7748f237bcf911d0b5b90d10664c2330abec7f7",
+      "bin_sha256": "b082e0c538f9bb733bbe7de6344e7568720657947d6cc9a7ac85fd82cf0e07bc"
+    },
+    "Os/baseline-noinline": {
+      "status": "measured",
+      "bss_end": 2792,
+      "bytes": 2712,
+      "elf_sha256": "64fcad8e1e92dcca40326b9dbeae26481dcca37b1553192c60e283188b2f30db",
+      "bin_sha256": "1494790bceb15cdeafb07aa68aeff8058f6a46c4c2e7231d76fcf4f6a4f72be3"
+    },
+    "Os/packed-noinline": {
+      "status": "infeasible_stack",
+      "bss_end": 2828,
+      "maximum_bss_end": 2816
+    },
+    "Oz/baseline": {
+      "status": "measured",
+      "bss_end": 2712,
+      "bytes": 2632,
+      "elf_sha256": "8e315a58cdbfd6be06dbfad47b9f96ad1f843a8ea65e4f8e4d35fa2cb5d04a66",
+      "bin_sha256": "ec7c4748a87269374f7b3be5027434deea031f469537905f4494be55dd5dea02"
+    },
+    "Oz/packed": {
+      "status": "measured",
+      "bss_end": 2740,
+      "bytes": 2660,
+      "elf_sha256": "e6fc6db31409a6f7f790e5607e5593051af529747b03edf6249b6c6e078cf800",
+      "bin_sha256": "2d6bf3deaac97256eb61da8ec7e4a3771bf212b621b82dd1574155909574c59c"
+    },
+    "Oz/baseline-noinline": {
+      "status": "measured",
+      "bss_end": 2740,
+      "bytes": 2660,
+      "elf_sha256": "cebd5fb094c145af9008960aef8ba46fa2057d1f2869c5f918ac1304bbe80ca5",
+      "bin_sha256": "a79399e8767fab655d34469c8b16f9d0199748a0a5a0e0079d3241422b5c8bc2"
+    },
+    "Oz/packed-noinline": {
+      "status": "measured",
+      "bss_end": 2772,
+      "bytes": 2692,
+      "elf_sha256": "d18cfc73f5a56274946f5df689a340a5ca007db9a150370c2346f95b31bd370a",
+      "bin_sha256": "5e7af9fb90c52f52c60d4ecfae79f20e09ff737b6eb3a4e575e30812ecf619b5"
+    }
+  },
+  "cases": [
+    {
+      "name": "Os/baseline/m1",
+      "product": "Os/baseline",
+      "images": 1797,
+      "batches": 1797,
+      "max_batch": 1,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 8656094,
+      "firmware_bin_sha256": "6c8fb9feb3ad3ce4229cc54f7641bff63cf7925036b9f047c47894a3efb03458",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1196802,
+        "fc1": 3922851,
+        "activation": 1394472,
+        "fc2": 1832940,
+        "labels": 309029
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Os/baseline/m2",
+      "product": "Os/baseline",
+      "images": 1797,
+      "batches": 899,
+      "max_batch": 2,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 5954910,
+      "firmware_bin_sha256": "6c8fb9feb3ad3ce4229cc54f7641bff63cf7925036b9f047c47894a3efb03458",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1186026,
+        "fc1": 2111585,
+        "activation": 1387288,
+        "fc2": 968166,
+        "labels": 301845
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Os/baseline/m3",
+      "product": "Os/baseline",
+      "images": 1797,
+      "batches": 599,
+      "max_batch": 3,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 5250180,
+      "firmware_bin_sha256": "6c8fb9feb3ad3ce4229cc54f7641bff63cf7925036b9f047c47894a3efb03458",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1182426,
+        "fc1": 1675403,
+        "activation": 1384888,
+        "fc2": 708018,
+        "labels": 299445
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Os/baseline/m8",
+      "product": "Os/baseline",
+      "images": 1797,
+      "batches": 225,
+      "max_batch": 8,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4169458,
+      "firmware_bin_sha256": "6c8fb9feb3ad3ce4229cc54f7641bff63cf7925036b9f047c47894a3efb03458",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1177938,
+        "fc1": 961268,
+        "activation": 1381896,
+        "fc2": 351903,
+        "labels": 296453
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Os/baseline/m32",
+      "product": "Os/baseline",
+      "images": 1797,
+      "batches": 57,
+      "max_batch": 32,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4000450,
+      "firmware_bin_sha256": "6c8fb9feb3ad3ce4229cc54f7641bff63cf7925036b9f047c47894a3efb03458",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1175922,
+        "fc1": 878220,
+        "activation": 1380552,
+        "fc2": 270647,
+        "labels": 295109
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Os/byte-rows/m1",
+      "product": "Os/byte-rows",
+      "images": 1797,
+      "batches": 1797,
+      "max_batch": 1,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 8550071,
+      "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1196802,
+        "fc1": 3922851,
+        "activation": 1288449,
+        "fc2": 1832940,
+        "labels": 309029
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Os/byte-rows/m2",
+      "product": "Os/byte-rows",
+      "images": 1797,
+      "batches": 899,
+      "max_batch": 2,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 5849785,
+      "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1186026,
+        "fc1": 2111585,
+        "activation": 1282163,
+        "fc2": 968166,
+        "labels": 301845
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Os/byte-rows/m3",
+      "product": "Os/byte-rows",
+      "images": 1797,
+      "batches": 599,
+      "max_batch": 3,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 5145355,
+      "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1182426,
+        "fc1": 1675403,
+        "activation": 1280063,
+        "fc2": 708018,
+        "labels": 299445
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Os/byte-rows/m8",
+      "product": "Os/byte-rows",
+      "images": 1797,
+      "batches": 225,
+      "max_batch": 8,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4065007,
+      "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1177938,
+        "fc1": 961268,
+        "activation": 1277445,
+        "fc2": 351903,
+        "labels": 296453
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Os/byte-rows/m32",
+      "product": "Os/byte-rows",
+      "images": 1797,
+      "batches": 57,
+      "max_batch": 32,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 3896167,
+      "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1175922,
+        "fc1": 878220,
+        "activation": 1276269,
+        "fc2": 270647,
+        "labels": 295109
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Os/packed/m8",
+      "product": "Os/packed",
+      "images": 1797,
+      "batches": 225,
+      "max_batch": 8,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4200457,
+      "firmware_bin_sha256": "b082e0c538f9bb733bbe7de6344e7568720657947d6cc9a7ac85fd82cf0e07bc",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1280367,
+        "fc1": 961268,
+        "activation": 1310241,
+        "fc2": 352128,
+        "labels": 296453
+      },
+      "accepted_activation_stores": 14376
+    },
+    {
+      "name": "Os/packed/m32",
+      "product": "Os/packed",
+      "images": 1797,
+      "batches": 57,
+      "max_batch": 32,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4031113,
+      "firmware_bin_sha256": "b082e0c538f9bb733bbe7de6344e7568720657947d6cc9a7ac85fd82cf0e07bc",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1278351,
+        "fc1": 878220,
+        "activation": 1308729,
+        "fc2": 270704,
+        "labels": 295109
+      },
+      "accepted_activation_stores": 14376
+    },
+    {
+      "name": "Os/baseline-noinline/m8",
+      "product": "Os/baseline-noinline",
+      "images": 1797,
+      "batches": 225,
+      "max_batch": 8,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4190359,
+      "firmware_bin_sha256": "1494790bceb15cdeafb07aa68aeff8058f6a46c4c2e7231d76fcf4f6a4f72be3",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1199289,
+        "fc1": 960593,
+        "activation": 1381896,
+        "fc2": 352128,
+        "labels": 296453
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Os/baseline-noinline/m32",
+      "product": "Os/baseline-noinline",
+      "images": 1797,
+      "batches": 57,
+      "max_batch": 32,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4016479,
+      "firmware_bin_sha256": "1494790bceb15cdeafb07aa68aeff8058f6a46c4c2e7231d76fcf4f6a4f72be3",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1192065,
+        "fc1": 878049,
+        "activation": 1380552,
+        "fc2": 270704,
+        "labels": 295109
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Oz/baseline/m8",
+      "product": "Oz/baseline",
+      "images": 1797,
+      "batches": 225,
+      "max_batch": 8,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4605464,
+      "firmware_bin_sha256": "ec7c4748a87269374f7b3be5027434deea031f469537905f4494be55dd5dea02",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1611015,
+        "fc1": 963964,
+        "activation": 1382121,
+        "fc2": 355505,
+        "labels": 292859
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Oz/baseline/m32",
+      "product": "Oz/baseline",
+      "images": 1797,
+      "batches": 57,
+      "max_batch": 32,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4431752,
+      "firmware_bin_sha256": "ec7c4748a87269374f7b3be5027434deea031f469537905f4494be55dd5dea02",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1608999,
+        "fc1": 879292,
+        "activation": 1380609,
+        "fc2": 271337,
+        "labels": 291515
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Oz/packed/m8",
+      "product": "Oz/packed",
+      "images": 1797,
+      "batches": 225,
+      "max_batch": 8,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4741589,
+      "firmware_bin_sha256": "2d6bf3deaac97256eb61da8ec7e4a3771bf212b621b82dd1574155909574c59c",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1553511,
+        "fc1": 964639,
+        "activation": 1569009,
+        "fc2": 355730,
+        "labels": 298700
+      },
+      "accepted_activation_stores": 14376
+    },
+    {
+      "name": "Oz/packed/m32",
+      "product": "Oz/packed",
+      "images": 1797,
+      "batches": 57,
+      "max_batch": 32,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4566869,
+      "firmware_bin_sha256": "2d6bf3deaac97256eb61da8ec7e4a3771bf212b621b82dd1574155909574c59c",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1551495,
+        "fc1": 879463,
+        "activation": 1567497,
+        "fc2": 271394,
+        "labels": 297020
+      },
+      "accepted_activation_stores": 14376
+    },
+    {
+      "name": "Oz/baseline-noinline/m8",
+      "product": "Oz/baseline-noinline",
+      "images": 1797,
+      "batches": 225,
+      "max_batch": 8,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4512944,
+      "firmware_bin_sha256": "a79399e8767fab655d34469c8b16f9d0199748a0a5a0e0079d3241422b5c8bc2",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1511979,
+        "fc1": 963964,
+        "activation": 1382571,
+        "fc2": 355730,
+        "labels": 298700
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Oz/baseline-noinline/m32",
+      "product": "Oz/baseline-noinline",
+      "images": 1797,
+      "batches": 57,
+      "max_batch": 32,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4327808,
+      "firmware_bin_sha256": "a79399e8767fab655d34469c8b16f9d0199748a0a5a0e0079d3241422b5c8bc2",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1499379,
+        "fc1": 879292,
+        "activation": 1380723,
+        "fc2": 271394,
+        "labels": 297020
+      },
+      "accepted_activation_stores": 57504
+    },
+    {
+      "name": "Oz/packed-noinline/m8",
+      "product": "Oz/packed-noinline",
+      "images": 1797,
+      "batches": 225,
+      "max_batch": 8,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4995665,
+      "firmware_bin_sha256": "5e7af9fb90c52f52c60d4ecfae79f20e09ff737b6eb3a4e575e30812ecf619b5",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1626765,
+        "fc1": 964189,
+        "activation": 1756347,
+        "fc2": 355505,
+        "labels": 292859
+      },
+      "accepted_activation_stores": 14376
+    },
+    {
+      "name": "Oz/packed-noinline/m32",
+      "product": "Oz/packed-noinline",
+      "images": 1797,
+      "batches": 57,
+      "max_batch": 32,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 4809689,
+      "firmware_bin_sha256": "5e7af9fb90c52f52c60d4ecfae79f20e09ff737b6eb3a4e575e30812ecf619b5",
+      "mutated_weight_detected_at": "FC1",
+      "stage_cycles": {
+        "preprocess": 1612989,
+        "fc1": 879349,
+        "activation": 1754499,
+        "fc2": 271337,
+        "labels": 291515
+      },
+      "accepted_activation_stores": 14376
+    }
+  ]
+}

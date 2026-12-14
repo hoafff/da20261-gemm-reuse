@@ -2,11 +2,21 @@
 
 **Tác giả đồ án** · **hoaf** · [GitHub @hoafff](https://github.com/hoafff)
 
-SoC gồm MCU RISC-V, DMA và bộ tăng tốc nhân ma trận INT8, tích lũy INT32. Firmware nhận từng ô chữ số 32×32 trong RAM, trích 64 đặc trưng và chạy hai lớp dense. Thiết kế dùng 16 KiB RAM hệ thống và 512 B SRAM toán hạng trong IP. [Đặc tả và ba profile](SPEC.md)
+**A1-Compact V4 · 14/12/2026 · Phạm vi từ đặc tả đến RTL.** [Báo cáo](report/README.md) · [Kế hoạch kiểm chứng](report/verification-plan.md) · [95 yêu cầu](report/vplan/compact-traceability.csv) · [Quy tắc dự án](AGENTS.md)
 
-**Kết quả trên RTL.** Với lô tối đa 32 ảnh, giữ A qua các panel cột giảm 12,94% tổng chu kỳ ứng dụng so với nạp lại A trên cùng cấu hình TK64/E1. Với lô đơn, CPU Dot4 dùng trọng số xếp sẵn nhanh nhất trong sáu đường đã đo. [Báo cáo cho đối tác, số đo và cách kiểm nhanh](report/README.md)
+SoC gồm MCU RISC-V, DMA và bộ tăng tốc nhân ma trận INT8, tích lũy INT32. Firmware nhận từng ô chữ số 32×32 trong RAM, trích 64 đặc trưng và chạy hai lớp dense. Thiết kế dùng 16 KiB RAM hệ thống và 512 B SRAM toán hạng trong IP. [Đặc tả A1-Compact và các đối chứng](SPEC.md)
+
+**Luận điểm chính.** Giữ dải A vừa SRAM làm giảm số lần DMA đọc lại qua P0. Mức giảm chu kỳ phụ thuộc reader và cách chạy firmware. Trên A1-Compact với reader nhanh, firmware rowwise, polling và lô tối đa 32 ảnh, bật giữ A tiết kiệm **206.044 chu kỳ (5,02%)** trên 1.797 ảnh Optdigits. Mốc **12,94%** dùng reader cũ và firmware tham chiếu. Optdigits và hai trace VWW đã kiểm không có job hưởng lợi riêng từ xếp liền hai đoạn so với chia đôi. Job (7,32,73) cho thấy khác biệt này, còn (7,32,74) hết lợi ích. [Luận điểm, giả thuyết và bảng so](report/luan-diem-compact.md) · [Sổ bằng chứng](evidence/compact/rtl-study/README.md)
+
+**Kết quả ngày 14/12.** [Decoder Compact](front-end/rtl/compact/instruction_decoder.v) đã chặn bốn mã ngoài profile. [Cận tiến triển](research/compact-bounds/README.md) là 44 cạnh im lặng bình thường, tối đa 46 kể cả báo lỗi. Trên [UCI Fourier](report/luan-diem-compact.md#uci-fourier), lô 6 giảm 6,38% polling so với chia đôi. Ở lô 32 nhanh nhất đã thử hai bản hòa. Còn mở kiểm ISA, chức năng, reset và coverage. [Đối chứng hai decoder](report/verification-plan.md#compact-mcu-evidence)
+
+**Kiểm tra trước bàn giao RTL.** Chạy `make compact-docs` để kiểm yêu cầu, CSR và hồ sơ đã lưu. Chạy `make compact-rtl RUN="$PWD/build/compact-$(date +%Y%m%d-%H%M%S)"` với thư mục mới để chạy các ca front-end. Dùng [vPlan](report/verification-plan.md) để xem các giới hạn của formal, lint, boot và những nghĩa vụ còn mở. Hai lệnh này không chạy layout.
+
+Trên cấu hình Compact đã đối chiếu 143.000 word kết quả của 704 job và chạy 8 ca IRQ lỗi qua reset ấm tới job mới. Sau lỗi, cùng số panel đã hoàn tất vẫn có thể để lại 64 hoặc 65 word C trong RAM. Phải bỏ toàn bộ C của job lỗi. [Log từng ca, giới hạn và lệnh kiểm lại](evidence/compact/rtl-study/README.md)
 
 **Mốc nghiệm thu** là layout sau route và STA toàn `r4_soc` với A1-Compact tại **SS, 1,62 V, 125 °C, chu kỳ 12 ns**. Cấu hình đích dùng một SRAM toán hạng 512 B và tám bank 2 KiB. Repo đã có Liberty standard-cell 9T đúng SS. Hai master SRAM còn thiếu Liberty ở đúng PVT này. [Tiêu chí IC-PHY-01](SPEC.md#nghiệm-thu-vật-lý-toàn-soc) · [Trạng thái view SRAM](back-end/macros/README.md)
+
+**Nguồn CPU.** Compact kế thừa MCU tích hợp của DA20261 với bốn [bản vá](reference/README.md) và chọn [decoder riêng](front-end/rtl/compact/instruction_decoder.v) trong [filelist Compact](front-end/rtl/compact.f). Cấu hình đối chứng giữ decoder cũ. [Phạm vi thay đổi so với IP của Lab](reference/README.md#cpu-compact-v4)
 
 ![Cây instance của r4_soc, bốn lane Dot4 và hai bộ nhớ](front-end/diagrams/soc-hierarchy.svg)
 
@@ -14,7 +24,8 @@ SoC gồm MCU RISC-V, DMA và bộ tăng tốc nhân ma trận INT8, tích lũy 
 
 | Muốn kiểm tra | Điểm vào |
 | --- | --- |
-| Theo đường đi của một job | [Sơ đồ và tín hiệu](front-end/diagrams/README.md) · [Bản đồ RTL](front-end/rtl/README.md) · [Filelist](front-end/rtl/soc.f) |
+| Xem giả thuyết và kết quả từng phép thử | [Luận điểm](report/luan-diem-compact.md) · [Chứng minh tiến triển](research/compact-bounds/README.md) · [UCI Fourier](research/compact-digits/README.md) |
+| Theo đường đi của một job | [Sơ đồ và tín hiệu](front-end/diagrams/README.md) · [Bản đồ RTL](front-end/rtl/README.md) · [Compact](front-end/rtl/compact.f) · [Baseline](front-end/rtl/soc.f) |
 | Đối chiếu kết quả kiểm chứng | [vPlan](report/verification-plan.md) · [Bằng chứng đã lưu](evidence/README.md) · [Waveform issuer E2](front-end/waveforms/README.md) |
 | Chạy firmware hoặc thay workload | [SDK bare-metal](software/sdk/README.md) · [Optdigits, model và memory map](software/apps/optdigits_mlp/README.md) |
 | Đánh giá tích hợp vật lý | [Hợp đồng SRAM](back-end/macros/README.md) · [Synthesis](back-end/syn/README.md) · [Bộ view Sky130 trong repo](back-end/tech/sky130/README.md) · [Layout](back-end/layout/README.md) |
@@ -27,6 +38,7 @@ hoaf bảo lưu quyền đối với phần đồ án mình sở hữu và chưa
 ## Chạy từ gốc repo
 
 ```sh
+make compact-docs   # Đối chiếu SPEC, vPlan và số liệu A1-Compact V4
 make check audit    # Kiểm nguồn, 7 view Sky130, gói evidence và oracle OCR
 make ocr-smoke      # Boot MCU trên Verilator, chạy 32 ảnh đầu qua cả sáu mode
 ```

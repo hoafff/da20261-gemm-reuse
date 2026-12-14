@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 // Directed tests at the DMA boundaries. Drive each interface independently so
 // the error injection does not depend on a faulty SRAM or a faulty core.
-module tb_r45_dma #(parameter bit E1=0, parameter int TK=32);
+module tb_r45_dma #(parameter bit E1=0, parameter int TK=32, parameter bit FAST=0);
     bit clk;
     logic rst_n=1;
     int checks=0;
@@ -185,11 +185,13 @@ module tb_r45_dma #(parameter bit E1=0, parameter int TK=32);
         ir=1; tick(); #1;
         check(rwant && !iv && !is_b && raddr==abase && panel==0 && chunk==0,"first A miss");
     endtask
-    task automatic return_word;
+    task automatic return_word(input bit aligned_word=0);
         rchosen=1; tick(); rchosen=0;
         check(!rwant && !iv,"miss reserves the cache before response");
         response=1; tick(); response=0; #1;
-        check(reader.hit && !iv && !rwant,"response fills cache before pack");
+        if (FAST && aligned_word)
+            check(iv && ikeep==4'hf && idata==rdata && !ilast && !rwant,"aligned return reaches output");
+        else check(reader.hit && !iv && !rwant,"response fills cache before pack");
     endtask
     task automatic reader_cases;
         fresh(); start_reader(); return_word();
@@ -226,9 +228,9 @@ module tb_r45_dma #(parameter bit E1=0, parameter int TK=32);
         // A word at FFFFFFFC is representable. The next read is a byte
         // beyond 32 bits. Force only the old base at this unit boundary.
         fresh(); rm=1; rn=1; rk=5; abase=32'hffff_fffc;
-        start_reader(); return_word(); repeat(4) tick();
+        start_reader(); ir=0; return_word(1); repeat(4) tick();
         check(iv && ikeep==4'hf && idata==rdata,"gather first entire word");
-        tick(); #1;
+        ir=1; tick(); #1;
         check(rwant && rover && raddr==0,"reader exports carry of actual wide addition");
     endtask
 

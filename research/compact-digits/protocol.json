@@ -1,0 +1,15 @@
+{
+  "dataset": "R. Duin (1998), UCI Multiple Features, DOI 10.24432/C5HC70, CC BY 4.0",
+  "url": "https://archive.ics.uci.edu/static/public/72/multiple+features.zip",
+  "archive_sha256": "898a50a7637f1ed5a8cee2493aaa0e7f4d52795c412f59b0969ec7c3046ee7bd",
+  "mfeat-fou_sha256": "d2bed48a4d302efe77bd80d52e16a211e99efe6fee9baf1c28dcc199c43c50ad",
+  "selection": "Exploratory, selected for natural width 76. All columns, all ten labels. No claim about natural batch frequency.",
+  "train": "first 150 of 200 per class, z-score from train only, round ties to even at 24 units per standard deviation, clip to [-127,127]",
+  "model": "nearest integer centroid per label, squared Euclidean distance. MCU uses 2*C minus norm, lowest class wins ties.",
+  "test": "last 50 per class, interleave labels 0..9 at each index, same 500 rows for all schedules",
+  "batches": [1,4,5,6,7,8,14,16,22,24,30,32],
+  "modes": ["poll","irq"],
+  "selection_rule": "compare at equal batch first, then report minimum across scheduled batches per policy including ties",
+  "expected": "one fewer A fetch for final strip of 5 or 6 rows only, unchanged B/C and scores, report zero and adverse results",
+  "timing": "each batch boots with preloaded A, packed B and norms. Job launch to complete and marker 1 to 2 including SDK, wait, scoring and label writes. Also report reset-release to exit. No host transport, training, preprocessing or batch queue."
+}

@@ -29,3 +29,7 @@ Từ gốc repo dùng `make ocr-smoke` hoặc `make ocr-full`. Mô hình đã l�
 ## Độ chính xác FP32 và INT8
 
 Trên cùng 1.797 ảnh kiểm tra, mạng FP32 trên host nhận đúng **1.734 ảnh**, còn mô hình INT8 triển khai trên SoC nhận đúng **1.733 ảnh**. Chỉ ba ảnh đổi nhãn khi lượng tử hóa. INT8 sửa được một dự đoán sai của FP32 và làm sai hai ảnh FP32 đã nhận đúng. Ở M=32, nhãn từ RAM của sáu đường thực thi khớp từng ảnh với mô hình INT8 trên host. [Ba ảnh đổi nhãn và lệnh tái lập](accuracy.md) · [Script đánh giá](evaluate.py) · [TSV các ảnh sai](accuracy-errors.tsv)
+
+## Duyệt activation theo hàng
+
+Trên firmware đang nghiên cứu, `OCR_ACTIVATION=rowwise` duyệt score và bias bằng con trỏ theo từng hàng 32 channel, giữ phép lượng tử hóa và store byte. `OCR_ACTIVATION=reference` là lựa chọn mặc định để tái lập các số liệu đã công bố. Ví dụ chạy sáu mode và kiểm chức năng toàn bộ 1.797 ảnh bằng `make ocr-full OCR_ACTIVATION=rowwise BATCHES=32 RUN=runs/ocr-rowwise`. Hồ sơ phép so riêng trên A1-Compact dùng chính hai ELF, model và dataset được ghi bên dưới. [Kết quả Compact theo cỡ lô](../../../evidence/compact/activation/README.md)

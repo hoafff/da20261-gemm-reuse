@@ -1,6 +1,12 @@
 # Bản đồ RTL dùng để build
 
-Verilator và Yosys dùng [front-end/rtl/soc.f](soc.f). Các mục `rtl/…` và `+incdir+rtl/mcu/defines` tính từ thư mục `front-end/`. Từ gốc repo, lệnh sau kiểm profile Base trực tiếp qua filelist.
+Filelist [Compact](compact.f) chọn hai biến thể [core và reader](compact) cùng [hai adapter SKY130](sky130). Top `r4_soc` dùng `A_ONLY=1, RETAIN_A=1, DMA_E1=1`. Ngoài decoder, MCU, fabric, control, issuer và writer dùng cùng mã với [baseline](soc.f). `make check` đối chiếu từng dòng của hai filelist.
+
+**Decoder.** Compact chọn [bản sửa](compact/instruction_decoder.v) cho LOAD 110 và STORE 100/101/110. Baseline giữ [bản nhập](mcu/core/instruction_decoder.v). [Runner](../../tools/compact_progress.py) tái tạo C bằng [patch](variants/load-store-funct3.patch), đối chiếu từng byte và chỉ thay một đường dẫn khi dựng đối chứng D. [Giới hạn ISA](../../SPEC.md#compact-integration)
+
+Bảng instance dưới đây mô tả baseline. Với Compact, thay decoder, reader, core và hai wrapper bằng [reader Compact](compact/r4_reader.sv), [core Compact](compact/r4_core.sv) và [adapter SKY130](sky130). [Cấu hình đích và giới hạn ISA](../../SPEC.md#compact-build) · [Kiểm tra front-end](../../report/verification-plan.md)
+
+Ở baseline, Verilator và Yosys dùng [front-end/rtl/soc.f](soc.f). Các mục `rtl/…` và `+incdir+rtl/mcu/defines` tính từ thư mục `front-end/`. Từ gốc repo, lệnh sau kiểm profile Base trực tiếp qua filelist.
 
 ```sh
 (cd front-end && ../tools/eda verilator --lint-only --assert -Wno-fatal --top-module r4_soc -f rtl/soc.f)

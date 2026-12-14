@@ -1,0 +1,20 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+cover: mode cover
+cover: depth 8
+
+[engines]
+prove: abc pdr
+cover: smtbmc yices
+
+[script]
+read_slang --top compact_fabric_formal r4_fabric.sv compact_fabric.sv
+prep -top compact_fabric_formal -flatten
+
+[files]
+../rtl/soc/fabric/r4_fabric.sv
+compact_fabric.sv

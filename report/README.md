@@ -2,6 +2,16 @@
 
 Đồ án của **hoaf** (tài khoản GitHub `hoafff`). [Hồ sơ tác giả](https://github.com/hoafff)
 
+## Kết luận nghiên cứu trên A1-Compact
+
+Với SRAM 512 B một cổng, số lần nạp A tránh được phụ thuộc kích thước dải và số panel cột. Trên Optdigits M tối đa 32, reader nhanh bỏ 100.632 lượt đọc A và tiết kiệm 206.044 chu kỳ. Mức giảm là **4,90%** với firmware tham chiếu hoặc **5,02%** với rowwise. Các số liệu này đo hiệu ứng giữ A. So với chia đôi, cách xếp liền hai đoạn có thêm cơ hội giữ A ở 6.528 trong 131.072 hình dạng. Optdigits và hai trace VWW đã phân tích đều nằm ngoài miền đó. [Từ đầu bài đến đối chứng RTL](luan-diem-compact.md) · [SPEC](../SPEC.md) · [vPlan](verification-plan.md)
+
+**Độ đúng khi có tranh chấp và lỗi.** Trên 352 hình dạng, mỗi hình dạng chạy thường và có giữ ghi cuối panel, MCU đọc lại đúng toàn bộ 143.000 word kết quả. Với 8 kịch bản lỗi, ngắt, reset và chạy lại, phần mềm phải bỏ toàn bộ C cũ. Số panel đã hoàn tất không đủ xác định word nào đã đổi. Độ phủ và các điều kiện chưa kiểm ghi trong [vPlan §3](verification-plan.md) và [sổ bằng chứng](../evidence/compact/rtl-study/README.md).
+
+**Phần lợi riêng và điều kiện bàn giao.** Trên [UCI Fourier K=76](luan-diem-compact.md#uci-fourier), lô 6 giảm 6,38% polling và 6,15% IRQ so với chia đôi, lô 32 hòa. Decoder đã sửa có trong Compact. [Chứng minh tiến triển](../research/compact-bounds/README.md) loại vòng chờ tới complete hoặc first fatal kể cả tắt WD. Tính đúng mọi job, rà ISA, reset và coverage còn mở. [Truy vết](vplan/compact-traceability.csv)
+
+## Đối chứng lịch sử với reader cũ
+
 Trên 1.797 ảnh Optdigits với lô tối đa 32 ảnh, giữ A qua các panel cột giảm **706.399 chu kỳ (12,94%)** từ bitmap trong RAM đến nhãn trong RAM. Reload dùng 5.458.606 chu kỳ và Retain dùng 4.752.207. Hai profile dùng cùng ELF, ảnh RAM đầu vào của từng lô, lịch TK64, DMA E1 và SRAM toán hạng 512 B. Chỉ tham số `RETAIN_A` đổi. Base dùng TK32/E2 và lưu cả A lẫn B trong SRAM. [Đặc tả profile](../SPEC.md) · [Bản ghi M=32](../evidence/standalone/ocr/m32/summary.json)
 
 ## Chu kỳ từ bitmap trong RAM đến nhãn trong RAM
@@ -25,6 +35,14 @@ Trong tập **M ∈ {1, 2, 3, 32}**, CPU Dot4 xếp sẵn ít chu kỳ nhất �
 
 **Vì sao CPU Dot4 xếp sẵn tăng chu kỳ ở M=3?** Hàm `packed_fc` nhân từng khối 2 hàng × 2 cột, dùng lại mỗi cặp word trọng số cho hai hàng. Nhánh đuôi xử lý một hàng × hai cột. Ở M=2 chỉ lô cuối một ảnh đi qua nhánh đuôi. Ở M=3, cả 599 lô đều đủ ba ảnh, nên ở *mỗi lớp của mỗi lô* có một cặp hàng và một hàng đuôi. Số đo theo pha phù hợp với cơ chế này. Từ M=2 sang M=3, FC1 tăng 553.620 chu kỳ, FC2 tăng 67.446, ba pha còn lại giảm 8.400. Tổng tăng 612.666 chu kỳ. Marker đo cả lớp nên chỉ xác định được chênh lệch ở mức lớp. [Vòng lặp và nhánh đuôi](../software/apps/optdigits_mlp/mlp.c#L48) · [Số đo từng pha](../evidence/standalone/ocr/cycles.csv)
 
+### Chọn CPU hoặc accelerator ngay trên A1-Compact
+
+Khi so hai mode trên cùng SoC A1-Compact, cùng ELF rowwise và cùng dữ liệu đã xếp sẵn, accelerator dùng ít chu kỳ hơn CPU Dot4 ở cả ba cỡ lô đã đo. Ở M=1, tổng trên 1.797 ảnh là 8.550.071 so với 12.036.251 chu kỳ, giảm 28,96%. Mức giảm ở M=2 và M=32 lần lượt là 39,61% và 58,61%. Cả hai mode đều khớp năm tensor. Phép đo từ bitmap đến nhãn trong RAM loại chi phí gom lô, I/O của host và chuẩn bị bản weight chuyển vị 2.368 B. [Ảnh RAM, bộ đếm, đối chứng âm và cách tái lập](../evidence/compact/dispatch/README.md)
+
+Ở lô một ảnh, cách chọn theo từng lớp giảm thêm 3,07% tổng chu kỳ so với dùng accelerator cho cả hai lớp. FC1 vẫn dùng accelerator, FC2 dùng CPU Dot4 với 320 B W2 chuyển vị có sẵn. Khi host điền mode riêng cho lô một ảnh, M=2 tiết kiệm đúng 146 chu kỳ ở lô đuôi và M=32 có cùng số chu kỳ với toàn IP. [Phạm vi, chi phí ngoài cửa sổ và 12 lượt đo](../evidence/compact/layer-dispatch/README.md)
+
+Khi MCU tự xếp 320 B W2T từ W2 gốc, firmware xử lý liên tiếp các ảnh đơn cần **11 ảnh cho cùng bộ trọng số trong một lần boot** để ít chu kỳ hơn toàn IP. Chuỗi 10 ảnh chậm 133 chu kỳ, chuỗi 11 ảnh nhanh 46. Nếu xếp lại trước mỗi ảnh, tổng trên tập UCI tăng 34,40%. Kết quả gồm cả chi phí MCU chuẩn bị weight. [Hai phía điểm hòa vốn và 260 lần boot](../evidence/compact/fc2-reuse/README.md)
+
 ### Hai lời gọi GEMM và giới hạn Amdahl ở M=32
 
 Ở cả sáu đường, ba pha ngoài hai lời gọi FC dùng cùng `O = 1.175.922 + 1.380.552 + 295.109 = 2.851.583` chu kỳ (trích đặc trưng, activation, ghi nhãn). Với tổng `T` từ marker 1 đến 6, tỉ phần ngoài hai FC là `O/T`. Nếu giữ nguyên ba pha này và giả sử thời gian của **cả hai lời gọi FC** giảm về 0, cận tăng tốc Amdahl so với từng đường hiện tại là `T/O`. Hai khoảng FC ở các đường IP gồm cả driver, DMA và chờ polling. [Số đo cho từng thành phần](../evidence/standalone/ocr/cycles.csv) · [Vị trí marker quanh hai lời gọi](../software/apps/optdigits_mlp/mlp.c#L132)
@@ -42,8 +60,8 @@ Từ Reload sang Retain, FC1 giảm 605.422 chu kỳ và FC2 giảm 100.977. Hai
 
 ## Phạm vi kết luận nghiên cứu
 
-- **OPEN-APP-01** của r4.5 yêu cầu cơ sở chọn workload đại diện và phủ cả trường hợp bất lợi. Optdigits cung cấp một pipeline chạy đủ hai lớp dense 64→32→10 trên MCU và IP. FC1 có K=64, FC2 có K=32 và đuôi hai cột. Cả hai lớp đều cho phép giữ A ở profile Retain. Kết quả trong bảng áp dụng cho pipeline, chính sách chuẩn bị trọng số và bốn cỡ lô này. [SPEC r4.5 §17.3](../reference/r4.5/SPEC.md#173-mục-còn-mở-ngoài-baseline) · [Dữ liệu và bố trí trong RAM](../software/apps/optdigits_mlp/README.md)
-- **OPEN-RES-01** còn cần đối chứng stream cả A và B với **0 B SRAM toán hạng**. Sáu đường trong CSV chỉ đo ba profile IP có array 512 B và ba đường CPU. Để quyết định có giữ array hay không, r4.5 yêu cầu chọn workload trước khi chạy, sau đó so trên cùng DMA E1, bốn Dot4, số slab, giới hạn cổng và giao dịch đang chờ, ELF, layout và chính sách host. Cần tính cả context C, slab, FIFO và logic điều khiển ngoài array. RAM chung 16 KiB là cấu hình mô phỏng đang dùng, ngân sách RAM/die của lab vẫn chờ duyệt. [OPEN-RES-01 ở §17.3](../reference/r4.5/SPEC.md#173-mục-còn-mở-ngoài-baseline) · [Thiết kế đối chứng r4.5 §A.2.1](../reference/r4.5/SPEC.md#giu-a) · [Cấu hình bộ nhớ đã chạy](../SPEC.md)
+- **OPEN-APP-01.** [UCI Fourier với K=76](../research/compact-digits/README.md) cho phép thử lợi ích xếp liền. Kết quả còn phụ thuộc lịch lô. [Hai trace Visual Wake Words](../evidence/compact/vww-network/README.md) cho thấy giới hạn của chính sách này.
+- **OPEN-RES-01.** [Đối chứng Stream-0B](../evidence/compact/stream-reference/README.md) dùng RAM hành vi và lịch đã khóa. Chưa có đối chứng chi phí vật lý đồng nhất cho tất cả các phương án.
 - **Công trình liên quan.** Buffets cho phép đọc lại phần tử còn trong buffer và hoàn trả credit khi giải phóng chỗ. OpenGeMM dùng prefetch đầu vào và đệm đầu ra để giảm thời gian chờ. Bằng chứng của đồ án là phép so chỉ đổi `RETAIN_A`, số giao dịch A/B/C và chu kỳ ứng dụng trên cùng một SoC. Việc xác lập tính mới của chính sách bộ nhớ cần một đối chứng cơ chế riêng. [Buffets §3](https://ysshao.github.io/assets/papers/Buffet_ASPLOS19_Final.pdf) · [OpenGeMM §3.3](https://arxiv.org/html/2411.09543v2#S3.SS3) · [SPEC r4.5 §A.5](../reference/r4.5/SPEC.md#a5-điều-gì-mới-có-thể-được-gọi-là-đóng-góp)
 
 ## Kiểm nhanh từ gốc repo
@@ -58,6 +76,6 @@ Từ Reload sang Retain, FC1 giảm 605.422 chu kỳ và FC2 giảm 100.977. Hai
 
 ## Phạm vi vật lý
 
-Các phép đo trên dùng hai wrapper RAM hành vi. Đích nghiệm thu là layout và STA hậu route của toàn `r4_soc` A1-Compact ở SS 1,62 V / 125 °C, 12 ns. Còn thiếu Liberty ở đúng PVT cho một SRAM toán hạng 128×32 và master dùng cho tám bank 512×32 của RAM hệ thống. [Hợp đồng macro](../back-end/macros/README.md) · [Mục bàn giao sau route](../back-end/layout/signoff/README.md)
+Ba profile baseline dùng hai wrapper RAM hành vi. Compact V4 dùng model chức năng của hai loại SRAM. Lần bàn giao V4 dừng ở RTL. Đích nghiệm thu là layout và STA hậu route của toàn `r4_soc` A1-Compact ở SS 1,62 V / 125 °C, 12 ns. Còn thiếu Liberty ở đúng PVT cho một SRAM toán hạng 128×32 và master dùng cho tám bank 512×32 của RAM hệ thống. [Hợp đồng macro](../back-end/macros/README.md) · [Mục bàn giao sau route](../back-end/layout/signoff/README.md)
 
 hoaf xác nhận nhóm có quyền đưa MCU từ `ngobinh1/AI_ACCELATOR` cùng bảy tệp Sky130 9T nguyên bản từ `binhkbb2004-hash/APB_SPI` (ba LEF, ba Liberty, một QRC) vào repo công khai này để bàn giao và báo cáo đồ án. Các thành phần bên thứ ba giữ điều khoản riêng. Với phần do mình sở hữu, hoaf giữ toàn quyền và chưa cấp giấy phép nguồn mở. [Phạm vi quyền của dự án](../LICENSE) · [Hồ sơ MCU](../vendor/mcu-8355/README.md) · [Nguồn và phạm vi của bảy tệp 9T](../back-end/tech/sky130/README.md)

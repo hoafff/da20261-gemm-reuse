@@ -2,7 +2,7 @@
 // Direct r4.5 native port. Default runs golden jobs, fault injection and reset
 // recovery. +CASE=0 selects golden jobs, 1..17 selects one fault, and +SWEEP
 // exercises every baseline rm/rn/rk with a separate job per shape.
-module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0);
+module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0, COMPACT=0);
     localparam int TK=A_ONLY ? 64 : 32;
     bit clk;
     always #6 clk=!clk;
@@ -25,8 +25,43 @@ module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0);
     int input_replace=0,output_replace=0,output_stall=0,pipe_stall=0,reset_cases=0;
     int fault_count=0,expected_ready_edge=-1,t2_commands=0,job_begin;
     bit checking, sweep;
+    bit track_columns, column_sampled, previous_column_accept, previous_column_reject;
+    logic [15:0] previous_n, previous_nd;
+    logic [5:0] previous_n0;
+    int column_accepts, column_rejects, advance_eight, switches_one_to_32, final_offset_visits;
+    always @(posedge clk) if (COMPACT && track_columns) begin
+        if (column_sampled) begin
+            if (previous_column_accept) begin
+                if (dut.nd!==previous_n || dut.n0!==0) $fatal(1,"column command capture");
+                column_accepts++;
+                if (previous_nd==1 && dut.nd==32) switches_one_to_32++;
+            end else begin
+                if (dut.nd!==previous_nd) $fatal(1,"column change without a legal command");
+                if (previous_column_reject) begin
+                    if (dut.n0!==previous_n0) $fatal(1,"invalid command changed panel");
+                    column_rejects++;
+                end
+                if (dut.n0!=previous_n0 && dut.n0!=0) begin
+                    if (dut.n0!=previous_n0+8 || dut.n0>=dut.nd) $fatal(1,"column advance");
+                    advance_eight++;
+                    if (dut.n0==24) final_offset_visits++;
+                end
+            end
+        end
+        column_sampled=1;
+        previous_column_accept=cmd_valid && cmd_ready && !dut.fatal_now &&
+                               m>=1 && m<=32 && n>=1 && n<=32 && k>=1 && k<=128;
+        previous_column_reject=cmd_valid && cmd_ready && !previous_column_accept;
+        previous_n=n; previous_nd=dut.nd; previous_n0=dut.n0;
+    end
     function automatic int imin(input int a,b);
         return a<b ? a : b;
+    endfunction
+    function automatic bit retain_strip(input int rows);
+        return A_ONLY && RETAIN_A && (COMPACT ? rows*dk <= 512 : dk <= TK);
+    endfunction
+    function automatic int a_offset(input int rows, chunk);
+        return COMPACT && retain_strip(rows) && chunk!=0 ? (rows*TK)/4 : 0;
     endfunction
     // Global matrix coordinates are independent of the SRAM layout and Dot4.
     function automatic int aval(input int row,t);
@@ -117,7 +152,7 @@ module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0);
             end
             if(corrupt && job_last && base+4>=rows*cols) keep='0;
             send_word(data,keep,job_last && base+4>=rows*cols,
-                      !is_b || !A_ONLY,(is_b ? 64 : 0)+base/4);
+                      !is_b || !A_ONLY,(is_b ? 64 : a_offset(rows,kstart/TK))+base/4);
         end
     endtask
     task automatic feed_job(input bit corrupt);
@@ -127,7 +162,7 @@ module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0);
             rm=imin(8,dm-row); rn=imin(8,dn-col);
             for(int t=0;t<dk;t+=TK) begin
                 rk=imin(TK,dk-t);
-                if(!(A_ONLY && RETAIN_A && dk<=TK && col!=0))
+                if(!(retain_strip(rm) && col!=0))
                     send_frame(0,row,col,t,rm,rk,0,0);
                 final_chunk=(row+rm==dm && col+rn==dn && t+rk==dk);
                 step=A_ONLY ? 4 : rk;
@@ -225,7 +260,8 @@ module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0);
             if(ram_re) begin
                 wanted=-1;
                 for(int w=127;w>=0;w--) if(words[w]) wanted=w;
-                if(!group_open || wanted<0 || dut.operand_addr!=wanted || cycle!=descriptor_edge+nreads+1)
+                if(!group_open || wanted<0 || dut.operand_addr!=wanted+a_offset(srm,sc) ||
+                   cycle!=descriptor_edge+nreads+1)
                     $fatal(1,"SRAM read missing/duplicate/order/latency");
                 words[wanted]=0; nreads++; prev_word=wanted;
             end
@@ -491,8 +527,9 @@ module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0);
             if(group_count!=9216 || max_reads!=22 || max_latency!=41) $fatal(1,"baseline sweep bounds");
         end else begin
             if(selected<=0) begin
+                track_columns=COMPACT;
                 reject_dimensions();
-                for(int job=0;job<12;job++) begin
+                for(int job=0;job<(COMPACT ? 16 : 12);job++) begin
                     pattern=0; sink_mode=2;
                     case(job)
                         0: begin dm=1; dn=1; dk=1; pattern=2; end
@@ -507,8 +544,19 @@ module tb_native_r45 #(parameter bit A_ONLY=0, RETAIN_A=0);
                         9: begin dm=9; dn=17; dk=63; end
                         10: begin dm=32; dn=1; dk=128; end
                         11: begin dm=1; dn=32; dk=128; end
+                        12: begin dm=7; dn=32; dk=73; end
+                        13: begin dm=7; dn=32; dk=74; end
+                        14: begin dm=6; dn=32; dk=80; end
+                        15: begin dm=29; dn=16; dk=85; end
                     endcase
                     good_job(job==3);
+                end
+                track_columns=0;
+                if(COMPACT) begin
+                    if(column_accepts!=16 || column_rejects!=9 || advance_eight==0 ||
+                       switches_one_to_32==0 || final_offset_visits==0) $fatal(1,"missing column transitions");
+                    $display("COMPACT_COLUMN_HISTORY accepted=%0d rejected=%0d advance8=%0d one_to_32=%0d enter24=%0d",
+                             column_accepts,column_rejects,advance_eight,switches_one_to_32,final_offset_visits);
                 end
                 if(input_replace==0 || output_replace==0 || output_stall==0 || pipe_stall!=5 ||
                    t2_commands<8 || negative_count==0 || (!A_ONLY && max_reads!=22))

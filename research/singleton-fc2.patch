@@ -1,0 +1,11 @@
+--- mlp.c
++++ singleton-fc2.c
+@@ -133 +133 @@
+-    if (!rows || rows>32 || cpu>3) return 10;
++    if (!rows || rows>32 || cpu>4) return 10;
+@@ -141 +141 @@
+-    int err = layer(rows,32,64,W1,CPU_W1T,cpu);
++    int err = layer(rows,32,64,W1,CPU_W1T,cpu == 4 ? 0 : cpu);
+@@ -156 +156 @@
+-    err = layer(rows,10,32,W2,CPU_W2T,cpu);
++    err = layer(rows,10,32,W2,CPU_W2T,cpu == 4 ? (rows == 1) : cpu);

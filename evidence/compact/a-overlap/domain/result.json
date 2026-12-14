@@ -1,0 +1,352 @@
+{
+  "uniform": {
+    "jobs": 131072,
+    "jobs_with_fewer_A_reads": 40992,
+    "compact_A_words": 72097856,
+    "overlap_A_words": 59566400
+  },
+  "groups": {
+    "one column panel": {
+      "jobs": 32768,
+      "jobs_with_fewer_A_reads": 0,
+      "compact_A_words": 8986688,
+      "overlap_A_words": 8986688
+    },
+    "multiple panels and K<=64": {
+      "jobs": 49152,
+      "jobs_with_fewer_A_reads": 0,
+      "compact_A_words": 6601728,
+      "overlap_A_words": 6601728
+    },
+    "multiple panels and K>64": {
+      "jobs": 49152,
+      "jobs_with_fewer_A_reads": 40992,
+      "compact_A_words": 56509440,
+      "overlap_A_words": 43977984
+    }
+  },
+  "weighted_graphs": {
+    "mobile": {
+      "total": {
+        "jobs": 3810,
+        "jobs_with_fewer_A_reads": 422,
+        "compact_A_words": 1928768,
+        "overlap_A_words": 1629760
+      },
+      "direct_layers": [
+        {
+          "op": 2,
+          "jobs": 392,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 100352,
+          "overlap_A_words": 100352
+        },
+        {
+          "op": 3,
+          "jobs": 1176,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 150528,
+          "overlap_A_words": 150528
+        },
+        {
+          "op": 5,
+          "jobs": 98,
+          "jobs_with_fewer_A_reads": 98,
+          "compact_A_words": 225792,
+          "overlap_A_words": 175616
+        },
+        {
+          "op": 6,
+          "jobs": 490,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 94080,
+          "overlap_A_words": 94080
+        },
+        {
+          "op": 10,
+          "jobs": 490,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 94080,
+          "overlap_A_words": 94080
+        },
+        {
+          "op": 13,
+          "jobs": 150,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 37632,
+          "overlap_A_words": 37632
+        },
+        {
+          "op": 17,
+          "jobs": 150,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 37632,
+          "overlap_A_words": 37632
+        },
+        {
+          "op": 21,
+          "jobs": 150,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 37632,
+          "overlap_A_words": 37632
+        },
+        {
+          "op": 24,
+          "jobs": 84,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 37632,
+          "overlap_A_words": 37632
+        },
+        {
+          "op": 28,
+          "jobs": 84,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 37632,
+          "overlap_A_words": 37632
+        },
+        {
+          "op": 32,
+          "jobs": 84,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 37632,
+          "overlap_A_words": 37632
+        },
+        {
+          "op": 36,
+          "jobs": 84,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 37632,
+          "overlap_A_words": 37632
+        },
+        {
+          "op": 39,
+          "jobs": 126,
+          "jobs_with_fewer_A_reads": 108,
+          "compact_A_words": 333504,
+          "overlap_A_words": 250560
+        },
+        {
+          "op": 43,
+          "jobs": 126,
+          "jobs_with_fewer_A_reads": 108,
+          "compact_A_words": 333504,
+          "overlap_A_words": 250560
+        },
+        {
+          "op": 47,
+          "jobs": 126,
+          "jobs_with_fewer_A_reads": 108,
+          "compact_A_words": 333504,
+          "overlap_A_words": 250560
+        }
+      ],
+      "requires_K_partition": [
+        8,
+        12,
+        15,
+        19,
+        23,
+        26,
+        30,
+        34,
+        38,
+        41,
+        45,
+        49,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        61,
+        63
+      ]
+    },
+    "vww": {
+      "total": {
+        "jobs": 184,
+        "jobs_with_fewer_A_reads": 0,
+        "compact_A_words": 113664,
+        "overlap_A_words": 113664
+      },
+      "direct_layers": [
+        {
+          "op": 2,
+          "jobs": 72,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 4608,
+          "overlap_A_words": 4608
+        },
+        {
+          "op": 4,
+          "jobs": 18,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 2304,
+          "overlap_A_words": 2304
+        },
+        {
+          "op": 6,
+          "jobs": 18,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 4608,
+          "overlap_A_words": 4608
+        },
+        {
+          "op": 8,
+          "jobs": 10,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 2304,
+          "overlap_A_words": 2304
+        },
+        {
+          "op": 10,
+          "jobs": 10,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 4608,
+          "overlap_A_words": 4608
+        },
+        {
+          "op": 12,
+          "jobs": 8,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 2304,
+          "overlap_A_words": 2304
+        },
+        {
+          "op": 14,
+          "jobs": 8,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 16896,
+          "overlap_A_words": 16896
+        },
+        {
+          "op": 16,
+          "jobs": 8,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 16896,
+          "overlap_A_words": 16896
+        },
+        {
+          "op": 18,
+          "jobs": 8,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 16896,
+          "overlap_A_words": 16896
+        },
+        {
+          "op": 20,
+          "jobs": 8,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 16896,
+          "overlap_A_words": 16896
+        },
+        {
+          "op": 22,
+          "jobs": 8,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 16896,
+          "overlap_A_words": 16896
+        },
+        {
+          "op": 24,
+          "jobs": 8,
+          "jobs_with_fewer_A_reads": 0,
+          "compact_A_words": 8448,
+          "overlap_A_words": 8448
+        }
+      ],
+      "requires_K_partition": [
+        26
+      ]
+    }
+  },
+  "optdigits_one_descriptor_per_supported_batch_size": {
+    "FC1": {
+      "jobs": 32,
+      "jobs_with_fewer_A_reads": 0,
+      "compact_A_words": 8448,
+      "overlap_A_words": 8448
+    },
+    "FC2": {
+      "jobs": 32,
+      "jobs_with_fewer_A_reads": 0,
+      "compact_A_words": 4224,
+      "overlap_A_words": 4224
+    }
+  },
+  "archived_RTL_cases_checked": 76,
+  "selected": {
+    "largest_relative_reduction": [
+      16,
+      25,
+      65
+    ],
+    "largest_tie": [
+      32,
+      25,
+      128
+    ]
+  },
+  "sources": {
+    "evidence/compact/mobile-pointwise/graph.json": "36db7925d7d4a2e6ba04e3d52ce575cc87f7cb8dc58cf2feed7e5aa8260fb72e",
+    "evidence/compact/a-overlap/domain/decision.json": "1e3080b879cdce5967a3e27013fc637169885c46c2d85efbc4393b54ad13b54d",
+    "evidence/compact/a-overlap/result.json": "e4b507b9e0a49cc316d613df8bf767633933a2ebee3b161f41ec2ec4ebf0b7f9",
+    "evidence/compact/a-overlap/mirrored/result.json": "662d9ca8562480f7d06b6ef3bdee857a99fe2e2003c3e208a15fefe27602423f",
+    "research/a-overlap/demand.py": "0c6017258d57ea0b473ff0ea890dff07b7d88ca9795523ecb039319467eaff10",
+    "research/a-overlap/run.py": "e7a90eda2e45e8e6a8bd543d65ce8a46f91bdb5978afcd79be966420f4864d10",
+    "research/a_residency.py": "3b20bbe9f6af59cb30f7a413e55ea1a98ea74f55d63bb2bc11c25c479dc0201d"
+  },
+  "firmware_sha256": "cc36bca60a0e3c64c0614990063b2095922d19058a66e86e68847199cd779ab2",
+  "parent_build_sha256": "be532c3d66d1d02286480619a2217caa13d2a0d4a92fbf22d1a158ee24f7a5ad",
+  "simulator_sha256": {
+    "compact": "8e5b9ac9892629d3673849dea211cadb6fcc7279e037103c2e5e62765bc66412",
+    "overlap": "7c148e1d18a8307e1dea1b7adddf644c96b6a9416bedbb554ac079c273c6d6bf"
+  },
+  "observed": {
+    "largest_relative_reduction": {
+      "compact": {
+        "marker_cycles": 15869,
+        "job_cycles": 15461,
+        "dma_a_words": 1104,
+        "dma_b_words": 1198,
+        "sram_a_writes": 1040,
+        "dma_c_words": 400,
+        "ram_sha256": "33d756641d59e3f465e5b1b77dd1508cb59eb44e8531ad582f945441d57898e9",
+        "c_sha256": "4aa59f96146084736f9678b8bd043a23969b7a05653df096398e956ba74e99b9"
+      },
+      "overlap": {
+        "marker_cycles": 11498,
+        "job_cycles": 11097,
+        "dma_a_words": 342,
+        "dma_b_words": 1198,
+        "sram_a_writes": 284,
+        "dma_c_words": 400,
+        "ram_sha256": "33d756641d59e3f465e5b1b77dd1508cb59eb44e8531ad582f945441d57898e9",
+        "c_sha256": "4aa59f96146084736f9678b8bd043a23969b7a05653df096398e956ba74e99b9"
+      }
+    },
+    "largest_tie": {
+      "compact": {
+        "marker_cycles": 42924,
+        "job_cycles": 42519,
+        "dma_a_words": 4096,
+        "dma_b_words": 4736,
+        "sram_a_writes": 4096,
+        "dma_c_words": 800,
+        "ram_sha256": "ac2e4f5473a561b21d2409887ab5f48a5fda53df8f411d849f85b2cb2aa3a06e",
+        "c_sha256": "696e85009d460e932894a5da63eb85214ab0858525de22d2a86efb44ff3d661b"
+      },
+      "overlap": {
+        "marker_cycles": 42924,
+        "job_cycles": 42519,
+        "dma_a_words": 4096,
+        "dma_b_words": 4736,
+        "sram_a_writes": 4096,
+        "dma_c_words": 800,
+        "ram_sha256": "ac2e4f5473a561b21d2409887ab5f48a5fda53df8f411d849f85b2cb2aa3a06e",
+        "c_sha256": "696e85009d460e932894a5da63eb85214ab0858525de22d2a86efb44ff3d661b"
+      }
+    }
+  }
+}

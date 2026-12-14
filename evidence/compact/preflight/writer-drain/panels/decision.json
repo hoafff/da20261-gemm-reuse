@@ -1,0 +1,6 @@
+{
+  "question": "After one acknowledged 8x8 panel, can software recover which actual C words were written when the first word in the next panel encounters a fault?",
+  "descriptor": "One M=N=9,K=4 job via the released polling SDK. Element A[r,k]=r+1, B[k,c]=c+1, hence C[r,c]=4*(r+1)*(c+1). Fill 81 words plus two neighboring guards with a sentinel. The first panel covers rows 0..7 and columns 0..7, totaling 64 words. In the second panel the first word is row 0 column 8, index 8 at address 0x3220.",
+  "interventions": "Run ordinary, stall-only, metadata fault on the fourth held edge, accepted-write response error, and bad keep on the first native beat of panel 1, each with a fresh boot. At completion the CPU must independently read and classify all 81 outputs and both guards, record its SDK result and captured hardware error fields, and output the changed-word bitmap.",
+  "forecast": "Regular and stalled controls produce all 81 values with four panel acknowledgments. A held-offer fault or matched response error gives 65 changed positions, one acknowledged panel and SDK GEMM_FATAL. The pre-offer bad KEEP gives 64 changed positions and one acknowledged panel. In all three error arms the first panel's committed count alone cannot identify the value of index 8. Preserve any contrary result."
+}

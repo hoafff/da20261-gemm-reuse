@@ -1,0 +1,284 @@
+{
+  "1": {
+    "prior": {
+      "images": 1797,
+      "batches": 1797,
+      "max_batch": 1,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 8550071,
+      "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+      "mutated_weight_detected_at": "FC1",
+      "execution_mode": 0,
+      "normalized_boot_set_sha256": "a905570f51290baeb54c819d8e42fef7c091d48125c292badd20cf68105f2b5f",
+      "stage_cycles": {
+        "preprocess": 1196802,
+        "fc1": 3922851,
+        "activation": 1288449,
+        "fc2": 1832940,
+        "labels": 309029
+      },
+      "accepted_activation_stores": 57504,
+      "fc2_cpu_batches": 0,
+      "reset_to_exit_cycles": 8918456
+    },
+    "ip": {
+      "images": 1797,
+      "batches": 1797,
+      "max_batch": 1,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 8550071,
+      "firmware_bin_sha256": "b8309d2b5c4ce38e190af29c85615b34b1ef025d70f8c1eb257f9c57c194cc82",
+      "mutated_weight_detected_at": "FC1",
+      "execution_mode": 0,
+      "normalized_boot_set_sha256": "f056efb093bd69eec53cffc2904454542cc28a9dfdeb2f00d0c7c71504797ef4",
+      "stage_cycles": {
+        "preprocess": 1196802,
+        "fc1": 3922851,
+        "activation": 1288449,
+        "fc2": 1832940,
+        "labels": 309029
+      },
+      "accepted_activation_stores": 57504,
+      "fc2_cpu_batches": 0,
+      "reset_to_exit_cycles": 8918456
+    },
+    "mixed": {
+      "images": 1797,
+      "batches": 1797,
+      "max_batch": 1,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 8287709,
+      "firmware_bin_sha256": "b8309d2b5c4ce38e190af29c85615b34b1ef025d70f8c1eb257f9c57c194cc82",
+      "mutated_weight_detected_at": "FC1",
+      "execution_mode": 4,
+      "normalized_boot_set_sha256": "f056efb093bd69eec53cffc2904454542cc28a9dfdeb2f00d0c7c71504797ef4",
+      "stage_cycles": {
+        "preprocess": 1196802,
+        "fc1": 3922851,
+        "activation": 1288449,
+        "fc2": 1570578,
+        "labels": 309029
+      },
+      "accepted_activation_stores": 57504,
+      "fc2_cpu_batches": 1797,
+      "reset_to_exit_cycles": 8656094
+    },
+    "host": {
+      "images": 1797,
+      "batches": 1797,
+      "max_batch": 1,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 8287709,
+      "firmware_bin_sha256": "b8309d2b5c4ce38e190af29c85615b34b1ef025d70f8c1eb257f9c57c194cc82",
+      "mutated_weight_detected_at": "FC1",
+      "execution_mode": "host_singleton",
+      "normalized_boot_set_sha256": "f056efb093bd69eec53cffc2904454542cc28a9dfdeb2f00d0c7c71504797ef4",
+      "stage_cycles": {
+        "preprocess": 1196802,
+        "fc1": 3922851,
+        "activation": 1288449,
+        "fc2": 1570578,
+        "labels": 309029
+      },
+      "accepted_activation_stores": 57504,
+      "fc2_cpu_batches": 1797,
+      "reset_to_exit_cycles": 8656094
+    }
+  },
+  "2": {
+    "prior": {
+      "images": 1797,
+      "batches": 899,
+      "max_batch": 2,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 5849785,
+      "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+      "mutated_weight_detected_at": "FC1",
+      "execution_mode": 0,
+      "normalized_boot_set_sha256": "ae2f3bc7a2bb164be51e5fbc1417f969aab5f98a2e31303477548588dcbc669a",
+      "stage_cycles": {
+        "preprocess": 1186026,
+        "fc1": 2111585,
+        "activation": 1282163,
+        "fc2": 968166,
+        "labels": 301845
+      },
+      "accepted_activation_stores": 57504,
+      "fc2_cpu_batches": 0,
+      "reset_to_exit_cycles": 6044856
+    },
+    "ip": {
+      "images": 1797,
+      "batches": 899,
+      "max_batch": 2,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 5849785,
+      "firmware_bin_sha256": "b8309d2b5c4ce38e190af29c85615b34b1ef025d70f8c1eb257f9c57c194cc82",
+      "mutated_weight_detected_at": "FC1",
+      "execution_mode": 0,
+      "normalized_boot_set_sha256": "fdf2e7292fb07e869751c9c049e258dbc5b1910f573d53c6d1a737fdfc8fa05a",
+      "stage_cycles": {
+        "preprocess": 1186026,
+        "fc1": 2111585,
+        "activation": 1282163,
+        "fc2": 968166,
+        "labels": 301845
+      },
+      "accepted_activation_stores": 57504,
+      "fc2_cpu_batches": 0,
+      "reset_to_exit_cycles": 6044856
+    },
+    "mixed": {
+      "images": 1797,
+      "batches": 899,
+      "max_batch": 2,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 5850537,
+      "firmware_bin_sha256": "b8309d2b5c4ce38e190af29c85615b34b1ef025d70f8c1eb257f9c57c194cc82",
+      "mutated_weight_detected_at": "FC1",
+      "execution_mode": 4,
+      "normalized_boot_set_sha256": "fdf2e7292fb07e869751c9c049e258dbc5b1910f573d53c6d1a737fdfc8fa05a",
+      "stage_cycles": {
+        "preprocess": 1186026,
+        "fc1": 2111585,
+        "activation": 1282163,
+        "fc2": 968918,
+        "labels": 301845
+      },
+      "accepted_activation_stores": 57504,
+      "fc2_cpu_batches": 1,
+      "reset_to_exit_cycles": 6045608
+    },
+    "host": {
+      "images": 1797,
+      "batches": 899,
+      "max_batch": 2,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 5849639,
+      "firmware_bin_sha256": "b8309d2b5c4ce38e190af29c85615b34b1ef025d70f8c1eb257f9c57c194cc82",
+      "mutated_weight_detected_at": "FC1",
+      "execution_mode": "host_singleton",
+      "normalized_boot_set_sha256": "fdf2e7292fb07e869751c9c049e258dbc5b1910f573d53c6d1a737fdfc8fa05a",
+      "stage_cycles": {
+        "preprocess": 1186026,
+        "fc1": 2111585,
+        "activation": 1282163,
+        "fc2": 968020,
+        "labels": 301845
+      },
+      "accepted_activation_stores": 57504,
+      "fc2_cpu_batches": 1,
+      "reset_to_exit_cycles": 6044710
+    }
+  },
+  "32": {
+    "prior": {
+      "images": 1797,
+      "batches": 57,
+      "max_batch": 32,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 3896167,
+      "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+      "mutated_weight_detected_at": "FC1",
+      "execution_mode": 0,
+      "normalized_boot_set_sha256": "ca028528e3fb4617616e758d4c0097b37efc259ce424f472dc8b2289dea62187",
+      "stage_cycles": {
+        "preprocess": 1175922,
+        "fc1": 878220,
+        "activation": 1276269,
+        "fc2": 270647,
+        "labels": 295109
+      },
+      "accepted_activation_stores": 57504,
+      "fc2_cpu_batches": 0,
+      "reset_to_exit_cycles": 3928732
+    },
+    "ip": {
+      "images": 1797,
+      "batches": 57,
+      "max_batch": 32,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 3896167,
+      "firmware_bin_sha256": "b8309d2b5c4ce38e190af29c85615b34b1ef025d70f8c1eb257f9c57c194cc82",
+      "mutated_weight_detected_at": "FC1",
+      "execution_mode": 0,
+      "normalized_boot_set_sha256": "82e4bd94a2ffa557fbe6b690a011fb5f9ffb28700ba7f6893f220ed51a551e27",
+      "stage_cycles": {
+        "preprocess": 1175922,
+        "fc1": 878220,
+        "activation": 1276269,
+        "fc2": 270647,
+        "labels": 295109
+      },
+      "accepted_activation_stores": 57504,
+      "fc2_cpu_batches": 0,
+      "reset_to_exit_cycles": 3928732
+    },
+    "mixed": {
+      "images": 1797,
+      "batches": 57,
+      "max_batch": 32,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 3896224,
+      "firmware_bin_sha256": "b8309d2b5c4ce38e190af29c85615b34b1ef025d70f8c1eb257f9c57c194cc82",
+      "mutated_weight_detected_at": "FC1",
+      "execution_mode": 4,
+      "normalized_boot_set_sha256": "82e4bd94a2ffa557fbe6b690a011fb5f9ffb28700ba7f6893f220ed51a551e27",
+      "stage_cycles": {
+        "preprocess": 1175922,
+        "fc1": 878220,
+        "activation": 1276269,
+        "fc2": 270704,
+        "labels": 295109
+      },
+      "accepted_activation_stores": 57504,
+      "fc2_cpu_batches": 0,
+      "reset_to_exit_cycles": 3928789
+    },
+    "host": {
+      "images": 1797,
+      "batches": 57,
+      "max_batch": 32,
+      "tensors_per_batch": 5,
+      "labels_matching_oracle": 1797,
+      "correct_classifications": 1733,
+      "marker_1_to_6_cycles": 3896167,
+      "firmware_bin_sha256": "b8309d2b5c4ce38e190af29c85615b34b1ef025d70f8c1eb257f9c57c194cc82",
+      "mutated_weight_detected_at": "FC1",
+      "execution_mode": "host_singleton",
+      "normalized_boot_set_sha256": "82e4bd94a2ffa557fbe6b690a011fb5f9ffb28700ba7f6893f220ed51a551e27",
+      "stage_cycles": {
+        "preprocess": 1175922,
+        "fc1": 878220,
+        "activation": 1276269,
+        "fc2": 270647,
+        "labels": 295109
+      },
+      "accepted_activation_stores": 57504,
+      "fc2_cpu_batches": 0,
+      "reset_to_exit_cycles": 3928732
+    }
+  }
+}

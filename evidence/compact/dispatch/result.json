@@ -1,0 +1,144 @@
+{
+  "simulator_sha256": "b0e24d75bad8fd082ce448376f79de1656289424ae9e51321665164d34419c5b",
+  "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+  "batches": {
+    "32": {
+      "compact": {
+        "images": 1797,
+        "batches": 57,
+        "max_batch": 32,
+        "tensors_per_batch": 5,
+        "labels_matching_oracle": 1797,
+        "correct_classifications": 1733,
+        "marker_1_to_6_cycles": 3896167,
+        "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+        "mutated_weight_detected_at": "FC1",
+        "execution_mode": 0,
+        "normalized_boot_set_sha256": "ca028528e3fb4617616e758d4c0097b37efc259ce424f472dc8b2289dea62187",
+        "stage_cycles": {
+          "preprocess": 1175922,
+          "fc1": 878220,
+          "activation": 1276269,
+          "fc2": 270647,
+          "labels": 295109
+        },
+        "accepted_activation_stores": 57504,
+        "accepted_dma_accesses": 259002
+      },
+      "dot4": {
+        "images": 1797,
+        "batches": 57,
+        "max_batch": 32,
+        "tensors_per_batch": 5,
+        "labels_matching_oracle": 1797,
+        "correct_classifications": 1733,
+        "marker_1_to_6_cycles": 9414259,
+        "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+        "mutated_weight_detected_at": "FC1",
+        "execution_mode": 1,
+        "normalized_boot_set_sha256": "ca028528e3fb4617616e758d4c0097b37efc259ce424f472dc8b2289dea62187",
+        "stage_cycles": {
+          "preprocess": 1175922,
+          "fc1": 5666392,
+          "activation": 1276269,
+          "fc2": 1000567,
+          "labels": 295109
+        },
+        "accepted_activation_stores": 57504,
+        "accepted_dma_accesses": 0
+      }
+    },
+    "2": {
+      "compact": {
+        "images": 1797,
+        "batches": 899,
+        "max_batch": 2,
+        "tensors_per_batch": 5,
+        "labels_matching_oracle": 1797,
+        "correct_classifications": 1733,
+        "marker_1_to_6_cycles": 5849785,
+        "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+        "mutated_weight_detected_at": "FC1",
+        "execution_mode": 0,
+        "normalized_boot_set_sha256": "ae2f3bc7a2bb164be51e5fbc1417f969aab5f98a2e31303477548588dcbc669a",
+        "stage_cycles": {
+          "preprocess": 1186026,
+          "fc1": 2111585,
+          "activation": 1282163,
+          "fc2": 968166,
+          "labels": 301845
+        },
+        "accepted_activation_stores": 57504,
+        "accepted_dma_accesses": 679578
+      },
+      "dot4": {
+        "images": 1797,
+        "batches": 899,
+        "max_batch": 2,
+        "tensors_per_batch": 5,
+        "labels_matching_oracle": 1797,
+        "correct_classifications": 1733,
+        "marker_1_to_6_cycles": 9686185,
+        "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+        "mutated_weight_detected_at": "FC1",
+        "execution_mode": 1,
+        "normalized_boot_set_sha256": "ae2f3bc7a2bb164be51e5fbc1417f969aab5f98a2e31303477548588dcbc669a",
+        "stage_cycles": {
+          "preprocess": 1186026,
+          "fc1": 5790988,
+          "activation": 1282163,
+          "fc2": 1125163,
+          "labels": 301845
+        },
+        "accepted_activation_stores": 57504,
+        "accepted_dma_accesses": 0
+      }
+    },
+    "1": {
+      "compact": {
+        "images": 1797,
+        "batches": 1797,
+        "max_batch": 1,
+        "tensors_per_batch": 5,
+        "labels_matching_oracle": 1797,
+        "correct_classifications": 1733,
+        "marker_1_to_6_cycles": 8550071,
+        "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+        "mutated_weight_detected_at": "FC1",
+        "execution_mode": 0,
+        "normalized_boot_set_sha256": "a905570f51290baeb54c819d8e42fef7c091d48125c292badd20cf68105f2b5f",
+        "stage_cycles": {
+          "preprocess": 1196802,
+          "fc1": 3922851,
+          "activation": 1288449,
+          "fc2": 1832940,
+          "labels": 309029
+        },
+        "accepted_activation_stores": 57504,
+        "accepted_dma_accesses": 1239930
+      },
+      "dot4": {
+        "images": 1797,
+        "batches": 1797,
+        "max_batch": 1,
+        "tensors_per_batch": 5,
+        "labels_matching_oracle": 1797,
+        "correct_classifications": 1733,
+        "marker_1_to_6_cycles": 12036251,
+        "firmware_bin_sha256": "a04bd9b3c91f5dae249651929cfa3c748d2d14137e7d7443eab4b265900a71d7",
+        "mutated_weight_detected_at": "FC1",
+        "execution_mode": 1,
+        "normalized_boot_set_sha256": "a905570f51290baeb54c819d8e42fef7c091d48125c292badd20cf68105f2b5f",
+        "stage_cycles": {
+          "preprocess": 1196802,
+          "fc1": 7683972,
+          "activation": 1288449,
+          "fc2": 1557999,
+          "labels": 309029
+        },
+        "accepted_activation_stores": 57504,
+        "accepted_dma_accesses": 0
+      }
+    }
+  }
+}

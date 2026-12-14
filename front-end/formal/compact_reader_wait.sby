@@ -1,0 +1,18 @@
+[tasks]
+prove
+cover
+[options]
+prove: mode prove
+cover: mode cover
+cover: depth 14
+[engines]
+prove: abc pdr
+cover: smtbmc yices
+[script]
+read_slang --top r4_reader -G A_ONLY=1 -G RETAIN_A=1 r4_reader.sv compact_reader_wait.sv
+delete -output r4_reader/o:*
+prep -top r4_reader -flatten
+[files]
+../rtl/compact/r4_reader.sv
+../rtl/compact/r4_a_pack.svh
+compact_reader_wait.sv

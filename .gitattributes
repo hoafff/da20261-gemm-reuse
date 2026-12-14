@@ -1,2 +1,8 @@
 # Firmware, vendor blobs and execution logs are verified byte for byte.
 * -text
+# Preserve the supplier models and UCI metadata checked against their source hashes.
+vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v whitespace=-blank-at-eol
+vendor/sky130-sram/sram22/sram22_128x32m4w8.v whitespace=-blank-at-eof
+evidence/compact/rtl-study/digits/mfeat.info whitespace=-blank-at-eof
+# The Compact decoder is rebuilt byte-for-byte from the MCU plus the ten-line patch.
+front-end/rtl/compact/instruction_decoder.v whitespace=-blank-at-eol

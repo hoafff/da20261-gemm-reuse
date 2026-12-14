@@ -1,0 +1,19 @@
+[tasks]
+p2 safety
+p8 safety large
+c2 reach
+c8 reach large
+[options]
+safety: mode prove
+reach: mode cover
+reach: depth 22
+[engines]
+safety: abc pdr
+reach: smtbmc yices
+[script]
+read -formal -sv rv_fifo.sv compact_fifo.sv
+large: chparam -set DEPTH 8 compact_fifo_formal
+prep -top compact_fifo_formal -flatten
+[files]
+../rtl/common/rv_fifo.sv
+compact_fifo.sv

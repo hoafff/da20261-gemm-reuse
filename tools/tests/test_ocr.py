@@ -18,6 +18,25 @@ class OcrCommandTests(unittest.TestCase):
     def command(self, *args):
         return subprocess.run(args, cwd=ROOT, text=True, capture_output=True)
 
+    def test_matched_boot_changes_only_mode_and_flips_both_layouts_in_negative(self):
+        sys.path.insert(0, str(ROOT / "front-end/dv"))
+        try:
+            from sequences.optdigits import ram_image
+        finally:
+            sys.path.pop(0)
+        weights = [bytes(64*32), bytes(32*10)]
+        params = {"b1": [0]*32, "b2": [0]*10}
+        row = [0]*65
+        row[3] = 1
+        def image(mode, fault):
+            return ram_image(b"X", weights, weights, params, [bytes(128)], [row], 0, 1,
+                             mode, fault, preload_transposed=True)
+        clean = image(0, False)
+        self.assertEqual([i for i, (a,b) in enumerate(zip(clean, image(1, False))) if a != b], [0xf8c])
+        for mode in (0, 1):
+            delta = [i for i, (a,b) in enumerate(zip(image(mode, False), image(mode, True))) if a != b]
+            self.assertEqual(delta, [0x1800+32*3, 0x3280+3])
+
     def test_invalid_firmware_optimization_leaves_no_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             run = Path(tmp) / "new run"
@@ -25,6 +44,15 @@ class OcrCommandTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("invalid choice", result.stderr)
             self.assertFalse(run.exists())
+
+    def test_selectable_activation_uses_the_matching_verification_policy(self):
+        for policy, check in (("reference", "--exact-reference"), ("rowwise", "--functional")):
+            with self.subTest(policy=policy):
+                cmd = self.command("make", "--no-print-directory", "-n", "ocr-full",
+                                   f"OCR_ACTIVATION={policy}", "BATCHES=32")
+                self.assertEqual(cmd.returncode, 0, cmd.stderr)
+                self.assertIn(f'--activation "{policy}"', cmd.stdout)
+                self.assertIn(check, cmd.stdout.splitlines()[-1])
 
     def test_invalid_jobs_leave_no_output(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,0 +1,26 @@
+[tasks]
+prove
+cover
+[options]
+prove: mode prove
+cover: mode cover
+cover: depth 35
+timeout 200
+[engines]
+prove: abc pdr
+cover: smtbmc yices
+[script]
+read_slang --top link peers.sv r4_soc.sv r4_control.sv r4_issuer.sv r4_reader.sv r4_writer.sv r4_fabric.sv link.sv
+prep -top link -flatten
+check -assert
+[files]
+shell.svh
+link.sv
+peers.sv
+../../front-end/rtl/compact/r4_a_pack.svh
+../../front-end/rtl/compact/r4_reader.sv
+../../front-end/rtl/gemm/control/r4_control.sv
+../../front-end/rtl/gemm/dma/issuer/r4_issuer.sv
+../../front-end/rtl/gemm/dma/writer/r4_writer.sv
+../../front-end/rtl/soc/r4_soc.sv
+../../front-end/rtl/soc/fabric/r4_fabric.sv
