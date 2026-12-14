@@ -8,13 +8,29 @@
 
 ## Môi trường và cách chạy
 
-Cần Python 3.12 trở lên, môi trường EDA của dự án (`tools/eda`, Verilator hỗ trợ UVM và thu thập độ phủ, GCC) và bộ công cụ RISC-V của SDK. Ba đầu vào của môi trường kiểm chứng chưa nằm trong bản phân phối Git:
+Với Python 3.12 trở lên, chạy các kiểm tra ngoại tuyến sau từ thư mục gốc. Không cần thư viện UVM, toolchain mô phỏng hay bộ sinh CSR. Đây là kiểm tra dữ liệu, không phải mô phỏng.
 
-- `front-end/uvm/ctrl/`: tác nhân APB, mô hình thanh ghi và bộ kiểm tra controller.
-- `front-end/uvm/gen_csr.py`: công cụ sinh mô hình CSR.
-- `front-end/uvm/third_party/uvm2020.3.2.gz`: thư viện Accellera UVM 2020.3.2.
+```sh
+D=front-end/uvm/mdv
+python3 -B "$D/test_trace.py"
+python3 -B "$D/test_oracle.py"
+python3 -B "$D/test_gates.py"
+```
 
-Đối chiếu các đầu vào theo [bảng SHA-256](VERIFIED.sha256). Công cụ kiểm tra cả mã băm thư viện trước khi giải nén, không tự tải phụ thuộc. **Chỉ sao chép kho Git chưa đủ để chạy các lệnh mô phỏng.** Xem [hồ sơ thực nghiệm](RESULTS.md) để phân biệt lần chạy mới với dữ liệu đã lưu.
+Trong 18 chỉ tiêu, M01–M15 có chiến dịch liên kết tới 33 mã yêu cầu. M16–M18 là ba dòng tham chiếu ngoài chiến dịch UVM. Số mã có liên kết không phải số yêu cầu đã đạt.
+
+Để mô phỏng, cần môi trường EDA của dự án (`tools/eda`, Verilator hỗ trợ UVM và thu thập độ phủ, GCC) và bộ công cụ RISC-V của SDK. Riêng controller dùng tám tệp trong `front-end/uvm/ctrl/` cùng `front-end/uvm/gen_csr.py`. Các tệp này do dự án xây dựng cho A1-Compact, không phải mã của thư viện Accellera.
+
+[Accellera UVM 2020.3.2](https://www.accellera.org/downloads/standards/uvm) là phụ thuộc riêng (Apache-2.0, xem LICENSE.txt và NOTICE.txt trong gói gốc). Không đưa tệp nén vào Git. [Công cụ chuẩn bị](fetch_uvm.py) chỉ tải khi gọi `--download`. Có thể dùng bản đã tải bằng `--from-file`. Công cụ đối chiếu kích thước và SHA-256 trước khi cài vào `front-end/uvm/third_party/uvm2020.3.2.gz`, không ghi đè tệp có sẵn. Chạy không tham số để kiểm tra tệp cục bộ.
+
+```sh
+D=front-end/uvm/mdv
+python3 -B "$D/fetch_uvm.py" --download
+# Hoặc: python3 -B "$D/fetch_uvm.py" --from-file /path/to/uvm2020.3.2.gz
+sha256sum --check --quiet "$D/VERIFIED.sha256"
+```
+
+[Bảng đối chiếu hiện hành](VERIFIED.sha256) không thay đổi [hồ sơ thực nghiệm lịch sử](RESULTS.md). Khi phát lại, dùng cùng đường dẫn Python, kho nguồn và thư mục chạy. Bộ kiểm tra đối chiếu argv và thư mục làm việc của từng bước version, firmware, build và mô phỏng, bao gồm profile, hai model khi tích hợp và số luồng biên dịch. Với đối chứng âm, bộ kiểm tra đối chiếu tên kích lỗi, ID, tệp và dòng báo lỗi của Verilator, cùng các trường nhận dạng giao dịch theo từng ca. Khi sửa mã hoặc thay đổi công cụ, cần duyệt lại vị trí trong `evidence.py`. Hai ca tại từ C thứ 65 đòi hỏi `job=1 write=64`; nhật ký ACK cũ không có trường này và phải được kiểm bằng bộ kiểm tra lịch sử.
 
 Thực hiện tuần tự từ thư mục gốc. Chọn một đường dẫn kết quả mới, không ghi đè dữ liệu cũ. Mỗi lần biên dịch cần khoảng 1 GB đĩa trống; mỗi bộ kết quả giữ lại khoảng 250–400 MB nếu lưu cả tệp đối tượng. Với máy ít RAM, đặt `--jobs 1` và `--parallel 1`.
 

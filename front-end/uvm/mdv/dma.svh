@@ -6,7 +6,7 @@ function void check_dma(sample_t s);
       s.rdok!==(debt && !owed_write) || s.wrok!==(debt && owed_write))
     `uvm_fatal("DMA_DEBT","lost, duplicate or misrouted response")
   if (s.pack!==(s.wrok && last[replies]==1) || s.last_ack!==(s.wrok && replies==size-1))
-    `uvm_fatal("DMA_ACK","incorrect panel boundary")
+    `uvm_fatal("DMA_ACK",$sformatf("job=%0d write=%0d incorrect panel boundary",jobs,replies))
   if (held && (!s.req || s.addr!==prev_addr || s.data!==prev_data || s.wr!==held_write))
     `uvm_fatal("DMA_HOLD","request changed under backpressure")
   if (s.wrok) begin

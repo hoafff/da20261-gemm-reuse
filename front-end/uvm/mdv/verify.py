@@ -7,7 +7,9 @@ from pathlib import Path
 import re
 import subprocess
 
-from run import ROOT, snapshot, require, digest
+import sys
+
+from run import EDA, FE, HERE, ROOT, MODELS, UNIT_FILES, snapshot, require, digest
 from evidence import ctrl_gate, expected_failure, hits, soc_gate
 
 TOP = dict(ctrl="Vtb",units="Vunits_tb",soc="Vmdv_tb",recovery="Vwarm_tb",full="Vmdv_tb",irq="Virq_tb")
@@ -48,6 +50,53 @@ def fixtures(out,record,expected):
         else:
             path=out/name
         check_digest(path,sha)
+
+
+# Reconstruct setup commands independently; don't derive the expected flags
+# from a saved argv. The same checkout and Python interpreter are required.
+PROGRAM = {"soc": "jobs.c", "full": "full/matrix.c",
+           "recovery": "recovery/reboot.c", "irq": "irq/timing.c"}
+
+
+def check_setup(out, data, rec, layer):
+    name = rec["name"]
+    cwd = ROOT
+    if name == "version":
+        command = [EDA, "verilator", "--version"]
+    elif name == "firmware":
+        require(layer in PROGRAM, "unexpected firmware layer")
+        command = [sys.executable, "-B", "software/sdk/da20261.py", "build",
+                   "--research-abi", HERE / PROGRAM[layer], "--out", out / "fw"]
+    elif name == "build":
+        cwd = FE
+        jobs = data.get("jobs")
+        require(type(jobs) is int and jobs in (1, 2), "invalid build parallelism")
+        src = out / "1800.2-2020.3.2/src"
+        command = [EDA, "verilator", "--binary", "--timing", "--assert", "--coverage-user",
+                   "--timescale", "1ns/1ps", "--top-module", TOP[layer][1:], "-j", jobs,
+                   "--output-groups", "18", "-DUVM_NO_DPI", "-I"+str(src), "-I"+str(out),
+                   "-Iuvm/ctrl", "-Iuvm/mdv", "-Idv/tb", src / "uvm_pkg.sv"]
+        if layer == "ctrl":
+            command += ["uvm/ctrl/apb_if.sv", "uvm/ctrl/ctrl_pkg.sv",
+                        out / "r4_control.sv", "uvm/ctrl/tb.sv"]
+        elif layer == "units":
+            command += ["-Wno-fatal", "-Irtl/compact", *UNIT_FILES,
+                        ROOT / MODELS[0], "uvm/mdv/units.sv"]
+        else:
+            filelist = out / "compact.f" if layer == "irq" else "rtl/compact.f"
+            command += ["-DR4_MACRO_SIM", "-Wno-fatal", "-f", filelist,
+                        *(ROOT / p for p in MODELS)]
+            command += {
+                "soc": ["uvm/mdv/mdv_bus.sv", "uvm/mdv/mdv_pkg.sv", "uvm/mdv/mdv_tb.sv"],
+                "full": ["uvm/mdv/mdv_bus.sv", out/"mdv_pkg.sv", out/"mdv_tb.sv"],
+                "recovery": ["uvm/mdv/recovery/recovery.sv"],
+                "irq": ["uvm/mdv/irq/timing.sv"],
+            }[layer]
+        command += ["--Mdir", out / "obj", "-MAKEFLAGS", "OPT_FAST=-O0 OPT_SLOW=-O0 OBJCACHE="]
+    else:
+        raise RuntimeError(f"unknown setup step: {name}")
+    require(rec.get("expected_fatal") is None and rec["cwd"] == str(cwd)
+            and rec["argv"] == list(map(str, command)), f"wrong {layer} {name} command or cwd")
 
 
 def check_stage(out,data,rec,layer):
@@ -112,6 +161,7 @@ def replay(out,data,layer,expected,negatives):
         check_digest(log_path,rec["sha256"])
         require(rec["rc"]==0,f"{name} exited abnormally")
         if name in {"version","build","firmware"}:
+            check_setup(out,data,rec,layer)
             continue
         check_stage(out,data,rec,layer)
         log=log_path.read_text()
@@ -259,6 +309,7 @@ def verify(out):
         stages.extend([prefix,prefix+"-73",prefix+"-20261"])
         if layer=="ctrl":
             check_digest(out/"r4_control.sv",data["controller_overlay_sha256"])
+            check_digest(out/"csr_table.svh",data["csr_table_sha256"])
         if layer=="soc":
             stages.extend(("read_fault","write_fault","b_fault"))
     elif layer=="irq":

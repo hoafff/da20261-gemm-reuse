@@ -58,6 +58,52 @@ def soc_gate(text, fault):
     return {cp: actual[("user","mdv_tb.cp_" + cp)] for cp in points}
 
 
+# Each deliberate fault has a unique injector, checker site and transaction.
+# Verilator reports the macro's closing line; site numbers follow this source
+# revision. Historical results are verified with their archived checker.
+NEGATIVE_SITES = {
+    "APB_COMPARE": ("masked_done", "ctrl/predictor.svh", 132,
+                    r"st=3 addr=040 wr=0 strb=0 err=0/0 data=00000000/00000001"),
+    "ISSUER_RESERVATION": ("false_reservation", "mdv/units.sv", 247,
+                           r"wrong replacement reservation"),
+    "UNIT_COMMIT": ("sum_bit", "mdv/units.sv", 97,
+                    r"job=0 c=0 tag=0000/0000 sum=[0-9a-f]+/[0-9a-f]+"),
+    "CORE_VALUE": ("core_value", "mdv/core.svh", 23,
+                   r"job=1 C\[0\] got=7fc0ffee expected=[0-9a-f]{8}"),
+    "CORE_QUOTA": ("early_quota", "mdv/core.svh", 27, r"job=1 input=1 quota=1/0"),
+    "CORE_DONE_TIMING": ("lost_done", "mdv/core.svh", 7, r"job=1 expected done=1"),
+    "DMA_ORDER": ("dma_order", "mdv/dma.svh", 24, r"job=1 write=0 address=00003404"),
+    "SOC_READBACK": ("cpu_readback", "mdv/soc.svh", 4,
+                     r"job=1 rd=7fc0ffee expected=[0-9a-f]{8}"),
+    "DMA_READ_ORDER": ("swapped_region", "mdv/dma.svh", 31,
+                       r"job=1 read=126 address=00001000 expected=00002000"),
+    "DMA_ACK": ("premature_ack64", "mdv/dma.svh", 9,
+                r"job=1 write=64 incorrect panel boundary"),
+    "DMA_WRITE_DATA": ("corrupt_data64", "mdv/dma.svh", 26, r"job=1 write=64"),
+    "IRQ_PENDING": ("ack_wins", "mdv/irq/timing.sv", 50, r"cycle=\d+ actual=0 expected=1"),
+    "EARLY_COMPLETE": ("premature_completion", "mdv/recovery/recovery.sv", 86,
+                       r"completion before final physical acceptance"),
+    "WARM_STALE": ("stale_replay", "mdv/recovery/recovery.sv", 105,
+                   r"epoch=1 index=0 addr=00003020 data=[0-9a-f]{8}"),
+    "WARM_OWNER": ("stale_response", "mdv/recovery/recovery.sv", 91,
+                   r"orphan, stale or misrouted response"),
+}
+
+
+def check_negative_site(log, failure, marker):
+    case = NEGATIVE_SITES.get(marker[1:-1])
+    if not case:
+        raise ValueError(f"unregistered negative control {marker}")
+    injector, filename, line, detail = case
+    # Accept absolute and relative Verilator paths but require the exact
+    # project suffix. Do not accept the same report ID at another location.
+    site = re.escape(f"uvm/{filename}({line})")
+    expected = rf"UVM_FATAL (?:.*/)?{site} @ \d+: \S+ {re.escape(marker)} {detail}"
+    if (re.findall(r"^INJECT (.*)$", log, re.M) != [injector] or
+            re.fullmatch(expected, failure) is None):
+        raise ValueError(f"wrong injector, assertion site or transaction for {marker}")
+
+
 def expected_failure(log, rc, marker):
     if rc!=0 or "Verilog $finish" not in log or log.count("--- UVM Report Summary ---")!=1:
         raise ValueError("abnormal simulator termination")
@@ -68,5 +114,7 @@ def expected_failure(log, rc, marker):
               if re.match(r"^(?:UVM_(?:FATAL|ERROR)\s+(?![\s:])|%Error|%Fatal)",line)]
     if len(failures)!=1 or not failures[0].startswith("UVM_FATAL ") or marker not in failures[0] or \
        log.count("INJECT ")!=1 or log.index("INJECT ")>log.index(failures[0]) or \
-       any(key in log for key in ("CTRL_PASS ", "INTEGRATED_PASS ", "FAULT_PASS ", "UNITS_PASS ")):
+       any(key in log for key in ("CTRL_PASS ", "INTEGRATED_PASS ", "FAULT_PASS ", "UNITS_PASS ",
+                                     "WARM_PASS ", "SHARD_PASS ", "IRQ_EDGE_PASS ")):
         raise ValueError(f"not the expected first and only failure {marker}: {failures[:2]}")
+    check_negative_site(log, failures[0], marker)

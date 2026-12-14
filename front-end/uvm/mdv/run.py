@@ -15,14 +15,12 @@ UV = HERE.parent
 FE = UV.parent
 ROOT = FE.parent
 EDA = ROOT / "tools/eda"
-ARCHIVE = UV / "third_party/uvm2020.3.2.gz"
-ACCELLERA = "4664ac015f23c72106dd785906aa874d70932ea63f74b85de1e32fa5339c15eb"
 MODELS = ["vendor/sky130-sram/sram22/sram22_128x32m4w8.v",
           "vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v"]
 sys.path.insert(0, str(UV))
 UNIT_FILES=["rtl/common/rv_fifo.sv","rtl/compact/r4_core.sv","rtl/gemm/compute/r4_dot4.sv",
             "rtl/sky130/r4_operand_sram.sv","rtl/gemm/dma/issuer/r4_issuer.sv"]
-from gen_csr import generate
+from fetch_uvm import ARCHIVE, ACCELLERA
 from evidence import ctrl_gate, soc_gate, expected_failure, hits
 import oracle
 
@@ -37,7 +35,7 @@ def digest(path):
 
 
 def snapshot(layer):
-    sources = [ROOT / "tools/eda", ARCHIVE, HERE / "run.py", HERE / "evidence.py"]
+    sources = [ROOT / "tools/eda", ARCHIVE, HERE / "run.py", HERE / "fetch_uvm.py", HERE / "evidence.py"]
     if layer == "ctrl":
         sources += [*sorted((UV / "ctrl").glob("*.sv*")), UV / "gen_csr.py",
                     FE / "rtl/gemm/control/r4_control.sv", ROOT / "report/vplan/compact-csr.csv"]
@@ -61,10 +59,17 @@ class Campaign:
     def __init__(self, args):
         self.args = args
         self.out = args.out.resolve()
+        require(ARCHIVE.is_file(), "missing UVM source; run front-end/uvm/mdv/fetch_uvm.py first")
+        if args.layer == "ctrl":
+            expected = ("apb_agent.svh", "apb_if.sv", "boundaries.svh", "ctrl_pkg.sv",
+                        "predictor.svh", "ral.svh", "tb.sv", "test.svh")
+            require((UV/"gen_csr.py").is_file() and all((UV/"ctrl"/p).is_file() for p in expected),
+                    "missing controller sources or gen_csr.py")
         self.out.mkdir(parents=True, exist_ok=False)
         self.uvm = self.out / "1800.2-2020.3.2/src"
         self.meta = {"status": "OPEN", "commands": [], "seed": args.seed,
-                     "extra_seeds": args.extra_seed, "layer": args.layer, "inputs": snapshot(args.layer),
+                     "extra_seeds": args.extra_seed, "jobs": args.jobs, "layer": args.layer,
+                     "inputs": snapshot(args.layer),
                      "git": sp.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
                      "invocation": sys.argv, "started_utc": time.strftime("%FT%TZ",time.gmtime())}
         self.save()
@@ -139,7 +144,9 @@ class Campaign:
         return log
 
     def ctrl(self):
+        from gen_csr import generate
         generate(ROOT,self.out)
+        self.meta["csr_table_sha256"] = digest(self.out/"csr_table.svh")
         rtl = (FE / "rtl/gemm/control/r4_control.sv").read_text()
         # Instrument only the run-local copy. No second driver on a flop.
         anchor = "pending <= (pending & ~irq_ack) | {fatal_edge || config_reject, complete};"

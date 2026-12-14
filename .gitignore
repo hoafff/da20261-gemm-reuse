@@ -5,3 +5,4 @@ __pycache__/
 *.py[cod]
 *.vcd
 *.fst
+/front-end/uvm/third_party/uvm2020.3.2.gz
