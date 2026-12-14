@@ -1,0 +1,299 @@
+{
+  "profile": "A1-Compact V4 TK64 1/1/1; one boot per pair; polling then IRQ",
+  "seed": 17,
+  "simulator_sha256": "4ffc324d1a62e799cc09bf29dbe6ee73b5b67a68ba6407d310660f2bf84c3917",
+  "verilator": "Verilator 5.055 devel rev v5.054-129-g14bd81f66 (mod)",
+  "campaign_sha256": "e949f5239612e5d8e7de70589a81edaa5063e354770bb89626f61ae9fb430d26",
+  "firmware_sha256": "0f8a4a9b7659ba27cb1a7f6c44e4573a5edc3f9b472200e00a945ba78bac0b7e",
+  "commands": {
+    "build": "python3 -B software/sdk/da20261.py build --research-abi front-end/uvm/mdv/bank_epoch/pair.c --out OUT/fw",
+    "positive": "tools/eda SOC/obj/Vmdv_tb +verilator+seed+17 +verilator+coverage+file+CASE/matrix.dat +IMAGE=CASE/image.hex +ORACLE=CASE/oracle.txt",
+    "control": "tools/eda SOC/obj/Vmdv_tb +verilator+seed+17 +verilator+coverage+file+CHANGED/stale.dat +IMAGE=CHANGED/image.hex +ORACLE=UNCHANGED/oracle.txt"
+  },
+  "columns": [
+    "M",
+    "N",
+    "K",
+    "irq",
+    "reads",
+    "beats",
+    "writes",
+    "panel_acks",
+    "read_stalls",
+    "write_stalls"
+  ],
+  "sources": {
+    "pair.c": "fea8cab95669f0bbfc375a59699499abdc13bf64b1fbe7dbc2c8e1019f69cfcc",
+    "run_pair.py": "9acfae247f97d1b4c9be85c7ea70ff97e5cad25176630e69c077de0a93b3ea06"
+  },
+  "pairs": [
+    {
+      "k": 73,
+      "xor_mask": 0,
+      "a_bytes": 511,
+      "expected_changed_c": 0,
+      "aligned_reads_per_frame": [
+        117,
+        128,
+        21,
+        18,
+        128,
+        18,
+        128,
+        18,
+        128,
+        18
+      ],
+      "first_c": [
+        -63519,
+        -63519
+      ],
+      "sum_c": [
+        -329592,
+        -329592
+      ],
+      "reads_a": 138,
+      "reads_b": 584,
+      "input_beats": 712,
+      "observed": [
+        [
+          7,
+          32,
+          73,
+          0,
+          722,
+          712,
+          224,
+          4,
+          1,
+          0
+        ],
+        [
+          7,
+          32,
+          73,
+          1,
+          722,
+          712,
+          224,
+          4,
+          22,
+          0
+        ]
+      ],
+      "sha256": {
+        "matrix.log": "f2dbbfcbd209c4d0753a490224d1f82ed5ee364f119a9623cb756d89155060f1",
+        "matrix.dat": "854622f55334a2307450f446bfa7655037c93ea7efb676f4ebc76bc9ac31208c",
+        "image.hex": "c3193f9dda5cdfe6a95125ed945b2870b5c0d356cb9dffc24c5bc8d80e865ca6",
+        "oracle.txt": "1b2a4b108a15c87cae808a41b178a700ca0dbddcbbe0a876bd45ea03769d6d47"
+      }
+    },
+    {
+      "k": 73,
+      "xor_mask": 255,
+      "a_bytes": 511,
+      "expected_changed_c": 224,
+      "aligned_reads_per_frame": [
+        117,
+        128,
+        21,
+        18,
+        128,
+        18,
+        128,
+        18,
+        128,
+        18
+      ],
+      "first_c": [
+        -63519,
+        62190
+      ],
+      "sum_c": [
+        -329592,
+        334478
+      ],
+      "reads_a": 138,
+      "reads_b": 584,
+      "input_beats": 712,
+      "observed": [
+        [
+          7,
+          32,
+          73,
+          0,
+          722,
+          712,
+          224,
+          4,
+          1,
+          0
+        ],
+        [
+          7,
+          32,
+          73,
+          1,
+          722,
+          712,
+          224,
+          4,
+          22,
+          0
+        ]
+      ],
+      "sha256": {
+        "matrix.log": "7bde7a484f0df289f9c609ab7c51dfb4d0aae1b6fa20230823b6404e73a08093",
+        "matrix.dat": "854622f55334a2307450f446bfa7655037c93ea7efb676f4ebc76bc9ac31208c",
+        "image.hex": "0b71bb976b59ebaf34cd220cda42c5f7db8abf05be28d0bd79143d0acc604d35",
+        "oracle.txt": "a142b1c55988d09c4b941b224df5bc283867ffac21f0e75634bddbf5acea5fd4"
+      }
+    },
+    {
+      "k": 74,
+      "xor_mask": 0,
+      "a_bytes": 518,
+      "expected_changed_c": 0,
+      "aligned_reads_per_frame": [
+        115,
+        128,
+        21,
+        20,
+        115,
+        128,
+        21,
+        20,
+        115,
+        128,
+        21,
+        20,
+        115,
+        128,
+        21,
+        20
+      ],
+      "first_c": [
+        -63843,
+        -63843
+      ],
+      "sum_c": [
+        -414958,
+        -414958
+      ],
+      "reads_a": 544,
+      "reads_b": 592,
+      "input_beats": 1112,
+      "observed": [
+        [
+          7,
+          32,
+          74,
+          0,
+          1136,
+          1112,
+          224,
+          4,
+          1,
+          0
+        ],
+        [
+          7,
+          32,
+          74,
+          1,
+          1136,
+          1112,
+          224,
+          4,
+          25,
+          0
+        ]
+      ],
+      "sha256": {
+        "matrix.log": "14b0a89cd0319a3afe1cddb17e83c7a798bf6e1c9ac7181fe43c18995d25ce15",
+        "matrix.dat": "7dd8ec96b0a5cab2143b3223c8815c673a7c5a71fb450672f909a15c833cfeba",
+        "image.hex": "a1f3561bf9e9bf173e78061a7fa37197fd602b7996bd4e2b5fdb5557e61017aa",
+        "oracle.txt": "7a2efae144b47b49a196187bdef7f4ce4248740495b01c9798d3c95e42861276"
+      }
+    },
+    {
+      "k": 74,
+      "xor_mask": 255,
+      "a_bytes": 518,
+      "expected_changed_c": 224,
+      "aligned_reads_per_frame": [
+        115,
+        128,
+        21,
+        20,
+        115,
+        128,
+        21,
+        20,
+        115,
+        128,
+        21,
+        20,
+        115,
+        128,
+        21,
+        20
+      ],
+      "first_c": [
+        -63843,
+        62508
+      ],
+      "sum_c": [
+        -414958,
+        420446
+      ],
+      "reads_a": 544,
+      "reads_b": 592,
+      "input_beats": 1112,
+      "observed": [
+        [
+          7,
+          32,
+          74,
+          0,
+          1136,
+          1112,
+          224,
+          4,
+          1,
+          0
+        ],
+        [
+          7,
+          32,
+          74,
+          1,
+          1136,
+          1112,
+          224,
+          4,
+          25,
+          0
+        ]
+      ],
+      "sha256": {
+        "matrix.log": "985943b78b8c07091410d6a049d3a195baff9ddb7f7ea6bfc8cf8fa714a8b412",
+        "matrix.dat": "7dd8ec96b0a5cab2143b3223c8815c673a7c5a71fb450672f909a15c833cfeba",
+        "image.hex": "c24effca2aee68c869a4f554cedfe757f289c40a8c2b521ab12b47b5401d5392",
+        "oracle.txt": "a1c821fb40da63d0c7a9db5239b0d12c78f532473251961f771cdb136fd43f44"
+      }
+    }
+  ],
+  "stale_controls": [
+    {
+      "k": 73,
+      "stage": "DMA_READ_DATA job=2 read=1",
+      "log_sha256": "43f5edc46f2a1a074a50d3add441fc0689b3a8f3fa0794cb777acc957ba47561"
+    },
+    {
+      "k": 74,
+      "stage": "DMA_READ_DATA job=2 read=1",
+      "log_sha256": "424f994849c00506585ecc62e1e0ce7f1c82b4c905950366b515389017bff4a3"
+    }
+  ]
+}

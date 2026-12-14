@@ -6,6 +6,8 @@
 
 Đây là phần bổ sung cho [đặc tả](../../../SPEC.md) và [kế hoạch kiểm chứng](../../../report/verification-plan.md). Phạm vi gồm 18 chỉ tiêu liên quan đến 37 trong [95 yêu cầu](../../../report/vplan/compact-traceability.csv). Ánh xạ này không thay đổi trạng thái nghiệm thu của các yêu cầu.
 
+**Bổ sung M05.** [Đổi A giữa hai lệnh thành công không reset](bank_epoch/README.md) ở K = 73 và 74. Phép thử dùng lại bộ mô phỏng SoC đã xác minh nhưng có firmware và số đếm riêng. [Phản biện trước](REVIEW.md) và [đánh giá Compact V4](../../../report/reviews/compact-v4-evidence-assessment.md) ghi nhận khoảng trống này trước khi có phép thử bổ sung. V2-BANK-008 vẫn là PARTIAL.
+
 ## Môi trường và cách chạy
 
 Với Python 3.12 trở lên, chạy các kiểm tra ngoại tuyến sau từ thư mục gốc. Không cần thư viện UVM, toolchain mô phỏng hay bộ sinh CSR. Đây là kiểm tra dữ liệu, không phải mô phỏng.
