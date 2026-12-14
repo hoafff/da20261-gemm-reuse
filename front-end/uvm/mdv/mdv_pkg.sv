@@ -1,8 +1,8 @@
 `timescale 1ns/1ps
 `include "uvm_macros.svh"
-package dot_pkg;
+package mdv_pkg;
   import uvm_pkg::*;
-  import dot_types::*;
+  import mdv_types::*;
 
   class observation extends uvm_sequence_item;
     `uvm_object_utils(observation)
@@ -12,7 +12,7 @@ package dot_pkg;
 
   class tile_monitor extends uvm_monitor;
     `uvm_component_utils(tile_monitor)
-    virtual dot_bus bus;
+    virtual mdv_bus bus;
     uvm_analysis_port #(observation) ap;
     function new(string name,uvm_component parent);
       super.new(name,parent); ap=new("ap",this);
@@ -34,7 +34,7 @@ package dot_pkg;
   // read and one write in both polling and IRQ jobs, without ever changing response timing.
   class stress_seq extends uvm_sequence #(uvm_sequence_item);
     `uvm_object_utils(stress_seq)
-    virtual dot_bus bus;
+    virtual mdv_bus bus;
     function new(string name="stress_seq"); super.new(name); endfunction
     task body();
       int number;
@@ -178,15 +178,15 @@ package dot_pkg;
     endfunction
   endclass
 
-  class dot_test extends uvm_test;
-    `uvm_component_utils(dot_test)
-    virtual dot_bus bus;
+  class mdv_test extends uvm_test;
+    `uvm_component_utils(mdv_test)
+    virtual mdv_bus bus;
     tile_monitor mon;
     tile_scoreboard sb;
     function new(string name,uvm_component parent); super.new(name,parent); endfunction
     function void build_phase(uvm_phase phase);
       super.build_phase(phase);
-      if (!uvm_config_db#(virtual dot_bus)::get(this,"","bus",bus))
+      if (!uvm_config_db#(virtual mdv_bus)::get(this,"","bus",bus))
         `uvm_fatal("CONFIG","missing probe")
       mon = tile_monitor::type_id::create("mon",this);
       mon.bus = bus;

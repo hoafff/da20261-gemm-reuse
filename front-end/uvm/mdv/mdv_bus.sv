@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-package dot_types;
+package mdv_types;
   typedef struct packed {
     logic rst;
     logic launch;
@@ -64,7 +64,7 @@ package dot_types;
   } sample_t;
 endpackage
 
-interface dot_bus(input bit clk);
-  wire dot_types::sample_t s;
+interface mdv_bus(input bit clk);
+  wire mdv_types::sample_t s;
   bit stall;
 endinterface

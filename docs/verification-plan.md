@@ -217,4 +217,4 @@ Cách tách trạng thái thiết kế, DV và phần mềm tham khảo [các gi
 
 [vPlan của main trước V4](https://github.com/hoafff/da20261-gemm-reuse/blob/a655de3b3e0e4b2b8efbcf2f2ebbbf021d8fb9ce/report/verification-plan.md) · [vPlan gốc r4.5](../reference/r4.5/verification-plan.md). Bản chuẩn để chỉnh là `report/verification-plan.md`. Bản ở `docs/verification-plan.md` phải giống từng byte.
 
-**Bổ sung UVM · 14/12/2026.** [Đối chiếu yêu cầu, phạm vi đo và giới hạn](../front-end/uvm/dot/REVIEW.md) · [Kết quả và lệnh tái kiểm](../front-end/uvm/dot/RESULTS.md). Đây là bằng chứng bổ sung, không thay số liệu lịch sử, trạng thái yêu cầu hoặc mẫu số của vPlan.
+**Phụ lục kiểm chứng UVM.** [Phương pháp đo, đối chiếu yêu cầu và giới hạn](../front-end/uvm/mdv/REVIEW.md) · [Kết quả thực nghiệm](../front-end/uvm/mdv/RESULTS.md). Các phép đo bổ sung không thay đổi số liệu gốc, trạng thái yêu cầu hay phạm vi của kế hoạch này.

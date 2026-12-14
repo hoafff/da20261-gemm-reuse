@@ -1,9 +1,9 @@
 `timescale 1ns/1ps
-module dot_tb;
+module mdv_tb;
   import uvm_pkg::*;
-  import dot_pkg::*;
+  import mdv_pkg::*;
   `include "compact_boot.svh"
-  dot_bus bus(clk);
+  mdv_bus bus(clk);
   assign bus.s.rst = dut.rst_n;
   assign bus.s.launch = dut.launch;
   assign bus.s.start = dut.start_streams;
@@ -133,8 +133,8 @@ module dot_tb;
   cp_complete: cover property (@(posedge clk) dut.complete);
   cp_response_error: cover property (@(posedge clk) dut.drv && dut.derr && dut.fatal_edge);
   initial begin
-    uvm_config_db#(virtual dot_bus)::set(null,"uvm_test_top","bus",bus);
-    run_test("dot_test");
+    uvm_config_db#(virtual mdv_bus)::set(null,"uvm_test_top","bus",bus);
+    run_test("mdv_test");
   end
   initial begin
     repeat(5_000_000) @(posedge clk);

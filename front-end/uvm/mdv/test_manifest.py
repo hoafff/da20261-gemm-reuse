@@ -49,7 +49,7 @@ check_inputs(data)
 for oid in ("HEAD",head[:12],"A"*len(head),"0"*len(head),tree,None):
     reject(check_revision,oid)
 bad_inputs=deepcopy(data)
-bad_inputs["inputs"]["front-end/uvm/dot/units.sv"]="0"*64
+bad_inputs["inputs"]["front-end/uvm/mdv/units.sv"]="0"*64
 reject(check_inputs,bad_inputs)
 parent=subprocess.run([*git,"rev-parse","--verify","--quiet","HEAD^"],
                       cwd=ROOT,capture_output=True,text=True)

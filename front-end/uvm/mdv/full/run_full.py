@@ -28,21 +28,21 @@ def sources():
 def profile(out):
     # Reuse the monitor, reference checker and DUT. Generate the two testbench
     # variants locally, with hashable copies. No change to any RTL/firmware file.
-    pkg=(HERE.parent/"dot_pkg.sv").read_text()
+    pkg=(HERE.parent/"mdv_pkg.sv").read_text()
     start=pkg.index("  // Firmware owns")
     end=pkg.index("  class tile_scoreboard",start)
     pkg=pkg[:start]+(HERE/"panel_seq.svh").read_text()+"\n"+pkg[end:]
     old="stalls_r<2 || stalls_w<2"
     require(pkg.count(old)==1,"incompatible smoke policy")
     pkg=pkg.replace(old,"stalls_w<3*panels")
-    tb=(HERE.parent/"dot_tb.sv").read_text()
+    tb=(HERE.parent/"mdv_tb.sv").read_text()
     old="!dut.rst_n || dut.halt || dut.fatal_edge"
     require(tb.count(old)==1 and tb.count("endmodule")==1,"incompatible integrated fixture")
     tb=tb.replace(old,"!dut.rst_n || dut.native_cancel")
     tb=tb.replace("endmodule",(HERE/"inject.svh").read_text()+"\nendmodule")
-    for name,contents in (("dot_pkg.sv",pkg),("dot_tb.sv",tb)):
+    for name,contents in (("mdv_pkg.sv",pkg),("mdv_tb.sv",tb)):
         (out/name).write_text(contents)
-    return {name:digest(out/name) for name in ("dot_pkg.sv","dot_tb.sv")}
+    return {name:digest(out/name) for name in ("mdv_pkg.sv","mdv_tb.sv")}
 
 
 def fixture(out,raw,m,seed):
@@ -81,9 +81,9 @@ def check(log,dat,planned,ab):
     require(delays==[(i+1,j[7],3*j[7]) for i,j in enumerate(jobs) if i%4>=2],
             "missing panel-specific grant delay")
     points=hits(dat.read_text())
-    require(points.get(("user","dot_tb.cp_panel_delay"))==1188 and
-            points.get(("user","dot_tb.cp_complete"))==176 and
-            points.get(("user","dot_tb.cp_int_taken"))==88 and
+    require(points.get(("user","mdv_tb.cp_panel_delay"))==1188 and
+            points.get(("user","mdv_tb.cp_complete"))==176 and
+            points.get(("user","mdv_tb.cp_int_taken"))==88 and
             log.count("INTEGRATED_PASS jobs=176 irqs=88")==1,
             "actual delay, completion or IRQ coverage mismatch")
     counts={name:sum(j[i] for j in jobs) for i,name in
@@ -127,8 +127,8 @@ class Full(Campaign):
         self.raw,=(self.out/"fw").glob("da20261-build-*/ram.hex")
         self.meta["elf_sha256"]=digest(self.raw.with_name("firmware.elf"))
         self.meta["testbench_variant"]=profile(self.out)
-        self.compile("dot_tb",["-DR4_MACRO_SIM","-Wno-fatal","-f","rtl/compact.f",
-                *(ROOT/p for p in MODELS),"uvm/dot/dot_bus.sv",self.out/"dot_pkg.sv",self.out/"dot_tb.sv"])
+        self.compile("mdv_tb",["-DR4_MACRO_SIM","-Wno-fatal","-f","rtl/compact.f",
+                *(ROOT/p for p in MODELS),"uvm/mdv/mdv_bus.sv",self.out/"mdv_pkg.sv",self.out/"mdv_tb.sv"])
         self.meta["shards"]={}
         totals={}
         # Run M9 and all three checker mutations first. Fail fast before launching others.

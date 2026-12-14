@@ -1,0 +1,52 @@
+# A1-Compact V4 · Phân tích phương pháp kiểm chứng và giới hạn kết luận
+
+**Phạm vi đối chiếu:** đặc tả, kế hoạch kiểm chứng và các phép thử UVM ngày 14/12/2026. [Kết quả thực nghiệm](RESULTS.md), [bảng đối chiếu chỉ tiêu](coverage.csv) và [quy trình chạy](README.md) là tài liệu bổ sung cho 95 yêu cầu và 43 điểm kiểm chứng của kế hoạch gốc. Việc một phép thử đạt yêu cầu chưa đủ để kết luận toàn bộ yêu cầu liên quan đã được nghiệm thu.
+
+## 1. Đặc tả và tiêu chí quan sát
+
+[§1](../../../SPEC.md#compact-scope) quy định các thay đổi của Compact được ưu tiên; phần còn lại kế thừa r4.5. Phép đo dựa trên tín hiệu ngay trước cạnh lên trong từng cấu hình. Trong phạm vi đã kiểm, chưa phát hiện mâu thuẫn cần sửa `SPEC.md`. Ba điểm sau cần được phân biệt khi diễn giải kết quả:
+
+| Vấn đề | Điều kiện kiểm tra | Căn cứ và giới hạn |
+| --- | --- | --- |
+| DONE của lõi và SUCCESS của hệ thống | Nếu lần truyền kết quả cuối xảy ra ở cạnh t, tín hiệu `native_done` phải xuất hiện đúng một lần tại t+1. SUCCESS còn phụ thuộc xác nhận đúng chủ giao dịch, đủ hạn mức, đủ panel và không còn giao dịch chờ phản hồi sau cạnh. | [SPEC §4](../../../SPEC.md#compact-strip), [§5](../../../SPEC.md#compact-dma). Lịch ép chờ không thuộc giả thiết cận tiến triển thông thường [§8](../../../SPEC.md#compact-perf). |
+| DRAIN, HALT và dữ liệu C | Kiểm `STATE=6` thay vì chỉ kiểm cờ `halt` vì cờ này cũng được đặt ở trạng thái 5. Sau lỗi nghiêm trọng, hệ thống giữ khóa, cho phép giao dịch cũ nhận phản hồi nhưng không xác nhận panel mới. | [§7](../../../SPEC.md#compact-fault). Một panel được xác nhận có thể tương ứng với 64 hoặc 65 từ đã nhận ghi. Kết quả C của tác vụ lỗi không hợp lệ. |
+| ACK, chân IRQ và thời điểm vào ISR | Phân biệt cạnh ACCESS ghi W1C, cạnh sự kiện, mức pin và quyết định CPU. Sự kiện thắng W1C cùng cạnh; hạ pin không đồng nghĩa ISR đã dừng. Cho phép một lần vào trễ khi pending=0 nếu không tiêu thụ lại hoặc tạo START. | [§7](../../../SPEC.md#compact-fault) và [V2-IRQ-002](../../../reference/r4.5/SPEC.md#req-v2-irq-002). Nên dẫn chiếu ngoại lệ kế thừa ngay tại quy tắc IRQ trong lần duyệt SPEC sau. Không quy định số chu kỳ ISR cố định từ số đo. |
+
+**Hai quyết định tích hợp còn để ngỏ:** [CMP-BOOT-01 và CMP-TEST-01](../../../SPEC.md#compact-integration), dòng 197 và 217. Cần xác định khối giữ CPU khi khởi động, giao thức nạp, xác thực, thời hạn chờ và đọc lại, cùng cơ chế truy cập SRAM, xung nhịp và reset trong chế độ kiểm thử. Sau khi có giao diện, cần quy định điều kiện nhả CPU và xử lý ảnh dữ liệu sai hoặc quá hạn. Nạp sẵn RAM trong mô phỏng không xác minh quy trình khởi động trên phần cứng. V2-RST-004, V2-PERF-004 và IC-PHY-01 vẫn DEFERRED.
+
+## 2. Phạm vi bổ sung cho kế hoạch kiểm chứng
+
+- [vPlan §3.1](../../../report/verification-plan.md), dòng 63–75 ghi nhận 704 lượt chạy trong thí nghiệm gốc, với một chính sách cho từng hình dạng và tổng số byte truyền. [VT-WRITE UVM](full/) là **một thí nghiệm riêng** gồm 352 hình dạng × 2 cách nhận kết quả × 2 lịch. Số lượt đọc A và B được tách theo danh sách địa chỉ dự báo, so với từng giao dịch và đối chiếu lại bằng hợp các khoảng địa chỉ từ nhớ. Không cộng 704 và 1.408 để tính độ phủ. Kế hoạch MDV trước đó đã mô tả ma trận 1.408 lượt bằng SystemVerilog và firmware. Phần bổ sung triển khai lại ma trận bằng UVM, kiểm tra chuỗi địa chỉ, đánh giá độ nhạy của bộ kiểm tra và hỗ trợ đối chiếu nhật ký. Các số đo không nhằm so sánh ưu thế giữa hai phương pháp.
+- Dòng 94 nêu các trường hợp chưa được kiểm tra trong thí nghiệm gốc. [Recovery](recovery/) bổ sung lỗi đọc A/B, reset khi còn yêu cầu chờ cấp quyền hoặc chờ phản hồi, thay đổi kích thước và cả ba địa chỉ cơ sở. [IRQ](irq/) bổ sung W1C ở −1, 0, +1 cạnh quanh DONE với MCU thực thi firmware. Các kết quả chỉ bổ sung bằng chứng cho các điều kiện vừa nêu; chưa đủ để nghiệm thu trọn vẹn VT-FAULTIRQ/V2-RST-003.
+- [coverage.csv](coverage.csv) nối M01…M18 tới 37 ID và các VT đã có. Cột cuối nêu điều kiện chưa chứng minh; cột phạm vi chỉ mô tả phép đo. [test_trace.py](test_trace.py) phát hiện sai tham chiếu và số lượng mục, không đánh giá nội dung từng chỉ tiêu. Giữ bảng chính ở 90 PARTIAL, 2 OPEN, 3 DEFERRED. Việc thay trạng thái cần chủ ID xác nhận và hồ sơ tái lập.
+- [V2-ERR-005](../../../reference/r4.5/SPEC.md#req-v2-err-005), [V2-JOB-004](../../../reference/r4.5/SPEC.md#req-v2-job-004) và [FW-CHAIN](../../../reference/r4.5/verification-plan.md#fw-chain) vẫn chưa có bằng chứng tích hợp trọn chuỗi theo đúng vector, thứ tự job, PC và dữ liệu CPU thực dùng. Thử nghiệm phục hồi 8×9×4 và số lượt thực thi VT-WRITE không thể thay thế chuỗi thử này. V2-BANK-008 còn thiếu chứng cứ đổi **nội dung A** giữa hai tác vụ thành công liên tiếp không có reset trong cùng cấu hình tích hợp. V2-IRQ-001 còn thiếu các tổ hợp thay đổi cho phép ngắt quanh sự kiện chờ xử lý và từ chối lệnh; V2-IRQ-002 còn thiếu kiểm tra khôi phục PC, ngữ cảnh và ngăn xếp. Chưa chứng minh độc lập hết reset trên mọi kênh và mọi cạnh.
+
+## 3. Đối chiếu với RTL và môi trường kiểm chứng hiện có
+
+| Điểm kiểm | Nguồn và kết luận trong phạm vi thử |
+| --- | --- |
+| Giữ A và kết thúc native | [r4_a_pack.svh](../../rtl/compact/r4_a_pack.svh) và [r4_core.sv](../../rtl/compact/r4_core.sv) dòng 70–78, 434–435: ngưỡng theo rm và chuyển WAIT_LAST → DONE_PULSE phù hợp với các ca biên và kiểm từng tag. Chỉ số SRAM 0…127 được kiểm, chưa chứng minh mọi địa chỉ từng chu kỳ. |
+| Reader, issuer, writer | [reader](../../rtl/compact/r4_reader.sv) dòng 58–68, [issuer](../../rtl/gemm/dma/issuer/r4_issuer.sv) dòng 47–86, [writer](../../rtl/gemm/dma/writer/r4_writer.sv) dòng 36–51. Oracle xác nhận grant ở beat B cuối, nợ cũ, ưu tiên ghi, giữ offer và ACK. Chưa có phản ví dụ RTL trên profile đã chạy. |
+| Controller | [r4_control.sv](../../rtl/gemm/control/r4_control.sv) dòng 45, 146, 234–236, 296, 347–357 phân biệt HALT, timeout, completion, pending và DRAIN. Probe đảo ưu tiên cho thấy checker bắt mất DONE trên bản sao run-local, **không phải** lỗi đã phát hiện trong RTL gốc. |
+| Các thành phần kế thừa | Giữ nguyên bộ kiểm tra điều khiển UVM, công cụ sinh CSR, thư viện Accellera, SDK và hồ sơ gốc. Bộ điều khiển được kiểm tra lại qua công cụ chạy mới. `COMPACT_DOCS_OK` chỉ kiểm tính nhất quán và replay hồ sơ; không phải regression/STA mới. |
+
+Các sai lệch đã xác định thuộc môi trường kiểm chứng, chưa có căn cứ thay đổi RTL hoặc nới yêu cầu đặc tả. Các hiệu chỉnh gồm dự báo hạn mức độc lập với thiết kế, kiểm tra thời điểm DONE, theo dõi `take_r` và `take_w`, phân biệt DRAIN với HALT và loại các nhật ký báo đạt không hợp lệ. Những lần chạy không đạt tiêu chí không được cộng vào tổng.
+
+## 4. Bằng chứng và giới hạn suy luận
+
+| Kết luận trong phạm vi đo | Bằng chứng | Giới hạn và phép thử cần bổ sung |
+| --- | --- | --- |
+| Đủ 512 tổ hợp ngắt đã định | Nhật ký và dữ liệu độ phủ khớp nhau, mỗi tổ hợp xuất hiện đúng một lần trên mỗi seed. | Ba seed không tạo 1.536 tình huống logic khác nhau. Ma trận này không xét mọi khoảng tạm dừng hay mọi pha của CPU. |
+| Mở rộng phạm vi VT-WRITE | Đối chiếu chế độ thực thi, dữ liệu và ACK của 1.408 lượt; chủ động tạo 9.504 cạnh chờ. | Số lượt thử không cho biết xác suất phần cứng hoạt động đúng. Muốn so sánh phương pháp, phải giữ nguyên thiết kế, mô hình tham chiếu, bộ lỗi và ngân sách kiểm thử. |
+| Giữ A đúng tại các biên đã chọn | Số lượt đọc A ở (15,32,73) và (15,32,74) lần lượt là 770 và 1.168 từ. Hai mô hình đếm cho kết quả nhất quán với chuỗi giao dịch. | Thay K cũng làm thay đổi khối lượng tính toán và lưu lượng B. Để đo lợi ích riêng của giữ A, cần bật/tắt tính năng tại cùng K, cùng bộ đọc, ảnh RAM, ELF và lịch không cưỡng bức chờ. |
+| Bộ kiểm tra phát hiện các sai lệch đã chọn | Có đối chứng cho mất cờ chờ xử lý, sai hạn mức, ACK, dữ liệu, chủ giao dịch, địa chỉ và thời điểm. | 15 đối chứng gồm 2 biến thể RTL riêng, 9 lần ép tín hiệu và 4 lần thay mẫu. Kết quả không phải điểm đột biến của thiết kế. Các phép thử tích hợp dùng chung `oracle.py`; bản ngắn còn dùng chung danh sách kích thước với firmware. Kiểm tra số học tại các điểm đã biết và đếm theo khoảng giảm rủi ro sai số chung nhưng không thay thế mô hình số học thứ hai hoàn chỉnh. |
+| Có thể đối chiếu hồ sơ trên máy thực nghiệm | Đối chiếu mã băm nguồn, ELF, dữ liệu thử, chương trình và nhật ký; xác nhận ID, lệnh và độ phủ ở phiên bản lưu hồ sơ. | Mã băm không thay thế chữ ký số. Chưa tái lập độc lập từ bản sao Git mới vì thiếu các đầu vào UVM ngoài kho. Mô phỏng hai trạng thái không thay thế kiểm tra X/RDC, độ phủ cấu trúc hoặc nghiệm thu vật lý. |
+
+## 5. Quy trình đề xuất khi thay đổi thiết kế hoặc tiêu chí nghiệm thu
+
+1. **Khi soạn đặc tả:** xác định cấu hình, điều kiện trước cạnh, hành vi, ngoại lệ và trạng thái sau cạnh. Nêu ít nhất một trường hợp có thể bác bỏ giả định. Nếu chưa quyết định giao diện thì ghi OPEN, không tự suy ra yêu cầu từ RTL.
+2. **Trước khi chạy:** nhóm kiểm chứng gắn từng mã yêu cầu với điểm kiểm chứng, cấu hình, kích thích, sự kiện lấy mẫu, mô hình tham chiếu, tổ hợp bắt buộc và đối chứng âm. Cố định seed, phiên bản mô hình, kích thước, lịch, địa chỉ, dấu mốc và điều kiện loại. Tách lịch tự nhiên khỏi lịch ép tín hiệu.
+3. **Khi có sai khác:** lưu lần chạy lỗi và chẩn đoán đầu tiên. Phân biệt lỗi RTL, mô hình, kích thích, công cụ và đặc tả chưa rõ. Chỉ sửa thành phần sai; chạy lại trường hợp tối thiểu, đối chứng âm và mọi cấu hình bị ảnh hưởng trong thư mục mới. Không giảm mẫu số sau khi xem dữ liệu.
+4. **Trước khi đề nghị nghiệm thu:** thực hiện [quy trình chạy](README.md) từ bộ nguồn đầy đủ trong môi trường thứ hai. Lưu phiên bản Git, phần thay đổi chưa ghi nhận, mã băm dữ liệu thử và thư viện. Người đánh giá độc lập tính lại số ô độ phủ và bộ đếm, kiểm tra các giả định; bên phụ trách RTL/SDK xác nhận phiên bản; bên phụ trách đặc tả duyệt ngoại lệ. Ghi phạm vi và điều kiện cần kiểm lại, bao gồm thay đổi RAM, lịch, tham số, trình biên dịch, RTL hoặc mô hình tham chiếu.
+
+**Tài liệu phương pháp.** [Thư viện UVM của Accellera](https://www.accellera.org/downloads/standards/uvm) là nền triển khai testbench; từng yêu cầu có nguồn, ID và cách kiểm theo cách tổ chức của [NASA Systems Engineering Handbook, Appendix D](https://www.nasa.gov/reference/system-engineering-handbook-appendix/). Phân biệt kiểm tra hồ sơ đã lưu với tái lập kết quả độc lập theo tinh thần [ACM SIGSIM PADS Artifact Evaluation](https://sigsim.acm.org/conf/pads/2026/blog/artifact-evaluation/). Các tài liệu này là căn cứ tham khảo, không phải chứng nhận tuân thủ cho thiết kế.

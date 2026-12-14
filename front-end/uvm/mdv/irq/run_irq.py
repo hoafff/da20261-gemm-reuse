@@ -71,7 +71,7 @@ class IRQ(Campaign):
             self.meta["fixtures"][img.name]=digest(img)
         self.meta["overlay"]=profile(self.out)
         self.compile("irq_tb",["-DR4_MACRO_SIM","-Wno-fatal","-f",self.out/"compact.f",
-            *(ROOT/p for p in MODELS),"uvm/dot/irq/timing.sv"])
+            *(ROOT/p for p in MODELS),"uvm/mdv/irq/timing.sv"])
         self.meta["checks"]={}
         for mode in range(6):
             name=f"edge-{mode}"

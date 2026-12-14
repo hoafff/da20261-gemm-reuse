@@ -10,7 +10,7 @@ import subprocess
 from run import ROOT, snapshot, require, digest
 from evidence import ctrl_gate, expected_failure, hits, soc_gate
 
-TOP = dict(ctrl="Vtb",units="Vunits_tb",soc="Vdot_tb",recovery="Vwarm_tb",full="Vdot_tb",irq="Virq_tb")
+TOP = dict(ctrl="Vtb",units="Vunits_tb",soc="Vmdv_tb",recovery="Vwarm_tb",full="Vmdv_tb",irq="Virq_tb")
 NEGATIVE = {
     "ctrl":{"drop_done":"APB_COMPARE"},
     "irq":{"bad_priority":"IRQ_PENDING"},
@@ -276,7 +276,7 @@ def verify(out):
         require(sources()==data["full_inputs"],"full sources changed")
         elf,=(out/"fw").glob("da20261-build-*/firmware.elf")
         check_digest(elf,data["elf_sha256"])
-        for name in ("dot_pkg.sv","dot_tb.sv"):
+        for name in ("mdv_pkg.sv","mdv_tb.sv"):
             check_digest(out/name,data["testbench_variant"][name])
         totals=Counter()
         require(set(data["shards"])==set(map(str,MS)),"missing M shard")

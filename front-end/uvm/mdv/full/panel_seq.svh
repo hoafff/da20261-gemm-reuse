@@ -2,7 +2,7 @@
   // write of *each* panel, for exactly three edges. Never force an ACK.
   class stress_seq extends uvm_sequence #(uvm_sequence_item);
     `uvm_object_utils(stress_seq)
-    virtual dot_bus bus;
+    virtual mdv_bus bus;
     function new(string name="stress_seq"); super.new(name); endfunction
     task body();
       int number,m,n,end_r,end_c,target,delayed;

@@ -96,7 +96,7 @@ class Campaign:
         output = self.step("build", [EDA, "verilator", "--binary", "--timing", "--assert", "--coverage-user",
                   "--timescale", "1ns/1ps", "--top-module", top, "-j", str(self.args.jobs),
                   "--output-groups", "18", "-DUVM_NO_DPI", "-I" + str(self.uvm),
-                  "-I" + str(self.out), "-Iuvm/ctrl", "-Iuvm/dot", "-Idv/tb",
+                  "-I" + str(self.out), "-Iuvm/ctrl", "-Iuvm/mdv", "-Idv/tb",
                   self.uvm / "uvm_pkg.sv", *files, "--Mdir", self.out / "obj",
                   "-MAKEFLAGS", "OPT_FAST=-O0 OPT_SLOW=-O0 OBJCACHE="], FE)
         # Release only temporary compiler caches created by this invocation.
@@ -178,7 +178,7 @@ class Campaign:
 
     def units(self):
         from units_model import unit_plan
-        self.compile("units_tb",["-Wno-fatal","-Irtl/compact",*UNIT_FILES,ROOT/MODELS[0],"uvm/dot/units.sv"])
+        self.compile("units_tb",["-Wno-fatal","-Irtl/compact",*UNIT_FILES,ROOT/MODELS[0],"uvm/mdv/units.sv"])
         primary=self.args.seed
         for seed in [primary,*self.args.extra_seed]:
             self.args.seed=seed
@@ -207,8 +207,8 @@ class Campaign:
         expected=oracle.make(raw,self.out,self.args.seed)
         self.meta["fixtures"]={p.name:digest(p) for p in (raw.with_name("firmware.elf"),
                                   self.out/"image.hex",self.out/"oracle.txt")}
-        self.compile("dot_tb", ["-DR4_MACRO_SIM","-Wno-fatal","-f","rtl/compact.f",*(ROOT/p for p in MODELS),
-                                "uvm/dot/dot_bus.sv","uvm/dot/dot_pkg.sv","uvm/dot/dot_tb.sv"])
+        self.compile("mdv_tb", ["-DR4_MACRO_SIM","-Wno-fatal","-f","rtl/compact.f",*(ROOT/p for p in MODELS),
+                                "uvm/mdv/mdv_bus.sv","uvm/mdv/mdv_pkg.sv","uvm/mdv/mdv_tb.sv"])
         args=["+IMAGE="+str(self.out/"image.hex"),"+ORACLE="+str(self.out/"oracle.txt")]
         self.integrated(args,expected)
         self.extra_seeds(raw)

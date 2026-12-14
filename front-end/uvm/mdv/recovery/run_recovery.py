@@ -63,7 +63,7 @@ class Recovery(Campaign):
         self.meta["fixtures"]={p.name:digest(p) for p in
                 (raw.with_name("firmware.elf"),self.out/"image.hex",self.out/"warm.txt")}
         self.compile("warm_tb",["-DR4_MACRO_SIM","-Wno-fatal","-f","rtl/compact.f",
-            *(ROOT/p for p in MODELS),"uvm/dot/recovery/recovery.sv"])
+            *(ROOT/p for p in MODELS),"uvm/mdv/recovery/recovery.sv"])
         self.meta["checks"]={}
         for case,name,words,panels,required in CASES:
             dat=self.out/(name+".dat")

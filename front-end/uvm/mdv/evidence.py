@@ -53,9 +53,9 @@ def soc_gate(text, fault):
     actual = hits(text)
     points = ("response_error",) if fault else ("stall_read","stall_write","overlap","tail","int_taken","complete","input_hold","output_hold","contention")
     for cp in points:
-        if actual.get(("user", "dot_tb.cp_" + cp), 0) < 1:
+        if actual.get(("user", "mdv_tb.cp_" + cp), 0) < 1:
             raise ValueError("missing or inactive integrated property: " + cp)
-    return {cp: actual[("user","dot_tb.cp_" + cp)] for cp in points}
+    return {cp: actual[("user","mdv_tb.cp_" + cp)] for cp in points}
 
 
 def expected_failure(log, rc, marker):
