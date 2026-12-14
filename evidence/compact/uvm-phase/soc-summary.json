@@ -1,0 +1,189 @@
+{
+  "scope": "Sample-order check and new three-seed positive firmware regression with stock controls; not a full campaign replay or formal signoff.",
+  "base": "60e312e632421817802e776a023b0891a0e9b82b",
+  "changed_build_inputs": {
+    "front-end/uvm/mdv/mdv_bus.sv": "4b2a56b771a7bf6b45a7e447f4529d0d849c17d00123ead6f2242c5055872982",
+    "front-end/uvm/mdv/mdv_pkg.sv": "d62a222ff874aaf8a2ce4ec732413a799460a543cc5c50751014f989a160bcfa"
+  },
+  "source_ledger_sha256": "0d9c15b568f6855c9fab2fc607be5f7da80bd89f57954cd87dc2d5cd3d666f90",
+  "iverilog": "14.0 (devel) s20260301-871-g66f0e8a19-dirty",
+  "verilator": "Verilator 5.055 devel rev v5.054-129-g14bd81f66 (mod)",
+  "uvm_archive_sha256": "4664ac015f23c72106dd785906aa874d70932ea63f74b85de1e32fa5339c15eb",
+  "firmware": {
+    "firmware.elf": "90f226d5dd0e469754b5db93a5c67465143009b7e0e62df104279d1325d35619",
+    "image.hex": "e478ccf766aac2fa9072813ace8b4719dedac374748b7ced2ed96c3fc823b078",
+    "oracle.txt": "4f63ec6a6a925b0797aead8045d6ce310d2afdf04b05b22668ea761e8fe67421"
+  },
+  "input_count": 68,
+  "manifest_sha256": "e949f5239612e5d8e7de70589a81edaa5063e354770bb89626f61ae9fb430d26",
+  "executable_sha256": "4ffc324d1a62e799cc09bf29dbe6ee73b5b67a68ba6407d310660f2bf84c3917",
+  "started_utc": "2026-12-14T15:28:45Z",
+  "jobs_parallel": 1,
+  "setup_stages": [
+    "version",
+    "firmware",
+    "build"
+  ],
+  "per_seed": {
+    "17": {
+      "jobs": 72,
+      "irqs": 36,
+      "reads": 63752,
+      "inputs": 61020,
+      "writes": 9824,
+      "panels": 212,
+      "stall_read": 838,
+      "stall_write": 93
+    },
+    "73": {
+      "jobs": 72,
+      "irqs": 36,
+      "reads": 63752,
+      "inputs": 61020,
+      "writes": 9824,
+      "panels": 212,
+      "stall_read": 838,
+      "stall_write": 93
+    },
+    "20261": {
+      "jobs": 72,
+      "irqs": 36,
+      "reads": 63752,
+      "inputs": 61020,
+      "writes": 9824,
+      "panels": 212,
+      "stall_read": 838,
+      "stall_write": 93
+    }
+  },
+  "totals": {
+    "jobs": 216,
+    "irqs": 108,
+    "reads": 191256,
+    "inputs": 183060,
+    "writes": 29472,
+    "panels": 636,
+    "stall_read": 2514,
+    "stall_write": 279
+  },
+  "seed17_controls": [
+    "[CORE_VALUE]",
+    "[DMA_ORDER]",
+    "[SOC_READBACK]",
+    "[CORE_QUOTA]",
+    "[CORE_DONE_TIMING]"
+  ],
+  "stages": [
+    {
+      "name": "version",
+      "log_sha256": "3c5f5980d680ec32adf5e960685a9ee980628d796b3d2ea340ff98ec39758acd"
+    },
+    {
+      "name": "firmware",
+      "log_sha256": "4fa754a42ce1c4c04ae46542ba3f8ebe53b2a23d4d25f158fa25e576a28d2d4d"
+    },
+    {
+      "name": "build",
+      "log_sha256": "e0f00c2efc322b9a30b54cd385bdb45d288a183a22d4bfb60e2f84ca4881a814"
+    },
+    {
+      "name": "matrix",
+      "log_sha256": "a74f44cabc94e057e4203ac2d8f366df926bd13130ae746168956aa6a7d65cc2",
+      "coverage_sha256": "61a23b4dd16c29c48f1190537c555947a9b6bf67709273a9e86abf3031ec55f3",
+      "job_rows_sha256": "e535f6fa0bed883cd62ff221d8f17531f1509299ccf447594cfac1b043b689a0",
+      "hits": {
+        "stall_read": 838,
+        "stall_write": 93,
+        "overlap": 1162,
+        "tail": 84,
+        "int_taken": 36,
+        "complete": 72,
+        "input_hold": 106784,
+        "output_hold": 19336,
+        "contention": 4520
+      }
+    },
+    {
+      "name": "core_value",
+      "log_sha256": "03a88a805ba2a8e1f79c6d25af15d45d9818e1f6a9902af4036278290999607a",
+      "expected_fatal": "[CORE_VALUE]"
+    },
+    {
+      "name": "dma_order",
+      "log_sha256": "65a45cd72a2c5eda2d70739e73bc52ea5a23da286affcc5dc4bf38c9d18c4dd6",
+      "expected_fatal": "[DMA_ORDER]"
+    },
+    {
+      "name": "soc_readback",
+      "log_sha256": "c477a9d2b7691a906a45ad97dd87ae76e05d0ae63a79737ec39a20076881621d",
+      "expected_fatal": "[SOC_READBACK]"
+    },
+    {
+      "name": "core_quota",
+      "log_sha256": "c7543443d5b1685b56071ae5baf47efa931db725868270c2d80a4764ad865237",
+      "expected_fatal": "[CORE_QUOTA]"
+    },
+    {
+      "name": "core_done_timing",
+      "log_sha256": "29c6e655a37b15af15152a39319131130b4933a48b643cbf639aa8832cbd3b73",
+      "expected_fatal": "[CORE_DONE_TIMING]"
+    },
+    {
+      "name": "read_fault",
+      "log_sha256": "0d7b7e9fca1e6b68d663491e54ae884a48c4c39f0b3dfca9de5fefc2256d71f7",
+      "coverage_sha256": "b4e954d8c39f475ab75a8dd54cffa903422f4066718f65a53f123a3fba00284b"
+    },
+    {
+      "name": "write_fault",
+      "log_sha256": "0471682df9c727698e527f0ae3de8e57557c46b4be174fddeaa3436d92c0d94d",
+      "coverage_sha256": "82430dfb8094a7183c8a49775a9c4299f3a30cc5ea0f5b4c8bc79767b06340ba"
+    },
+    {
+      "name": "b_fault",
+      "log_sha256": "cdf9b7b16f6cf163363b41e6b9d3aab3661eb4829f7456b20072b3159abb13fd",
+      "coverage_sha256": "749ecbad318a955eb36a78f536f53c112f668230892f7dd93b8ab14fb31739ef"
+    },
+    {
+      "name": "matrix-73",
+      "log_sha256": "0d3cfe8c6fdd2e2a1abc20e01d15258f435ff8ee47c72a9ce26e6b2fdc09220d",
+      "coverage_sha256": "61a23b4dd16c29c48f1190537c555947a9b6bf67709273a9e86abf3031ec55f3",
+      "fixtures": {
+        "oracle.txt": "bacb9f9cf892af60f13b3e5d35a911a3c8ac4c265e2bbabb8afe95953fe845de",
+        "image.hex": "dfe0cf8f749998519a62927b86a325a124b871db0b2e34d02a1f3406016fcddb"
+      },
+      "job_rows_sha256": "e535f6fa0bed883cd62ff221d8f17531f1509299ccf447594cfac1b043b689a0",
+      "hits": {
+        "stall_read": 838,
+        "stall_write": 93,
+        "overlap": 1162,
+        "tail": 84,
+        "int_taken": 36,
+        "complete": 72,
+        "input_hold": 106784,
+        "output_hold": 19336,
+        "contention": 4520
+      }
+    },
+    {
+      "name": "matrix-20261",
+      "log_sha256": "22a7c3520b68c37751b024351280c16da175d6d85d92157d94eb033d488b54f4",
+      "coverage_sha256": "61a23b4dd16c29c48f1190537c555947a9b6bf67709273a9e86abf3031ec55f3",
+      "fixtures": {
+        "oracle.txt": "fb54c1902f5e23f95e1fe508e4d2cb233cddb098f86c9da22210236eab23521c",
+        "image.hex": "c78545665b38d485c1ff9c3a9b21882006e3d85ef8d94872756552c5c40865fd"
+      },
+      "job_rows_sha256": "e535f6fa0bed883cd62ff221d8f17531f1509299ccf447594cfac1b043b689a0",
+      "hits": {
+        "stall_read": 838,
+        "stall_write": 93,
+        "overlap": 1162,
+        "tail": 84,
+        "int_taken": 36,
+        "complete": 72,
+        "input_hold": 106784,
+        "output_hold": 19336,
+        "contention": 4520
+      }
+    }
+  ]
+}

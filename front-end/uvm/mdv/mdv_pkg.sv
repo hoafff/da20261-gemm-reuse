@@ -65,7 +65,7 @@ package mdv_pkg;
     int ix[1024], result[1024], last[1024];
     int idx_in, idx_out, quota, ndone, nread, nwrite, replies, acks;
     int credit[8192];
-    bit expect_done;
+    bit expect_done, stream_open;
     int stalls_r,stalls_w,prev_addr,prev_data,expect_cpu,reads,interrupts,clears;
     int fatal_age, fault_addr;
     bit active, waiting_cpu, debt, owed_write, held, held_write, cpu_reply;
@@ -142,6 +142,25 @@ package mdv_pkg;
         fault_addr=prev_addr; fatal_age=1;
         return;
       end
+      case (check_job_phase(s,jobs!=0,active,stream_open,waiting_cpu))
+        PHASE_OK: if (s.start) stream_open=1;
+        EARLY_PENDING: begin
+          `uvm_fatal("SOC_EARLY_PENDING",$sformatf("jobs=%0d pending=%0b",jobs,s.pending))
+          return;
+        end
+        WRONG_STATE: begin
+          `uvm_fatal("SOC_PHASE",$sformatf("jobs=%0d state=%0d active=%b open=%b",jobs,s.state,active,stream_open))
+          return;
+        end
+        BAD_COMMAND: begin
+          `uvm_fatal("SOC_COMMAND","native command without a pending job")
+          return;
+        end
+        default: begin
+          `uvm_fatal("SOC_UNOWNED","stream, DMA or completion outside native job")
+          return;
+        end
+      endcase
       if (s.launch) begin_job(s);
       else if (active) begin
         if (!s.lock || s.m!==16'(m) || s.n!==16'(n) || s.k!==16'(k) ||
@@ -155,10 +174,10 @@ package mdv_pkg;
               ((jobs-1)%4>=2 && (stalls_r<2 || stalls_w<2)))
             `uvm_fatal("INCOMPLETE",$sformatf("job=%0d out=%0d wr=%0d ack=%0d read=%0d/%0d stalls=%0d/%0d",
                 jobs,idx_out,nwrite,acks,nread,nreads,stalls_r,stalls_w))
-          active=0; waiting_cpu=1;
+          active=0; stream_open=0; waiting_cpu=1;
         end
-      end else if (s.req || s.rv || s.iv || s.ov || s.stop_job || s.lock || s.pack || s.done_pulse)
-        `uvm_fatal("OUTSIDE_JOB","unowned activity")
+      end else if (s.lock)
+        `uvm_fatal("OUTSIDE_JOB","lock asserted outside job")
       check_cpu(s);
     endfunction
 

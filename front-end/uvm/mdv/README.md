@@ -71,6 +71,32 @@ Ký hiệu B chỉ phép thử ở mức khối, C chỉ phép thử tích hợp
 
 [oracle.py](oracle.py) tính địa chỉ theo chỉ số ma trận lưu liên tục, gom các từ liên tiếp trong từng khung và dự báo luồng dữ liệu cùng kết quả C theo tọa độ toàn ma trận. Mô hình không sử dụng logic RTL hay mô hình tham chiếu cũ. [test_oracle.py](test_oracle.py) kiểm tra các giá trị có dấu đã biết, các mặt nạ KEEP 1/3/7/F, thứ tự byte, biên dương +65.536 của K4 và số từ truyền. [verify.py](verify.py) tính lại số từ bằng hợp các khoảng địa chỉ căn 4 byte trong từng khung: với (15,32,73) và (15,32,74), số đọc (A,B) lần lượt là (770,1.168) và (1.168,1.184).
 
+## Kiểm tra thứ tự sự kiện ở mức SoC
+
+[Hàm kiểm tra](mdv_bus.sv) nhận mẫu **trước cạnh lên** và lịch sử do [scoreboard](mdv_pkg.sv) lưu. Trước đây, nhánh nhận `launch` bỏ qua kiểm tra luồng trên chính cạnh đó. Khi chạy thăm dò, một xung `IRQ_PENDING` sớm rồi tự mất cũng có thể lọt qua vì chân ngắt bị che. Đây là điểm mù của bộ kiểm tra, không phải lỗi đã quan sát trên RTL.
+
+| Mốc ở đường chạy thành công | Điều kiện quan sát theo [SPEC §§5–7](../../../SPEC.md#compact-dma) |
+| --- | --- |
+| `launch` → PENDING | Chưa có giao dịch DMA, beat đầu vào, beat đầu ra hoặc ACK. Chỉ nhận lệnh native một lần trong PENDING. |
+| ACTIVE → `complete` | Chỉ mở luồng sau khi nhận lệnh native. `IRQ_PENDING` vẫn bằng 0 ở mẫu tại cạnh `complete`, kể cả khi ACK cuối trùng cạnh. |
+| Cạnh kế sau `complete` | Phải thấy SUCCESS. [Bộ kiểm tra CPU](soc.svh) kiểm tra cờ DONE, mức IRQ, W1C và dữ liệu đọc lại. |
+
+Chạy [phép thử độc lập](tests/phase_tb.sv) từ gốc kho với Icarus Verilog. Chọn thư mục kết quả mới:
+
+```sh
+D=front-end/uvm/mdv
+R=build/mdv-phase
+mkdir -p build && mkdir "$R" || exit 1
+tools/eda iverilog -g2012 -s phase_tb -o "$R/phase.vvp" "$D/mdv_bus.sv" "$D/tests/phase_tb.sv"
+tools/eda vvp "$R/phase.vvp"
+```
+
+Icarus 14.0: `PHASE_CHECK_PASS accepted=8 rejected=14`. Đây là 22 mẫu đầu vào của hàm, không phải 22 tác vụ UVM hay 14 lỗi phần cứng. Mẫu chờ nhân tạo tách kiểm tra **thứ tự** khỏi kiểm tra **thời hạn**. Với E1 không cưỡng bức, §8 vẫn yêu cầu nhận lệnh hoặc báo lỗi ngay ở cạnh PENDING đầu tiên. Nhánh lỗi trong mô phỏng SoC có điều kiện đối chiếu riêng.
+
+**Hồi quy tích hợp của thay đổi này.** Nền `60e312e` và hai tệp quan sát đã sửa (`mdv_bus.sv`, `mdv_pkg.sv`). Với cấu hình và lệnh `run.py soc` ở trên, ba seed 17, 73 và 20261 đều đạt: tổng cộng 216 tác vụ (18 kích thước × 4 lượt × 3 seed), 108 ngắt, 191.256 lượt đọc DMA, 29.472 từ C ghi và đọc lại, 636 ACK panel. Năm đối chứng âm cấp SoC cho đúng chẩn đoán dự kiến. Ba ca phản hồi DMA lỗi cũng cho đúng trạng thái dừng. `verify.py` xác nhận 68 đầu vào khớp mã băm. SHA-256 của `result.json` cục bộ: `e949f5239612e5d8e7de70589a81edaa5063e354770bb89626f61ae9fb430d26`. Mã băm này định danh lượt chạy, không phải giá trị mà lần chạy mới phải tái tạo.
+
+Ma trận 1.408 tác vụ trong [báo cáo trước](RESULTS.md) chưa chạy lại với bộ kiểm tra mới. Không cộng 216 tác vụ này vào kết quả cũ, không đổi trạng thái nghiệm thu của vPlan.
+
 ## Cách đọc bằng chứng
 
 - Mỗi thư mục có `result.json`: trạng thái, commit gốc, mã băm nguồn, lệnh, seed, thời gian, mã thoát, mã băm của nhật ký, chương trình, dữ liệu thử và số lần kích hoạt từng chỉ tiêu. VT-WRITE tách thành tám nhóm `m9/`…`m16/`; hồ sơ chính lưu SHA-256 của từng hồ sơ con. Kết quả cũ không bị ghi đè. Bộ kiểm tra từ chối kết quả nếu phát hiện đầu vào thay đổi trong quá trình chạy.

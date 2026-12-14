@@ -62,6 +62,27 @@ package mdv_types;
     logic cpurv;
     logic cpuerr;
   } sample_t;
+
+  // Pre-edge sample, SPEC sections 5-7. In these positive firmware sequences
+  // there are no configuration rejects. A fault takes a separate path.
+  // Track START -> native command -> complete without using DUT state
+  // as an oracle. Completion becomes visible in pending on the next edge.
+  typedef enum logic [2:0] {
+    PHASE_OK, EARLY_PENDING, WRONG_STATE, BAD_COMMAND, NO_OWNER
+  } phase_check_t;
+
+  function automatic phase_check_t check_job_phase(
+      input sample_t s, input bit has_jobs, active, stream_open, waiting_cpu);
+    localparam logic [2:0] IDLE=0, PENDING=1, ACTIVE=2, SUCCESS=3;
+    logic [2:0] expected;
+    expected = active ? (stream_open ? ACTIVE : PENDING) : (has_jobs ? SUCCESS : IDLE);
+    if (!waiting_cpu && s.pending!==2'b00) return EARLY_PENDING;
+    if (s.state!==expected) return WRONG_STATE;
+    if (s.start && (!active || stream_open)) return BAD_COMMAND;
+    if (!stream_open && {s.req,s.rv,s.ram,s.held,s.debt,s.rdok,s.wrok,s.pack,s.last_ack,
+                         s.iv,s.ov,s.quota,s.done_pulse,s.stop_job}!=='0) return NO_OWNER;
+    return PHASE_OK;
+  endfunction
 endpackage
 
 interface mdv_bus(input bit clk);
