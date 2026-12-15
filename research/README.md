@@ -1,6 +1,6 @@
 # Compact V4 · Quyết định nghiên cứu và bằng chứng
 
-**Giữ RTL phát hành hiện tại.** R23-shared là ứng viên giảm diện tích; lịch cùng nhóm K4 bản D là ứng viên giảm chu kỳ. Hai hướng được thử riêng trên các mốc có mã băm, **chưa đo khi ghép lại**. Điều kiện chung của câu hỏi là bốn Dot4, 512 B SRAM toán hạng một cổng và 16 KiB SRAM hệ thống. [Đặc tả](../SPEC.md) · [Luận điểm giữ A và các đối chứng gốc](../report/luan-diem-compact.md)
+**Giữ RTL phát hành hiện tại.** R23-shared là ứng viên giảm diện tích; lịch cùng nhóm K4 bản D là ứng viên giảm chu kỳ. Hai hướng được đo riêng và sau đó đối chứng khi ghép; bản ghép chưa qua cổng timing sau placement. Điều kiện chung của câu hỏi là bốn Dot4, 512 B SRAM toán hạng một cổng và 16 KiB SRAM hệ thống. [Đặc tả](../SPEC.md) · [Luận điểm giữ A và các đối chứng gốc](../report/luan-diem-compact.md)
 
 ## R23-shared: diện tích giảm, định thời tùy phạm vi đo
 
@@ -13,6 +13,12 @@ Với tối đa 128 tích INT8 có dấu trong đúng context, tổng dương c�
 Sau khi chunk A đã nạp, có thể đọc A từ SRAM cùng lúc đưa B từ FIFO vào thanh ghi nhóm hiện tại. Chỉ phát Dot4 khi **cả A lẫn B đủ dữ liệu và đúng tag**. Không tải trước nhóm kế hay thêm cổng SRAM. Đối chứng ba nhánh A gốc, B tắt, C bật giữ cùng firmware và dữ liệu: **A=B**; bật lịch giảm **4,62–16,82%** chu kỳ launch→complete ở 9 hình dạng, mỗi nhánh kiểm 969 word C có dấu và 5.301 DMA retire. D thay cách ghi cờ bằng một FF lịch sử có điều kiện che: vết D bật khớp C, **không giảm thêm chu kỳ so với C**. [Thử nghiệm ba nhánh](compact-samegroup-ab-pilot/README.vi.md) · [Bản D](compact-samegroup-ab-history/README.vi.md)
 
 Ở màn ánh xạ **core**, area C/B tăng **0,506%** và D/B tăng **0,229%**, dưới ngưỡng +1%. D cải thiện WNS setup nhóm clk **0,163 ns** so với C (ngưỡng không xấu hơn 0,10 ns), nhưng WNS vẫn **−42,921 ns**, removal **−0,200 ns** và 2.073 endpoint chung có slack xấu hơn. Đây là cổng chênh lệch, không phải đạt timing. Với **warm reset có tranh P0**, bốn lượt C/D cho vết khớp theo cặp: một lượt đọc B cũ đang chờ trả bị hủy, và CPU đọc lại đúng 112 kết quả C cùng hai word canh biên của job mới. Chỉ kiểm một thời điểm reset đã quan sát. [Ánh xạ A/B/C](compact-samegroup-ab-core-map/README.vi.md) · [Cổng D](compact-samegroup-ab-history/README.vi.md) · [Warm-P0](compact-samegroup-warm-p0/README.vi.md)
+
+## Đối chứng ghép R23-shared với lịch cùng nhóm K4
+
+[Đối chứng chức năng 2×2](compact-history-r23-factorial/README.vi.md) giữ nguyên chế độ lịch khi so độ rộng: 56 job qua chân, cùng chu kỳ và vết quan sát được ở các cặp R32/R23, mỗi cấu hình kiểm 1.498 từ C đọc lại. [Tổng hợp toàn SoC](compact-history-r23-factorial-fullsoc-map/README.vi.md) cho bản ghép giảm **7,19% diện tích standard-cell so với R32 gốc** và giữ chín SRAM. Đây là diện tích cell, không tính SRAM hay diện tích die.
+
+[Đối chứng placement-RC](compact-history-r23-factorial-fullsoc-place/README.vi.md) không qua cổng timing: WNS setup sau sửa reset là **−97,291 ns** ở bản ghép, kém R32 bật overlap **4,300 ns** và kém R23 tắt overlap **6,266 ns**. Phép so giữ nguyên floorplan và mốc clock 12 ns, dùng RC ước lượng và các view chưa đồng nhất PVT. Chưa chọn bản ghép cho RTL mặc định.
 
 ## Hiệu quả ứng dụng: đo riêng với FC2 nguyên trạng
 
