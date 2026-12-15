@@ -1,0 +1,43 @@
+ARCHIVE vs independent event model (archived traces are measured; only legal job window)
+(1, 1, 1) 21 3 1 exact P0 order+edges, ACKs, complete
+(1, 10, 32) 528 130 2 exact P0 order+edges, ACKs, complete
+(1, 7, 3) 62 14 1 exact P0 order+edges, ACKs, complete
+(16, 25, 65) 14388 2702 8 exact P0 order+edges, ACKs, complete
+(7, 1, 3) 74 14 1 exact P0 order+edges, ACKs, complete
+(7, 16, 73) 2313 542 2 exact P0 order+edges, ACKs, complete
+(7, 16, 74) 2672 680 2 exact P0 order+edges, ACKs, complete
+(8, 32, 64) 3164 896 4 exact P0 order+edges, ACKs, complete
+(8, 8, 64) 1001 320 1 exact P0 order+edges, ACKs, complete
+ARCHIVE OBSERVED cold control only: 46 3253 2270 exclusive grants/next-edge owners, RR contests {'D': 153, 'C': 61}
+No observed CPU ready-mask was reused to produce alternate calendars.
+MODEL ONLY, primary bill 48 and sensitivity 16/96; synthetic retire-paced CPU, no measured speedup
+M,N,K | legal row partitions | null A/B/C | min prospective static calendar
+SHAPE (7, 10, 76) PLAN_COUNT 8 NULL_TRAFFIC {'A': 266, 'B': 266, 'a_put': 266, 'a_get': 266, 'b_native': 190, 'dot4_issue': 380, 'C': 70}
+LEGAL_TRAFFIC (4, 3) {'A': 133, 'B': 532, 'a_put': 133, 'a_get': 266, 'b_native': 380, 'dot4_issue': 380, 'C': 70}
+LEGAL_TRAFFIC (6, 1) {'A': 133, 'B': 532, 'a_put': 133, 'a_get': 266, 'b_native': 380, 'dot4_issue': 380, 'C': 70}
+CAL 48 N_STATIC 1 NULL {'early': (2185, 1039, 26, 29), 'late': (2187, 2213, 0, 8)} STATIC (7,) {'early': (2185, 1039, 26, 29), 'late': (2187, 2213, 0, 8)} ORACLE {'early': (7,), 'late': (7,)} {'early': (2185, 1039, 26, 29), 'late': (2187, 2213, 0, 8)} HEADROOM_SUM_EDGES 0
+CAL 16 N_STATIC 1 NULL {'early': (2150, 1041, 28, 28), 'late': (2154, 2213, 0, 4)} STATIC (7,) {'early': (2150, 1041, 28, 28), 'late': (2154, 2213, 0, 4)} ORACLE {'early': (7,), 'late': (7,)} {'early': (2150, 1041, 28, 28), 'late': (2154, 2213, 0, 4)} HEADROOM_SUM_EDGES 0
+CAL 96 N_STATIC 1 NULL {'early': (2233, 1038, 25, 28), 'late': (2235, 2213, 0, 8)} STATIC (7,) {'early': (2233, 1038, 25, 28), 'late': (2235, 2213, 0, 8)} ORACLE {'early': (7,), 'late': (7,)} {'early': (2233, 1038, 25, 28), 'late': (2235, 2213, 0, 8)} HEADROOM_SUM_EDGES 0
+SHAPE (8, 10, 76) PLAN_COUNT 8 NULL_TRAFFIC {'A': 304, 'B': 266, 'a_put': 304, 'a_get': 304, 'b_native': 190, 'dot4_issue': 380, 'C': 80}
+LEGAL_TRAFFIC (6, 2) {'A': 152, 'B': 532, 'a_put': 152, 'a_get': 304, 'b_native': 380, 'dot4_issue': 380, 'C': 80}
+LEGAL_TRAFFIC (4, 4) {'A': 152, 'B': 532, 'a_put': 152, 'a_get': 304, 'b_native': 380, 'dot4_issue': 380, 'C': 80}
+CAL 48 N_STATIC 1 NULL {'early': (2290, 1039, 26, 28), 'late': (2291, 2213, 0, 6)} STATIC (8,) {'early': (2290, 1039, 26, 28), 'late': (2291, 2213, 0, 6)} ORACLE {'early': (8,), 'late': (8,)} {'early': (2290, 1039, 26, 28), 'late': (2291, 2213, 0, 6)} HEADROOM_SUM_EDGES 0
+CAL 16 N_STATIC 1 NULL {'early': (2259, 1039, 26, 29), 'late': (2261, 2213, 0, 8)} STATIC (8,) {'early': (2259, 1039, 26, 29), 'late': (2261, 2213, 0, 8)} ORACLE {'early': (8,), 'late': (8,)} {'early': (2259, 1039, 26, 29), 'late': (2261, 2213, 0, 8)} HEADROOM_SUM_EDGES 0
+CAL 96 N_STATIC 1 NULL {'early': (2338, 1037, 24, 26), 'late': (2339, 2214, 1, 7)} STATIC (8,) {'early': (2338, 1037, 24, 26), 'late': (2339, 2214, 1, 7)} ORACLE {'early': (8,), 'late': (8,)} {'early': (2338, 1037, 24, 26), 'late': (2339, 2214, 1, 7)} HEADROOM_SUM_EDGES 0
+SHAPE (12, 10, 76) PLAN_COUNT 32 NULL_TRAFFIC {'A': 380, 'B': 532, 'a_put': 380, 'a_get': 456, 'b_native': 380, 'dot4_issue': 570, 'C': 120}
+LEGAL_TRAFFIC (6, 6) {'A': 228, 'B': 532, 'a_put': 228, 'a_get': 456, 'b_native': 380, 'dot4_issue': 570, 'C': 120}
+LEGAL_TRAFFIC (4, 8) {'A': 380, 'B': 532, 'a_put': 380, 'a_get': 456, 'b_native': 380, 'dot4_issue': 570, 'C': 120}
+CAL 48 N_STATIC 4 NULL {'early': (3768, 1039, 26, 28), 'late': (3769, 2213, 0, 6)} STATIC (12,) {'early': (3768, 1039, 26, 28), 'late': (3769, 2213, 0, 6)} ORACLE {'early': (6, 6), 'late': (12,)} {'early': (3528, 1036, 23, 30), 'late': (3769, 2213, 0, 6)} HEADROOM_SUM_EDGES 240
+CAL 16 N_STATIC 4 NULL {'early': (3737, 1039, 26, 29), 'late': (3739, 2213, 0, 8)} STATIC (12,) {'early': (3737, 1039, 26, 29), 'late': (3739, 2213, 0, 8)} ORACLE {'early': (6, 6), 'late': (12,)} {'early': (3465, 1034, 21, 29), 'late': (3739, 2213, 0, 8)} HEADROOM_SUM_EDGES 272
+CAL 96 N_STATIC 4 NULL {'early': (3816, 1037, 24, 26), 'late': (3817, 2214, 1, 7)} STATIC (12,) {'early': (3816, 1037, 24, 26), 'late': (3817, 2214, 1, 7)} ORACLE {'early': (6, 6), 'late': (12,)} {'early': (3626, 1034, 21, 30), 'late': (3817, 2214, 1, 7)} HEADROOM_SUM_EDGES 190
+SHAPE (8, 16, 64) PLAN_COUNT 128 NULL_TRAFFIC {'A': 128, 'B': 256, 'a_put': 128, 'a_get': 256, 'b_native': 256, 'dot4_issue': 512, 'C': 128}
+LEGAL_TRAFFIC (6, 2) {'A': 128, 'B': 512, 'a_put': 128, 'a_get': 256, 'b_native': 512, 'dot4_issue': 512, 'C': 128}
+LEGAL_TRAFFIC (4, 4) {'A': 128, 'B': 512, 'a_put': 128, 'a_get': 256, 'b_native': 512, 'dot4_issue': 512, 'C': 128}
+CAL 48 N_STATIC 6 NULL {'early': (1772, 1013, 0, 2), 'late': (1771, 2213, 0, 1)} STATIC (8,) {'early': (1772, 1013, 0, 2), 'late': (1771, 2213, 0, 1)} ORACLE {'early': (8,), 'late': (8,)} {'early': (1772, 1013, 0, 2), 'late': (1771, 2213, 0, 1)} HEADROOM_SUM_EDGES 0
+CAL 16 N_STATIC 7 NULL {'early': (1741, 1013, 0, 3), 'late': (1740, 2213, 0, 2)} STATIC (8,) {'early': (1741, 1013, 0, 3), 'late': (1740, 2213, 0, 2)} ORACLE {'early': (8,), 'late': (8,)} {'early': (1741, 1013, 0, 3), 'late': (1740, 2213, 0, 2)} HEADROOM_SUM_EDGES 0
+CAL 96 N_STATIC 7 NULL {'early': (1820, 1013, 0, 2), 'late': (1819, 2214, 1, 2)} STATIC (8,) {'early': (1820, 1013, 0, 2), 'late': (1819, 2214, 1, 2)} ORACLE {'early': (8,), 'late': (8,)} {'early': (1820, 1013, 0, 2), 'late': (1819, 2214, 1, 2)} HEADROOM_SUM_EDGES 0
+SHAPE (1, 12, 64) PLAN_COUNT 1 NULL_TRAFFIC {'A': 16, 'B': 192, 'a_put': 16, 'a_get': 32, 'b_native': 192, 'dot4_issue': 96, 'C': 12}
+CAL 48 N_STATIC 1 NULL {'early': (660, 1013, 0, 1), 'late': (659, 2213, 0, 0)} STATIC (1,) {'early': (660, 1013, 0, 1), 'late': (659, 2213, 0, 0)} ORACLE {'early': (1,), 'late': (1,)} {'early': (660, 1013, 0, 1), 'late': (659, 2213, 0, 0)} HEADROOM_SUM_EDGES 0
+CAL 16 N_STATIC 1 NULL {'early': (627, 1013, 0, 2), 'late': (627, 2213, 0, 0)} STATIC (1,) {'early': (627, 1013, 0, 2), 'late': (627, 2213, 0, 0)} ORACLE {'early': (1,), 'late': (1,)} {'early': (627, 1013, 0, 2), 'late': (627, 2213, 0, 0)} HEADROOM_SUM_EDGES 0
+CAL 96 N_STATIC 1 NULL {'early': (708, 1013, 0, 1), 'late': (707, 2213, 0, 0)} STATIC (1,) {'early': (708, 1013, 0, 1), 'late': (707, 2213, 0, 0)} ORACLE {'early': (1,), 'late': (1,)} {'early': (708, 1013, 0, 1), 'late': (707, 2213, 0, 0)} HEADROOM_SUM_EDGES 0
+16KiB ceiling: [0,1000) FW, [1000,2000) A, [2000,3000) B, [3000,4000) C all full; no advertised scratch.
