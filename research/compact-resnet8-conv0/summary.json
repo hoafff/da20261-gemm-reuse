@@ -1,0 +1,299 @@
+{
+  "scope": "Single resident Conv0 interior tile; independent cold simulation reset per boot; no weight packing, physical timing or whole-network claim.",
+  "rtl_revision": "ba8a9f4588066363c75e1fbb8246efca2264319a",
+  "profile_revision": "9796bb2eccb4771c404ca6f840f8cb461d099343",
+  "sdk_revision": "60e312e632421817802e776a023b0891a0e9b82b",
+  "profile": "compact-history-overlap / raw / D1",
+  "seed": 73,
+  "mode_word": "0xf8c: CPU=1, GEMM=0",
+  "shape": {
+    "M": 16,
+    "N": 16,
+    "K_valid": 27,
+    "K_stored": 28,
+    "y": 15,
+    "x_inclusive": [
+      8,
+      23
+    ],
+    "op": 0
+  },
+  "sha256": {
+    "pretrainedResnet_quant.tflite": "3c002613d1b2475eb51dd78dfb85a546c8ae658dee71cf6ade43b022fe205415",
+    "chelsea.png": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+    "coffee.png": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+    "firmware.bin": "f062f1b7e1bbea072144e3d16824bb262ab62c0d6e03ba75932fa579fcbd1753",
+    "firmware.elf": "05a2792a816615d07bca65ce556bbe19fa3f6cdaed4997b744996d296c424745",
+    "tile.c": "517dbada6b6d73fcea171ce7d0542f5a0b02cc87a64302514af24dc9a35f0dca",
+    "tb.sv": "60c6e31ad0b8c0aff4e4e82b2742641ca5ab0b27622bf03bbacd9902e106caf6",
+    "graph.py": "ab544491041bcc9af005894cc552d4590b557619083c7897230e4af6c506085e",
+    "ref.cc": "346944fc0b35d4e53abc7c9d9434bbbbe63e4a40af3193ae007796fe9a9a0e5e",
+    "upstream.tsv": "e9e398389ab79a5cbc5f35fbbbff69f6d32c27f86007de0f1b4b24ccf0d77202",
+    "stage.py": "7fd373668d5cb176ffb5b122b089373f7c75621615ef2b3a206a16cb06d0fcf8",
+    "D1_core": "af0b665380d93f871b7c20524616d335582bf1e23adc4d04bacfe3d7ad57e41f",
+    "D1_top": "9ea6150e0cb0603c3f651208b1d39e5dfeb9b5799c8bae301b3f6d0ac9435a1d",
+    "original_oracle_before_portable_paths": "164a97f52e2677d4b7a7ab81d6dcaa96e04a45ffae9f0ff1bf1d8b74b939d85e",
+    "original_protocol_before_host_arithmetic": "fe3823da8a1ed394796da5959e8b008a65e59b6c588313363a9103b1cc44a9f2"
+  },
+  "golden": {
+    "chelsea": {
+      "input": "ce7b01a92eb7a09e15107126b3ddf70c8b6bfb50ec67cdd252c9378f5e1afb1f",
+      "A": "1f557c20b30f1187d97e6687a3703c753ac97b3bccb95d039405c24b4acf256b",
+      "C": "76080fefb7d50314c3b5a65407d8fca8a7b57e5eaff6fa3367f9c3b03eac0dce",
+      "Q": "0c5eb14c71e514fc4f5cd91bcd1efd572fae2fd27783508bec9a6a6d63cf216a",
+      "full": "6e8e88da52601334ead7aab055104d3de496d4383864a5a3c2617571b4cdd853",
+      "raw_range": [
+        -36342,
+        36064
+      ],
+      "raw00": -3187,
+      "corrected00": -3647,
+      "Q00": -128,
+      "changed_by_controls": [
+        16,
+        256,
+        172
+      ],
+      "nonzero_above_relu_floor": 159
+    },
+    "coffee": {
+      "input": "2544be99d59dcaeb15f772aac8f4b9f4844cc937e785a2f1c59a41bdb7127531",
+      "A": "0b2d299f437dc4d55507b71bd81c3e07fe53977aa6fbb9b0b0ff400f857f9683",
+      "C": "2182e60e805e3b52518d847d445bde2281b4b57f354881a11177c22d5ddd3901",
+      "Q": "20d1e435d916b169e3d5025ba89bf526e757cfb6e1152da2c8302439de6571cf",
+      "full": "39de5a597077c7a19a5aadd9787e63b0a8c59c9996d13bc3b1d5e0c46f2aa31f",
+      "raw_range": [
+        -67566,
+        91796
+      ],
+      "raw00": -13219,
+      "corrected00": -13679,
+      "Q00": -128,
+      "changed_by_controls": [
+        16,
+        256,
+        144
+      ],
+      "nonzero_above_relu_floor": 147
+    }
+  },
+  "weight_ohwi_sha256": "7ee025cc54d18358e9f72883ec53e81c0d9aa557797b160d0ec22b2b894dfb7b",
+  "controls_order": [
+    "changed C after A bit flip",
+    "changed C for wrong W layout",
+    "changed Q without input zero-point compensation"
+  ],
+  "segments_order": [
+    "im2col",
+    "compute incl call, completion and return",
+    "requantization + Q + checksum"
+  ],
+  "WB_definition": "w_ex_mem_valid && w_hz_wb_en; count edges (start,stop] for each marker pair",
+  "P0_cpu_definition": "accepted SRAM P0 requests including marker writes and any stack/mailbox accesses; DMA and APB separate",
+  "APB_keys": {
+    "0": "read",
+    "1": "write"
+  },
+  "boots": {
+    "chelsea-cpu": {
+      "markers": [
+        141,
+        4493,
+        14655,
+        32862
+      ],
+      "cycles": 32721,
+      "segments": [
+        {
+          "cycles": 4352,
+          "valid_WB": 2956,
+          "no_valid_WB": 1396,
+          "P0_cpu_r": 432,
+          "P0_cpu_w": 449
+        },
+        {
+          "cycles": 10162,
+          "valid_WB": 7870,
+          "no_valid_WB": 2292,
+          "P0_cpu_r": 1796,
+          "P0_cpu_w": 261
+        },
+        {
+          "cycles": 18207,
+          "valid_WB": 10264,
+          "no_valid_WB": 7943,
+          "P0_cpu_r": 1280,
+          "P0_cpu_w": 258
+        }
+      ],
+      "sp_depth": 48,
+      "dot4": 1792,
+      "dma_reads": 0,
+      "dma_writes": 0,
+      "apb": {},
+      "ack": [],
+      "launch_to_done_delta": null,
+      "checksum": "0x163a4a2f",
+      "raw_trace_sha256": "b665369afa44f93d94ff4c5f5ec7b71693bdcd07f6ce8e56c4dfea2e6c0df50d",
+      "ram_initial_sha256": "60f7b4555751be54750acba715f8dc7db55b3ca74f2feca2699fe363bc953aa5",
+      "sp_low": "0xcd0",
+      "dma_A_reads": 0,
+      "dma_W_reads": 0,
+      "exit_status": 0
+    },
+    "chelsea-gemm": {
+      "markers": [
+        141,
+        4493,
+        6812,
+        25019
+      ],
+      "cycles": 24878,
+      "segments": [
+        {
+          "cycles": 4352,
+          "valid_WB": 2956,
+          "no_valid_WB": 1396,
+          "P0_cpu_r": 432,
+          "P0_cpu_w": 449
+        },
+        {
+          "cycles": 2319,
+          "valid_WB": 1044,
+          "no_valid_WB": 1275,
+          "P0_cpu_r": 25,
+          "P0_cpu_w": 24
+        },
+        {
+          "cycles": 18207,
+          "valid_WB": 10264,
+          "no_valid_WB": 7943,
+          "P0_cpu_r": 1280,
+          "P0_cpu_w": 258
+        }
+      ],
+      "sp_depth": 64,
+      "dot4": 0,
+      "dma_reads": 336,
+      "dma_writes": 256,
+      "apb": {
+        "0": 284,
+        "1": 10
+      },
+      "ack": [
+        5348,
+        5763,
+        6294,
+        6709
+      ],
+      "launch_to_done_delta": 1913,
+      "checksum": "0x163a4a2f",
+      "raw_trace_sha256": "a2c5d512916bcc8cb3ba469fb9a3742d97f39a19b7cbf2f247a1be48167f5204",
+      "ram_initial_sha256": "40558762f56e0dbf7bdbc2192a8b6d5707b551be2ea5e21f25ea822848ee015d",
+      "sp_low": "0xcc0",
+      "dma_A_reads": 112,
+      "dma_W_reads": 224,
+      "exit_status": 0
+    },
+    "coffee-cpu": {
+      "markers": [
+        141,
+        4493,
+        14655,
+        32862
+      ],
+      "cycles": 32721,
+      "segments": [
+        {
+          "cycles": 4352,
+          "valid_WB": 2956,
+          "no_valid_WB": 1396,
+          "P0_cpu_r": 432,
+          "P0_cpu_w": 449
+        },
+        {
+          "cycles": 10162,
+          "valid_WB": 7870,
+          "no_valid_WB": 2292,
+          "P0_cpu_r": 1796,
+          "P0_cpu_w": 261
+        },
+        {
+          "cycles": 18207,
+          "valid_WB": 10264,
+          "no_valid_WB": 7943,
+          "P0_cpu_r": 1280,
+          "P0_cpu_w": 258
+        }
+      ],
+      "sp_depth": 48,
+      "dot4": 1792,
+      "dma_reads": 0,
+      "dma_writes": 0,
+      "apb": {},
+      "ack": [],
+      "launch_to_done_delta": null,
+      "checksum": "0x87c940e8",
+      "raw_trace_sha256": "215cd61519aa0d75b6d4907d9414acd3db4449390a72f7ce47506511a7a63cd0",
+      "ram_initial_sha256": "1584fdc0077071b3be0a72ca191af1ef2b725f1c0141727cfbf6570201cfbca0",
+      "sp_low": "0xcd0",
+      "dma_A_reads": 0,
+      "dma_W_reads": 0,
+      "exit_status": 0
+    },
+    "coffee-gemm": {
+      "markers": [
+        141,
+        4493,
+        6812,
+        25019
+      ],
+      "cycles": 24878,
+      "segments": [
+        {
+          "cycles": 4352,
+          "valid_WB": 2956,
+          "no_valid_WB": 1396,
+          "P0_cpu_r": 432,
+          "P0_cpu_w": 449
+        },
+        {
+          "cycles": 2319,
+          "valid_WB": 1044,
+          "no_valid_WB": 1275,
+          "P0_cpu_r": 25,
+          "P0_cpu_w": 24
+        },
+        {
+          "cycles": 18207,
+          "valid_WB": 10264,
+          "no_valid_WB": 7943,
+          "P0_cpu_r": 1280,
+          "P0_cpu_w": 258
+        }
+      ],
+      "sp_depth": 64,
+      "dot4": 0,
+      "dma_reads": 336,
+      "dma_writes": 256,
+      "apb": {
+        "0": 284,
+        "1": 10
+      },
+      "ack": [
+        5348,
+        5763,
+        6294,
+        6709
+      ],
+      "launch_to_done_delta": 1913,
+      "checksum": "0x87c940e8",
+      "raw_trace_sha256": "1919b5fb516cdd6f644508c5759761162c6b9fd3b1683b51c0ba057d2ecb5cc2",
+      "ram_initial_sha256": "dc2bb8c791f161055b21a520b56b30c67ac19a80c68ce3fbf4570d5a6a7adfc1",
+      "sp_low": "0xcc0",
+      "dma_A_reads": 112,
+      "dma_W_reads": 224,
+      "exit_status": 0
+    }
+  }
+}
