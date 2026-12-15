@@ -1,0 +1,216 @@
+{
+  "completed_pairs": 1821,
+  "planned_pairs": 1821,
+  "failure": null,
+  "boot_count": 3642,
+  "1": {
+    "batches": 1765,
+    "images": 1765,
+    "arms": {
+      "d_serial": {
+        "app": 8397819,
+        "phases": [
+          1175490,
+          3852995,
+          1265505,
+          1800300,
+          303529
+        ],
+        "kernel": [
+          3025210,
+          981340
+        ],
+        "p0": [
+          [
+            28240,
+            903680,
+            56480
+          ],
+          [
+            14120,
+            197680,
+            17650
+          ]
+        ]
+      },
+      "d_overlap": {
+        "app": 8014814,
+        "phases": [
+          1175490,
+          3505290,
+          1265505,
+          1765000,
+          303529
+        ],
+        "kernel": [
+          2686330,
+          933685
+        ],
+        "p0": [
+          [
+            28240,
+            903680,
+            56480
+          ],
+          [
+            14120,
+            197680,
+            17650
+          ]
+        ]
+      }
+    },
+    "saved_cycles": 383005,
+    "ratio_of_sums_saved_percent": 4.5607675040388465,
+    "median_saved_cycles": 217,
+    "worst_saved_cycles": 217,
+    "best_saved_cycles": 217,
+    "median_saved_percent": 4.560739806641446,
+    "worst_saved_percent": 4.5588235294117645,
+    "best_saved_percent": 4.565537555228277,
+    "faster": 1765,
+    "equal": 0,
+    "slower_start_ids": [],
+    "non_gemm_phase_changes": []
+  },
+  "32": {
+    "batches": 56,
+    "images": 1765,
+    "arms": {
+      "d_serial": {
+        "app": 3826818,
+        "phases": [
+          1154982,
+          862599,
+          1253542,
+          265838,
+          289857
+        ],
+        "kernel": [
+          836608,
+          239630
+        ],
+        "p0": [
+          [
+            28240,
+            113152,
+            56480
+          ],
+          [
+            14120,
+            24752,
+            17650
+          ]
+        ]
+      },
+      "d_overlap": {
+        "app": 3650651,
+        "phases": [
+          1154982,
+          721736,
+          1253542,
+          230534,
+          289857
+        ],
+        "kernel": [
+          695360,
+          204546
+        ],
+        "p0": [
+          [
+            28240,
+            113152,
+            56480
+          ],
+          [
+            14120,
+            24752,
+            17650
+          ]
+        ]
+      }
+    },
+    "saved_cycles": 176167,
+    "ratio_of_sums_saved_percent": 4.603485193181385,
+    "median_saved_cycles": 3193.0,
+    "worst_saved_cycles": 552,
+    "best_saved_cycles": 3193,
+    "median_saved_percent": 4.604015717048361,
+    "worst_saved_percent": 4.4319550381372945,
+    "best_saved_percent": 4.604845687914624,
+    "faster": 56,
+    "equal": 0,
+    "slower_start_ids": [],
+    "non_gemm_phase_changes": []
+  },
+  "tail": {
+    "batches": 1,
+    "images": 5,
+    "arms": {
+      "d_serial": {
+        "app": 12455,
+        "phases": [
+          3282,
+          3444,
+          3557,
+          1343,
+          829
+        ],
+        "kernel": [
+          2973,
+          875
+        ],
+        "p0": [
+          [
+            80,
+            512,
+            160
+          ],
+          [
+            40,
+            112,
+            50
+          ]
+        ]
+      },
+      "d_overlap": {
+        "app": 11903,
+        "phases": [
+          3282,
+          2996,
+          3557,
+          1239,
+          829
+        ],
+        "kernel": [
+          2525,
+          771
+        ],
+        "p0": [
+          [
+            80,
+            512,
+            160
+          ],
+          [
+            40,
+            112,
+            50
+          ]
+        ]
+      }
+    },
+    "saved_cycles": 552,
+    "ratio_of_sums_saved_percent": 4.4319550381372945,
+    "median_saved_cycles": 552,
+    "worst_saved_cycles": 552,
+    "best_saved_cycles": 552,
+    "median_saved_percent": 4.4319550381372945,
+    "worst_saved_percent": 4.4319550381372945,
+    "best_saved_percent": 4.4319550381372945,
+    "faster": 1,
+    "equal": 0,
+    "slower_start_ids": [],
+    "non_gemm_phase_changes": []
+  }
+}
