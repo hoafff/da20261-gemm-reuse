@@ -1,0 +1,281 @@
+{
+  "arms": {
+    "overlap": {
+      "artifact_hashes": {
+        "census_log": "10336b86f08a1492a42d0a65eb7854205551785a3c7039581e4efa9bf6dc909f",
+        "mapped_graph": "66b7eb50764bfc3408ff231bc8942639f9f64010937fe43d010922b570316893"
+      },
+      "coverage": 3664,
+      "timed_unlabeled": []
+    },
+    "reference": {
+      "artifact_hashes": {
+        "census_log": "6d903a40c18a43ba96f8e2606994d46e168afb234f281c609d09c699d753dadf",
+        "mapped_graph": "1164edb511c8a1dfafb186f54122e08f92f34c442f272a21a2ac2c452e3ca565"
+      },
+      "coverage": 3663,
+      "timed_unlabeled": []
+    },
+    "serial": {
+      "artifact_hashes": {
+        "census_log": "2f90c66b5b577489bfe19f709c20012fb98b89f67f85e2b4bd53f9e97a1102f8",
+        "mapped_graph": "247231a096df27e668c0623b0e8dcc8a1497b1c7687912b0bf795c142fa45d62"
+      },
+      "coverage": 3663,
+      "timed_unlabeled": []
+    }
+  },
+  "overlap_vs_reference": {
+    "common_timed_both": 3663,
+    "lost_common_timed_endpoints": [],
+    "matched_not_timed_in_either": [
+      {
+        "aliases": [
+          "PORT:error_code[2]"
+        ],
+        "base": "error_code[2]",
+        "base_ns": null,
+        "trial": "error_code[2]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:error_code[3]"
+        ],
+        "base": "error_code[3]",
+        "base_ns": null,
+        "trial": "error_code[3]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:okeep[0]"
+        ],
+        "base": "okeep[0]",
+        "base_ns": null,
+        "trial": "okeep[0]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:okeep[1]"
+        ],
+        "base": "okeep[1]",
+        "base_ns": null,
+        "trial": "okeep[1]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:okeep[2]"
+        ],
+        "base": "okeep[2]",
+        "base_ns": null,
+        "trial": "okeep[2]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:okeep[3]"
+        ],
+        "base": "okeep[3]",
+        "base_ns": null,
+        "trial": "okeep[3]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "SRAM:u_operand.ram/rstb"
+        ],
+        "base": "u_operand.ram/rstb",
+        "base_ns": null,
+        "trial": "u_operand.ram/rstb",
+        "trial_ns": null
+      }
+    ],
+    "matched_observables": 3670,
+    "new_common_timed_endpoints": [],
+    "newly_failing_setup_endpoints": [],
+    "timed_both_by_kind": {
+      "PORT": 60,
+      "Q": 3558,
+      "SRAM": 45
+    },
+    "unmatched_timed_base": [],
+    "unmatched_timed_trial": [
+      {
+        "Q_aliases": [
+          "Q:a_started"
+        ],
+        "slack_ns": -34.420277,
+        "sta_endpoint": "inst_55743/D"
+      }
+    ]
+  },
+  "overlap_vs_serial": {
+    "common_timed_both": 3663,
+    "lost_common_timed_endpoints": [],
+    "matched_not_timed_in_either": [
+      {
+        "aliases": [
+          "PORT:error_code[2]"
+        ],
+        "base": "error_code[2]",
+        "base_ns": null,
+        "trial": "error_code[2]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:error_code[3]"
+        ],
+        "base": "error_code[3]",
+        "base_ns": null,
+        "trial": "error_code[3]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:okeep[0]"
+        ],
+        "base": "okeep[0]",
+        "base_ns": null,
+        "trial": "okeep[0]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:okeep[1]"
+        ],
+        "base": "okeep[1]",
+        "base_ns": null,
+        "trial": "okeep[1]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:okeep[2]"
+        ],
+        "base": "okeep[2]",
+        "base_ns": null,
+        "trial": "okeep[2]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:okeep[3]"
+        ],
+        "base": "okeep[3]",
+        "base_ns": null,
+        "trial": "okeep[3]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "SRAM:u_operand.ram/rstb"
+        ],
+        "base": "u_operand.ram/rstb",
+        "base_ns": null,
+        "trial": "u_operand.ram/rstb",
+        "trial_ns": null
+      }
+    ],
+    "matched_observables": 3670,
+    "new_common_timed_endpoints": [],
+    "newly_failing_setup_endpoints": [],
+    "timed_both_by_kind": {
+      "PORT": 60,
+      "Q": 3558,
+      "SRAM": 45
+    },
+    "unmatched_timed_base": [],
+    "unmatched_timed_trial": [
+      {
+        "Q_aliases": [
+          "Q:a_started"
+        ],
+        "slack_ns": -34.420277,
+        "sta_endpoint": "inst_55743/D"
+      }
+    ]
+  },
+  "serial_vs_reference": {
+    "common_timed_both": 3663,
+    "lost_common_timed_endpoints": [],
+    "matched_not_timed_in_either": [
+      {
+        "aliases": [
+          "PORT:error_code[2]"
+        ],
+        "base": "error_code[2]",
+        "base_ns": null,
+        "trial": "error_code[2]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:error_code[3]"
+        ],
+        "base": "error_code[3]",
+        "base_ns": null,
+        "trial": "error_code[3]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:okeep[0]"
+        ],
+        "base": "okeep[0]",
+        "base_ns": null,
+        "trial": "okeep[0]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:okeep[1]"
+        ],
+        "base": "okeep[1]",
+        "base_ns": null,
+        "trial": "okeep[1]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:okeep[2]"
+        ],
+        "base": "okeep[2]",
+        "base_ns": null,
+        "trial": "okeep[2]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "PORT:okeep[3]"
+        ],
+        "base": "okeep[3]",
+        "base_ns": null,
+        "trial": "okeep[3]",
+        "trial_ns": null
+      },
+      {
+        "aliases": [
+          "SRAM:u_operand.ram/rstb"
+        ],
+        "base": "u_operand.ram/rstb",
+        "base_ns": null,
+        "trial": "u_operand.ram/rstb",
+        "trial_ns": null
+      }
+    ],
+    "matched_observables": 3670,
+    "new_common_timed_endpoints": [],
+    "newly_failing_setup_endpoints": [],
+    "timed_both_by_kind": {
+      "PORT": 60,
+      "Q": 3558,
+      "SRAM": 45
+    },
+    "unmatched_timed_base": [],
+    "unmatched_timed_trial": []
+  }
+}
