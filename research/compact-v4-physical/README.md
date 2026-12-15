@@ -2,6 +2,8 @@
 
 **Phạm vi.** Hai phiên bản đều là `r4_soc` A1-Compact, cấu hình `A_ONLY=RETAIN_A=DMA_E1=1`. Tệp `front-end/rtl/compact.f` chuyển từ bộ giải mã MCU sang `rtl/compact/instruction_decoder.v`. Đây là phép so phiên bản, **không phải** so Compact với Base hoặc đo lợi ích của giữ A. Cả hai bản đều không đạt setup ở chu kỳ 12 ns.
 
+**Thí nghiệm tiếp theo:** [Đối chứng các phương án sửa timing 12 ns](timing-experiments.md) dùng mốc RTL và công cụ tổng hợp khác với phép so trước V4 / V4 dưới đây.
+
 ## Diện tích
 
 | Đại lượng | Trước V4 | V4 |

@@ -26,9 +26,9 @@ Trên cấu hình Compact đã đối chiếu 143.000 word kết quả của 704
 | --- | --- |
 | Xem giả thuyết và kết quả từng phép thử | [Luận điểm](report/luan-diem-compact.md) · [Chứng minh tiến triển](research/compact-bounds/README.md) · [UCI Fourier](research/compact-digits/README.md) |
 | Theo đường đi của một job | [Sơ đồ và tín hiệu](front-end/diagrams/README.md) · [Bản đồ RTL](front-end/rtl/README.md) · [Compact](front-end/rtl/compact.f) · [Baseline](front-end/rtl/soc.f) |
-| Đối chiếu kết quả kiểm chứng | [vPlan](report/verification-plan.md) · [Bằng chứng đã lưu](evidence/README.md) · [Waveform issuer E2](front-end/waveforms/README.md) |
+| Đối chiếu kết quả kiểm chứng | [vPlan](report/verification-plan.md) · [Bằng chứng đã lưu](evidence/README.md) · [UVM theo chỉ tiêu](front-end/uvm/mdv/README.md) · [Waveform issuer E2](front-end/waveforms/README.md) |
 | Chạy firmware hoặc thay workload | [SDK bare-metal](software/sdk/README.md) · [Optdigits, model và memory map](software/apps/optdigits_mlp/README.md) |
-| Đánh giá tích hợp vật lý | [Hợp đồng SRAM](back-end/macros/README.md) · [Synthesis](back-end/syn/README.md) · [Bộ view Sky130 trong repo](back-end/tech/sky130/README.md) · [Layout](back-end/layout/README.md) |
+| Đánh giá tích hợp vật lý | [Hợp đồng SRAM](back-end/macros/README.md) · [Synthesis](back-end/syn/README.md) · [Bộ view Sky130 trong repo](back-end/tech/sky130/README.md) · [Layout](back-end/layout/README.md) · [Đối chứng timing 12 ns](research/compact-v4-physical/timing-experiments.md) |
 | Truy nguồn hoặc góp ý | [Nguồn r4.5 và MCU](reference/README.md) · [Quy trình đóng góp](CONTRIBUTING.md) · [Sổ review](report/reviews/README.md) |
 
 Hội đồng có thể đọc đặc tả, kế hoạch kiểm chứng, nguồn MCU và kết quả đo ngay trong repo này. Hai kho lịch sử `hoafff/DA20261` và `hoafff/MCU-Ngo-Binh-16KiB` ở chế độ riêng tư. Nếu cần đối chiếu một tệp hoặc commit trong hai kho đó, hãy liên hệ hoaf. [SPEC r4.5](reference/r4.5/SPEC.md) · [vPlan r4.5](reference/r4.5/verification-plan.md) · [Nguồn MCU đã khóa](vendor/mcu-8355/README.md) · [Kết quả đã đo](evidence/README.md) · [Yêu cầu quyền truy cập](https://github.com/hoafff/da20261-gemm-reuse/issues)
