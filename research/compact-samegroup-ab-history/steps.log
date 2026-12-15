@@ -1,0 +1,4 @@
+AB_OVERLAP 0 checked 264 branches {'reset': 104, 'ordinary_other': 104, 'first_load_b': 0, 'repeat_load_b': 0, 'join': 0, 'guard_exit_symbolic': 48, 'failed_hold': 8} negative relation control None
+AB_OVERLAP 1 checked 260 branches {'reset': 104, 'ordinary_other': 80, 'first_load_b': 16, 'repeat_load_b': 3, 'join': 1, 'guard_exit_symbolic': 48, 'failed_hold': 8} negative relation control {'state': 'LOAD_B', 'next': 'ISSUE', 'mutant_unqualified_history': 1, 'required': 0}
+BASE reset active forces state=IDLE, old_a_started=0, ab_group_q=0
+STEP supported on two-valued resolved states; abstract shared guards and outcomes; no SRAM assumptions beyond same valid responses for paired trace. No whole-core RTL/mapped LEC.

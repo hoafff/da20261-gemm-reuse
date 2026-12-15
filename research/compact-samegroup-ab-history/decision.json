@@ -1,0 +1,112 @@
+{
+  "absolute_timing": "OPEN: synthetic mixed screen; negative setup and removal retained",
+  "classes_ns": {
+    "data_reg": {
+      "delta": -0.623168,
+      "history": 5.497168,
+      "old_c": 6.120336
+    },
+    "hold": {
+      "delta": 0.019245,
+      "history": 0.405596,
+      "old_c": 0.386351
+    },
+    "recovery": {
+      "delta": 0.0,
+      "history": 11.041395,
+      "old_c": 11.041395
+    },
+    "reg_out": {
+      "delta": -0.520992,
+      "history": -35.237087,
+      "old_c": -34.716095
+    },
+    "reg_reg": {
+      "delta": 0.163475,
+      "history": -42.921043,
+      "old_c": -43.084518
+    },
+    "reg_sram": {
+      "delta": -0.128566,
+      "history": -34.730415,
+      "old_c": -34.601849
+    },
+    "removal": {
+      "delta": 0.0,
+      "history": -0.200282,
+      "old_c": -0.200282
+    },
+    "setup": {
+      "delta": 0.163475,
+      "history": -42.921043,
+      "old_c": -43.084518
+    },
+    "sram_reg": {
+      "delta": 0.010242,
+      "history": 4.89604,
+      "old_c": 4.885798
+    }
+  },
+  "common": {
+    "common_new_failing": [],
+    "extra": [],
+    "history": 3664,
+    "improved": 1585,
+    "matched": 3663,
+    "missing": [],
+    "old_c": 3664,
+    "tied": 5,
+    "worsened": 2073,
+    "worst_delta": {
+      "c_ns": -31.534748,
+      "c_pin": "inst_54777/D",
+      "d_ns": -37.262085,
+      "d_pin": "inst_54270/D",
+      "delta_ns": -5.727337,
+      "names": [
+        "Q:sums[1][16]"
+      ]
+    }
+  },
+  "exact_unconstrained": true,
+  "max_tns_unfiltered_ns": {
+    "history": -142046.140625,
+    "old_c": -141133.1875,
+    "serial": -144548.203125
+  },
+  "new_artifact_d": {
+    "census_log": "79be4015f20f7a5ef5026120f86925f8ea8c3d63b69b477acbef8fbb1e60edf8",
+    "mapped_graph": "9d72749c21d348f2582932cdd92dc565a974159b0c68f4de46d787d7830f55a3"
+  },
+  "prior_artifact_c": {
+    "census_log": "10336b86f08a1492a42d0a65eb7854205551785a3c7039581e4efa9bf6dc909f",
+    "mapped_graph": "66b7eb50764bfc3408ff231bc8942639f9f64010937fe43d010922b570316893"
+  },
+  "prior_mapped": "3494bc1d63bfbdc4a7be6566ba0c36d20f500439c75ba1d2d4aca2be1bc52f17",
+  "profile": "paired core-only diagnostic; 9T and SRAM22 mixed, no wire/pads/real board",
+  "relative_criteria": {
+    "area": true,
+    "common_no_crossing": true,
+    "ff_and_macro": true,
+    "no_lost_or_new_timing": true,
+    "raw_replacement": true,
+    "relative_setup": true
+  },
+  "relative_screen": "PASS",
+  "scheduler": {
+    "new_ep": "inst_55288/D",
+    "new_slack_ns": 9.882747,
+    "old_ep": "inst_55743/D",
+    "old_slack_ns": -34.420277
+  },
+  "shape": {
+    "area_uplift_over_serial_pct": 0.229484999239582,
+    "history_ff": 3559,
+    "history_um2": 392550.962,
+    "macro_count": 1,
+    "old_c_um2": 393632.839,
+    "old_ff": 3559,
+    "serial_um2": 391652.179
+  },
+  "trial_mapped": "dd8c07554c26abf2da02fb39907a135b1b6d974055922b56a86a46fc7d6fb56c"
+}
