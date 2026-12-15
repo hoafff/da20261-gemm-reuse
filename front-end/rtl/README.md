@@ -25,3 +25,5 @@ Bảng instance dưới đây mô tả baseline. Với Compact, thay decoder, re
 | `.fabric.u_sysram` | [r4_system_sram](macros/r4_system_sram.sv), 4096×32, 1RW+1R | Biên gắn macro RAM hệ thống |
 
 Hai module cha được lưu nguyên bản để đối chiếu trước/sau khi tách. Khóa SHA liên kết các RTL còn lại với file đang dùng. Bộ MCU có 23 tệp, gồm một header. Có thể dựng lại bản tích hợp tại `front-end/rtl/mcu/` từ các blob gốc. [Dựng lại MCU](../../reference/README.md) · [Sơ đồ từ RTL và kết quả Yosys](../diagrams/README.md)
+
+**Cấu hình chọn riêng.** [Compact history-overlap](../experiments/compact-history-overlap/README.md) tạo filelist riêng khi chỉ định rõ profile và top. Hai filelist mặc định ở trên, thông số RTL mặc định và hồ sơ đã công bố không thay đổi.
