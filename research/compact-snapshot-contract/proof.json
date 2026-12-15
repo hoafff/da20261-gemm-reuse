@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "all_bank_entries_and_controls_equal": "unsat",
+    "all_update_and_overflow_bits_match_when_live": "unsat",
+    "capture_requires_preedge_source": "sat",
+    "clear_cannot_interleave_with_capture_or_commit": "unsat",
+    "dead_payload_arbitrary_unchanged_control": "unsat",
+    "dot4_all_prefixes_fit_signed18": "unsat",
+    "flush_discards_epoch": "unsat",
+    "frame_error_alone": "unsat",
+    "inactive_payload_not_a_comb_equality": "sat",
+    "issue_enters_p0": "unsat",
+    "lane_0_overflow_detectable_in_projection": "sat",
+    "lane_0_widen_and_overflow": "unsat",
+    "lane_1_overflow_detectable_in_projection": "sat",
+    "lane_1_widen_and_overflow": "unsat",
+    "lane_2_overflow_detectable_in_projection": "sat",
+    "lane_2_widen_and_overflow": "unsat",
+    "lane_3_overflow_detectable_in_projection": "sat",
+    "lane_3_widen_and_overflow": "unsat",
+    "neither_issue_nor_capture_reuses_live_context": "unsat",
+    "no_clear_reserve_pack_with_live_or_pending": "unsat",
+    "no_surviving_hold": "unsat",
+    "overflow_beats_frame_error": "unsat",
+    "pending_and_context_separation_inductive": "unsat",
+    "reset_clears_valid_and_tags_without_observing_snapshot": "unsat",
+    "retire_last_no_refill": "unsat",
+    "same_context_commit_capture_is_rejected": "unsat",
+    "simultaneous_commit_capture_issue_exists": "sat",
+    "snapshot_inductive_local_read": "unsat",
+    "terminal_commit_exists": "sat",
+    "uninterrupted_p0_enters_p1": "unsat",
+    "uninterrupted_p1_commits": "unsat"
+  },
+  "legal_K_128_abs_extrema": [
+    -2080768,
+    2097152
+  ],
+  "model_sha256": "8bc9de194dcd3e8503e8c18f3b7be1d5a50dc12bdd3898fb7953e1137d55db53",
+  "negated_properties_unsat": 23,
+  "signed_product_bounds": [
+    -16256,
+    16384
+  ],
+  "solver": "4.13.3.0",
+  "witness_checks_sat": 8
+}

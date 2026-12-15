@@ -1,0 +1,189 @@
+{
+  "caveat": "Measured paths from original D1base only. D pin slack is NOT Q launch slack. Capacitance bound over the listed Liberty fields is for direct transfer preserving this exact selected network and Q driver, not a remapped candidate or a timing prediction.",
+  "existing_setup_path_to_remain_98_until_selector_only": [
+    {
+      "arrival_ns": 10.982905,
+      "delay_ns": 10.982905,
+      "fanout": 278,
+      "pin": "_105103_/Q",
+      "slew_ns": 16.062393
+    },
+    {
+      "arrival_ns": 46.998451,
+      "delay_ns": 36.015549,
+      "fanout": 128,
+      "pin": "_103178_/Y",
+      "slew_ns": 36.771286
+    },
+    {
+      "arrival_ns": 57.852257,
+      "delay_ns": 10.853804,
+      "fanout": 2,
+      "pin": "_103862_/Y",
+      "slew_ns": 7.503241
+    }
+  ],
+  "inputs_sha256": {
+    "mapped/D1base/netlist.json": "7b85c5731a28a59ed78f8092111b89b97c269b82c1c766e293f650adc51968b2",
+    "mapped/D1base/rtl/compact/r4_core.sv": "af0b665380d93f871b7c20524616d335582bf1e23adc4d04bacfe3d7ad57e41f",
+    "mapped/D1base/rtl/gemm/compute/r4_dot4.sv": "4fa8f92df31451d5ea2f8623827fc190d650c0e584c64b7936059db9564b1061",
+    "physical/inputs/cells-ss.lib": "fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42",
+    "physical/trial/D1base/rc.log": "e53d12242a2a0484d7c2e74090b65a3979586fc07674d355217d5749c0a36ef1"
+  },
+  "observed_structural_outputs": 124,
+  "path_select_flattened_column": 40,
+  "path_select_polarity": 1,
+  "proved_functional_outputs": 124,
+  "proved_unique_of_128": 121,
+  "range_aware_policy": "Sum per direct selected sink pin of min(capacitance, rise_capacitance, fall_capacitance, both rise_range endpoints, both fall_range endpoints), in the single pinned Liberty. Both range pairs required per counted sink.",
+  "schema": "prefix-c-snapshot-physical-v2",
+  "tag_summary": [
+    {
+      "DFFRX1_Q_cap_limit_pF": "0.189768",
+      "Q_actual_pin_fanouts": [
+        7,
+        522
+      ],
+      "Q_cells": [
+        "_105116_",
+        "_105101_"
+      ],
+      "Q_p1_cone_min_scalar_and_range_pin_sum_pF": "2.24739108",
+      "Q_p1_cone_min_scalar_only_pin_sum_pF": "3.10625392",
+      "Q_p1_structural_selector_sinks": 484,
+      "Q_reported_cap_viol_pF": [
+        null,
+        [
+          "0.189768",
+          "4.139033"
+        ]
+      ],
+      "Q_reported_slew_viol_ns": [
+        null,
+        [
+          "2.000000",
+          "42.993557"
+        ]
+      ],
+      "ctx_bit": 0,
+      "ideal_min_same_cap_driver_count_scalar_and_range": 12,
+      "ideal_zero_wire_scalar_and_range_vs_limit": 11.8428,
+      "ideal_zero_wire_scalar_only_vs_limit": 16.3687,
+      "setup_D_slack_ns": [
+        -74.869423,
+        -73.089378
+      ]
+    },
+    {
+      "DFFRX1_Q_cap_limit_pF": "0.189768",
+      "Q_actual_pin_fanouts": [
+        13,
+        381
+      ],
+      "Q_cells": [
+        "_105117_",
+        "_105102_"
+      ],
+      "Q_p1_cone_min_scalar_and_range_pin_sum_pF": "0.91383502",
+      "Q_p1_cone_min_scalar_only_pin_sum_pF": "1.17031478",
+      "Q_p1_structural_selector_sinks": 352,
+      "Q_reported_cap_viol_pF": [
+        null,
+        [
+          "0.189768",
+          "1.924968"
+        ]
+      ],
+      "Q_reported_slew_viol_ns": [
+        null,
+        [
+          "2.000000",
+          "20.005896"
+        ]
+      ],
+      "ctx_bit": 1,
+      "ideal_min_same_cap_driver_count_scalar_and_range": 5,
+      "ideal_zero_wire_scalar_and_range_vs_limit": 4.8155,
+      "ideal_zero_wire_scalar_only_vs_limit": 6.1671,
+      "setup_D_slack_ns": [
+        -74.853836,
+        -73.0756
+      ]
+    },
+    {
+      "DFFRX1_Q_cap_limit_pF": "0.189768",
+      "Q_actual_pin_fanouts": [
+        18,
+        278
+      ],
+      "Q_cells": [
+        "_105118_",
+        "_105103_"
+      ],
+      "Q_p1_cone_min_scalar_and_range_pin_sum_pF": "0.63903709",
+      "Q_p1_cone_min_scalar_only_pin_sum_pF": "0.84583035",
+      "Q_p1_structural_selector_sinks": 244,
+      "Q_reported_cap_viol_pF": [
+        null,
+        [
+          "0.189768",
+          "1.546253"
+        ]
+      ],
+      "Q_reported_slew_viol_ns": [
+        null,
+        [
+          "2.000000",
+          "16.062393"
+        ]
+      ],
+      "ctx_bit": 2,
+      "ideal_min_same_cap_driver_count_scalar_and_range": 4,
+      "ideal_zero_wire_scalar_and_range_vs_limit": 3.3675,
+      "ideal_zero_wire_scalar_only_vs_limit": 4.4572,
+      "setup_D_slack_ns": [
+        -71.372986,
+        -69.770546
+      ]
+    },
+    {
+      "DFFRX1_Q_cap_limit_pF": "0.189768",
+      "Q_actual_pin_fanouts": [
+        9,
+        12
+      ],
+      "Q_cells": [
+        "_105119_",
+        "_105104_"
+      ],
+      "Q_p1_cone_min_scalar_and_range_pin_sum_pF": "0.01174763",
+      "Q_p1_cone_min_scalar_only_pin_sum_pF": "0.01382667",
+      "Q_p1_structural_selector_sinks": 5,
+      "Q_reported_cap_viol_pF": [
+        null,
+        null
+      ],
+      "Q_reported_slew_viol_ns": [
+        null,
+        null
+      ],
+      "ctx_bit": 3,
+      "ideal_min_same_cap_driver_count_scalar_and_range": 1,
+      "ideal_zero_wire_scalar_and_range_vs_limit": 0.0619,
+      "ideal_zero_wire_scalar_only_vs_limit": 0.0729,
+      "setup_D_slack_ns": [
+        -74.830025,
+        -73.189728
+      ]
+    }
+  ],
+  "unclassified_columns": [
+    5,
+    35,
+    93,
+    94,
+    96,
+    126,
+    127
+  ]
+}
