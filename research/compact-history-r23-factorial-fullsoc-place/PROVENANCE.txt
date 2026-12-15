@@ -1,0 +1,4 @@
+Original preregistered run GATES SHA-256: f94216d3e91c61ffbce4465be59db193a6ad67bfa9ab19e5ee73f082d517f3b6
+Publication GATES SHA-256: 02c82f1a7a5c378bcb51fe8589f2d64e9c0f5de43ecb93e3b301e9cc26c3f4e8
+Only the final nontechnical work-environment clause was neutralized. No technical recipe, admissions criteria, or numerical output from the executed run changed. Replay wrapper checks the public text hash.
+Alias-role sensitivity and bbox decomposition were computed read-only after the fixed run; no new physical trial.

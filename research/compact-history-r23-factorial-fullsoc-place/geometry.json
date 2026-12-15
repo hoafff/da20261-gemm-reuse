@@ -1,0 +1,17 @@
+{
+  "W23off": {
+    "audited_cell_positions_sha256": "d1032ffeafcd112d46300fe265befab69b55e428b48f591de2e99abd2ae00c0b",
+    "legalized_standard_cells_incl_ties_and_buffers": 52364,
+    "locked_macros": 9
+  },
+  "W23on": {
+    "audited_cell_positions_sha256": "3f2a286bdb143e32fb1d951c69018e13e80e1dde9fe38a06d5842d8dc42cd91b",
+    "legalized_standard_cells_incl_ties_and_buffers": 52833,
+    "locked_macros": 9
+  },
+  "W32on": {
+    "audited_cell_positions_sha256": "126de1e21bc34066909ee15c445aa9cc7bb533a86ea54f996c27b12d123f5904",
+    "legalized_standard_cells_incl_ties_and_buffers": 56332,
+    "locked_macros": 9
+  }
+}

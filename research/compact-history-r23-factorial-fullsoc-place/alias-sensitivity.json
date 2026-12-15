@@ -1,0 +1,97 @@
+{
+  "exclude_acc": {
+    "hold": {
+      "common": 5669,
+      "common_regressed": 2937,
+      "new_timed": 5679,
+      "new_unpaired": 10,
+      "old_timed": 5769,
+      "old_unpaired": 100,
+      "passed_to_failed": 0,
+      "worst_delta": {
+        "after_ns": 2.607793,
+        "after_pin": "fabric.u_sysram.banks[3].ram/addr1[1]",
+        "before_ns": 5.698754,
+        "before_pin": "fabric.u_sysram.banks[3].ram/addr1[1]",
+        "delta_ns": -3.090961,
+        "names": [
+          "SRAM:fabric.u_sysram.banks[3].ram/addr1[1]"
+        ]
+      }
+    },
+    "setup": {
+      "common": 5669,
+      "common_regressed": 1004,
+      "new_timed": 5679,
+      "new_unpaired": 10,
+      "old_timed": 5769,
+      "old_unpaired": 100,
+      "passed_to_failed": 0,
+      "worst_delta": {
+        "after_ns": -96.913734,
+        "after_pin": "_100953_/D",
+        "before_ns": -43.935837,
+        "before_pin": "_107337_/D",
+        "delta_ns": -52.977897,
+        "names": [
+          "Q:control.counters[331]"
+        ]
+      }
+    }
+  },
+  "notes": "Width-normalize source accumulator context, lane declaration ordinal and bit within lane; drop high R32 bits not present in R23. Structural role comparison, not LEC. Exclusion preserves all other matched endpoints. Decisions from original preregistered comparisons unchanged; no new physical run.",
+  "pre_route_box_area_um2_after_reset_by_kind": {
+    "W23off": {
+      "fixed_macro": "2369795.3952",
+      "std_including_physical_tie": "743294.9376"
+    },
+    "W23on": {
+      "fixed_macro": "2369795.3952",
+      "std_including_physical_tie": "745833.5028"
+    },
+    "W32on": {
+      "fixed_macro": "2369795.3952",
+      "std_including_physical_tie": "811780.9704"
+    }
+  },
+  "role_normalized": {
+    "hold": {
+      "common": 7141,
+      "common_regressed": 4255,
+      "new_timed": 7151,
+      "new_unpaired": 10,
+      "old_timed": 7817,
+      "old_unpaired": 676,
+      "passed_to_failed": 0,
+      "worst_delta": {
+        "after_ns": 2.607793,
+        "after_pin": "fabric.u_sysram.banks[3].ram/addr1[1]",
+        "before_ns": 5.698754,
+        "before_pin": "fabric.u_sysram.banks[3].ram/addr1[1]",
+        "delta_ns": -3.090961,
+        "names": [
+          "SRAM:fabric.u_sysram.banks[3].ram/addr1[1]"
+        ]
+      }
+    },
+    "setup": {
+      "common": 7141,
+      "common_regressed": 1004,
+      "new_timed": 7151,
+      "new_unpaired": 10,
+      "old_timed": 7817,
+      "old_unpaired": 676,
+      "passed_to_failed": 0,
+      "worst_delta": {
+        "after_ns": -96.913734,
+        "after_pin": "_100953_/D",
+        "before_ns": -43.935837,
+        "before_pin": "_107337_/D",
+        "delta_ns": -52.977897,
+        "names": [
+          "Q:control.counters[331]"
+        ]
+      }
+    }
+  }
+}

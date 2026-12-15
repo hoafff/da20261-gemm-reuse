@@ -1,0 +1,50 @@
+{
+  "W23off": {
+    "dpl_max_displacement_um": 68.5,
+    "fixed_macros": 9,
+    "floorplan_odb_sha256": "c7f2d67679adb0dce6c4976a77f23036c68f76fb692d6e920579ae30e2316a3f",
+    "global_placer_density_overflow_not_routing": 0.099498,
+    "legal_hpwl_um": 2783074.9,
+    "legal_stdcells": 52246,
+    "mapped_cells": 52244,
+    "physical_ties": 2,
+    "placed_def_sha256": "7769a49a3ae4f73518bdb1eb934dc34fb41900ced47b6cff9407fa9f2d356404",
+    "placed_odb_sha256": "f6cd734780c72e8af656b98d6cfd15f1c51a7288c909276412010176e1d8fb15",
+    "positions_sha256": "736af8ecf068fef8e1c0a2150e15afbfd8893d90c3efbfc30d2f331988d2e411",
+    "pre_legal_hpwl_um": 2655429.3,
+    "reset_iterms_including_driver": 2997,
+    "used_y_rows": 161
+  },
+  "W23on": {
+    "dpl_max_displacement_um": 50.8,
+    "fixed_macros": 9,
+    "floorplan_odb_sha256": "e98e8f8de98ec24ad1f663393c84f818affd0c411e55915a00026e0f14315ab5",
+    "global_placer_density_overflow_not_routing": 0.099409,
+    "legal_hpwl_um": 2778919.9,
+    "legal_stdcells": 52717,
+    "mapped_cells": 52715,
+    "physical_ties": 2,
+    "placed_def_sha256": "d7dbfd190213359d7d426c5a615e6f9d0dc9ee631ef80730e4021c468b4e9f75",
+    "placed_odb_sha256": "c1688cadb6a33beca54e43cbbe293f100a800bf0e030dd86bfee75bdf634eba9",
+    "positions_sha256": "dbf99c9e0a9fa85d88f8e25c54c747266d508dda9a86feb2eab06512558d7ab6",
+    "pre_legal_hpwl_um": 2649841.1,
+    "reset_iterms_including_driver": 2999,
+    "used_y_rows": 155
+  },
+  "W32on": {
+    "dpl_max_displacement_um": 74.5,
+    "fixed_macros": 9,
+    "floorplan_odb_sha256": "1382bb012d604e1ce2d78dc8a0c701e8df9896d1e15e767e0f428936f8085faa",
+    "global_placer_density_overflow_not_routing": 0.099378,
+    "legal_hpwl_um": 2938288.8,
+    "legal_stdcells": 56213,
+    "mapped_cells": 56211,
+    "physical_ties": 2,
+    "placed_def_sha256": "762c7c37964313d0a3cdce77a1551e659c6af406e5e5fc02194d29186f1120b7",
+    "placed_odb_sha256": "506bd4778394081f53d1199e9272997f9d7f7133af56d1a8ee477924a0ae50f5",
+    "positions_sha256": "3f3e907b176e19e1d5ad37cfdfbbb00816ac2724c908f53f9d25ee699df0a5b0",
+    "pre_legal_hpwl_um": 2802572.0,
+    "reset_iterms_including_driver": 3019,
+    "used_y_rows": 179
+  }
+}
