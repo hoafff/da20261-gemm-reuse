@@ -1,0 +1,6 @@
+read_json early.json
+dffunmap
+techmap
+opt_clean
+check -assert
+write_json gold.json

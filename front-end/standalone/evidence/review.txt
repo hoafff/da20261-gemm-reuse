@@ -1,0 +1,122 @@
+@@ boundary.log f4262912e924642b8288becae6546d872998cc023ba07dd7f57e9e56a0077281
+OpenRAM declaration-only relocation de2d76b7f3d6b7079249569c7eed9b8a2c033bfe11431edcd0d70a31ed914c46
+sample CRC32 d18aec2a
+ce9272fe9da98c6b53bc26c1d7f5571164dcc7f0c60c4709eba7ea5cdeff311a boundary.sv
+dddf6c954e8d7ebb6a0354edf3d5caa69b252829533304dcc638deaa01094842 r4_standalone.sv
+0b6ffe04ed49964726e869f02aaa381d64e87d5334435b3e69924f19d841571c r4_serial_boot.sv
+0625e51e8aea518f7a09a682232bf4004caefe02268d6732d006eb18f6ba2723 r4_boot_fabric.sv
+0a61d4de4c604ca257071d9581f6e7f276c555abbf8e0d0838bf71c890d8c9b6 r4_system_sram.sv
+BOUNDARY_PASS mode=0 verified=4096 words packet=1912345de082301f0
+boundary.sv:175: $finish called at 17413236000 (1ps)
+BOUNDARY_PASS mode=1 verified=4096 words packet=000000000082301f0
+ABORT_TX_PASS
+boundary.sv:175: $finish called at 6491172000 (1ps)
+BOUNDARY_PASS mode=2 rejected-readback reads=4096 writes=4096
+boundary.sv:148: $finish called at 3244548000 (1ps)
+BOUNDARY_PASS mode=3 rejected-readback reads=4096 writes=4096
+boundary.sv:148: $finish called at 3244548000 (1ps)
+BOUNDARY_PASS mode=4 rejected-readback reads=4096 writes=4096
+boundary.sv:148: $finish called at 3244548000 (1ps)
+BOUNDARY_PASS mode=5 timeout=1048576
+boundary.sv:129: $finish called at 12583092000 (1ps)
+All six Icarus wrapper/loader/fabric/8×OpenRAM checks passed; not a CPU/GEMM run.
+@@ check_images.log d5137d2a467531d2a917ff33ccb7c818b1f73a13150761ac59f58662ea6aba86
+demo0.mem image_sha256=0241ca233c595e6a077d8d8d7165f7b853aef345b8a419b915b9b8e72edf98b9 crc=c6f4e5ca
+demo0.mem image_sha256=0241ca233c595e6a077d8d8d7165f7b853aef345b8a419b915b9b8e72edf98b9 crc=c6f4e5ca
+demo0 MxNxK [2, 3, 5] INT32 [-5559, 9546, -11957, 8316, -5994, -80] XOR=0x00002912
+Rejected all 69 offline packet mutations
+Equal-XOR C permutation caught by passive observer, not distinguishable by pins alone
+demo1.mem image_sha256=c6710417ff2d48f663ca1484bd4b4596f96116de8b2b889b0848fa76444060e8 crc=672594f4
+demo1.mem image_sha256=c6710417ff2d48f663ca1484bd4b4596f96116de8b2b889b0848fa76444060e8 crc=672594f4
+demo1 MxNxK [1, 1, 73] INT32 [-32196] XOR=0xffff823c
+Rejected all 69 offline packet mutations
+Integrated nominal, reset+reload, host activity and negative cases PASS
+compact.mem image_sha256=3dad2147af51314562cd0f0431f68a5ed2a2234f21c2031e451a810d9de73397 crc=d4a00429
+SDK 16 jobs, 6080 signed words, EXIT=0, no VALUE write PASS
+@@ audit_blif.log 580db71abbcd3ab8684f81fee16566925f9ebcdccde251dd1e954494385c5beb
+61ce239168f3743ac26bc2caf9b64902ea670224d36501ff0b11810cd19e9990 state-pairs.txt
+gold logic 77967 QN inverters 0 independent mux X 203 FF 7534 cut inputs 8082 cut outputs 18806
+4d5810737625a0c0792e35d62bb08b82ea624ab449c4fdee7bd37205ac52e728 gold.json
+164e4615750fefeee4c7726737ddfeaf559851dfceb931d145406d6eeb9057ae gold.blif
+gate logic 167246 QN inverters 7534 independent mux X 0 FF 7534 cut inputs 8082 cut outputs 18806
+057544b6aabfcc92611f1f8e9d4a0ba1d53bbe36b57ebd326519b99cd0a2ef09 gate.json
+5b94e5cfcdfc6c8aa51715068491249ad16b439fc550eefcfb935f3d3173fcb6 gate.blif
+BLIF correspondence PASS. No verdict about Boolean equivalence without a solver result.
+@@ audit_parts.log f386c9f1130ffa920c48876976bff50c652b67c41ab1bd6066346e7e59ad0b09
+CEC clock_reset 10746 PASS 60de751d6a9e0802e2789f9f9835df4ccd36295d89f98d42eafa61e454ae3b25
+CEC control 622 PASS 816c3162c2f2d4b54aa8cf03fe7c9087265bdb68e616a74b95ba8ad49475c1ee
+CEC control.counters 509 PASS afcab624cc87dde9c3482df7b88284c106a76fa08f56256f5b750ac36483a797
+CEC core 1395 PASS 013779487d9089821b76579fdf82d4a93fa6f0624de7883950adc58d79bbaa00
+CEC core.accum 2048 PASS 327b104e6b8ecbf2f1d2de434e8b8db63cc79e58ac06d4317fe4f87a877d800f
+CEC core.dot_lanes 64 PASS 1c043eb6a9520093ef1b9db5fa51320eb22d52739bd1b8e8daca455a68b6cdb0
+CEC core.sums 72 PASS cde3fec46d959c00dbe64b8f2704fefd184f71c37e35b7da45f2f43483b85891
+CEC cpu 74 PASS 0a366837d03f720bd3ab973fae5be11d05c4ad1f933137fa8668da51bf712e9a
+CEC cpu.u_csr 330 PASS 594e93120992e14717889944f468484beb145e47ab4363c2edc314d78959f196
+CEC cpu.u_pipe_reg_ex_mem 153 PASS fe80c6ef7fc96e1736b495beb76908624434de82b18db52da5d3c9ea169964eb
+CEC cpu.u_stage_id_ex.u_multiplier 135 PASS 3e8de9730f15399dca0b990fd1e804f875eaf0e094128f5cb172b4425f27e05a
+CEC cpu.u_stage_id_ex.u_register_file 1024 PASS 5922cb10893bd23cf7149a66647eb084f4102f0798fb66568ca234426c9ec44a
+CEC cpu.u_stage_if 196 PASS 5d38e5cd9d8f34448468d4d83e1de241341d2169564bfd63db79a879ad3e6289
+CEC fabric 76 PASS 32abdd06a4139acd84fe1aaa9a55257656f2770d0273b35fd5c06eb4a0a616c0
+CEC issuer 183 PASS 184a470d4cc07a009f6f79b81d82b5d9f1194767581526ccfcdad2f17cd58f81
+CEC pins 7 PASS 2fcbd8774eb7b17a61645828b744cc9657d30697d37ab21ada635380f3093f3a
+CEC reader 168 PASS 337c572296df9d146ff9475003e95874df0c36c7fae9b236aa77d073d229a6ea
+CEC rest 134 PASS bdf1a068dcb32e6cb02b07b4bfbd4854e41b0511adfb6fd0f93ae63817e4175b
+CEC sram 519 PASS 8d9a96389d63d13fe903ab74104b2c8e15a0fd09da6e4a7b8b0cc19cdc2e1784
+CEC wrapper 220 PASS 13da6583e158e79ce1f45a334efaa4433c9c82bf3b42f238d58909b7debc4921
+CEC writer 131 PASS 8429ba3bfe9932874cbf9d749315ffd4325b4bc0a7d4def74fe245a218c1b860
+21/21 disjoint output groups; all 18,806 endpoints, same PI order and unchanged logic in all 42 BLIF files.
+Replayed only inversion of pin_boot_run_0 0 vs 1 PASS
+Replayed only inversion of pin_result_data_0 0 vs 1 PASS
+Replayed only inversion of u_soc.fabric.u_sysram.banks[0].ram_csb0_0 1 vs 0 PASS
+Replayed only inversion of ff0C_0 0 vs 1 PASS
+Replayed only inversion of ff0D_0 0 vs 1 PASS
+Replayed only inversion of ff0R_0 0 vs 1 PASS
+6/6 negative witnesses re-evaluated over 8,285 ABC input signals and all 18,806 outputs; no RTL fault-coverage claim.
+@@ lec_audit.log 57b60a1f75624f0e182b3af9def44f683176750a4844aac057e8b5a7ecc9fc48
+7c223b56a450f1af5c67c015384b04dc2cd4727a0746141f88f22e82529f70d7 r4_standalone.v
+fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42 ss.lib
+0b6ffe04ed49964726e869f02aaa381d64e87d5334435b3e69924f19d841571c extra/r4_serial_boot.sv
+dddf6c954e8d7ebb6a0354edf3d5caa69b252829533304dcc638deaa01094842 extra/r4_standalone.sv
+90af062a90e28372662305e21c80f7a1fe1cca88cb013610bd10b3d17777aa4e mapping.ys
+tool: Yosys 0.71+245 (git sha1 db1aa28dd, Release, Clang /usr/bin/clang++ 21.1.8)
+early source 73ed8b8dc8100dc7773dbb74207d8b6179f64f2b4623f01aa4f5e7a6383d801a
+State bijection 7534/7534; unique aliases (name, index); CK=clk; used QN=846
+$_DFFE_PN0P_ -> DFFRX1: 3052
+$_DFFE_PN1N_ -> DFFSX1: 1
+$_DFFE_PN1P_ -> DFFSX1: 51
+$_DFFE_PP_ -> DFFX1: 1696
+$_DFF_PN0_ -> DFFRX1: 106
+$_DFF_PN1_ -> DFFSX1: 2
+$_DFF_P_ -> DFFX1: 66
+$_SDFFCE_PN0P_ -> DFFX1: 2560
+Asynchronous controls [('boot_rst_n', 145), ('boot_run', 3065), ('sys_rst_n', 2)]
+GPR comparison assumes related initial Q, not power-up equivalence: source 1024 init=0; raw netlist 0 init.
+Verified 9 black boxes, 544 distinct outputs and 519 inputs incl. clocks and reset. Four PI and seven PO.
+Liberty: 3 FF definitions validated, 27 combinational functions read directly.
+RUN isolation of 144 loader Q (excluding boot_run) + load_data/load_valid: potentially dependent pins 344/519, FF D 4/7389, result+IRQ 0/3. Remaining endpoints excluded by structural independence.
+SAT model FF: 140 binary RTL -> 145 mapped; phase ordering: [0, 8, 4, 2, 6, 1, 5, 3, 7] free RTL mux X inputs: 859
+SAT compared: D=145, named loader outputs=48, boot-side macro pins=384, read/bank D=4, return mux/hold D=64, RUN host-isolation macro pins=519.
+SAT UNSAT for combined mismatch including legal-state closure; SAT witnesses for 16 deliberate checker perturbations + nine phase codes.
+db0f319a7d0668879fedcf4446b20db89af206ac21254799d25b1eb99138b125 generated miter (Verilog)
+dc5b2225ad14d9b51bf8dbaf0e175cf02e65c4555778148d067367260111b9ed generated SAT commands
+Perturbations: wrong_boot_run, wrong_crc, wrong_phase, csb0, csb1, csb2, csb3, csb4, csb5, csb6, csb7, write, first_address, high_data, fetch, wrong_return
+Not a proof of arbitrary RTL outside the loader, startup GPR equivalence, memory internals, timing, reset integrity or silicon.
+@@ cut.log b6bf15127a7c3b7ba877f51d0f49c9d6a93a598809bb3eb283023d7a80230481
+CUT state=7534 matched_inputs=8082 compared_outputs=18806 extra_undef=203
+Pair file 61ce239168f3743ac26bc2caf9b64902ea670224d36501ff0b11810cd19e9990
+90af062a90e28372662305e21c80f7a1fe1cca88cb013610bd10b3d17777aa4e  mapping.ys
+7c223b56a450f1af5c67c015384b04dc2cd4727a0746141f88f22e82529f70d7  r4_standalone.v
+fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42  ss.lib
+73ed8b8dc8100dc7773dbb74207d8b6179f64f2b4623f01aa4f5e7a6383d801a  early.json
+4d5810737625a0c0792e35d62bb08b82ea624ab449c4fdee7bd37205ac52e728  gold.json
+057544b6aabfcc92611f1f8e9d4a0ba1d53bbe36b57ebd326519b99cd0a2ef09  gate.json
+164e4615750fefeee4c7726737ddfeaf559851dfceb931d145406d6eeb9057ae  gold.blif
+5b94e5cfcdfc6c8aa51715068491249ad16b439fc550eefcfb935f3d3173fcb6  gate.blif
+61ce239168f3743ac26bc2caf9b64902ea670224d36501ff0b11810cd19e9990  state-pairs.txt
+@@ negative.log 4b17cb9245344a74296582e06be4d971a7301363deee9e37062a8806880c469d
+NEGATIVE_OK pin_boot_run_0 0 1 6cbe474dfef1dc3e34cd1148718d0dddf59d0f00887018c740d8bf691d07e986
+NEGATIVE_OK pin_result_data_0 0 1 eabc916d499a1fcb998c7b2fb62328aede05cfeab3d526f7b653d212d72b69fb
+NEGATIVE_OK u_soc.fabric.u_sysram.banks[0].ram_csb0_0 1 0 59bb732f5b4aa0ed9c7911c3a3a0707512410459a4adc7e29bc926794b00a97c
+NEGATIVE_OK ff0C_0 0 1 aa55b4af260f55541b4acb6d0edcf71c84bba416df6d9d29925d300ae0820ebb
+NEGATIVE_OK ff0D_0 0 1 bae5d0529e411591a188ed9ff385543753fa09b735e02042e63eb78d917365ec
+NEGATIVE_OK ff0R_0 0 1 00405d0e7795bec1c8c7f372924fcca163dcb8d877418cf8e7566f5e71fd3bf4

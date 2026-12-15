@@ -1,0 +1,588 @@
+{
+  "base": "4316a025848d70fdcb611bb26d9cb698d6d0c41a",
+  "compatible_docs": "90038d917d5d5bc0418957c7f6895f7f8ffab967",
+  "host_sha256": {
+    "demo0.bin": "0241ca233c595e6a077d8d8d7165f7b853aef345b8a419b915b9b8e72edf98b9",
+    "demo0.frame": "3283325bee3aeffdc3a07dd4b29746e436872bf4dfe648e19915fdf3596440d0",
+    "demo0.mem": "51b6b04f194ea525ac2bc7110379b85878efe15a3cf00a247d39e3c456b69471",
+    "demo1.bin": "c6710417ff2d48f663ca1484bd4b4596f96116de8b2b889b0848fa76444060e8",
+    "demo1.frame": "bdab63bfe01e966df19156dd0136dbb84534c53ad8e35c2329f284d7d003861f",
+    "demo1.mem": "6086f23999ae5f3ddd01841dda4d06353e4039c122d59d2e3bd5bc46b0691d81"
+  },
+  "sdk_archive_sha256": "3fea328db1a7e25db4e72af8b1fd4dcf95bdf0d85f680b47b9473aa7a06e442d",
+  "sdk_ram_hex_sha256": "2c88d18ff54a5c53dd76ecab5f0130f0281bdb02bab8d1a3c19fb2361ed816ba",
+  "mapping": [
+    {
+      "top": "r4_soc",
+      "tool": "Yosys 0.71+245 (git sha1 db1aa28dd, Release, Clang /usr/bin/clang++ 21.1.8)",
+      "ss_lib": "fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42",
+      "lef": "746d1693db435ab539e56596184fd15ed8eb668a7fc8b384a12817de21533ef3",
+      "script": "864279212123f528681c13548efa6127974c0087659303e6d8b580926474a3e5",
+      "netlist": "64c85764c56d2670b552ac5d2390c91f5215cb482cfbafa9d32380f4bd7936c9",
+      "macro": {
+        "sram22_128x32m4w8": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 8
+      },
+      "cells": 55284,
+      "area_um2": 798913.61,
+      "flops": {
+        "DFFRX1": 2973,
+        "DFFSX1": 21,
+        "DFFX1": 4322
+      }
+    },
+    {
+      "top": "r4_standalone",
+      "tool": "Yosys 0.71+245 (git sha1 db1aa28dd, Release, Clang /usr/bin/clang++ 21.1.8)",
+      "ss_lib": "fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42",
+      "lef": "746d1693db435ab539e56596184fd15ed8eb668a7fc8b384a12817de21533ef3",
+      "script": "90af062a90e28372662305e21c80f7a1fe1cca88cb013610bd10b3d17777aa4e",
+      "netlist": "7c223b56a450f1af5c67c015384b04dc2cd4727a0746141f88f22e82529f70d7",
+      "macro": {
+        "sram22_128x32m4w8": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 8
+      },
+      "cells": 56466,
+      "area_um2": 814995.033,
+      "flops": {
+        "DFFRX1": 3158,
+        "DFFSX1": 54,
+        "DFFX1": 4322
+      }
+    }
+  ],
+  "cec": [
+    {
+      "bridge": false,
+      "expected_outputs": 18806,
+      "covered_outputs": 18806,
+      "proved_outputs": 18806,
+      "groups": 21,
+      "proved_groups": 21,
+      "master_sha256": {
+        "gold": "164e4615750fefeee4c7726737ddfeaf559851dfceb931d145406d6eeb9057ae",
+        "gate": "5b94e5cfcdfc6c8aa51715068491249ad16b439fc550eefcfb935f3d3173fcb6"
+      },
+      "rows": [
+        {
+          "group": "clock_reset",
+          "outputs": 10746,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "e0329b2170c5d0b147db31f1f516ea40b44d3cbbb914f9144e1a400ea4bf9621",
+            "gate": "d1f23f5f22821b283edaeec345d36a5b72882a9557f03826c6d2bd0cfd99bd7c"
+          },
+          "log_sha256": "60de751d6a9e0802e2789f9f9835df4ccd36295d89f98d42eafa61e454ae3b25",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent after structural hashing.  Time =     0.01 sec"
+        },
+        {
+          "group": "control",
+          "outputs": 622,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "ee2badcbe7ff3d6185e38c1086439b5b24df7136241a70fac7e79dc3cc439d70",
+            "gate": "fc140df5af878c31536336f0849797b23f8f6974ed4db4b50e26af9d145037ab"
+          },
+          "log_sha256": "816c3162c2f2d4b54aa8cf03fe7c9087265bdb68e616a74b95ba8ad49475c1ee",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =    16.91 sec"
+        },
+        {
+          "group": "control.counters",
+          "outputs": 509,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "bcc9ec3bc808494a6c8186c929e9cbe3ffb36d43f3128c76df7aee3bd3fc124b",
+            "gate": "95ccde96f8b20826ceb41fc750bb9d703041ea069317861cbf642248d7700161"
+          },
+          "log_sha256": "afcab624cc87dde9c3482df7b88284c106a76fa08f56256f5b750ac36483a797",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     4.35 sec"
+        },
+        {
+          "group": "core",
+          "outputs": 1395,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "845b50097b0a28e211c0129ce41254970f23a7bcdc6cd37d30133cf902960b64",
+            "gate": "178cab8d8fd067006c8ccdd41e525b794f1b6c9bf13fc51ce960fe70c12af626"
+          },
+          "log_sha256": "013779487d9089821b76579fdf82d4a93fa6f0624de7883950adc58d79bbaa00",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =    39.50 sec"
+        },
+        {
+          "group": "core.accum",
+          "outputs": 2048,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "936515922d7b3228c2e9bab78060c6fe5708bce7d97be5cb17148a3ab7ab00c8",
+            "gate": "2737f5c2126c07ec312893f56327bb05e40dc9bf06b8ecad50b4e3039a5ec52e"
+          },
+          "log_sha256": "327b104e6b8ecbf2f1d2de434e8b8db63cc79e58ac06d4317fe4f87a877d800f",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =    30.55 sec"
+        },
+        {
+          "group": "core.dot_lanes",
+          "outputs": 64,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "e24c9df2c58a267461402e13fecd5b1cffe6af2e054ae4e52523d6c8353b7c13",
+            "gate": "1e409e4035d6b74c5142b66cc806fdd00a76ee249c6d13a6b60729580b9dd685"
+          },
+          "log_sha256": "1c043eb6a9520093ef1b9db5fa51320eb22d52739bd1b8e8daca455a68b6cdb0",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     2.11 sec"
+        },
+        {
+          "group": "core.sums",
+          "outputs": 72,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "4bbbdaf2ea2f97736b3cbe59567ffc880880d8a11e1a0443e39b0a9aec73ec69",
+            "gate": "b5bd8189256e9c709ab8b1011a9d18e1ac00df2bc6506357ebca22881a4ce8c5"
+          },
+          "log_sha256": "cde3fec46d959c00dbe64b8f2704fefd184f71c37e35b7da45f2f43483b85891",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     6.68 sec"
+        },
+        {
+          "group": "cpu",
+          "outputs": 74,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "be24bc9db7a25f0c02e5570a38c4c5abf0cde9e69793e816fe73e12102cc354f",
+            "gate": "9ee935272672cdf9c7d396fbcb042c639a8ccdd7add9f091a1c4c8ff99ad7e43"
+          },
+          "log_sha256": "0a366837d03f720bd3ab973fae5be11d05c4ad1f933137fa8668da51bf712e9a",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     6.44 sec"
+        },
+        {
+          "group": "cpu.u_csr",
+          "outputs": 330,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "6ba47f5dd395ff5649a68bae12dcce7b9d8e111532a0f8aec27121d89db4d373",
+            "gate": "0710323fa52f126805d6f7b2202413ed6b317c1825f8e4ffd10ede02ac1dc734"
+          },
+          "log_sha256": "594e93120992e14717889944f468484beb145e47ab4363c2edc314d78959f196",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     5.68 sec"
+        },
+        {
+          "group": "cpu.u_pipe_reg_ex_mem",
+          "outputs": 153,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "f9e45835c7824256b760ed0d9f784c150f524bd4ce48c0ff1120565462b9948c",
+            "gate": "1bf30a2f8bf70f328d62dddc319f4cbfc9521f6a00a237110987d67fade0606b"
+          },
+          "log_sha256": "fe80c6ef7fc96e1736b495beb76908624434de82b18db52da5d3c9ea169964eb",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     5.90 sec"
+        },
+        {
+          "group": "cpu.u_stage_id_ex.u_multiplier",
+          "outputs": 135,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "53cd5bdbe52de0f6111cb0f599dda9b18362c9eaef949cba70a4f851b1fcc6f8",
+            "gate": "3ad477b4e6dd8ed0573b0811eb9e01dbeffedf7398ec38bc47cf41062609e4d0"
+          },
+          "log_sha256": "3e8de9730f15399dca0b990fd1e804f875eaf0e094128f5cb172b4425f27e05a",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     4.12 sec"
+        },
+        {
+          "group": "cpu.u_stage_id_ex.u_register_file",
+          "outputs": 1024,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "194cb3534137e83c18690e2730245bab2cdc9d85866ffc72873263b6319f217c",
+            "gate": "5fb647cc62f166fda5d79ede0dd148e2d6781c45a3a29b6f2642c617d31b7bf3"
+          },
+          "log_sha256": "5922cb10893bd23cf7149a66647eb084f4102f0798fb66568ca234426c9ec44a",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     3.86 sec"
+        },
+        {
+          "group": "cpu.u_stage_if",
+          "outputs": 196,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "7783d2226908b55a40b6d093cffac344d4f39ae83ee807dccaa54036782c3fba",
+            "gate": "08851ba6bd6f924efe94e23ce7b5f80d20684a12f4aff6b6dc81c9a67d3f836d"
+          },
+          "log_sha256": "5d38e5cd9d8f34448468d4d83e1de241341d2169564bfd63db79a879ad3e6289",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     6.56 sec"
+        },
+        {
+          "group": "fabric",
+          "outputs": 76,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "7c48681ecc732a101575de5293b44887bf3da2def678fe10845ef327cd52fd50",
+            "gate": "5f127fd45a9916174c57e095575b830ac4aa7add5d947001b5f8262da48697ba"
+          },
+          "log_sha256": "32abdd06a4139acd84fe1aaa9a55257656f2770d0273b35fd5c06eb4a0a616c0",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     7.07 sec"
+        },
+        {
+          "group": "issuer",
+          "outputs": 183,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "6690ca0228772772fa67c8d5dbf4f39cf00be4abc56ab6ddda2a2208a86071d1",
+            "gate": "138960ea0e56cb36ea806e2ea01a17c87fff689286c4a159c781b63d25282322"
+          },
+          "log_sha256": "184a470d4cc07a009f6f79b81d82b5d9f1194767581526ccfcdad2f17cd58f81",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     2.22 sec"
+        },
+        {
+          "group": "pins",
+          "outputs": 7,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "1fb0667b05fa584b577c8a402c54e21032ae90d5c163a769da3aee601ae2084c",
+            "gate": "d0eb19d25e573fd48e1bafe03e185b622f8a4b667ae813e0679db4128dfd8e45"
+          },
+          "log_sha256": "2fcbd8774eb7b17a61645828b744cc9657d30697d37ab21ada635380f3093f3a",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     0.01 sec"
+        },
+        {
+          "group": "reader",
+          "outputs": 168,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "380b9959b13b7531c5734d4046fb08e00726096b7bd3e8bd1686f04357cdb1c3",
+            "gate": "be968cefce80612c6992f464f60c9db18e18f1d48b62a01a2c58fa44209df22f"
+          },
+          "log_sha256": "337c572296df9d146ff9475003e95874df0c36c7fae9b236aa77d073d229a6ea",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     1.75 sec"
+        },
+        {
+          "group": "rest",
+          "outputs": 134,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "16729e674e874ab2cf192428306ec4e7c71d01ba7ad22fc9bd8d5c3059187a83",
+            "gate": "b4f1753c10dae13dd42eb903f624d0bb5571980e38fddc4e2c9442b83b3d8865"
+          },
+          "log_sha256": "bdf1a068dcb32e6cb02b07b4bfbd4854e41b0511adfb6fd0f93ae63817e4175b",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     6.60 sec"
+        },
+        {
+          "group": "sram",
+          "outputs": 519,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "c7221407093f277c37da357719497566b4ac4259e13415d406ed2114ad7caaaf",
+            "gate": "48c450f93c094f866d06cbc85546ef8b17b3e9937f047e8d702bde5579a686a4"
+          },
+          "log_sha256": "8d9a96389d63d13fe903ab74104b2c8e15a0fd09da6e4a7b8b0cc19cdc2e1784",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =    23.20 sec"
+        },
+        {
+          "group": "wrapper",
+          "outputs": 220,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "0600dcd468be4df63024164dfd9261995a8419ca56d2f45deba3d50565f04096",
+            "gate": "c884ad089240414c80250fb30fa899928561830d81ef2ce00bae4bfab3133712"
+          },
+          "log_sha256": "13da6583e158e79ce1f45a334efaa4433c9c82bf3b42f238d58909b7debc4921",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     1.14 sec"
+        },
+        {
+          "group": "writer",
+          "outputs": 131,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "ca47b9a30f0ff54d94611e9dde58ebbc5e51abb61692836e93e02b9cd54a7b42",
+            "gate": "d75132a28e9db011a43e6f762fba25710b16d864802b7c7e41581a731036706c"
+          },
+          "log_sha256": "8429ba3bfe9932874cbf9d749315ffd4325b4bc0a7d4def74fe245a218c1b860",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     1.47 sec"
+        }
+      ]
+    },
+    {
+      "bridge": false,
+      "expected_outputs": 18806,
+      "covered_outputs": 18806,
+      "proved_outputs": 18806,
+      "groups": 21,
+      "proved_groups": 21,
+      "master_sha256": {
+        "gold": "164e4615750fefeee4c7726737ddfeaf559851dfceb931d145406d6eeb9057ae",
+        "gate": "5b94e5cfcdfc6c8aa51715068491249ad16b439fc550eefcfb935f3d3173fcb6"
+      },
+      "rows": [
+        {
+          "group": "clock_reset",
+          "outputs": 10746,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "e0329b2170c5d0b147db31f1f516ea40b44d3cbbb914f9144e1a400ea4bf9621",
+            "gate": "d1f23f5f22821b283edaeec345d36a5b72882a9557f03826c6d2bd0cfd99bd7c"
+          },
+          "log_sha256": "60de751d6a9e0802e2789f9f9835df4ccd36295d89f98d42eafa61e454ae3b25",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent after structural hashing.  Time =     0.01 sec"
+        },
+        {
+          "group": "control",
+          "outputs": 622,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "ee2badcbe7ff3d6185e38c1086439b5b24df7136241a70fac7e79dc3cc439d70",
+            "gate": "fc140df5af878c31536336f0849797b23f8f6974ed4db4b50e26af9d145037ab"
+          },
+          "log_sha256": "459a49f56449338bb0f8327269008ee92910e86b821aa0d4da6fc7b164645535",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =    20.22 sec"
+        },
+        {
+          "group": "control.counters",
+          "outputs": 509,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "bcc9ec3bc808494a6c8186c929e9cbe3ffb36d43f3128c76df7aee3bd3fc124b",
+            "gate": "95ccde96f8b20826ceb41fc750bb9d703041ea069317861cbf642248d7700161"
+          },
+          "log_sha256": "089b8f750285832981f9987efc564ed6e1887181176383681a4a4521d27dcb01",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     4.94 sec"
+        },
+        {
+          "group": "core",
+          "outputs": 1395,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "845b50097b0a28e211c0129ce41254970f23a7bcdc6cd37d30133cf902960b64",
+            "gate": "178cab8d8fd067006c8ccdd41e525b794f1b6c9bf13fc51ce960fe70c12af626"
+          },
+          "log_sha256": "f3d875e18688377e6789fd7ad85787767564428a7f74b66d31999bd598bb2bd8",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =    48.50 sec"
+        },
+        {
+          "group": "core.accum",
+          "outputs": 2048,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "936515922d7b3228c2e9bab78060c6fe5708bce7d97be5cb17148a3ab7ab00c8",
+            "gate": "2737f5c2126c07ec312893f56327bb05e40dc9bf06b8ecad50b4e3039a5ec52e"
+          },
+          "log_sha256": "e451bcb28922b6c906df495c2a1fbe0490fef033c05b60412a51a79ce53ffcd5",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =    36.61 sec"
+        },
+        {
+          "group": "core.dot_lanes",
+          "outputs": 64,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "e24c9df2c58a267461402e13fecd5b1cffe6af2e054ae4e52523d6c8353b7c13",
+            "gate": "1e409e4035d6b74c5142b66cc806fdd00a76ee249c6d13a6b60729580b9dd685"
+          },
+          "log_sha256": "3f66e69b8ca9f47d0da3e1597c818b80804951c2f103d2f565252663913fd940",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     2.74 sec"
+        },
+        {
+          "group": "core.sums",
+          "outputs": 72,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "4bbbdaf2ea2f97736b3cbe59567ffc880880d8a11e1a0443e39b0a9aec73ec69",
+            "gate": "b5bd8189256e9c709ab8b1011a9d18e1ac00df2bc6506357ebca22881a4ce8c5"
+          },
+          "log_sha256": "8416c04a79cb2f859b99d3c645a485345f79c9928ea3513c94b216497bcd772a",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     9.32 sec"
+        },
+        {
+          "group": "cpu",
+          "outputs": 74,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "be24bc9db7a25f0c02e5570a38c4c5abf0cde9e69793e816fe73e12102cc354f",
+            "gate": "9ee935272672cdf9c7d396fbcb042c639a8ccdd7add9f091a1c4c8ff99ad7e43"
+          },
+          "log_sha256": "424ab81dbd168d9c07a7f4661ac22c7eefc3c5e74325b4dfa4e8f30c8b3cb74a",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     8.43 sec"
+        },
+        {
+          "group": "cpu.u_csr",
+          "outputs": 330,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "6ba47f5dd395ff5649a68bae12dcce7b9d8e111532a0f8aec27121d89db4d373",
+            "gate": "0710323fa52f126805d6f7b2202413ed6b317c1825f8e4ffd10ede02ac1dc734"
+          },
+          "log_sha256": "692069a4846e2cb57c970de35fc323f7d953a19d89f38884a3b485c0b4a31cc6",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     5.99 sec"
+        },
+        {
+          "group": "cpu.u_pipe_reg_ex_mem",
+          "outputs": 153,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "f9e45835c7824256b760ed0d9f784c150f524bd4ce48c0ff1120565462b9948c",
+            "gate": "1bf30a2f8bf70f328d62dddc319f4cbfc9521f6a00a237110987d67fade0606b"
+          },
+          "log_sha256": "8cda8190e62268c9fd296bc1cf05f15c859e30407d73bfc06e1a755ffa599dc7",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     6.64 sec"
+        },
+        {
+          "group": "cpu.u_stage_id_ex.u_multiplier",
+          "outputs": 135,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "53cd5bdbe52de0f6111cb0f599dda9b18362c9eaef949cba70a4f851b1fcc6f8",
+            "gate": "3ad477b4e6dd8ed0573b0811eb9e01dbeffedf7398ec38bc47cf41062609e4d0"
+          },
+          "log_sha256": "3582030455246045293c635dfeccb2c7dc3e4ab0fb945b366acd686edbc90919",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     5.27 sec"
+        },
+        {
+          "group": "cpu.u_stage_id_ex.u_register_file",
+          "outputs": 1024,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "194cb3534137e83c18690e2730245bab2cdc9d85866ffc72873263b6319f217c",
+            "gate": "5fb647cc62f166fda5d79ede0dd148e2d6781c45a3a29b6f2642c617d31b7bf3"
+          },
+          "log_sha256": "877d715cb15482da1ecd6d51875f583fbcb6d2b2ffa40532ba726989048b0f02",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     5.26 sec"
+        },
+        {
+          "group": "cpu.u_stage_if",
+          "outputs": 196,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "7783d2226908b55a40b6d093cffac344d4f39ae83ee807dccaa54036782c3fba",
+            "gate": "08851ba6bd6f924efe94e23ce7b5f80d20684a12f4aff6b6dc81c9a67d3f836d"
+          },
+          "log_sha256": "1be3df8793bd1f5ecb6652a91a7801dfc84694da1682ded545d7970fc5dcc4e9",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     8.50 sec"
+        },
+        {
+          "group": "fabric",
+          "outputs": 76,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "7c48681ecc732a101575de5293b44887bf3da2def678fe10845ef327cd52fd50",
+            "gate": "5f127fd45a9916174c57e095575b830ac4aa7add5d947001b5f8262da48697ba"
+          },
+          "log_sha256": "424334a5d43245b261d38c8781f3b95931b1aba16684211fde2287096feb95b2",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     8.66 sec"
+        },
+        {
+          "group": "issuer",
+          "outputs": 183,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "6690ca0228772772fa67c8d5dbf4f39cf00be4abc56ab6ddda2a2208a86071d1",
+            "gate": "138960ea0e56cb36ea806e2ea01a17c87fff689286c4a159c781b63d25282322"
+          },
+          "log_sha256": "6dd7ff7a4581b03f2ca32c3aaedb3120a3b7b01e1093620f9e2dac1ace7bd15b",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     2.83 sec"
+        },
+        {
+          "group": "pins",
+          "outputs": 7,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "1fb0667b05fa584b577c8a402c54e21032ae90d5c163a769da3aee601ae2084c",
+            "gate": "d0eb19d25e573fd48e1bafe03e185b622f8a4b667ae813e0679db4128dfd8e45"
+          },
+          "log_sha256": "2fcbd8774eb7b17a61645828b744cc9657d30697d37ab21ada635380f3093f3a",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     0.01 sec"
+        },
+        {
+          "group": "reader",
+          "outputs": 168,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "380b9959b13b7531c5734d4046fb08e00726096b7bd3e8bd1686f04357cdb1c3",
+            "gate": "be968cefce80612c6992f464f60c9db18e18f1d48b62a01a2c58fa44209df22f"
+          },
+          "log_sha256": "6b7fa54cca5109ab06c22b6205b1050a3bc3cc39176ee1032dacbe73eeb6fe8c",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     1.61 sec"
+        },
+        {
+          "group": "rest",
+          "outputs": 134,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "16729e674e874ab2cf192428306ec4e7c71d01ba7ad22fc9bd8d5c3059187a83",
+            "gate": "b4f1753c10dae13dd42eb903f624d0bb5571980e38fddc4e2c9442b83b3d8865"
+          },
+          "log_sha256": "4bbb6525df2ab5483e2fa6d8febad87c334ada91f38efb06567dc084abf76b62",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     7.59 sec"
+        },
+        {
+          "group": "sram",
+          "outputs": 519,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "c7221407093f277c37da357719497566b4ac4259e13415d406ed2114ad7caaaf",
+            "gate": "48c450f93c094f866d06cbc85546ef8b17b3e9937f047e8d702bde5579a686a4"
+          },
+          "log_sha256": "e5349322a6569aecc96fb724a9c9a24cb57af15cd31a680a61e0f9defd216072",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =    28.70 sec"
+        },
+        {
+          "group": "wrapper",
+          "outputs": 220,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "0600dcd468be4df63024164dfd9261995a8419ca56d2f45deba3d50565f04096",
+            "gate": "c884ad089240414c80250fb30fa899928561830d81ef2ce00bae4bfab3133712"
+          },
+          "log_sha256": "2e76200c23d1dfd2e55a23dc5f253dd3f653796a02cf437b2e3d3fd3ba8f6f87",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     1.45 sec"
+        },
+        {
+          "group": "writer",
+          "outputs": 131,
+          "exit_code": 0,
+          "proved": true,
+          "sha256": {
+            "gold": "ca47b9a30f0ff54d94611e9dde58ebbc5e51abb61692836e93e02b9cd54a7b42",
+            "gate": "d75132a28e9db011a43e6f762fba25710b16d864802b7c7e41581a731036706c"
+          },
+          "log_sha256": "4ff32ce72c50be78f89ff0fa825676231a790c941850efc16470ada3472e275b",
+          "solver": "======== ABC command line \"cec -v -T 180 gold.blif gate.blif\"\nNetworks are equivalent.  Time =     1.79 sec"
+        }
+      ]
+    }
+  ]
+}

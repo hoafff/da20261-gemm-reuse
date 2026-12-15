@@ -1,0 +1,7 @@
+read_verilog -lib sram22_128x32m4w8.v sky130_sram_2kbyte_1rw1r_32x512_8.v
+read_slang --keep-hierarchy --top r4_standalone -f rtl/compact.f gen/r4_boot_fabric.sv gen/r4_boot_soc.sv extra/r4_serial_boot.sv extra/r4_standalone.sv
+hierarchy -check -top r4_standalone
+synth -top r4_standalone -flatten -noabc -noshare
+scc -expect 0
+write_json early.json
+select -count t:$_DFF*

@@ -1,0 +1,9 @@
+read_liberty -ignore_miss_func -ignore_miss_dir -ignore_miss_data_latch ss.lib
+blackbox DFFRX1 DFFSX1 DFFX1
+read_verilog -lib sram22_128x32m4w8.v sky130_sram_2kbyte_1rw1r_32x512_8.v
+read_verilog r4_standalone.v
+hierarchy -check -top r4_standalone
+flatten
+check -assert
+opt -full
+write_json gate.json
