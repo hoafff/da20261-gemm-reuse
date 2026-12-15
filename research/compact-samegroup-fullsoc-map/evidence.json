@@ -1,0 +1,1738 @@
+{
+  "arm_summaries": [
+    {
+      "arm": "A",
+      "cells_json_sha256": "59962423c23b594853b3379a8ef6ac87c972d07ee960ad4c17f9aa67882ce4eb",
+      "ff_count": 7316,
+      "ff_histogram": {
+        "DFFRX1": 2973,
+        "DFFSX1": 21,
+        "DFFX1": 4322
+      },
+      "history_state": [],
+      "inputs": {
+        "front-end/rtl/common/rv_fifo.sv": "b500191d334336d86cf01f76037deee41140067eac67862cf3161023b7bb6084",
+        "front-end/rtl/compact.f": "22c26d35c8ecce4e1ab7e3c3ad2f26343c7c7887326ee84db504f3e584cb996e",
+        "front-end/rtl/compact/instruction_decoder.v": "49a482398e493ef885627f567a290c7c64a213e7e98d5e965235d56384136a32",
+        "front-end/rtl/compact/r4_a_pack.svh": "061e741c6a6fa2b34babebb12d111555e8eff87f31b26b63552d73c23ffaf2c2",
+        "front-end/rtl/compact/r4_core.sv": "81379e0fa3f1045d7e8af2fb5ce3aa39a1cddca241f4c8f22191fee4540f9500",
+        "front-end/rtl/compact/r4_reader.sv": "e015a9fe76b663562fd5095e898b2e0225a5f5f8e6b909e6399a45a0b917e5a9",
+        "front-end/rtl/gemm/compute/r4_dot4.sv": "4fa8f92df31451d5ea2f8623827fc190d650c0e584c64b7936059db9564b1061",
+        "front-end/rtl/gemm/control/r4_control.sv": "40188bc3133b3930e404a05ad1b1633315d2bf3d582d1ba3ef826645133b4d0c",
+        "front-end/rtl/gemm/dma/issuer/r4_issuer.sv": "43f1b1005b28a18d77808bd1077201746a6f326d1648741e2c066ecf58ebbb96",
+        "front-end/rtl/gemm/dma/writer/r4_writer.sv": "58b798df2d0444a8a4818cd00b8a68518d51b9a3652a28843f01a225ea0a0eaf",
+        "front-end/rtl/mcu/bus/apb_bridge.v": "9d9873ba070678e3ef331b661cf2ea37ba8f2251cb169c07b9109c740587521c",
+        "front-end/rtl/mcu/core/alu.v": "d3f0acc8b5ced26852fc0f2c01317af8a8589467cc98d86fcdbc690cff0088d0",
+        "front-end/rtl/mcu/core/be_gen.v": "f082fc698549d60d4d907afc819017c6cf139b0323cdebf3f714683b186527d1",
+        "front-end/rtl/mcu/core/booth_multiplier_32b.v": "244f5dd926752dff9455ab350d79ad2afa71aeef5159a77c0f447b99ae654a0e",
+        "front-end/rtl/mcu/core/branch_comparator.v": "f267620fab4a204523b1dbbb702ec0dabf817fefa949ec962f82cc238968c5f2",
+        "front-end/rtl/mcu/core/core_top.v": "7a38b7bc062697e1b8010037f8c82056d911acfe6f295c418379143f2b5496a6",
+        "front-end/rtl/mcu/core/csr.v": "f1e1f2279a185e4c8525ab4edc65ef2e85745f0f0ea24c6818a29948a990e095",
+        "front-end/rtl/mcu/core/forwarding_unit.v": "6d4deffcf8bf649dcee21c2258240ad6fb507cb7ea3e61cf56389c4c15a52b88",
+        "front-end/rtl/mcu/core/hazard_unit.v": "6e41b3b5664e5368a1fb6d1297b043e4767b3cbaa589da1ce8e8e320174acc30",
+        "front-end/rtl/mcu/core/imm_gen.v": "6d0d47bf7fe44b90ba3fce2e51feb7c8edbb9d77338359d37ebce8f84c6a7dce",
+        "front-end/rtl/mcu/core/load_align.v": "16ba9aa24347adeff8d673764482039712c47efc1a37615700477ec53c7cfd80",
+        "front-end/rtl/mcu/core/pipe_reg_ex_mem.v": "b58ae45031de3ec14d20492bf0e590ed147ce26f73256d5b4d142655d68f1a91",
+        "front-end/rtl/mcu/core/pipe_reg_if_id.v": "5ca5426ddbd935bc37e706e1c7c80f60ac7b759e02d8e171787972694fdb26e3",
+        "front-end/rtl/mcu/core/register_file.v": "3a647c17cc74cf64ec8ed7abe43fe45185495bfbd800d9a3f8b3bcdc3c593b06",
+        "front-end/rtl/mcu/core/rvc_decompressor.v": "3eb145198011e1b813332cb9b3385fd98c3e17a5e1ed14e5580748d16382d82c",
+        "front-end/rtl/mcu/core/simd_mac_unit.v": "1f896ee11e7feb922a13133a5997c4041bc829be984ed73bb5924bc42dff88e3",
+        "front-end/rtl/mcu/core/st_align.v": "9d6aa5ae57aa70e02fd04ad0ab3234503f8032ac74b172f5a685065e8fc3fb06",
+        "front-end/rtl/mcu/core/stage_id_ex.v": "94d1175960d6f8d143f6bdfa8855b7afd9ed351792580dd6d7521a5d4651419f",
+        "front-end/rtl/mcu/core/stage_if.v": "992ac8599940e84094a790b9b515f5e27ae1a9146061980fde85aa2cf1732837",
+        "front-end/rtl/mcu/core/stage_mem_wb.v": "53c1681e7aff643f7d185983fd58106864a6c25814148903c73c3b65db411746",
+        "front-end/rtl/mcu/core/sync_2ff.v": "ed062842234ce212e6a528539f1cce265b6e9ecd981f056cee7f733a5b8502c5",
+        "front-end/rtl/mcu/defines/riscv_core_defines.vh": "0952c0a1c21f0a4c859a56843cf4f7e203ca0240b317f38119ea33aed1211c60",
+        "front-end/rtl/sky130/r4_operand_sram.sv": "d4023889415e4ac6720364ca4e4d4332a6e043779e7744581d3cad45bb503b04",
+        "front-end/rtl/sky130/r4_system_sram.sv": "0a61d4de4c604ca257071d9581f6e7f276c555abbf8e0d0838bf71c890d8c9b6",
+        "front-end/rtl/soc/fabric/r4_fabric.sv": "c9a5a4ca69d0fe374aabe8fdecd7f23c0d0c4c65ad212f6342f9a3268ba879a6",
+        "front-end/rtl/soc/r4_soc.sv": "39319bfffc01d8cd64f39b0ed9a213b6b391d556df7b04b06b84faf50c30be9b",
+        "vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v": "2712357fbc3d1ee3343c4bcb7d630de92ca87d869fb5d50d1d3cea967f288208",
+        "vendor/sky130-sram/sram22/sram22_128x32m4w8.v": "31ee21255cbe9471cccb25fdddbaec6ba93309445456a5e062a3b8920d7c30f9"
+      },
+      "macro_abi": {
+        "core.u_operand.ram": {
+          "clock_names": [
+            "clk"
+          ],
+          "master": "sram22_128x32m4w8",
+          "pins": {
+            "addr": [
+              "input",
+              7
+            ],
+            "ce": [
+              "input",
+              1
+            ],
+            "clk": [
+              "input",
+              1
+            ],
+            "din": [
+              "input",
+              32
+            ],
+            "dout": [
+              "output",
+              32
+            ],
+            "rstb": [
+              "input",
+              1
+            ],
+            "we": [
+              "input",
+              1
+            ],
+            "wmask": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[0].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[1].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[2].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[3].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[4].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[5].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[6].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[7].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        }
+      },
+      "macro_clock_inputs": 17,
+      "macro_footprint_sum_lef_um2": "2369795.395200",
+      "macro_signal_bits": 1063,
+      "map_sha256": "e81960984f4c87b021c1ad4b14cd7d751bdfd49bc9719d1e3b3ff2f6a07a40d9",
+      "mapped_reset_load_counts": {
+        "external_ff_async": 2,
+        "external_inputs": 2,
+        "internal_ff_async": 2992,
+        "internal_inputs": 3019
+      },
+      "netlist_json_sha256": "7dbd7e936c55c7810b2002e5df568761dc57677669a364cf3889ee8c1dda9e7d",
+      "netlist_sha256": "64c85764c56d2670b552ac5d2390c91f5215cb482cfbafa9d32380f4bd7936c9",
+      "port_abi": {
+        "clk": [
+          "input",
+          1
+        ],
+        "irq_gemm": [
+          "output",
+          1
+        ],
+        "sys_rst_n": [
+          "input",
+          1
+        ]
+      },
+      "ss_lib_sha256": "fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42",
+      "stdcell_area_um2": "798913.610",
+      "stdcell_count": 55284
+    },
+    {
+      "arm": "D0",
+      "cells_json_sha256": "2c7f5a12f862951cc49d1b9ae605461dfb21965958768b00af9614a09bcee120",
+      "ff_count": 7316,
+      "ff_histogram": {
+        "DFFRX1": 2973,
+        "DFFSX1": 21,
+        "DFFX1": 4322
+      },
+      "history_state": [],
+      "inputs": {
+        "front-end/rtl/common/rv_fifo.sv": "b500191d334336d86cf01f76037deee41140067eac67862cf3161023b7bb6084",
+        "front-end/rtl/compact.f": "22c26d35c8ecce4e1ab7e3c3ad2f26343c7c7887326ee84db504f3e584cb996e",
+        "front-end/rtl/compact/instruction_decoder.v": "49a482398e493ef885627f567a290c7c64a213e7e98d5e965235d56384136a32",
+        "front-end/rtl/compact/r4_a_pack.svh": "061e741c6a6fa2b34babebb12d111555e8eff87f31b26b63552d73c23ffaf2c2",
+        "front-end/rtl/compact/r4_core.sv": "af0b665380d93f871b7c20524616d335582bf1e23adc4d04bacfe3d7ad57e41f",
+        "front-end/rtl/compact/r4_reader.sv": "e015a9fe76b663562fd5095e898b2e0225a5f5f8e6b909e6399a45a0b917e5a9",
+        "front-end/rtl/gemm/compute/r4_dot4.sv": "4fa8f92df31451d5ea2f8623827fc190d650c0e584c64b7936059db9564b1061",
+        "front-end/rtl/gemm/control/r4_control.sv": "40188bc3133b3930e404a05ad1b1633315d2bf3d582d1ba3ef826645133b4d0c",
+        "front-end/rtl/gemm/dma/issuer/r4_issuer.sv": "43f1b1005b28a18d77808bd1077201746a6f326d1648741e2c066ecf58ebbb96",
+        "front-end/rtl/gemm/dma/writer/r4_writer.sv": "58b798df2d0444a8a4818cd00b8a68518d51b9a3652a28843f01a225ea0a0eaf",
+        "front-end/rtl/mcu/bus/apb_bridge.v": "9d9873ba070678e3ef331b661cf2ea37ba8f2251cb169c07b9109c740587521c",
+        "front-end/rtl/mcu/core/alu.v": "d3f0acc8b5ced26852fc0f2c01317af8a8589467cc98d86fcdbc690cff0088d0",
+        "front-end/rtl/mcu/core/be_gen.v": "f082fc698549d60d4d907afc819017c6cf139b0323cdebf3f714683b186527d1",
+        "front-end/rtl/mcu/core/booth_multiplier_32b.v": "244f5dd926752dff9455ab350d79ad2afa71aeef5159a77c0f447b99ae654a0e",
+        "front-end/rtl/mcu/core/branch_comparator.v": "f267620fab4a204523b1dbbb702ec0dabf817fefa949ec962f82cc238968c5f2",
+        "front-end/rtl/mcu/core/core_top.v": "7a38b7bc062697e1b8010037f8c82056d911acfe6f295c418379143f2b5496a6",
+        "front-end/rtl/mcu/core/csr.v": "f1e1f2279a185e4c8525ab4edc65ef2e85745f0f0ea24c6818a29948a990e095",
+        "front-end/rtl/mcu/core/forwarding_unit.v": "6d4deffcf8bf649dcee21c2258240ad6fb507cb7ea3e61cf56389c4c15a52b88",
+        "front-end/rtl/mcu/core/hazard_unit.v": "6e41b3b5664e5368a1fb6d1297b043e4767b3cbaa589da1ce8e8e320174acc30",
+        "front-end/rtl/mcu/core/imm_gen.v": "6d0d47bf7fe44b90ba3fce2e51feb7c8edbb9d77338359d37ebce8f84c6a7dce",
+        "front-end/rtl/mcu/core/load_align.v": "16ba9aa24347adeff8d673764482039712c47efc1a37615700477ec53c7cfd80",
+        "front-end/rtl/mcu/core/pipe_reg_ex_mem.v": "b58ae45031de3ec14d20492bf0e590ed147ce26f73256d5b4d142655d68f1a91",
+        "front-end/rtl/mcu/core/pipe_reg_if_id.v": "5ca5426ddbd935bc37e706e1c7c80f60ac7b759e02d8e171787972694fdb26e3",
+        "front-end/rtl/mcu/core/register_file.v": "3a647c17cc74cf64ec8ed7abe43fe45185495bfbd800d9a3f8b3bcdc3c593b06",
+        "front-end/rtl/mcu/core/rvc_decompressor.v": "3eb145198011e1b813332cb9b3385fd98c3e17a5e1ed14e5580748d16382d82c",
+        "front-end/rtl/mcu/core/simd_mac_unit.v": "1f896ee11e7feb922a13133a5997c4041bc829be984ed73bb5924bc42dff88e3",
+        "front-end/rtl/mcu/core/st_align.v": "9d6aa5ae57aa70e02fd04ad0ab3234503f8032ac74b172f5a685065e8fc3fb06",
+        "front-end/rtl/mcu/core/stage_id_ex.v": "94d1175960d6f8d143f6bdfa8855b7afd9ed351792580dd6d7521a5d4651419f",
+        "front-end/rtl/mcu/core/stage_if.v": "992ac8599940e84094a790b9b515f5e27ae1a9146061980fde85aa2cf1732837",
+        "front-end/rtl/mcu/core/stage_mem_wb.v": "53c1681e7aff643f7d185983fd58106864a6c25814148903c73c3b65db411746",
+        "front-end/rtl/mcu/core/sync_2ff.v": "ed062842234ce212e6a528539f1cce265b6e9ecd981f056cee7f733a5b8502c5",
+        "front-end/rtl/mcu/defines/riscv_core_defines.vh": "0952c0a1c21f0a4c859a56843cf4f7e203ca0240b317f38119ea33aed1211c60",
+        "front-end/rtl/sky130/r4_operand_sram.sv": "d4023889415e4ac6720364ca4e4d4332a6e043779e7744581d3cad45bb503b04",
+        "front-end/rtl/sky130/r4_system_sram.sv": "0a61d4de4c604ca257071d9581f6e7f276c555abbf8e0d0838bf71c890d8c9b6",
+        "front-end/rtl/soc/fabric/r4_fabric.sv": "c9a5a4ca69d0fe374aabe8fdecd7f23c0d0c4c65ad212f6342f9a3268ba879a6",
+        "front-end/rtl/soc/r4_soc.sv": "09bb9b38d7fb89240cde58efe9b236228e114eb4805e7e08b5f7e9c3f79a22eb",
+        "vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v": "2712357fbc3d1ee3343c4bcb7d630de92ca87d869fb5d50d1d3cea967f288208",
+        "vendor/sky130-sram/sram22/sram22_128x32m4w8.v": "31ee21255cbe9471cccb25fdddbaec6ba93309445456a5e062a3b8920d7c30f9"
+      },
+      "macro_abi": {
+        "core.u_operand.ram": {
+          "clock_names": [
+            "clk"
+          ],
+          "master": "sram22_128x32m4w8",
+          "pins": {
+            "addr": [
+              "input",
+              7
+            ],
+            "ce": [
+              "input",
+              1
+            ],
+            "clk": [
+              "input",
+              1
+            ],
+            "din": [
+              "input",
+              32
+            ],
+            "dout": [
+              "output",
+              32
+            ],
+            "rstb": [
+              "input",
+              1
+            ],
+            "we": [
+              "input",
+              1
+            ],
+            "wmask": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[0].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[1].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[2].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[3].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[4].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[5].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[6].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[7].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        }
+      },
+      "macro_clock_inputs": 17,
+      "macro_footprint_sum_lef_um2": "2369795.395200",
+      "macro_signal_bits": 1063,
+      "map_sha256": "e81960984f4c87b021c1ad4b14cd7d751bdfd49bc9719d1e3b3ff2f6a07a40d9",
+      "mapped_reset_load_counts": {
+        "external_ff_async": 2,
+        "external_inputs": 2,
+        "internal_ff_async": 2992,
+        "internal_inputs": 3021
+      },
+      "netlist_json_sha256": "422bed84e28d6381e3192cbf3ca8e6de8712e493753785beffccfc5255d95a0d",
+      "netlist_sha256": "e1752b2c5f34678060f9020513f3c22ac9cf683b350a5b7078e1d2ea09774f99",
+      "port_abi": {
+        "clk": [
+          "input",
+          1
+        ],
+        "irq_gemm": [
+          "output",
+          1
+        ],
+        "sys_rst_n": [
+          "input",
+          1
+        ]
+      },
+      "ss_lib_sha256": "fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42",
+      "stdcell_area_um2": "800400.199",
+      "stdcell_count": 55573
+    },
+    {
+      "arm": "D1",
+      "cells_json_sha256": "32f51d8c1396b40d3e268c5c3e015d0f45b376d18c4c1c8bf6857e64a09220eb",
+      "ff_count": 7317,
+      "ff_histogram": {
+        "DFFRX1": 2974,
+        "DFFSX1": 21,
+        "DFFX1": 4322
+      },
+      "history_state": [
+        {
+          "CK_is_top_clk": true,
+          "D_is_group": true,
+          "RN_is_internal_rst_n": true,
+          "inst": "_111627_",
+          "master": "DFFRX1"
+        }
+      ],
+      "inputs": {
+        "front-end/rtl/common/rv_fifo.sv": "b500191d334336d86cf01f76037deee41140067eac67862cf3161023b7bb6084",
+        "front-end/rtl/compact.f": "22c26d35c8ecce4e1ab7e3c3ad2f26343c7c7887326ee84db504f3e584cb996e",
+        "front-end/rtl/compact/instruction_decoder.v": "49a482398e493ef885627f567a290c7c64a213e7e98d5e965235d56384136a32",
+        "front-end/rtl/compact/r4_a_pack.svh": "061e741c6a6fa2b34babebb12d111555e8eff87f31b26b63552d73c23ffaf2c2",
+        "front-end/rtl/compact/r4_core.sv": "af0b665380d93f871b7c20524616d335582bf1e23adc4d04bacfe3d7ad57e41f",
+        "front-end/rtl/compact/r4_reader.sv": "e015a9fe76b663562fd5095e898b2e0225a5f5f8e6b909e6399a45a0b917e5a9",
+        "front-end/rtl/gemm/compute/r4_dot4.sv": "4fa8f92df31451d5ea2f8623827fc190d650c0e584c64b7936059db9564b1061",
+        "front-end/rtl/gemm/control/r4_control.sv": "40188bc3133b3930e404a05ad1b1633315d2bf3d582d1ba3ef826645133b4d0c",
+        "front-end/rtl/gemm/dma/issuer/r4_issuer.sv": "43f1b1005b28a18d77808bd1077201746a6f326d1648741e2c066ecf58ebbb96",
+        "front-end/rtl/gemm/dma/writer/r4_writer.sv": "58b798df2d0444a8a4818cd00b8a68518d51b9a3652a28843f01a225ea0a0eaf",
+        "front-end/rtl/mcu/bus/apb_bridge.v": "9d9873ba070678e3ef331b661cf2ea37ba8f2251cb169c07b9109c740587521c",
+        "front-end/rtl/mcu/core/alu.v": "d3f0acc8b5ced26852fc0f2c01317af8a8589467cc98d86fcdbc690cff0088d0",
+        "front-end/rtl/mcu/core/be_gen.v": "f082fc698549d60d4d907afc819017c6cf139b0323cdebf3f714683b186527d1",
+        "front-end/rtl/mcu/core/booth_multiplier_32b.v": "244f5dd926752dff9455ab350d79ad2afa71aeef5159a77c0f447b99ae654a0e",
+        "front-end/rtl/mcu/core/branch_comparator.v": "f267620fab4a204523b1dbbb702ec0dabf817fefa949ec962f82cc238968c5f2",
+        "front-end/rtl/mcu/core/core_top.v": "7a38b7bc062697e1b8010037f8c82056d911acfe6f295c418379143f2b5496a6",
+        "front-end/rtl/mcu/core/csr.v": "f1e1f2279a185e4c8525ab4edc65ef2e85745f0f0ea24c6818a29948a990e095",
+        "front-end/rtl/mcu/core/forwarding_unit.v": "6d4deffcf8bf649dcee21c2258240ad6fb507cb7ea3e61cf56389c4c15a52b88",
+        "front-end/rtl/mcu/core/hazard_unit.v": "6e41b3b5664e5368a1fb6d1297b043e4767b3cbaa589da1ce8e8e320174acc30",
+        "front-end/rtl/mcu/core/imm_gen.v": "6d0d47bf7fe44b90ba3fce2e51feb7c8edbb9d77338359d37ebce8f84c6a7dce",
+        "front-end/rtl/mcu/core/load_align.v": "16ba9aa24347adeff8d673764482039712c47efc1a37615700477ec53c7cfd80",
+        "front-end/rtl/mcu/core/pipe_reg_ex_mem.v": "b58ae45031de3ec14d20492bf0e590ed147ce26f73256d5b4d142655d68f1a91",
+        "front-end/rtl/mcu/core/pipe_reg_if_id.v": "5ca5426ddbd935bc37e706e1c7c80f60ac7b759e02d8e171787972694fdb26e3",
+        "front-end/rtl/mcu/core/register_file.v": "3a647c17cc74cf64ec8ed7abe43fe45185495bfbd800d9a3f8b3bcdc3c593b06",
+        "front-end/rtl/mcu/core/rvc_decompressor.v": "3eb145198011e1b813332cb9b3385fd98c3e17a5e1ed14e5580748d16382d82c",
+        "front-end/rtl/mcu/core/simd_mac_unit.v": "1f896ee11e7feb922a13133a5997c4041bc829be984ed73bb5924bc42dff88e3",
+        "front-end/rtl/mcu/core/st_align.v": "9d6aa5ae57aa70e02fd04ad0ab3234503f8032ac74b172f5a685065e8fc3fb06",
+        "front-end/rtl/mcu/core/stage_id_ex.v": "94d1175960d6f8d143f6bdfa8855b7afd9ed351792580dd6d7521a5d4651419f",
+        "front-end/rtl/mcu/core/stage_if.v": "992ac8599940e84094a790b9b515f5e27ae1a9146061980fde85aa2cf1732837",
+        "front-end/rtl/mcu/core/stage_mem_wb.v": "53c1681e7aff643f7d185983fd58106864a6c25814148903c73c3b65db411746",
+        "front-end/rtl/mcu/core/sync_2ff.v": "ed062842234ce212e6a528539f1cce265b6e9ecd981f056cee7f733a5b8502c5",
+        "front-end/rtl/mcu/defines/riscv_core_defines.vh": "0952c0a1c21f0a4c859a56843cf4f7e203ca0240b317f38119ea33aed1211c60",
+        "front-end/rtl/sky130/r4_operand_sram.sv": "d4023889415e4ac6720364ca4e4d4332a6e043779e7744581d3cad45bb503b04",
+        "front-end/rtl/sky130/r4_system_sram.sv": "0a61d4de4c604ca257071d9581f6e7f276c555abbf8e0d0838bf71c890d8c9b6",
+        "front-end/rtl/soc/fabric/r4_fabric.sv": "c9a5a4ca69d0fe374aabe8fdecd7f23c0d0c4c65ad212f6342f9a3268ba879a6",
+        "front-end/rtl/soc/r4_soc.sv": "59b6f6bdc132ec2abdad3915190e6e68dee0ccf30af59a3843ad519d6bca73b3",
+        "vendor/sky130-sram/openram/sky130_sram_2kbyte_1rw1r_32x512_8.v": "2712357fbc3d1ee3343c4bcb7d630de92ca87d869fb5d50d1d3cea967f288208",
+        "vendor/sky130-sram/sram22/sram22_128x32m4w8.v": "31ee21255cbe9471cccb25fdddbaec6ba93309445456a5e062a3b8920d7c30f9"
+      },
+      "macro_abi": {
+        "core.u_operand.ram": {
+          "clock_names": [
+            "clk"
+          ],
+          "master": "sram22_128x32m4w8",
+          "pins": {
+            "addr": [
+              "input",
+              7
+            ],
+            "ce": [
+              "input",
+              1
+            ],
+            "clk": [
+              "input",
+              1
+            ],
+            "din": [
+              "input",
+              32
+            ],
+            "dout": [
+              "output",
+              32
+            ],
+            "rstb": [
+              "input",
+              1
+            ],
+            "we": [
+              "input",
+              1
+            ],
+            "wmask": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[0].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[1].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[2].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[3].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[4].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[5].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[6].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        },
+        "fabric.u_sysram.banks[7].ram": {
+          "clock_names": [
+            "clk0",
+            "clk1"
+          ],
+          "master": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pins": {
+            "addr0": [
+              "input",
+              9
+            ],
+            "addr1": [
+              "input",
+              9
+            ],
+            "clk0": [
+              "input",
+              1
+            ],
+            "clk1": [
+              "input",
+              1
+            ],
+            "csb0": [
+              "input",
+              1
+            ],
+            "csb1": [
+              "input",
+              1
+            ],
+            "din0": [
+              "input",
+              32
+            ],
+            "dout0": [
+              "output",
+              32
+            ],
+            "dout1": [
+              "output",
+              32
+            ],
+            "web0": [
+              "input",
+              1
+            ],
+            "wmask0": [
+              "input",
+              4
+            ]
+          }
+        }
+      },
+      "macro_clock_inputs": 17,
+      "macro_footprint_sum_lef_um2": "2369795.395200",
+      "macro_signal_bits": 1063,
+      "map_sha256": "e81960984f4c87b021c1ad4b14cd7d751bdfd49bc9719d1e3b3ff2f6a07a40d9",
+      "mapped_reset_load_counts": {
+        "external_ff_async": 2,
+        "external_inputs": 2,
+        "internal_ff_async": 2993,
+        "internal_inputs": 3018
+      },
+      "netlist_json_sha256": "7b85c5731a28a59ed78f8092111b89b97c269b82c1c766e293f650adc51968b2",
+      "netlist_sha256": "2500ec77e33a03be036d8c0aa82e7a36b95d88e528fbcbcb9a1c149cb747359f",
+      "port_abi": {
+        "clk": [
+          "input",
+          1
+        ],
+        "irq_gemm": [
+          "output",
+          1
+        ],
+        "sys_rst_n": [
+          "input",
+          1
+        ]
+      },
+      "ss_lib_sha256": "fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42",
+      "stdcell_area_um2": "807351.706",
+      "stdcell_count": 56211
+    }
+  ],
+  "audit": {
+    "baseline_manifest_git_blob": "8ca8ed0e9fd13e058f91a97124fa59f50971169e",
+    "designs": {
+      "A": {
+        "core": "81379e0fa3f1045d7e8af2fb5ce3aa39a1cddca241f4c8f22191fee4540f9500",
+        "soc": "39319bfffc01d8cd64f39b0ed9a213b6b391d556df7b04b06b84faf50c30be9b"
+      },
+      "D0": {
+        "core": "af0b665380d93f871b7c20524616d335582bf1e23adc4d04bacfe3d7ad57e41f",
+        "soc": "09bb9b38d7fb89240cde58efe9b236228e114eb4805e7e08b5f7e9c3f79a22eb"
+      },
+      "D1": {
+        "core": "af0b665380d93f871b7c20524616d335582bf1e23adc4d04bacfe3d7ad57e41f",
+        "soc": "59b6f6bdc132ec2abdad3915190e6e68dee0ccf30af59a3843ad519d6bca73b3"
+      }
+    },
+    "fixed_pins": {
+      "clock": "clk",
+      "irq": "irq_gemm",
+      "reset": "sys_rst_n"
+    },
+    "future_die_um2": 4650000,
+    "future_requested_core_box_area_um2": 4380600,
+    "macro_footprints": {
+      "sky130_sram_2kbyte_1rw1r_32x512_8": {
+        "height_um": "416.54",
+        "instances": 8,
+        "lef_sha256": "e35072ac14a991285619477f13c80fd3837e76ef7ed354ae6ab80d9232ce7a2e",
+        "total_area_um2": "2276307.792",
+        "width_um": "683.1"
+      },
+      "sram22_128x32m4w8": {
+        "height_um": "224.320",
+        "instances": 1,
+        "lef_sha256": "8dbd4d9e2db1e7617303cc7b493f530ba1275b5d364081a59daeb9907deb10c8",
+        "total_area_um2": "93487.603200",
+        "width_um": "416.760"
+      }
+    },
+    "macro_lef_sum_area_um2": "2369795.395200",
+    "mapping_script_sha256": "e81960984f4c87b021c1ad4b14cd7d751bdfd49bc9719d1e3b3ff2f6a07a40d9",
+    "prospective_harness_only": {
+      "floor_sha256": "fee21869b63d505cd0b00321d3d54e46b50ceeefb048258f8b44d03906df38e8",
+      "measurement_sha256": "d19f9b6c676368495ef8d4ae6fac22a7825fd953da8b1e5136c06d64b034fbc3",
+      "placing_sha256": "9abd389c652e2c0446ce54e0a99b02c9bbbe38262f5c3387cf96c50a74d58675",
+      "raw_sdc_sha256": "4d5fd09f8dc23086f988590cce87db5c7fb7c3482658966cacfe860d50a11404",
+      "reset_repair_v2_sha256": "0d2c7fe2e43a029573ce9cf9f064ae9b771a98e0ce81d15ce41124f957ec4439"
+    },
+    "revision": "508ccd28ad5d3a4d3fceb660b3e46b5d59a30cfb",
+    "scope": "mapping only; macro bbox area from LEF; no delays placed or routed; no product changes",
+    "standalone_manifest_git_blob": "4e333807f85bf6d9e743a9c22266663e06f55be1",
+    "synthesis_technology": {
+      "9T_LEF_sha256": "746d1693db435ab539e56596184fd15ed8eb668a7fc8b384a12817de21533ef3",
+      "9T_SS_1v62_125C_sha256": "fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42",
+      "SRAM_blackboxes_during_mapping": true,
+      "macro_views_manifest_sha256": "f188b39eab50a44a81aa37b3a8e5b8f66adc8fbe867d8dfdbf7dc360d400ce61",
+      "mapping_target_ps": 12000
+    },
+    "tool": {
+      "abc": "UC Berkeley, ABC 1.01 (compiled Dec 14 2026 14:52:12)",
+      "abc_executable_sha256": "9a47b87ed0f705246d61b289669c5540a42f31203da2c7971e35baed9fdfb4cf",
+      "mapping_guard_s_per_arm": 240,
+      "math_thread_limit": 1,
+      "sequential": true,
+      "yosys": "Yosys 0.71+245 (git sha1 db1aa28dd, Release, Clang /usr/bin/clang++ 21.1.8)",
+      "yosys_executable_sha256": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6"
+    }
+  },
+  "compare": {
+    "D0_vs_A": {
+      "ff_delta": 0,
+      "stdcell_area_pct": "0.186076314308877526820453100",
+      "stdcell_count_delta": 289
+    },
+    "D1_vs_A": {
+      "ff_delta": 1,
+      "stdcell_area_pct": "1.056196301374813229180061200",
+      "stdcell_count_delta": 927
+    },
+    "D1_vs_D0": {
+      "ff_delta": 1,
+      "stdcell_area_pct": "0.868503907006150057191577500",
+      "stdcell_count_delta": 638
+    }
+  },
+  "primary_area_gate_le_1pct": true,
+  "stage": "matched-synthesis-only; no STA/no clocks placed/no layout/no physical release",
+  "structural_fixture": "PASS: no logical SCC; read-back check-assert, modeled primitive ABI; not LEC"
+}

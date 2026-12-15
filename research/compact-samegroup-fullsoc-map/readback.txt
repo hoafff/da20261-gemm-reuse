@@ -1,0 +1,1 @@
+VERIFY full SoC synthesis A/D0/D1: 3/3 exact serialized/hash/stat/SCC; ABI 3/9/1063/17; no STA or LEC
