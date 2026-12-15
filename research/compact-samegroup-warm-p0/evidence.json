@@ -1,0 +1,264 @@
+{
+  "control": {
+    "cut": null,
+    "epochs": [
+      {
+        "accepted_c": 256,
+        "accepted_reads": 640,
+        "acks": [
+          1058,
+          1791,
+          2525,
+          3253
+        ],
+        "c_readback_count": 256,
+        "complete": 3253,
+        "cpu_scratch_returns": 1112,
+        "discarded_debt": null,
+        "first_candidate": [
+          1079,
+          8360,
+          1,
+          4,
+          1,
+          1
+        ],
+        "guard_readback_count": 2,
+        "mailbox": {
+          "0ff8": "00000000",
+          "0ffc": "0000ce00"
+        },
+        "p0_contest_wins": {
+          "C": 61,
+          "D": 153
+        },
+        "response_counts": {
+          "CR": 1371,
+          "CW": 3,
+          "DR": 640,
+          "DW": 256
+        },
+        "retired_a": 128,
+        "retired_b": 512,
+        "retired_c": 256,
+        "shape": [
+          8,
+          32,
+          64
+        ],
+        "start": 46
+      }
+    ],
+    "release": [
+      [
+        "cold",
+        4,
+        49000
+      ]
+    ],
+    "reset_samples": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        1
+      ]
+    ],
+    "sha256": "f55f825c60aaf4572c15cb4ff64cf52e0a85e1be5deb26fe1ccbb7a020f06849"
+  },
+  "control_through_cut_sha256": "895b7543fdc231e5b9339cdda5ba9a2db9a494cb8448abb5a9ce3e35f357563a",
+  "warm": {
+    "cut": 1079,
+    "epochs": [
+      {
+        "accepted_c": 64,
+        "accepted_reads": 267,
+        "acks": [
+          1058
+        ],
+        "c_readback_count": 0,
+        "complete": null,
+        "cpu_scratch_returns": 361,
+        "discarded_debt": [
+          1079,
+          "D",
+          0,
+          8360
+        ],
+        "first_candidate": [
+          1079,
+          8360,
+          1,
+          4,
+          1,
+          1
+        ],
+        "guard_readback_count": 0,
+        "mailbox": {},
+        "p0_contest_wins": {
+          "C": 17,
+          "D": 38
+        },
+        "response_counts": {
+          "CR": 362,
+          "CW": 1,
+          "DR": 266,
+          "DW": 64
+        },
+        "retired_a": 128,
+        "retired_b": 138,
+        "retired_c": 64,
+        "shape": [
+          8,
+          32,
+          64
+        ],
+        "start": 46
+      },
+      {
+        "accepted_c": 112,
+        "accepted_reads": 430,
+        "acks": [
+          2654,
+          3456
+        ],
+        "c_readback_count": 112,
+        "complete": 3456,
+        "cpu_scratch_returns": 808,
+        "discarded_debt": null,
+        "first_candidate": null,
+        "guard_readback_count": 2,
+        "mailbox": {
+          "0ff8": "00000000",
+          "0ffc": "fffe8da0"
+        },
+        "p0_contest_wins": {
+          "C": 20,
+          "D": 111
+        },
+        "response_counts": {
+          "CR": 923,
+          "CW": 2,
+          "DR": 430,
+          "DW": 112
+        },
+        "retired_a": 138,
+        "retired_b": 292,
+        "retired_c": 112,
+        "shape": [
+          7,
+          16,
+          73
+        ],
+        "start": 1127
+      }
+    ],
+    "release": [
+      [
+        "cold",
+        4,
+        49000
+      ],
+      [
+        "warm",
+        1083,
+        12997000
+      ]
+    ],
+    "reset_samples": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        1
+      ],
+      [
+        1080,
+        0,
+        0
+      ],
+      [
+        1081,
+        0,
+        0
+      ],
+      [
+        1082,
+        0,
+        0
+      ],
+      [
+        1083,
+        0,
+        0
+      ],
+      [
+        1084,
+        1,
+        0
+      ],
+      [
+        1085,
+        1,
+        1
+      ]
+    ],
+    "sha256": "eeda264dd893481deb0233c8d127bcf6d3eb821b8d205ee9614aed9e485de12e"
+  },
+  "witness": [
+    1079,
+    8360,
+    1,
+    4,
+    1,
+    1
+  ]
+}
