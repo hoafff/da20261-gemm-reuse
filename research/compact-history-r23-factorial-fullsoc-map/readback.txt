@@ -1,0 +1,1 @@
+VERIFY 4/4 read-back artifacts and exact Liberty sum; 3 ports, 9 SRAM, 17 clocks, 4 Dot4; arithmetic of size interaction no STA or formal.

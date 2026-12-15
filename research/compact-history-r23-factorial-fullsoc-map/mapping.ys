@@ -1,0 +1,17 @@
+read_verilog -lib sram22_128x32m4w8.v sky130_sram_2kbyte_1rw1r_32x512_8.v
+read_slang --keep-hierarchy --top r4_soc -G A_ONLY=1 -G RETAIN_A=1 -G DMA_E1=1 -f rtl/compact.f
+hierarchy -check -top r4_soc
+synth -top r4_soc -flatten -noabc -noshare
+scc -expect 0
+dfflibmap -liberty ss.lib
+abc -D 12000 -liberty ss.lib
+clean
+write_verilog -noattr -noexpr r4_soc.v
+design -reset
+read_liberty -lib ss.lib
+read_verilog -lib sram22_128x32m4w8.v sky130_sram_2kbyte_1rw1r_32x512_8.v
+read_verilog r4_soc.v
+hierarchy -check -top r4_soc
+check -assert
+tee -o cells.json stat -json -liberty ss.lib
+write_json netlist.json
