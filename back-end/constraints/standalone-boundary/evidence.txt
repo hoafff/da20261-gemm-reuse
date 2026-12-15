@@ -1,0 +1,18 @@
+SOURCE 3178b13f1c92a1d0b856093b76d43f3f977b764b published blobs 8 base 38 map + Liberty inputs 11 OpenSTA 2.6.0
+SCHEMA target12 blank, synthetic-through-public-CLI, duplicate-key, extra-port rejected; missing leaf 89 bad number/bound/phase 294
+REGRESSION target12 CLI empty stdout for 17 isolated failures; stripped labels 11 ; collapsed TX/RX 6 ; valid phase pairs 2
+SYNTHETIC_ONLY target12 SDC SHA256 d8941bff53caeebe3511b8e52e88bc809e9a9d33072df680f50479f011609883
+PORTS 11/11; clock pins 7551; IRQ load-only, no host capture; unrestrained: irq_gemm _104690_/D u_soc.core.u_operand.ram/rstb
+MIN=MAX identities: ext_rst:2, boot_rst:145, boot_run_rst:3065, load_data:58, load_valid:161, load_ready:1, boot_run:1, boot_error:1, boot_timeout:1, result_valid:1, result_data:1, irq_gemm:0
+ASYNC union 3212/3212; OpenRAM all 8 banks csb0, web0, din0[31]; FF-D 145 valid / 50 data
+EDGES 30 panels checked; virtual TX @4.500000, RX @7.500000 ns. Inbound setup/hold 7.500000/4.500000; outbound 7.500000/4.500000 ns, before offsets. Bank0 P0 capture rise, Q launch fall.
+Recovery/removal exemplars 3/3 sources. No timing decision.
+SCHEMA kiwi16 blank, synthetic-through-public-CLI, duplicate-key, extra-port rejected; missing leaf 89 bad number/bound/phase 295
+REGRESSION kiwi16 CLI empty stdout for 11 isolated failures; stripped labels 11 ; collapsed TX/RX 0 ; valid phase pairs 0
+SYNTHETIC_ONLY kiwi16 SDC SHA256 9f71e30bfa51ce0f21743045fe0512c03aa527444874ce4dbb6501db8924f7cb
+PORTS 11/11; clock pins 7551; IRQ load-only, no host capture; unrestrained: irq_gemm _104690_/D u_soc.core.u_operand.ram/rstb
+MIN=MAX identities: ext_rst:2, boot_rst:145, boot_run_rst:3065, load_data:58, load_valid:161, load_ready:1, boot_run:1, boot_error:1, boot_timeout:1, result_valid:1, result_data:1, irq_gemm:0
+ASYNC union 3212/3212; OpenRAM all 8 banks csb0, web0, din0[31]; FF-D 145 valid / 50 data
+EDGES 30 panels checked; virtual TX @296.296296, RX @259.259259 ns. Inbound setup/hold 296.296296/296.296296; outbound 259.259259/333.333333 ns, before offsets. Bank0 P0 capture rise, Q launch fall.
+Recovery/removal exemplars 3/3 sources. No timing decision.
+COMPLETENESS TEST ONLY. No real I/O envelope, slack, pad validation or timing closure.
