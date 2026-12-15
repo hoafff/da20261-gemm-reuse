@@ -1,0 +1,82 @@
+{
+  "scope": "Isolated r4_core, A_ONLY=1 and RETAIN_A=1, separate from functional standalone full-SoC simulation.",
+  "source_metrics_sha256": "2b34f30820671f735e903d69a8cb39de88336985b35717deb162e8b5abf537cc",
+  "yosys": "0.71+245 db1aa28dd, Slang frontend",
+  "xc7_mapping": "synth_xilinx -top r4_core -family xc7 -flatten -noiopad -noclkbuf; ABC9 observed; one opaque SRAM22",
+  "logic_luts": "sum of LUT1 to LUT6 instances; FF is sum of mapped FD* flip-flops; RAM32M and MUXF not in logic LUT count",
+  "asic_mapping": "SKY130 9T SS 1.62 V 125 C; synth -flatten -noabc -noshare; dfflibmap; abc -D 12000 -liberty",
+  "asic_liberty_sha256": "fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42",
+  "sta": "OpenSTA 2.6.0 aa598a2f14; ideal 12 ns clock, rst_n=1, 0.10 ns clock and input transition, 1 ns I/O delay, 20 fF output load; no placement or wire RC; SRAM22 opaque (47 input and 32 output bits, no timing arcs).",
+  "arms": {
+    "original": {
+      "core_sha256": "81379e0fa3f1045d7e8af2fb5ce3aa39a1cddca241f4c8f22191fee4540f9500",
+      "xc7": {
+        "LUT": 6848,
+        "FF": 3220,
+        "RAM32M": 13,
+        "DSP48E1": 21,
+        "MUXF7": 6,
+        "MUXF8": 2,
+        "CARRY4": 189
+      },
+      "asic_standard_cell_count": 27325,
+      "asic_standard_cell_area_um2": 387468.265,
+      "setup_worst_slack_ns": -49.0387,
+      "setup_c_bank_feedback_slack_ns": -16.3723,
+      "setup_dot4_sums_to_c_bank_slack_ns": -15.0167,
+      "setup_worst_path_launch_signals": [
+        "p1_tag[0]"
+      ],
+      "setup_worst_path_capture_signals": [
+        "accum[9][127]"
+      ]
+    },
+    "dual": {
+      "core_sha256": "645daf32a320ac31d11d388a7049176d922a0315115e274dcbb9a5447a68769c",
+      "xc7": {
+        "LUT": 6163,
+        "FF": 2644,
+        "RAM32M": 13,
+        "DSP48E1": 21,
+        "MUXF7": 45,
+        "MUXF8": 21,
+        "CARRY4": 177
+      },
+      "asic_standard_cell_count": 24681,
+      "asic_standard_cell_area_um2": 340437.123,
+      "setup_worst_slack_ns": -39.8551,
+      "setup_c_bank_feedback_slack_ns": -9.8689,
+      "setup_dot4_sums_to_c_bank_slack_ns": -8.6612,
+      "setup_worst_path_launch_signals": [
+        "p1_tag[0]"
+      ],
+      "setup_worst_path_capture_signals": [
+        "remain[126]"
+      ]
+    },
+    "shared": {
+      "core_sha256": "1074658ef56503b132f2f2fd08a37d360753b3331087deef86430d8fabbdf34b",
+      "xc7": {
+        "LUT": 5379,
+        "FF": 2644,
+        "RAM32M": 13,
+        "DSP48E1": 21,
+        "MUXF7": 53,
+        "MUXF8": 25,
+        "CARRY4": 177
+      },
+      "asic_standard_cell_count": 24107,
+      "asic_standard_cell_area_um2": 325634.547,
+      "setup_worst_slack_ns": -26.4231,
+      "setup_c_bank_feedback_slack_ns": -10.0389,
+      "setup_dot4_sums_to_c_bank_slack_ns": -8.3132,
+      "setup_worst_path_launch_signals": [
+        "state[3]"
+      ],
+      "setup_worst_path_capture_signals": [
+        "remain[47]"
+      ]
+    }
+  },
+  "limit": "Derived saved summaries only; not executable STA replay. Standard-cell-only area. No hold, Fmax, whole-SoC, FPGA fit, P&R, die area, power, or signoff claims."
+}

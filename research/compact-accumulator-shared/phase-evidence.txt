@@ -1,0 +1,2 @@
+dual hold {'CLEAR_C': 8, 'LOAD_A': 99, 'LOAD_B': 15, 'PACK': 868, 'WAIT_LAST': 42} commit {'ISSUE': 2156, 'RETIRE': 476}
+shared hold {'CLEAR_C': 8, 'LOAD_A': 99, 'LOAD_B': 15, 'PACK': 868, 'WAIT_LAST': 42} commit {'ISSUE': 2156, 'RETIRE': 476}

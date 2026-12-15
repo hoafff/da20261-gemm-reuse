@@ -1,0 +1,32 @@
+--- dual/r4_core.sv
++++ shared/r4_core.sv
+@@ -199,6 +199,7 @@
+     logic [63:0] pipe_a,pipe_b;
+     logic signed [17:0] sums[0:3];
+     logic signed [22:0] accum[0:15][0:3];
++    wire signed [22:0] bank_read[0:3];
+     wire [31:0] b_column[0:1];
+     for(genvar j=0;j<2;j++) begin : columns
+         for(genvar t=0;t<4;t++) begin : byte_lane
+@@ -212,7 +213,7 @@
+     wire [3:0] overflow_lane;
+     wire signed [23:0] updated[0:3];
+     for(genvar u=0;u<4;u++) begin : add_lane
+-        wire signed [22:0] old_c = accum[p1_tag.ctx][u];
++        wire signed [22:0] old_c = bank_read[u];
+         assign updated[u] = $signed({old_c[22],old_c}) +
+                             $signed({{6{sums[u][17]}},sums[u]});
+         assign overflow_lane[u] = updated[u][23]!=updated[u][22];
+@@ -270,7 +271,11 @@
+     wire pack_last = oi+1==rm && oj+1==rn;
+     wire [3:0] pack_ctx = {oi[2:1],oj[2:1]};
+     wire [1:0] pack_lane = {oi[0],oj[0]};
+-    wire signed [22:0] pack_c = accum[pack_ctx][pack_lane];
++    wire [3:0] bank_ctx = (state==PACK) ? pack_ctx : p1_tag.ctx;
++    for(genvar j=0;j<4;j++) begin : bank_read_lanes
++        assign bank_read[j] = accum[bank_ctx][j];
++    end
++    wire signed [22:0] pack_c = bank_read[pack_lane];
+     wire [31:0] pack_word = {{9{pack_c[22]}},pack_c};
+     wire pack_ready;
+     wire [36:0] out_packet;
