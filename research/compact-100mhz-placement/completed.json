@@ -1,0 +1,12 @@
+{
+  "A": {
+    "log_sha256": "3b20b139e2b781119245155ed4435a6eee18a21199b4f7a284ac77d92dde50fb",
+    "trial_def_unchanged": true,
+    "trial_odb_unchanged": true
+  },
+  "D1": {
+    "log_sha256": "3d0e96451695e3392ab7ed933db1c424cc4e2a68e08e253f1b6d380f19ad09c5",
+    "trial_def_unchanged": true,
+    "trial_odb_unchanged": true
+  }
+}
