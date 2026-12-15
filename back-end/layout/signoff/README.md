@@ -4,8 +4,8 @@
 | --- | --- |
 | Layout so với netlist | Phiên bản PDK/deck, die, checksum GDS/DEF/CDL, LVS sạch hoặc waiver có người duyệt |
 | DRC, kết nối nguồn | Báo cáo DRC, antenna, PG connectivity, IR/EM theo mục tiêu lab |
-| Timing toàn `r4_soc` A1-Compact | SS 1,62 V / 125 °C cho standard cell và hai master SRAM, clock 12 ns sau CTS, SPEF trích từ route theo RC corner. Setup và hold đều có worst slack ≥ 0 ns và TNS = 0 ns. Kiểm timing qua 1 SRAM toán hạng và 8 bank hệ thống, coverage ký sinh và mọi ngoại lệ constraint. |
+| Timing toàn `r4_soc` A1-Compact | SS 1,62 V / 125 °C cho standard cell và hai master SRAM, clock 100 MHz (10 ns) sau CTS cho lượt `main1` mới, SPEF trích từ route theo RC corner. Setup và hold đều có worst slack ≥ 0 ns và TNS = 0 ns. Kiểm timing qua 1 SRAM toán hạng và 8 bank hệ thống, coverage ký sinh và mọi ngoại lệ constraint. |
 | Công suất | Corner, điện áp, clock thực, workload tạo activity, coverage SAIF/VCD, power stdcell/SRAM |
 | Logic sau mapping | Equivalence/GLS, model macro, điều kiện reset/boot và log workload |
 
-Ghi commit, profile, phiên bản PDK, công cụ, SDC, RC corner và hash đầu vào để truy vết từ GDS/DEF đến báo cáo STA. Hạng mục IC-PHY-01 đang mở. Repo đã có Liberty 9T ở SS. Hai Liberty SRAM cùng PVT, netlist toàn SoC đã route và SPEF là các đầu vào còn thiếu. [Đặc tả nghiệm thu](../../../SPEC.md#nghiệm-thu-vật-lý-toàn-soc) · [Trạng thái master SRAM](../../macros/README.md)
+Ghi commit, profile, phiên bản PDK, công cụ, SDC, RC corner và hash đầu vào để truy vết từ GDS/DEF đến báo cáo STA. IC-PHY-01 vẫn chưa nghiệm thu. Chu kỳ hiện hành không thay đổi phạm vi hay kết quả của các lần chạy trước. Repo đã có Liberty 9T ở SS. Hai Liberty SRAM cùng PVT, netlist toàn SoC đã route và SPEF là các đầu vào còn thiếu. [Ràng buộc hiện hành và điều kiện nghiệm thu](../../constraints/README.md) · [Trạng thái master SRAM](../../macros/README.md)

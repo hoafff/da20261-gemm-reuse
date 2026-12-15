@@ -14,7 +14,7 @@ SoC gồm MCU RISC-V, DMA và bộ tăng tốc nhân ma trận INT8, tích lũy 
 
 Trên cấu hình Compact đã đối chiếu 143.000 word kết quả của 704 job và chạy 8 ca IRQ lỗi qua reset ấm tới job mới. Sau lỗi, cùng số panel đã hoàn tất vẫn có thể để lại 64 hoặc 65 word C trong RAM. Phải bỏ toàn bộ C của job lỗi. [Log từng ca, giới hạn và lệnh kiểm lại](evidence/compact/rtl-study/README.md)
 
-**Mốc nghiệm thu** là layout sau route và STA toàn `r4_soc` với A1-Compact tại **SS, 1,62 V, 125 °C, chu kỳ 12 ns**. Cấu hình đích dùng một SRAM toán hạng 512 B và tám bank 2 KiB. Repo đã có Liberty standard-cell 9T đúng SS. Hai master SRAM còn thiếu Liberty ở đúng PVT này. [Tiêu chí IC-PHY-01](SPEC.md#nghiệm-thu-vật-lý-toàn-soc) · [Trạng thái view SRAM](back-end/macros/README.md)
+**Mục tiêu vật lý hiện hành trên `main1`** là **100 MHz (10 ns)** cho toàn `r4_soc` A1-Compact tại **SS, 1,62 V, 125 °C**. Đây là mục tiêu cho các lượt chạy mới, chưa phải kết quả đạt timing. Cấu hình đích dùng một SRAM toán hạng 512 B và tám bank 2 KiB. Repo đã có Liberty standard-cell 9T đúng SS. Hai master SRAM còn thiếu Liberty ở đúng PVT này. [Quyết định chu kỳ và các điều kiện IC-PHY-01](back-end/constraints/README.md) · [Trạng thái view SRAM](back-end/macros/README.md)
 
 **Nguồn CPU.** Compact kế thừa MCU tích hợp của DA20261 với bốn [bản vá](reference/README.md) và chọn [decoder riêng](front-end/rtl/compact/instruction_decoder.v) trong [filelist Compact](front-end/rtl/compact.f). Cấu hình đối chứng giữ decoder cũ. [Phạm vi thay đổi so với IP của Lab](reference/README.md#cpu-compact-v4)
 
