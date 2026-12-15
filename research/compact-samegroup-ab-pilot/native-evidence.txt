@@ -1,0 +1,15 @@
+SCALAR_PASS a=-128 b=-128 gap=0 C=16384 hold=5
+SCALAR_PASS a=-128 b=127 gap=1 C=-16256 hold=5
+SCALAR_PASS a=99 b=-8 gap=5 C=-792 hold=5
+SCALAR_PASS a=-5 b=11 gap=0 C=-55 hold=5
+SCALAR_PASS a=-5 b=12 gap=0 C=-60 hold=5
+SCALAR_PASS a=-5 b=13 gap=0 C=-65 hold=5
+NATIVE_PASS overlap=1 A_ONLY=1 Afirst=1 Bfirst=4 tie=1 aborts=3
+SCALAR_PASS a=-128 b=-128 gap=0 C=16384 hold=5
+SCALAR_PASS a=-128 b=127 gap=1 C=-16256 hold=5
+SCALAR_PASS a=99 b=-8 gap=5 C=-792 hold=5
+NATIVE_PASS overlap=0 A_ONLY=1 Afirst=0 Bfirst=0 tie=0 aborts=0
+SCALAR_PASS a=-128 b=-128 gap=0 C=16384 hold=5
+SCALAR_PASS a=-128 b=127 gap=1 C=-16256 hold=5
+SCALAR_PASS a=99 b=-8 gap=5 C=-792 hold=5
+NATIVE_PASS overlap=0 A_ONLY=0 Afirst=0 Bfirst=0 tie=0 aborts=0

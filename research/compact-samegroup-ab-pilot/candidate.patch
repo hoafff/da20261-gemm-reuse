@@ -1,0 +1,155 @@
+--- baseline/r4_core.sv
++++ candidate/r4_core.sv
+@@ -1,7 +1,7 @@
+ // Pack both TK64 A chunks consecutively when the entire row strip fits.
+ // Four signed Dot4 units, a single 128x32 1RW operand store and one K4 slab.
+ // The TK64 experiment streams B directly into that same slab.
+-module r4_core #(parameter bit A_ONLY=0, RETAIN_A=0)(
++module r4_core #(parameter bit A_ONLY=0, RETAIN_A=0, SAMEGROUP_AB=0)(
+     input logic clk,rst_n,cmd_valid, output logic cmd_ready, input logic [15:0] m,n,k,
+     input logic iv, output logic ir, input logic [31:0] idata, input logic [3:0] ikeep, input logic ilast,
+     output logic ov, input logic ordy, output logic [31:0] od, output logic [3:0] okeep, output logic olast,
+@@ -61,10 +61,15 @@
+     logic c_owned, slab_valid;
+     logic [3:0] c_panel;
+     slab_tag_t slab_tag;
+-    wire load = state==LOAD_A || state==LOAD_B;
+-    wire gather = state==READ_WORDS;
++    localparam bit AB_OVERLAP = A_ONLY && TK==64 && SAMEGROUP_AB;
++    logic a_started; // one explicit scheduler bit; no new operand payload
++    wire ab_group = AB_OVERLAP && state==LOAD_B;
++    wire ab_prep = ab_group && !a_started;
++    // B queues stop at the originally checked last word even if A is still gathering.
++    wire load = state==LOAD_A || (state==LOAD_B && !(ab_group && b_written));
++    wire gather = state==READ_WORDS || (ab_group && a_started);
+     wire compute = state==ISSUE || state==RETIRE;
+-    wire chunk_phase = load || state==PLAN || gather || compute;
++    wire chunk_phase = state==LOAD_A || state==LOAD_B || state==PLAN || gather || compute;
+     wire c_matches = c_owned && c_panel==owner.panel;
+     wire chunk_matches = chunk_reserved && chunk_desc==descriptor && c_matches;
+     wire multi_fit = a_strip_fits(rm, kd);
+@@ -169,7 +174,7 @@
+     always_ff @(posedge clk) begin
+         if(rst_n && !fatal_now && state!=FAILED) begin
+             for(int i=0;i<32;i++) begin
+-                if(state==PLAN) slab_a[i]<=0;
++                if(state==PLAN || ab_prep) slab_a[i]<=0;
+                 else if(response_valid && return_a[i])
+                     slab_a[i]<=ram_q[8*a_byte[i][1:0]+:8];
+                 if(!A_ONLY && state==PLAN) slab_b[i]<=0;
+@@ -315,18 +320,38 @@
+         (write_request && (written>=frame_limit || write_word>=128)) ||
+         (state==LOAD_A ? (a_written || b_written) : (!a_written || b_written)) ||
+         (A_ONLY && state==LOAD_B && load_intent && (stream_b==0 || |(stream_b & have_b))));
+-    wire reader_fault = (state==PLAN || gather || compute) &&
+-        (!a_written || !b_written || |(need_a & ~a_in_range) ||
++    // Only read A early once the current chunk owns both reservation and loaded A.
++    wire reader_fault = (state==PLAN || gather || compute || ab_prep) &&
++        (!a_written || (!ab_group && !b_written) || |(need_a & ~a_in_range) ||
+          (!A_ONLY && |(need_b & ~b_in_range)) || (slab_valid && slab_tag!=group_tag) ||
+          (state==PLAN && A_ONLY && have_b!=need_b));
++    wire ab_b_pop = ab_group && load_intent;
++    wire ab_b_last = ab_b_pop && final_word;
++    wire [31:0] ab_a_after = have_a | (response_valid ? return_a : 32'b0);
++    wire [31:0] ab_b_after = have_b | (ab_b_pop ? stream_b : 32'b0);
++    wire ab_a_done = gather && remain==0 && ab_a_after==need_a &&
++        (response_valid || (reserved_a|reserved_b)==0);
++    wire ab_b_done = ab_b_after==need_b &&
++        (b_written ? (icount==0 && accepted==0 && written==0) :
++                     (ab_b_last && icount==1 && accepted==frame_words && !(iv && ir)));
++    wire ab_join = ab_group && a_started && ab_a_done && ab_b_done;
++    // Both mask/debt boundaries are independently checked. A-last while B stalls
++    // is legal, as is a committed B-last awaiting A with native admission closed.
++    wire ab_fault = ab_group &&
++        ((ab_prep && (remain!=0 || response_valid || have_a!=0 || have_b!=0 ||
++                     reserved_a!=0 || reserved_b!=0 || b_written)) ||
++         (ab_b_last && ab_b_after!=need_b) ||
++         (b_written && (!a_started || !ab_b_done)));
++
+     wire issue_read_fault = read_request && (read_word>=128 || !remain[read_index] || !required[read_index] ||
+         (read_a|read_b)==0 || |(read_a & have_a) || |(read_b & have_b) ||
+         (response_valid && (|(read_a & reserved_a) || |(read_b & reserved_b))));
+     wire response_fault = response_valid && (response_tag!=slab_tag || remain[response_index] ||
+         (reserved_a|reserved_b)==0 || return_a!=reserved_a || return_b!=reserved_b ||
+         |(return_a & have_a) || |(return_b & have_b));
+-    wire missing_lanes = gather && remain==0 && (!response_valid ||
+-        (have_a|return_a)!=need_a || (have_b|return_b)!=need_b);
++    wire missing_lanes = gather && remain==0 &&
++        (ab_group ? !ab_a_done :
++         (!response_valid || (have_a|return_a)!=need_a || (have_b|return_b)!=need_b));
+     wire pipeline_fault = compute && (have_a!=need_a || have_b!=need_b ||
+         pending!=(p0_bit|p1_bit) || |(p0_bit & p1_bit) ||
+         (issue_intent && (!ctx_live(issue_ctx,last_ctx) || pending[issue_ctx])) ||
+@@ -337,7 +362,7 @@
+         (state==RETIRE && !p0_live && (!p1_live || p1_tag.ctx!=last_ctx)));
+     wire pack_fault = state==PACK && (oi>=rm || oj>=rn);
+     wire internal_error = unattributed_fault || loader_fault || reader_fault ||
+-                          issue_read_fault || response_fault || missing_lanes || pipeline_fault || pack_fault;
++                          issue_read_fault || response_fault || missing_lanes || pipeline_fault || pack_fault || ab_fault;
+     assign fatal_now = rst_n && state!=FAILED && (internal_error || frame_error);
+     wire known_fault_tag = !unattributed_fault &&
+                            ((chunk_phase && chunk_matches) || (state==PACK && c_matches));
+@@ -348,7 +373,7 @@
+             md<=0; nd<=0; kd<=0; m0<=0; n0<=0; k0<=0; kb<=0;
+             accepted<=0; written<=0; strip_a_retained<=0; a_written<=0; b_written<=0;
+             chunk_reserved<=0; chunk_desc<='0; c_owned<=0; c_panel<=0;
+-            slab_valid<=0; slab_tag<='0; remain<=0; have_a<=0; have_b<=0;
++            slab_valid<=0; a_started<=0; slab_tag<='0; remain<=0; have_a<=0; have_b<=0;
+             response_valid<=0; response_tag<='0; response_index<=0; reserved_a<=0; reserved_b<=0;
+             issue_ctx<=0; retire_ctx<=0; oi<=0; oj<=0;
+         end else if(fatal_now) begin
+@@ -357,16 +382,26 @@
+             native_panel<=known_fault_tag ? {4'd0,(state==PACK ? c_panel : chunk_desc.owner.panel)} : 8'hff;
+             native_chunk<=known_fault_tag && chunk_phase ? {6'd0,chunk_desc.owner.chunk} : 8'hff;
+             accepted<=0; written<=0; strip_a_retained<=0; a_written<=0; b_written<=0;
+-            chunk_reserved<=0; c_owned<=0; slab_valid<=0; response_valid<=0;
++            chunk_reserved<=0; c_owned<=0; slab_valid<=0; a_started<=0; response_valid<=0;
+             remain<=0; have_a<=0; have_b<=0; reserved_a<=0; reserved_b<=0;
+         end else if(state!=FAILED) begin
+             response_valid<=ram_re;
+             if(ram_re) begin
+                 remain[read_index]<=0; response_index<=read_index; response_tag<=slab_tag;
+                 reserved_a<=read_a; reserved_b<=read_b;
++            end else if(ab_group && response_valid) begin
++                reserved_a<=0; reserved_b<=0;
+             end
+             if(response_valid) begin
+-                have_a<=have_a | return_a; have_b<=have_b | return_b;
++                have_a<=have_a | return_a;
++                if(!ab_group) have_b<=have_b | return_b;
++            end
++            if(ab_b_pop) have_b<=ab_b_after;
++            if(!ab_group || ab_join) a_started<=0;
++            if(ab_prep) begin
++                a_started<=1;
++                slab_valid<=1; slab_tag<=group_tag; remain<=required;
++                have_a<=0; issue_ctx<=0; retire_ctx<=0;
+             end
+             if(iv && ir) accepted<=accepted+1'b1;
+             if(load_intent) written<=written+1'b1;
+@@ -387,13 +422,19 @@
+                     b_written <= 0;
+                     state <= strip_a_retained ? LOAD_B : LOAD_A;
+                 end
+-                LOAD_A,LOAD_B: if(load_intent) begin
+-                    if(A_ONLY && state==LOAD_B) have_b<=have_b | stream_b;
+-                    if(final_word) begin
+-                        accepted<=0; written<=0;
+-                        if(state==LOAD_A) begin a_written<=1; state<=LOAD_B; end
+-                        else begin b_written<=1; state<=PLAN; end
++                LOAD_A,LOAD_B: begin
++                    if(load_intent) begin
++                        if(A_ONLY && state==LOAD_B && !ab_group) have_b<=have_b | stream_b;
++                        if(final_word) begin
++                            accepted<=0; written<=0;
++                            if(state==LOAD_A) begin a_written<=1; state<=LOAD_B; end
++                            else begin
++                                b_written<=1;
++                                if(!ab_group) state<=PLAN;
++                            end
++                        end
+                     end
++                    if(ab_join) state<=ISSUE;
+                 end
+                 PLAN: begin
+                     slab_valid<=1; slab_tag<=group_tag; remain<=required;
