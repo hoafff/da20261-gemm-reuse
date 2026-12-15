@@ -1,0 +1,17 @@
+{
+  "A": {
+    "audited_cell_positions_sha256": "4aeed3fbfe7955e3e5b78c91be697a393d4b51becd69efc277759d340bee2282",
+    "legalized_standard_cells_incl_ties_and_buffers": 55411,
+    "locked_macros": 9
+  },
+  "D0": {
+    "audited_cell_positions_sha256": "cb4e043b1ad80148bce5efc736d9b26478d1e7421c8a8c5783743af3019faa0d",
+    "legalized_standard_cells_incl_ties_and_buffers": 55697,
+    "locked_macros": 9
+  },
+  "D1": {
+    "audited_cell_positions_sha256": "126de1e21bc34066909ee15c445aa9cc7bb533a86ea54f996c27b12d123f5904",
+    "legalized_standard_cells_incl_ties_and_buffers": 56332,
+    "locked_macros": 9
+  }
+}

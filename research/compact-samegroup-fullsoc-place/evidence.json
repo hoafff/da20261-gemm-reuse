@@ -1,0 +1,1282 @@
+{
+  "D1_vs_A": {
+    "common_setup": {
+      "common": 7816,
+      "common_regressed": 1224,
+      "history_replacement_only_unmatched": true,
+      "new_timed": 7817,
+      "new_timed_unmatched": [
+        {
+          "names": [
+            "Q:core.ab_group_q"
+          ],
+          "pin": "_111627_/D",
+          "slack_ns": 9.249226
+        }
+      ],
+      "old_timed": 7816,
+      "old_timed_unmatched": [],
+      "passed_to_failed": 0,
+      "passed_to_failed_worst_10": [],
+      "worst_delta": {
+        "after_ns": -92.991081,
+        "after_pin": "_105564_/D",
+        "before_ns": -45.841179,
+        "before_pin": "_103786_/D",
+        "delta_ns": -47.149902,
+        "names": [
+          "Q:control.counters[271]"
+        ]
+      }
+    },
+    "criteria": {
+      "after_reset_rules_clear": true,
+      "complete_common_alias_match_except_history": true,
+      "history_setup_nonnegative": true,
+      "no_proven_new_common_setup_fail": true,
+      "setup_wns": true,
+      "uncovered_manifest": true
+    },
+    "criteria_all_pass": true,
+    "delta_ns": {
+      "accQ_accD": 34.845922,
+      "hold": 0.002342,
+      "opQ_regD": 0.000954,
+      "p0Q_regD": -4.994282,
+      "p1Q_regD": 4.868422,
+      "recovery": 0.303627,
+      "regQ_opD": 7.644607,
+      "regQ_p0D": 0.035919,
+      "regQ_p1D": 0.120422,
+      "removal": -0.10014,
+      "setup": 20.943047
+    }
+  },
+  "D1_vs_D0": {
+    "common_setup": {
+      "common": 7816,
+      "common_regressed": 3736,
+      "history_replacement_only_unmatched": true,
+      "new_timed": 7817,
+      "new_timed_unmatched": [
+        {
+          "names": [
+            "Q:core.ab_group_q"
+          ],
+          "pin": "_111627_/D",
+          "slack_ns": 9.249226
+        }
+      ],
+      "old_timed": 7816,
+      "old_timed_unmatched": [],
+      "passed_to_failed": 0,
+      "passed_to_failed_worst_10": [],
+      "worst_delta": {
+        "after_ns": -92.991081,
+        "after_pin": "_105564_/D",
+        "before_ns": -46.392452,
+        "before_pin": "_104476_/D",
+        "delta_ns": -46.598629,
+        "names": [
+          "Q:control.counters[271]"
+        ]
+      }
+    },
+    "criteria": {
+      "after_reset_rules_clear": true,
+      "complete_common_alias_match_except_history": true,
+      "history_setup_nonnegative": true,
+      "no_proven_new_common_setup_fail": true,
+      "setup_wns": true,
+      "uncovered_manifest": true
+    },
+    "criteria_all_pass": true,
+    "delta_ns": {
+      "accQ_accD": 6.531396,
+      "hold": 0.000435,
+      "opQ_regD": 0.112326,
+      "p0Q_regD": -4.228416,
+      "p1Q_regD": 0.394822,
+      "recovery": 0.183549,
+      "regQ_opD": 14.078056,
+      "regQ_p0D": 0.329441,
+      "regQ_p1D": -5.046043,
+      "removal": 0.282579,
+      "setup": 3.275742
+    }
+  },
+  "arms": {
+    "A": {
+      "after": {
+        "chip_electrical": {
+          "max capacitance": {
+            "violation_pin_count": 893,
+            "worst": {
+              "actual": 4.157043,
+              "at": "_103301_/Q",
+              "limit": 0.189768,
+              "slack": -3.967275
+            }
+          },
+          "max slew": {
+            "violation_pin_count": 28659,
+            "worst": {
+              "actual": 43.548557,
+              "at": "_055502_/S0",
+              "limit": 2.0,
+              "slack": -41.548557
+            }
+          }
+        },
+        "log_sha256": "ebbe6174ee8579e314a38034d1878f91c494581c4167e631acef5b4a1548a4c4",
+        "max_delay_tns_unfiltered_ns": -483818.625,
+        "paths": {
+          "accQ_accD": {
+            "endpoint": "_108021_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -61.381359,
+            "start": "_108119_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "hold": {
+            "endpoint": "_109719_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 0.459236,
+            "start": "_109718_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "opQ_regD": {
+            "endpoint": "_106387_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 4.580028,
+            "start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "p0Q_regD": {
+            "endpoint": "_109751_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -49.109802,
+            "start": "fabric.u_sysram.banks[3].ram (falling edge-triggered flip-flop clocked by clk)"
+          },
+          "p1Q_regD": {
+            "endpoint": "_109751_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -32.494484,
+            "start": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)"
+          },
+          "recovery": {
+            "endpoint": "_103105_ (recovery check against rising-edge clock clk)",
+            "path_group": "asynchronous",
+            "slack_ns": 8.276207,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_opD": {
+            "endpoint": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -73.105766,
+            "start": "_103303_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_p0D": {
+            "endpoint": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -38.739418,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_p1D": {
+            "endpoint": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -76.436584,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "removal": {
+            "endpoint": "_104473_ (removal check against rising-edge clock clk)",
+            "path_group": "asynchronous",
+            "slack_ns": 0.938614,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "setup": {
+            "endpoint": "_108021_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -113.934128,
+            "start": "_103303_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        },
+        "report_warnings_raw": [
+          "Warning: There is 1 input port missing set_input_delay.",
+          "Warning: There is 1 output port missing set_output_delay.",
+          "Warning: There are 3 unconstrained endpoints."
+        ],
+        "reset_electrical": {
+          "max capacitance": {
+            "violation_pin_count": 0,
+            "worst": null
+          },
+          "max slew": {
+            "violation_pin_count": 0,
+            "worst": null
+          }
+        },
+        "uncovered": {
+          "input port missing set_input_delay": {
+            "count": 1,
+            "endpoints": [
+              "sys_rst_n"
+            ]
+          },
+          "output port missing set_output_delay": {
+            "count": 1,
+            "endpoints": [
+              "irq_gemm"
+            ]
+          },
+          "unconstrained endpoints": {
+            "count": 3,
+            "endpoints": [
+              "_102529_/D",
+              "core.u_operand.ram/rstb",
+              "irq_gemm"
+            ]
+          }
+        },
+        "uncovered_constraint_classes": {
+          "input port missing set_input_delay": {
+            "count": 1,
+            "endpoints": [
+              "sys_rst_n"
+            ]
+          },
+          "output port missing set_output_delay": {
+            "count": 1,
+            "endpoints": [
+              "irq_gemm"
+            ]
+          },
+          "unconstrained endpoints": {
+            "count": 3,
+            "endpoints": [
+              "core.u_operand.ram/rstb",
+              "irq_gemm",
+              "rst_sync.D(constant 1)"
+            ]
+          }
+        }
+      },
+      "before": {
+        "chip_electrical": {
+          "max capacitance": {
+            "violation_pin_count": 894,
+            "worst": {
+              "actual": 17.506893,
+              "at": "_102530_/Q",
+              "limit": 0.189768,
+              "slack": -17.317125
+            }
+          },
+          "max slew": {
+            "violation_pin_count": 32349,
+            "worst": {
+              "actual": 183.321167,
+              "at": "_103105_/RN",
+              "limit": 2.0,
+              "slack": -181.321182
+            }
+          }
+        },
+        "log_sha256": "7c56ab4f4733a2a96a54fce958ea032d1167a29851376db17650c46febb2a79e",
+        "max_delay_tns_unfiltered_ns": -2623106.75,
+        "paths": {
+          "accQ_accD": {
+            "endpoint": "_108021_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -76.085388,
+            "start": "_108119_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "hold": {
+            "endpoint": "_109719_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 0.459236,
+            "start": "_109718_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "opQ_regD": {
+            "endpoint": "_106387_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 4.580028,
+            "start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "p0Q_regD": {
+            "endpoint": "_109751_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -53.046791,
+            "start": "fabric.u_sysram.banks[3].ram (falling edge-triggered flip-flop clocked by clk)"
+          },
+          "p1Q_regD": {
+            "endpoint": "_109751_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -37.00428,
+            "start": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)"
+          },
+          "recovery": {
+            "endpoint": "_103105_ (recovery check against rising-edge clock clk)",
+            "path_group": "asynchronous",
+            "slack_ns": -223.293762,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_opD": {
+            "endpoint": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -225.313354,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_p0D": {
+            "endpoint": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -272.184296,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_p1D": {
+            "endpoint": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -309.308502,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "removal": {
+            "endpoint": "_104488_ (removal check against rising-edge clock clk)",
+            "path_group": "asynchronous",
+            "slack_ns": 85.746796,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "setup": {
+            "endpoint": "_103627_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -322.811035,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        },
+        "report_warnings_raw": [
+          "Warning: There is 1 input port missing set_input_delay.",
+          "Warning: There is 1 output port missing set_output_delay.",
+          "Warning: There are 3 unconstrained endpoints."
+        ],
+        "reset_electrical": {
+          "max capacitance": {
+            "violation_pin_count": 1,
+            "worst": {
+              "actual": 17.506893,
+              "at": "_102530_/Q",
+              "limit": 0.189768,
+              "slack": -17.317125
+            }
+          },
+          "max slew": {
+            "violation_pin_count": 3020,
+            "worst": {
+              "actual": 183.321167,
+              "at": "_103105_/RN",
+              "limit": 2.0,
+              "slack": -181.321182
+            }
+          }
+        },
+        "uncovered": {
+          "input port missing set_input_delay": {
+            "count": 1,
+            "endpoints": [
+              "sys_rst_n"
+            ]
+          },
+          "output port missing set_output_delay": {
+            "count": 1,
+            "endpoints": [
+              "irq_gemm"
+            ]
+          },
+          "unconstrained endpoints": {
+            "count": 3,
+            "endpoints": [
+              "_102529_/D",
+              "core.u_operand.ram/rstb",
+              "irq_gemm"
+            ]
+          }
+        },
+        "uncovered_constraint_classes": {
+          "input port missing set_input_delay": {
+            "count": 1,
+            "endpoints": [
+              "sys_rst_n"
+            ]
+          },
+          "output port missing set_output_delay": {
+            "count": 1,
+            "endpoints": [
+              "irq_gemm"
+            ]
+          },
+          "unconstrained endpoints": {
+            "count": 3,
+            "endpoints": [
+              "core.u_operand.ram/rstb",
+              "irq_gemm",
+              "rst_sync.D(constant 1)"
+            ]
+          }
+        }
+      },
+      "contraction": {
+        "base_odb": "22927cb2d68e2b883432974952e1c849ac920bd7fc549525cc046469a455b54c",
+        "buffer_liberty_area_um2": 4606.740000000001,
+        "buffer_type_counts": {
+          "BUFX16": 116,
+          "BUFX8": 7,
+          "CLKBUFX8": 2
+        },
+        "existing_bboxes_changed": 357,
+        "existing_orientations_changed": 124,
+        "extra_buffer_count": 125,
+        "max_pin_fanout": 32,
+        "maximum_buffer_depth": 12,
+        "netlist_contraction": "PASS",
+        "original_sink_pins_rewired": 3019,
+        "replaced": 0,
+        "reset_signals": {
+          "SIGNAL": 3019
+        },
+        "reset_sinks": 3019,
+        "root_fanout": 2,
+        "root_pin": [
+          "_102530_",
+          "Q"
+        ],
+        "tree_nets": 126,
+        "trial_odb": "619fd865013c2d5f0a531d72e8ef57c4326517de3968cffee807038c7e9d0ee4"
+      },
+      "delta_after_minus_before_ns": {
+        "accQ_accD": 14.704029,
+        "hold": 0.0,
+        "opQ_regD": 0.0,
+        "p0Q_regD": 3.936989,
+        "p1Q_regD": 4.509796,
+        "recovery": 231.569969,
+        "regQ_opD": 152.207588,
+        "regQ_p0D": 233.444878,
+        "regQ_p1D": 232.871918,
+        "removal": -84.808182,
+        "setup": 208.876907
+      },
+      "placement": {
+        "dpl_max_displacement_um": 51.6,
+        "fixed_macros": 9,
+        "floorplan_odb_sha256": "dbac151731f4c1c627933a3e137a2014f645f29a43b82edd47dba4dee9ec6745",
+        "global_placer_density_overflow_not_routing": 0.099578,
+        "legal_hpwl_um": 2913101.3,
+        "legal_stdcells": 55286,
+        "mapped_cells": 55284,
+        "physical_ties": 2,
+        "placed_def_sha256": "548d18963b94f2aafcabdb510adcbf7ac5fd72186404cdf76c546fbb99c8c7ff",
+        "placed_odb_sha256": "22927cb2d68e2b883432974952e1c849ac920bd7fc549525cc046469a455b54c",
+        "positions_sha256": "a95c91bf157f9e7872009b465b375941b31a9fbb96559f43b71e21e2322643a4",
+        "pre_legal_hpwl_um": 2777604.7,
+        "reset_iterms_including_driver": 3020,
+        "used_y_rows": 172
+      },
+      "trial_rows": {
+        "audited_cell_positions_sha256": "4aeed3fbfe7955e3e5b78c91be697a393d4b51becd69efc277759d340bee2282",
+        "legalized_standard_cells_incl_ties_and_buffers": 55411,
+        "locked_macros": 9
+      }
+    },
+    "D0": {
+      "after": {
+        "chip_electrical": {
+          "max capacitance": {
+            "violation_pin_count": 808,
+            "worst": {
+              "actual": 4.149186,
+              "at": "_103832_/Q",
+              "limit": 0.189768,
+              "slack": -3.959418
+            }
+          },
+          "max slew": {
+            "violation_pin_count": 29402,
+            "worst": {
+              "actual": 43.555542,
+              "at": "_062075_/S0",
+              "limit": 2.0,
+              "slack": -41.555542
+            }
+          }
+        },
+        "log_sha256": "029375a224d6f21df87693a31c3f8363e6d9ae958c60c056c4318aff6e59e1c5",
+        "max_delay_tns_unfiltered_ns": -444815.5625,
+        "paths": {
+          "accQ_accD": {
+            "endpoint": "_109013_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -33.066833,
+            "start": "_108604_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "hold": {
+            "endpoint": "_110300_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 0.461143,
+            "start": "_110299_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "opQ_regD": {
+            "endpoint": "_107025_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 4.468656,
+            "start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "p0Q_regD": {
+            "endpoint": "_110332_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -49.875668,
+            "start": "fabric.u_sysram.banks[3].ram (falling edge-triggered flip-flop clocked by clk)"
+          },
+          "p1Q_regD": {
+            "endpoint": "_110332_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -28.020884,
+            "start": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)"
+          },
+          "recovery": {
+            "endpoint": "_103117_ (recovery check against rising-edge clock clk)",
+            "path_group": "asynchronous",
+            "slack_ns": 8.396285,
+            "start": "_103111_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_opD": {
+            "endpoint": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -79.539215,
+            "start": "_103834_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_p0D": {
+            "endpoint": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -39.03294,
+            "start": "_103111_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_p1D": {
+            "endpoint": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -71.270119,
+            "start": "_103756_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "removal": {
+            "endpoint": "_105146_ (removal check against rising-edge clock clk)",
+            "path_group": "asynchronous",
+            "slack_ns": 0.555895,
+            "start": "_103111_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "setup": {
+            "endpoint": "_110344_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -96.266823,
+            "start": "_103834_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        },
+        "report_warnings_raw": [
+          "Warning: There is 1 input port missing set_input_delay.",
+          "Warning: There is 1 output port missing set_output_delay.",
+          "Warning: There are 3 unconstrained endpoints."
+        ],
+        "reset_electrical": {
+          "max capacitance": {
+            "violation_pin_count": 0,
+            "worst": null
+          },
+          "max slew": {
+            "violation_pin_count": 0,
+            "worst": null
+          }
+        },
+        "uncovered": {
+          "input port missing set_input_delay": {
+            "count": 1,
+            "endpoints": [
+              "sys_rst_n"
+            ]
+          },
+          "output port missing set_output_delay": {
+            "count": 1,
+            "endpoints": [
+              "irq_gemm"
+            ]
+          },
+          "unconstrained endpoints": {
+            "count": 3,
+            "endpoints": [
+              "_103110_/D",
+              "core.u_operand.ram/rstb",
+              "irq_gemm"
+            ]
+          }
+        },
+        "uncovered_constraint_classes": {
+          "input port missing set_input_delay": {
+            "count": 1,
+            "endpoints": [
+              "sys_rst_n"
+            ]
+          },
+          "output port missing set_output_delay": {
+            "count": 1,
+            "endpoints": [
+              "irq_gemm"
+            ]
+          },
+          "unconstrained endpoints": {
+            "count": 3,
+            "endpoints": [
+              "core.u_operand.ram/rstb",
+              "irq_gemm",
+              "rst_sync.D(constant 1)"
+            ]
+          }
+        }
+      },
+      "before": {
+        "chip_electrical": {
+          "max capacitance": {
+            "violation_pin_count": 808,
+            "worst": {
+              "actual": 17.500166,
+              "at": "_103111_/Q",
+              "limit": 0.189768,
+              "slack": -17.310398
+            }
+          },
+          "max slew": {
+            "violation_pin_count": 33674,
+            "worst": {
+              "actual": 183.248734,
+              "at": "_103471_/RN",
+              "limit": 2.0,
+              "slack": -181.248749
+            }
+          }
+        },
+        "log_sha256": "d68db927beea768cb6c9357cf5d7ef702a6cabded6ae444bbf8349f3cc15298a",
+        "max_delay_tns_unfiltered_ns": -2645351.0,
+        "paths": {
+          "accQ_accD": {
+            "endpoint": "_108246_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -66.064003,
+            "start": "_108604_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "hold": {
+            "endpoint": "_110300_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 0.461143,
+            "start": "_110299_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "opQ_regD": {
+            "endpoint": "_107025_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 4.468668,
+            "start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "p0Q_regD": {
+            "endpoint": "_110332_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -51.511265,
+            "start": "fabric.u_sysram.banks[3].ram (falling edge-triggered flip-flop clocked by clk)"
+          },
+          "p1Q_regD": {
+            "endpoint": "_110332_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -32.012722,
+            "start": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)"
+          },
+          "recovery": {
+            "endpoint": "_103447_ (recovery check against rising-edge clock clk)",
+            "path_group": "asynchronous",
+            "slack_ns": -222.612244,
+            "start": "_103111_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_opD": {
+            "endpoint": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -231.926987,
+            "start": "_103111_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_p0D": {
+            "endpoint": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -273.70166,
+            "start": "_103111_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_p1D": {
+            "endpoint": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -304.07193,
+            "start": "_103111_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "removal": {
+            "endpoint": "_105124_ (removal check against rising-edge clock clk)",
+            "path_group": "asynchronous",
+            "slack_ns": 85.102997,
+            "start": "_103111_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "setup": {
+            "endpoint": "_110344_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -320.972382,
+            "start": "_103111_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        },
+        "report_warnings_raw": [
+          "Warning: There is 1 input port missing set_input_delay.",
+          "Warning: There is 1 output port missing set_output_delay.",
+          "Warning: There are 3 unconstrained endpoints."
+        ],
+        "reset_electrical": {
+          "max capacitance": {
+            "violation_pin_count": 1,
+            "worst": {
+              "actual": 17.500166,
+              "at": "_103111_/Q",
+              "limit": 0.189768,
+              "slack": -17.310398
+            }
+          },
+          "max slew": {
+            "violation_pin_count": 3022,
+            "worst": {
+              "actual": 183.248734,
+              "at": "_103471_/RN",
+              "limit": 2.0,
+              "slack": -181.248749
+            }
+          }
+        },
+        "uncovered": {
+          "input port missing set_input_delay": {
+            "count": 1,
+            "endpoints": [
+              "sys_rst_n"
+            ]
+          },
+          "output port missing set_output_delay": {
+            "count": 1,
+            "endpoints": [
+              "irq_gemm"
+            ]
+          },
+          "unconstrained endpoints": {
+            "count": 3,
+            "endpoints": [
+              "_103110_/D",
+              "core.u_operand.ram/rstb",
+              "irq_gemm"
+            ]
+          }
+        },
+        "uncovered_constraint_classes": {
+          "input port missing set_input_delay": {
+            "count": 1,
+            "endpoints": [
+              "sys_rst_n"
+            ]
+          },
+          "output port missing set_output_delay": {
+            "count": 1,
+            "endpoints": [
+              "irq_gemm"
+            ]
+          },
+          "unconstrained endpoints": {
+            "count": 3,
+            "endpoints": [
+              "core.u_operand.ram/rstb",
+              "irq_gemm",
+              "rst_sync.D(constant 1)"
+            ]
+          }
+        }
+      },
+      "contraction": {
+        "base_odb": "905e67ed70ff6217d858bfdbb20eccd4b2f3bb9cff971cbd4155d7cf34ce622c",
+        "buffer_liberty_area_um2": 4524.852000000001,
+        "buffer_type_counts": {
+          "BUFX16": 116,
+          "BUFX4": 2,
+          "CLKBUFX8": 4
+        },
+        "existing_bboxes_changed": 334,
+        "existing_orientations_changed": 134,
+        "extra_buffer_count": 122,
+        "max_pin_fanout": 32,
+        "maximum_buffer_depth": 10,
+        "netlist_contraction": "PASS",
+        "original_sink_pins_rewired": 3020,
+        "replaced": 0,
+        "reset_signals": {
+          "SIGNAL": 3021
+        },
+        "reset_sinks": 3021,
+        "root_fanout": 3,
+        "root_pin": [
+          "_103111_",
+          "Q"
+        ],
+        "tree_nets": 123,
+        "trial_odb": "27c156336121c639fcf953aa5f387ce9cc62c8ff08154d587d4e5fc433978094"
+      },
+      "delta_after_minus_before_ns": {
+        "accQ_accD": 32.99717,
+        "hold": 0.0,
+        "opQ_regD": -1.2e-05,
+        "p0Q_regD": 1.635597,
+        "p1Q_regD": 3.991838,
+        "recovery": 231.008529,
+        "regQ_opD": 152.387772,
+        "regQ_p0D": 234.66872,
+        "regQ_p1D": 232.801811,
+        "removal": -84.547102,
+        "setup": 224.705559
+      },
+      "placement": {
+        "dpl_max_displacement_um": 53.8,
+        "fixed_macros": 9,
+        "floorplan_odb_sha256": "cb9ce44758accaf1c3a6af6ca8b8e3402c0e5ae423636b1e4becd536e8546fe1",
+        "global_placer_density_overflow_not_routing": 0.099232,
+        "legal_hpwl_um": 2932057.3,
+        "legal_stdcells": 55575,
+        "mapped_cells": 55573,
+        "physical_ties": 2,
+        "placed_def_sha256": "d72664cc120ffafe81b70f5cb656378733f02b13dee5e00836264759b4bbac3e",
+        "placed_odb_sha256": "905e67ed70ff6217d858bfdbb20eccd4b2f3bb9cff971cbd4155d7cf34ce622c",
+        "positions_sha256": "00afdbd61276453ff4cbd938ab5804919ac3ffaa76de9f5eb1b7a506bbdfab04",
+        "pre_legal_hpwl_um": 2794449.8,
+        "reset_iterms_including_driver": 3022,
+        "used_y_rows": 224
+      },
+      "trial_rows": {
+        "audited_cell_positions_sha256": "cb4e043b1ad80148bce5efc736d9b26478d1e7421c8a8c5783743af3019faa0d",
+        "legalized_standard_cells_incl_ties_and_buffers": 55697,
+        "locked_macros": 9
+      }
+    },
+    "D1": {
+      "after": {
+        "chip_electrical": {
+          "max capacitance": {
+            "violation_pin_count": 880,
+            "worst": {
+              "actual": 4.139033,
+              "at": "_105101_/Q",
+              "limit": 0.189768,
+              "slack": -3.949265
+            }
+          },
+          "max slew": {
+            "violation_pin_count": 29916,
+            "worst": {
+              "actual": 44.084465,
+              "at": "_069496_/Y",
+              "limit": 2.0,
+              "slack": -42.084465
+            }
+          }
+        },
+        "log_sha256": "dd8dcfaddaf8101e69c53fefd57f6e87e000c3b0f4d69df0a6b002a7a112d94a",
+        "max_delay_tns_unfiltered_ns": -426310.9375,
+        "paths": {
+          "accQ_accD": {
+            "endpoint": "_111084_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -26.535437,
+            "start": "_111028_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "history_hold": {
+            "endpoint": "_111627_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 1.666787,
+            "start": "_106347_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "history_setup": {
+            "endpoint": "_111627_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 9.249226,
+            "start": "_106346_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "hold": {
+            "endpoint": "_104382_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 0.461578,
+            "start": "_104381_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "opQ_regD": {
+            "endpoint": "_107798_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 4.580982,
+            "start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "p0Q_regD": {
+            "endpoint": "_111603_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -54.104084,
+            "start": "fabric.u_sysram.banks[3].ram (falling edge-triggered flip-flop clocked by clk)"
+          },
+          "p1Q_regD": {
+            "endpoint": "_111603_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -27.626062,
+            "start": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)"
+          },
+          "recovery": {
+            "endpoint": "_104954_ (recovery check against rising-edge clock clk)",
+            "path_group": "asynchronous",
+            "slack_ns": 8.579834,
+            "start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_opD": {
+            "endpoint": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -65.461159,
+            "start": "_105103_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_p0D": {
+            "endpoint": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -38.703499,
+            "start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_p1D": {
+            "endpoint": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -76.316162,
+            "start": "_105063_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "removal": {
+            "endpoint": "_106115_ (removal check against rising-edge clock clk)",
+            "path_group": "asynchronous",
+            "slack_ns": 0.838474,
+            "start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "setup": {
+            "endpoint": "_105564_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -92.991081,
+            "start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        },
+        "report_warnings_raw": [
+          "Warning: There is 1 input port missing set_input_delay.",
+          "Warning: There is 1 output port missing set_output_delay.",
+          "Warning: There are 3 unconstrained endpoints."
+        ],
+        "reset_electrical": {
+          "max capacitance": {
+            "violation_pin_count": 0,
+            "worst": null
+          },
+          "max slew": {
+            "violation_pin_count": 0,
+            "worst": null
+          }
+        },
+        "uncovered": {
+          "input port missing set_input_delay": {
+            "count": 1,
+            "endpoints": [
+              "sys_rst_n"
+            ]
+          },
+          "output port missing set_output_delay": {
+            "count": 1,
+            "endpoints": [
+              "irq_gemm"
+            ]
+          },
+          "unconstrained endpoints": {
+            "count": 3,
+            "endpoints": [
+              "_104381_/D",
+              "core.u_operand.ram/rstb",
+              "irq_gemm"
+            ]
+          }
+        },
+        "uncovered_constraint_classes": {
+          "input port missing set_input_delay": {
+            "count": 1,
+            "endpoints": [
+              "sys_rst_n"
+            ]
+          },
+          "output port missing set_output_delay": {
+            "count": 1,
+            "endpoints": [
+              "irq_gemm"
+            ]
+          },
+          "unconstrained endpoints": {
+            "count": 3,
+            "endpoints": [
+              "core.u_operand.ram/rstb",
+              "irq_gemm",
+              "rst_sync.D(constant 1)"
+            ]
+          }
+        }
+      },
+      "before": {
+        "chip_electrical": {
+          "max capacitance": {
+            "violation_pin_count": 881,
+            "worst": {
+              "actual": 17.502134,
+              "at": "_104382_/Q",
+              "limit": 0.189768,
+              "slack": -17.312366
+            }
+          },
+          "max slew": {
+            "violation_pin_count": 33494,
+            "worst": {
+              "actual": 183.583664,
+              "at": "_104844_/RN",
+              "limit": 2.0,
+              "slack": -181.583664
+            }
+          }
+        },
+        "log_sha256": "ef316359f092405601d4371ef1b4bf1fc9aef6257e32812b35dfe770ae196f95",
+        "max_delay_tns_unfiltered_ns": -2704480.5,
+        "paths": {
+          "accQ_accD": {
+            "endpoint": "_111084_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -28.374977,
+            "start": "_111028_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "history_hold": {
+            "endpoint": "_111627_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 1.666787,
+            "start": "_106347_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "history_setup": {
+            "endpoint": "_111627_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 9.249226,
+            "start": "_106346_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "hold": {
+            "endpoint": "_104382_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 0.461578,
+            "start": "_104381_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "opQ_regD": {
+            "endpoint": "_107798_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": 4.580982,
+            "start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "p0Q_regD": {
+            "endpoint": "_111603_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -56.441666,
+            "start": "fabric.u_sysram.banks[3].ram (falling edge-triggered flip-flop clocked by clk)"
+          },
+          "p1Q_regD": {
+            "endpoint": "_111603_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -30.003464,
+            "start": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)"
+          },
+          "recovery": {
+            "endpoint": "_104844_ (recovery check against rising-edge clock clk)",
+            "path_group": "asynchronous",
+            "slack_ns": -224.200409,
+            "start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_opD": {
+            "endpoint": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -229.320557,
+            "start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_p0D": {
+            "endpoint": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -300.463837,
+            "start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "regQ_p1D": {
+            "endpoint": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -331.546265,
+            "start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "removal": {
+            "endpoint": "_106138_ (removal check against rising-edge clock clk)",
+            "path_group": "asynchronous",
+            "slack_ns": 86.126434,
+            "start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+          },
+          "setup": {
+            "endpoint": "_105564_ (rising edge-triggered flip-flop clocked by clk)",
+            "path_group": "clk",
+            "slack_ns": -338.457245,
+            "start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        },
+        "report_warnings_raw": [
+          "Warning: There is 1 input port missing set_input_delay.",
+          "Warning: There is 1 output port missing set_output_delay.",
+          "Warning: There are 3 unconstrained endpoints."
+        ],
+        "reset_electrical": {
+          "max capacitance": {
+            "violation_pin_count": 1,
+            "worst": {
+              "actual": 17.502134,
+              "at": "_104382_/Q",
+              "limit": 0.189768,
+              "slack": -17.312366
+            }
+          },
+          "max slew": {
+            "violation_pin_count": 3019,
+            "worst": {
+              "actual": 183.583664,
+              "at": "_104844_/RN",
+              "limit": 2.0,
+              "slack": -181.583664
+            }
+          }
+        },
+        "uncovered": {
+          "input port missing set_input_delay": {
+            "count": 1,
+            "endpoints": [
+              "sys_rst_n"
+            ]
+          },
+          "output port missing set_output_delay": {
+            "count": 1,
+            "endpoints": [
+              "irq_gemm"
+            ]
+          },
+          "unconstrained endpoints": {
+            "count": 3,
+            "endpoints": [
+              "_104381_/D",
+              "core.u_operand.ram/rstb",
+              "irq_gemm"
+            ]
+          }
+        },
+        "uncovered_constraint_classes": {
+          "input port missing set_input_delay": {
+            "count": 1,
+            "endpoints": [
+              "sys_rst_n"
+            ]
+          },
+          "output port missing set_output_delay": {
+            "count": 1,
+            "endpoints": [
+              "irq_gemm"
+            ]
+          },
+          "unconstrained endpoints": {
+            "count": 3,
+            "endpoints": [
+              "core.u_operand.ram/rstb",
+              "irq_gemm",
+              "rst_sync.D(constant 1)"
+            ]
+          }
+        }
+      },
+      "contraction": {
+        "base_odb": "506bd4778394081f53d1199e9272997f9d7f7133af56d1a8ee477924a0ae50f5",
+        "buffer_liberty_area_um2": 4412.492,
+        "buffer_type_counts": {
+          "BUFX16": 112,
+          "BUFX8": 5,
+          "CLKBUFX8": 2
+        },
+        "existing_bboxes_changed": 352,
+        "existing_orientations_changed": 130,
+        "extra_buffer_count": 119,
+        "max_pin_fanout": 32,
+        "maximum_buffer_depth": 12,
+        "netlist_contraction": "PASS",
+        "original_sink_pins_rewired": 3018,
+        "replaced": 0,
+        "reset_signals": {
+          "SIGNAL": 3018
+        },
+        "reset_sinks": 3018,
+        "root_fanout": 1,
+        "root_pin": [
+          "_104382_",
+          "Q"
+        ],
+        "tree_nets": 120,
+        "trial_odb": "c73da8d1ad73b632ade72838355aae76bf431accaba565198c13e9b1f0330be0"
+      },
+      "delta_after_minus_before_ns": {
+        "accQ_accD": 1.83954,
+        "history_hold": 0.0,
+        "history_setup": 0.0,
+        "hold": 0.0,
+        "opQ_regD": 0.0,
+        "p0Q_regD": 2.337582,
+        "p1Q_regD": 2.377402,
+        "recovery": 232.780243,
+        "regQ_opD": 163.859398,
+        "regQ_p0D": 261.760338,
+        "regQ_p1D": 255.230103,
+        "removal": -85.28796,
+        "setup": 245.466164
+      },
+      "placement": {
+        "dpl_max_displacement_um": 74.5,
+        "fixed_macros": 9,
+        "floorplan_odb_sha256": "1382bb012d604e1ce2d78dc8a0c701e8df9896d1e15e767e0f428936f8085faa",
+        "global_placer_density_overflow_not_routing": 0.099378,
+        "legal_hpwl_um": 2938288.8,
+        "legal_stdcells": 56213,
+        "mapped_cells": 56211,
+        "physical_ties": 2,
+        "placed_def_sha256": "762c7c37964313d0a3cdce77a1551e659c6af406e5e5fc02194d29186f1120b7",
+        "placed_odb_sha256": "506bd4778394081f53d1199e9272997f9d7f7133af56d1a8ee477924a0ae50f5",
+        "positions_sha256": "3f3e907b176e19e1d5ad37cfdfbbb00816ac2724c908f53f9d25ee699df0a5b0",
+        "pre_legal_hpwl_um": 2802572.0,
+        "reset_iterms_including_driver": 3019,
+        "used_y_rows": 179
+      },
+      "trial_rows": {
+        "audited_cell_positions_sha256": "126de1e21bc34066909ee15c445aa9cc7bb533a86ea54f996c27b12d123f5904",
+        "legalized_standard_cells_incl_ties_and_buffers": 56332,
+        "locked_macros": 9
+      }
+    }
+  },
+  "pass_aligned_absolute": {
+    "A": {
+      "clear_reset_tree": true,
+      "complete_boundary": false,
+      "core_clock_groups_nonnegative": false
+    },
+    "D0": {
+      "clear_reset_tree": true,
+      "complete_boundary": false,
+      "core_clock_groups_nonnegative": false
+    },
+    "D1": {
+      "clear_reset_tree": true,
+      "complete_boundary": false,
+      "core_clock_groups_nonnegative": false
+    }
+  },
+  "stage": "legally placed reset-only mixed view RC diagnostic only, ideal clock, no route/CTS/IR, no physical closure"
+}
