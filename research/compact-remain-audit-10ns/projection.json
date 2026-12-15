@@ -1,0 +1,18 @@
+{
+  "control_projection": {
+    "captured_without_compute": 0,
+    "captures": 5056,
+    "clears": 2048,
+    "colliding_squashed": 512,
+    "commits_beside_capture": 960,
+    "edges": 196608,
+    "held_valid": 1984,
+    "overflow_squashed": 8192,
+    "reset": 98304
+  },
+  "issue_to_commit_edges": [
+    2
+  ],
+  "scope": "Binary local induction step plus ideal schedule sanity; not RTL, X equivalence, whole SoC, or measured PPA.",
+  "uninterrupted_issue_cases": 136
+}

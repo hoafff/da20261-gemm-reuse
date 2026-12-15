@@ -1,0 +1,337 @@
+{
+  "A": {
+    "P0_P1_worst_return_common_suffix": {
+      "delay_increment_sum_ns": [
+        23.588784,
+        23.588778
+      ],
+      "intersection_pins_with_global_setup": [
+        0,
+        0
+      ],
+      "output_pin_pair_count": 30
+    },
+    "class_summaries": {
+      "accum": {
+        "count": 2048,
+        "mean_ns": -101.530874,
+        "min_ns": -115.934128,
+        "negative": 2048
+      },
+      "remain": {
+        "count": 128,
+        "mean_ns": -100.365395,
+        "min_ns": -100.537048,
+        "negative": 128
+      }
+    },
+    "endpoint_count": 2176,
+    "path_summary": {
+      "accQ_accD": {
+        "delay_excluding_launch_phase_ns": 72.956243,
+        "end_alias": "core.accum[13][127]",
+        "fanout_ge128_also_global_overcap": 3,
+        "fanout_ge128_fraction_pct": 60.0881,
+        "fanout_ge128_path_slew_above_2ns": 3,
+        "fanout_ge128_points": 3,
+        "fanout_ge128_sum_ns": 43.837999,
+        "slack_ns": -63.381359,
+        "start_alias": "core.accum[12][97]"
+      },
+      "p0Q_regD": {
+        "delay_excluding_launch_phase_ns": 54.947933,
+        "end_alias": "cpu.u_stage_if.next_lookup[31]",
+        "fanout_ge128_also_global_overcap": 0,
+        "fanout_ge128_fraction_pct": 0.0,
+        "fanout_ge128_path_slew_above_2ns": 0,
+        "fanout_ge128_points": 0,
+        "fanout_ge128_sum_ns": 0,
+        "slack_ns": -50.109795,
+        "start_alias": "fabric.u_sysram.banks[3].ram/dout0[3]"
+      },
+      "p1Q_regD": {
+        "delay_excluding_launch_phase_ns": 38.332617,
+        "end_alias": "cpu.u_stage_if.next_lookup[31]",
+        "fanout_ge128_also_global_overcap": 0,
+        "fanout_ge128_fraction_pct": 0.0,
+        "fanout_ge128_path_slew_above_2ns": 0,
+        "fanout_ge128_points": 0,
+        "fanout_ge128_sum_ns": 0,
+        "slack_ns": -33.49448,
+        "start_alias": "fabric.u_sysram.banks[0].ram/dout1[7]"
+      },
+      "regQ_opD": {
+        "delay_excluding_launch_phase_ns": 84.293187,
+        "end_alias": "core.u_operand.ram/ce",
+        "fanout_ge128_also_global_overcap": 3,
+        "fanout_ge128_fraction_pct": 67.7978,
+        "fanout_ge128_path_slew_above_2ns": 3,
+        "fanout_ge128_points": 3,
+        "fanout_ge128_sum_ns": 57.148962,
+        "slack_ns": -75.105766,
+        "start_alias": "core.p1_tag[2]"
+      },
+      "regQ_p0D": {
+        "delay_excluding_launch_phase_ns": 50.636418,
+        "end_alias": "fabric.u_sysram.banks[0].ram/wmask0[3]",
+        "fanout_ge128_also_global_overcap": 0,
+        "fanout_ge128_fraction_pct": 0.0,
+        "fanout_ge128_path_slew_above_2ns": 0,
+        "fanout_ge128_points": 0,
+        "fanout_ge128_sum_ns": 0,
+        "slack_ns": -40.739418,
+        "start_alias": "rst_n"
+      },
+      "regQ_p1D": {
+        "delay_excluding_launch_phase_ns": 88.333591,
+        "end_alias": "fabric.u_sysram.banks[0].ram/csb1",
+        "fanout_ge128_also_global_overcap": 1,
+        "fanout_ge128_fraction_pct": 5.6099,
+        "fanout_ge128_path_slew_above_2ns": 1,
+        "fanout_ge128_points": 1,
+        "fanout_ge128_sum_ns": 4.955403,
+        "slack_ns": -78.436584,
+        "start_alias": "rst_n"
+      },
+      "setup": {
+        "delay_excluding_launch_phase_ns": 125.509011,
+        "end_alias": "core.accum[13][127]",
+        "fanout_ge128_also_global_overcap": 5,
+        "fanout_ge128_fraction_pct": 73.1639,
+        "fanout_ge128_path_slew_above_2ns": 5,
+        "fanout_ge128_points": 5,
+        "fanout_ge128_sum_ns": 91.827265,
+        "slack_ns": -115.934128,
+        "start_alias": "core.p1_tag[2]"
+      }
+    }
+  },
+  "D1base": {
+    "P0_P1_worst_return_common_suffix": {
+      "delay_increment_sum_ns": [
+        13.03862,
+        13.038641
+      ],
+      "intersection_pins_with_global_setup": [
+        0,
+        0
+      ],
+      "output_pin_pair_count": 29
+    },
+    "class_summaries": {
+      "accum": {
+        "count": 2048,
+        "mean_ns": -81.741478,
+        "min_ns": -82.534615,
+        "negative": 2048
+      },
+      "remain": {
+        "count": 128,
+        "mean_ns": -85.497348,
+        "min_ns": -85.713226,
+        "negative": 128
+      }
+    },
+    "endpoint_count": 2176,
+    "path_summary": {
+      "accQ_accD": {
+        "delay_excluding_launch_phase_ns": 38.107979,
+        "end_alias": "core.accum[13][58]",
+        "fanout_ge128_also_global_overcap": 1,
+        "fanout_ge128_fraction_pct": 33.5311,
+        "fanout_ge128_path_slew_above_2ns": 1,
+        "fanout_ge128_points": 1,
+        "fanout_ge128_sum_ns": 12.778037,
+        "slack_ns": -28.535435,
+        "start_alias": "core.accum[13][2]"
+      },
+      "p0Q_regD": {
+        "delay_excluding_launch_phase_ns": 59.938079,
+        "end_alias": "cpu.u_stage_if.next_lookup[31]",
+        "fanout_ge128_also_global_overcap": 0,
+        "fanout_ge128_fraction_pct": 0.0,
+        "fanout_ge128_path_slew_above_2ns": 0,
+        "fanout_ge128_points": 0,
+        "fanout_ge128_sum_ns": 0,
+        "slack_ns": -55.104088,
+        "start_alias": "fabric.u_sysram.banks[3].ram/dout0[17]"
+      },
+      "p1Q_regD": {
+        "delay_excluding_launch_phase_ns": 33.460062,
+        "end_alias": "cpu.u_stage_if.next_lookup[31]",
+        "fanout_ge128_also_global_overcap": 0,
+        "fanout_ge128_fraction_pct": 0.0,
+        "fanout_ge128_path_slew_above_2ns": 0,
+        "fanout_ge128_points": 0,
+        "fanout_ge128_sum_ns": 0,
+        "slack_ns": -28.62607,
+        "start_alias": "fabric.u_sysram.banks[0].ram/dout1[1]"
+      },
+      "regQ_opD": {
+        "delay_excluding_launch_phase_ns": 77.154373,
+        "end_alias": "core.u_operand.ram/ce",
+        "fanout_ge128_also_global_overcap": 2,
+        "fanout_ge128_fraction_pct": 60.9148,
+        "fanout_ge128_path_slew_above_2ns": 2,
+        "fanout_ge128_points": 2,
+        "fanout_ge128_sum_ns": 46.998454,
+        "slack_ns": -67.461159,
+        "start_alias": "core.p1_tag[2]"
+      },
+      "regQ_p0D": {
+        "delay_excluding_launch_phase_ns": 50.600499,
+        "end_alias": "fabric.u_sysram.banks[0].ram/wmask0[0]",
+        "fanout_ge128_also_global_overcap": 0,
+        "fanout_ge128_fraction_pct": 0.0,
+        "fanout_ge128_path_slew_above_2ns": 0,
+        "fanout_ge128_points": 0,
+        "fanout_ge128_sum_ns": 0,
+        "slack_ns": -40.703499,
+        "start_alias": "rst_n"
+      },
+      "regQ_p1D": {
+        "delay_excluding_launch_phase_ns": 88.213166,
+        "end_alias": "fabric.u_sysram.banks[0].ram/csb1",
+        "fanout_ge128_also_global_overcap": 1,
+        "fanout_ge128_fraction_pct": 13.3877,
+        "fanout_ge128_path_slew_above_2ns": 1,
+        "fanout_ge128_points": 1,
+        "fanout_ge128_sum_ns": 11.809693,
+        "slack_ns": -78.316162,
+        "start_alias": "cpu.w_id_instr[20]"
+      },
+      "setup": {
+        "delay_excluding_launch_phase_ns": 104.660969,
+        "end_alias": "control.counters[271]",
+        "fanout_ge128_also_global_overcap": 1,
+        "fanout_ge128_fraction_pct": 21.2814,
+        "fanout_ge128_path_slew_above_2ns": 1,
+        "fanout_ge128_points": 1,
+        "fanout_ge128_sum_ns": 22.273365,
+        "slack_ns": -94.991081,
+        "start_alias": "rst_n"
+      }
+    }
+  },
+  "D1local": {
+    "P0_P1_worst_return_common_suffix": {
+      "delay_increment_sum_ns": [
+        30.837596,
+        30.837578
+      ],
+      "intersection_pins_with_global_setup": [
+        0,
+        0
+      ],
+      "output_pin_pair_count": 33
+    },
+    "class_summaries": {
+      "accum": {
+        "change_vs_D1base_ns": {
+          "improved": 0,
+          "maximum": -4.360077,
+          "mean": -11.320897,
+          "minimum": -15.158646,
+          "regressed": 2048
+        },
+        "count": 2048,
+        "mean_ns": -93.062374,
+        "min_ns": -96.189957,
+        "negative": 2048
+      },
+      "remain": {
+        "change_vs_D1base_ns": {
+          "improved": 128,
+          "maximum": 18.323501,
+          "mean": 18.113861,
+          "minimum": 5.116386,
+          "regressed": 0
+        },
+        "count": 128,
+        "mean_ns": -67.383487,
+        "min_ns": -67.436943,
+        "negative": 128
+      }
+    },
+    "endpoint_count": 2176,
+    "path_summary": {
+      "accQ_accD": {
+        "delay_excluding_launch_phase_ns": 53.786922,
+        "end_alias": "core.accum[0][127]",
+        "fanout_ge128_also_global_overcap": 2,
+        "fanout_ge128_fraction_pct": 57.141,
+        "fanout_ge128_path_slew_above_2ns": 2,
+        "fanout_ge128_points": 2,
+        "fanout_ge128_sum_ns": 30.734369,
+        "slack_ns": -44.218349,
+        "start_alias": "core.accum[12][2]"
+      },
+      "p0Q_regD": {
+        "delay_excluding_launch_phase_ns": 68.479209,
+        "end_alias": "cpu.u_stage_if.next_lookup[31]",
+        "fanout_ge128_also_global_overcap": 0,
+        "fanout_ge128_fraction_pct": 0.0,
+        "fanout_ge128_path_slew_above_2ns": 0,
+        "fanout_ge128_points": 0,
+        "fanout_ge128_sum_ns": 0,
+        "slack_ns": -63.641743,
+        "start_alias": "fabric.u_sysram.banks[3].ram/dout0[11]"
+      },
+      "p1Q_regD": {
+        "delay_excluding_launch_phase_ns": 42.439256,
+        "end_alias": "cpu.u_stage_if.next_lookup[31]",
+        "fanout_ge128_also_global_overcap": 0,
+        "fanout_ge128_fraction_pct": 0.0,
+        "fanout_ge128_path_slew_above_2ns": 0,
+        "fanout_ge128_points": 0,
+        "fanout_ge128_sum_ns": 0,
+        "slack_ns": -37.601784,
+        "start_alias": "fabric.u_sysram.banks[0].ram/dout1[0]"
+      },
+      "regQ_opD": {
+        "delay_excluding_launch_phase_ns": 73.020673,
+        "end_alias": "core.u_operand.ram/addr[5]",
+        "fanout_ge128_also_global_overcap": 2,
+        "fanout_ge128_fraction_pct": 62.2553,
+        "fanout_ge128_path_slew_above_2ns": 2,
+        "fanout_ge128_points": 2,
+        "fanout_ge128_sum_ns": 45.459229,
+        "slack_ns": -63.560074,
+        "start_alias": "core.p1_tag[2]"
+      },
+      "regQ_p0D": {
+        "delay_excluding_launch_phase_ns": 48.016491,
+        "end_alias": "fabric.u_sysram.banks[0].ram/web0",
+        "fanout_ge128_also_global_overcap": 0,
+        "fanout_ge128_fraction_pct": 0.0,
+        "fanout_ge128_path_slew_above_2ns": 0,
+        "fanout_ge128_points": 0,
+        "fanout_ge128_sum_ns": 0,
+        "slack_ns": -38.119488,
+        "start_alias": "rst_n"
+      },
+      "regQ_p1D": {
+        "delay_excluding_launch_phase_ns": 97.415405,
+        "end_alias": "fabric.u_sysram.banks[3].ram/csb1",
+        "fanout_ge128_also_global_overcap": 1,
+        "fanout_ge128_fraction_pct": 11.8802,
+        "fanout_ge128_path_slew_above_2ns": 1,
+        "fanout_ge128_points": 1,
+        "fanout_ge128_sum_ns": 11.573183,
+        "slack_ns": -87.518402,
+        "start_alias": "cpu.w_id_instr[20]"
+      },
+      "setup": {
+        "delay_excluding_launch_phase_ns": 105.758531,
+        "end_alias": "core.accum[0][127]",
+        "fanout_ge128_also_global_overcap": 4,
+        "fanout_ge128_fraction_pct": 72.0449,
+        "fanout_ge128_path_slew_above_2ns": 4,
+        "fanout_ge128_points": 4,
+        "fanout_ge128_sum_ns": 76.193592,
+        "slack_ns": -96.189957,
+        "start_alias": "core.p1_tag[2]"
+      }
+    }
+  }
+}
