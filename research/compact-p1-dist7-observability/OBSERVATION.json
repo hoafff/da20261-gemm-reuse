@@ -1,0 +1,337 @@
+{
+  "DFFRX1_check_axes_data_then_related_intersection_ns": {
+    "max": [
+      [
+        "0.01",
+        "2.0"
+      ],
+      [
+        "0.01",
+        "0.15"
+      ]
+    ],
+    "min": [
+      [
+        "0.01",
+        "2.0"
+      ],
+      [
+        "0.01",
+        "0.15"
+      ]
+    ]
+  },
+  "DFFRX1_ck_Q_input_table_intersection_ns": [
+    "0.01",
+    "0.15"
+  ],
+  "annotation": {
+    "clock_ideal_unannotated": true,
+    "global_count_not_annotated": 6549,
+    "global_count_partial": 0
+  },
+  "cap_net_minmax_pF": {
+    "Pin": [
+      "2.398397923",
+      "3.310557127"
+    ],
+    "Total": [
+      "3.226876497",
+      "4.139070988"
+    ],
+    "Wire": [
+      "0.828478575",
+      "0.828513682"
+    ]
+  },
+  "cap_rule_limit_and_load_pF": [
+    "0.189768001",
+    "4.139032841"
+  ],
+  "driver_slews_ns": [
+    "33.516960144",
+    "42.993556976",
+    "19.662509918",
+    "25.038833618"
+  ],
+  "example_receiver_slews_ns": [
+    "33.820560455",
+    "43.384159088",
+    "20.190011978",
+    "25.712539673"
+  ],
+  "kind": "known same exact-tool B observable only",
+  "missing_for_full_experiment": [
+    "receiver-wide per-pin and all applicable arc table binding",
+    "active conditional Liberty arc identities not named by report_dcalc",
+    "complete old/new annotation identities and branch/per-pin no-regression census not collected",
+    "BUFX4 does not exist in static B",
+    "0ps ideal clock is immutable and outside DFFRX1 table minimum, so no strict timing verdict"
+  ],
+  "observed": {
+    "_055521_/S0>_055521_/Y:max": {
+      "Ceff_pF": [
+        "0.004518218",
+        "0.004523118",
+        "0.004518098",
+        "0.004523081",
+        "0.004518160",
+        "0.004523327",
+        "0.004518077",
+        "0.004523264",
+        "0.004518130",
+        "0.004523215",
+        "0.004518290",
+        "0.004523177",
+        "0.004520142",
+        "0.004520142",
+        "0.004524981",
+        "0.004524981",
+        "0.004524981",
+        "0.004520142",
+        "0.004524981",
+        "0.004520142",
+        "0.004524981",
+        "0.004520142",
+        "0.004524981",
+        "0.004520142",
+        "0.004524981",
+        "0.004520142",
+        "0.004524981",
+        "0.004520142"
+      ],
+      "library_groups": 13,
+      "polarity_hist": {
+        "S0 ^ -> Y ^": 7,
+        "S0 ^ -> Y v": 7,
+        "S0 v -> Y ^": 7,
+        "S0 v -> Y v": 7
+      },
+      "polarity_reports": 28,
+      "slew_axis_ns_once_per_polarity": [
+        "43.384159088",
+        "25.712539673",
+        "43.384159088",
+        "25.712539673",
+        "43.384159088",
+        "25.712539673",
+        "43.384159088",
+        "25.712539673",
+        "43.384159088",
+        "25.712539673",
+        "43.384159088",
+        "25.712539673",
+        "25.712539673",
+        "43.384159088",
+        "43.384159088",
+        "25.712539673",
+        "43.384159088",
+        "25.712539673",
+        "43.384159088",
+        "25.712539673",
+        "43.384159088",
+        "25.712539673",
+        "43.384159088",
+        "25.712539673",
+        "43.384159088",
+        "25.712539673",
+        "43.384159088",
+        "25.712539673"
+      ]
+    },
+    "_055521_/S0>_055521_/Y:min": {
+      "Ceff_pF": [
+        "0.003575350",
+        "0.003516914",
+        "0.003575289",
+        "0.003516962",
+        "0.003575364",
+        "0.003516990",
+        "0.003575378",
+        "0.003516995",
+        "0.003575257",
+        "0.003516939",
+        "0.003575279",
+        "0.003516997",
+        "0.003576561",
+        "0.003576561",
+        "0.003518131",
+        "0.003518131",
+        "0.003518131",
+        "0.003576561",
+        "0.003518131",
+        "0.003576561",
+        "0.003518131",
+        "0.003576561",
+        "0.003518131",
+        "0.003576561",
+        "0.003518131",
+        "0.003576561",
+        "0.003518131",
+        "0.003576561"
+      ],
+      "library_groups": 13,
+      "polarity_hist": {
+        "S0 ^ -> Y ^": 7,
+        "S0 ^ -> Y v": 7,
+        "S0 v -> Y ^": 7,
+        "S0 v -> Y v": 7
+      },
+      "polarity_reports": 28,
+      "slew_axis_ns_once_per_polarity": [
+        "33.820560455",
+        "20.190011978",
+        "33.820560455",
+        "20.190011978",
+        "33.820560455",
+        "20.190011978",
+        "33.820560455",
+        "20.190011978",
+        "33.820560455",
+        "20.190011978",
+        "33.820560455",
+        "20.190011978",
+        "20.190011978",
+        "33.820560455",
+        "33.820560455",
+        "20.190011978",
+        "33.820560455",
+        "20.190011978",
+        "33.820560455",
+        "20.190011978",
+        "33.820560455",
+        "20.190011978",
+        "33.820560455",
+        "20.190011978",
+        "33.820560455",
+        "20.190011978",
+        "33.820560455",
+        "20.190011978"
+      ]
+    },
+    "_105101_/CK>_105101_/Q:max": {
+      "Ceff_pF": [
+        "3.907820702",
+        "3.706625700"
+      ],
+      "library_groups": 1,
+      "polarity_hist": {
+        "CK ^ -> Q ^": 1,
+        "CK ^ -> Q v": 1
+      },
+      "polarity_reports": 2,
+      "slew_axis_ns_once_per_polarity": [
+        "0.000000000",
+        "0.000000000"
+      ]
+    },
+    "_105101_/CK>_105101_/Q:min": {
+      "Ceff_pF": [
+        "3.047278166",
+        "2.911640882"
+      ],
+      "library_groups": 1,
+      "polarity_hist": {
+        "CK ^ -> Q ^": 1,
+        "CK ^ -> Q v": 1
+      },
+      "polarity_reports": 2,
+      "slew_axis_ns_once_per_polarity": [
+        "0.000000000",
+        "0.000000000"
+      ]
+    },
+    "_105103_/CK>_105103_/D:max": {
+      "data_slew_ns": [
+        "0.148208499",
+        "0.080376081"
+      ],
+      "library_groups": 1,
+      "polarity_hist": {
+        "CK ^ -> D ^": 1,
+        "CK ^ -> D v": 1
+      },
+      "polarity_reports": 2,
+      "related_slew_ns": [
+        "0.000000000",
+        "0.000000000"
+      ]
+    },
+    "_105103_/CK>_105103_/D:min": {
+      "data_slew_ns": [
+        "0.063690901",
+        "0.040339593"
+      ],
+      "library_groups": 1,
+      "polarity_hist": {
+        "CK ^ -> D ^": 1,
+        "CK ^ -> D v": 1
+      },
+      "polarity_reports": 2,
+      "related_slew_ns": [
+        "0.000000000",
+        "0.000000000"
+      ]
+    },
+    "fanout1/A>fanout1/Y:max": {
+      "Ceff_pF": [
+        "0.178279400",
+        "0.180088505"
+      ],
+      "library_groups": 1,
+      "polarity_hist": {
+        "A ^ -> Y ^": 1,
+        "A v -> Y v": 1
+      },
+      "polarity_reports": 2,
+      "slew_axis_ns_once_per_polarity": [
+        "0.112102143",
+        "0.086460084"
+      ]
+    },
+    "fanout1/A>fanout1/Y:min": {
+      "Ceff_pF": [
+        "0.175508723",
+        "0.171449080"
+      ],
+      "library_groups": 1,
+      "polarity_hist": {
+        "A ^ -> Y ^": 1,
+        "A v -> Y v": 1
+      },
+      "polarity_reports": 2,
+      "slew_axis_ns_once_per_polarity": [
+        "0.107983917",
+        "0.082626633"
+      ]
+    }
+  },
+  "observed_net_slew_rows_violated": 40,
+  "observed_receiver_slew_rows_violated": 39,
+  "pin_fanout": {
+    "drivers": 1,
+    "loads": 522,
+    "pins": 523
+  },
+  "receiver_conditional_liberty_groups": 12,
+  "receiver_default_liberty_groups": 1,
+  "receiver_missing_from_net_rule_report": true,
+  "receiver_table_intersection": {
+    "input_slew_ns": [
+      "0.01",
+      "2.0"
+    ],
+    "output_load_pF": [
+      "0.001",
+      "0.184285"
+    ]
+  },
+  "slew_values_order": [
+    "rise_min",
+    "rise_max",
+    "fall_min",
+    "fall_max"
+  ],
+  "status": "HOLD_NO_T",
+  "timing_interpretation": false
+}
