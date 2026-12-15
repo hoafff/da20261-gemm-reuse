@@ -1,0 +1,25 @@
+Verilator 5.055 devel rev v5.054-621-gdca5d296d (mod)
+Icarus Verilog version 14.0 (devel) (s20260301-1560-gfee03c0c0-dirty)
+Yosys 0.71+245 (git sha1 db1aa28dd, Release, Clang /usr/bin/clang++ 21.1.8)
+demo=0 CRC=c6f4e5ca signed_C=[-5559, 9546, -11957, 8316, -5994, -80] expected_packet=10000291200000000
+GW2A demo=0 mapped_ROM=16384/16384 bytes WRE=GND ALU=22 DFF=6 DFFE=7 DFFRE=92 GND=1 IBUF=8 LUT1=93 LUT2=104 LUT3=28 LUT4=117 MUX2_LUT5=78 MUX2_LUT6=25 MUX2_LUT7=8 MUX2_LUT8=1 OBUF=7 SP=8 VCC=1
+iverilog HOST demo=0 case=0 status=1 tx=131104 ready=2 run=270369 first=270515 rx=65 packet=10000291200000000 elapsed=270580
+verilator HOST demo=0 case=0 status=1 tx=131104 ready=2 run=270369 first=270515 rx=65 packet=10000291200000000 elapsed=270580
+demo=1 CRC=672594f4 signed_C=[-32196] expected_packet=1ffff823c00000000
+GW2A demo=1 mapped_ROM=16384/16384 bytes WRE=GND ALU=22 DFF=6 DFFE=7 DFFRE=92 GND=1 IBUF=8 LUT1=115 LUT2=115 LUT3=35 LUT4=131 MUX2_LUT5=106 MUX2_LUT6=43 MUX2_LUT7=19 MUX2_LUT8=6 OBUF=7 SP=8 VCC=1
+iverilog HOST demo=1 case=0 status=1 tx=131104 ready=2 run=270369 first=270642 rx=65 packet=1ffff823c00000000 elapsed=270707
+verilator HOST demo=1 case=0 status=1 tx=131104 ready=2 run=270369 first=270642 rx=65 packet=1ffff823c00000000 elapsed=270707
+verilator HOST demo=1 case=1 status=2 tx=0 ready=4094 run=0 first=0 rx=0 packet=00000000000000000 elapsed=0
+verilator HOST demo=1 case=2 status=3 tx=131104 ready=2 run=0 first=0 rx=0 packet=00000000000000000 elapsed=131104
+verilator HOST demo=1 case=3 status=5 tx=131104 ready=2 run=270369 first=270642 rx=65 packet=1ffff823c00000000 elapsed=270707
+verilator HOST demo=1 case=4 status=5 tx=131104 ready=2 run=270369 first=270642 rx=65 packet=1ffff823c00000000 elapsed=270707
+verilator HOST demo=1 case=5 status=5 tx=131104 ready=2 run=270369 first=270642 rx=65 packet=1ffff823c00000000 elapsed=270707
+verilator HOST demo=1 case=6 status=6 tx=131104 ready=2 run=270369 first=270642 rx=51 packet=00007823c00000000 elapsed=270693
+verilator HOST demo=1 case=7 status=7 tx=131104 ready=2 run=270369 first=270642 rx=65 packet=1ffff823c00000000 elapsed=270707
+verilator HOST demo=1 case=8 status=2 tx=131104 ready=2 run=270369 first=270642 rx=65 packet=1ffff823c00000000 elapsed=370369
+verilator HOST demo=1 case=9 status=1 tx=131104 ready=2 run=270369 first=270642 rx=65 packet=1ffff823c00000000 elapsed=270707
+verilator HOST demo=1 case=10 status=2 tx=0 ready=0 run=0 first=0 rx=0 packet=00000000000000000 elapsed=0
+verilator HOST demo=1 case=11 status=4 tx=256 ready=2 run=0 first=0 rx=0 packet=00000000000000000 elapsed=256
+verilator HOST demo=1 case=12 status=4 tx=131104 ready=2 run=0 first=0 rx=0 packet=00000000000000000 elapsed=131104
+verilator HOST demo=1 case=13 status=2 tx=131104 ready=2 run=0 first=0 rx=0 packet=00000000000000000 elapsed=270369
+PASS: 2 nominal x 2 simulators; 12 wire faults + 1 interrupted reload; 2 ROM mappings.
