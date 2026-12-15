@@ -1,0 +1,45 @@
+--- C/r4_core.sv
++++ D/r4_core.sv
+@@ -62,8 +62,13 @@
+     logic [3:0] c_panel;
+     slab_tag_t slab_tag;
+     localparam bit AB_OVERLAP = A_ONLY && TK==64 && SAMEGROUP_AB;
+-    logic a_started; // one explicit scheduler bit; no new operand payload
++    logic ab_group_q; // one explicit scheduler bit; no new operand payload
+     wire ab_group = AB_OVERLAP && state==LOAD_B;
++    wire a_started = ab_group && ab_group_q;
++    always_ff @(posedge clk or negedge rst_n) begin
++        if(!rst_n) ab_group_q<=0;
++        else ab_group_q<=ab_group;
++    end
+     wire ab_prep = ab_group && !a_started;
+     // B queues stop at the originally checked last word even if A is still gathering.
+     wire load = state==LOAD_A || (state==LOAD_B && !(ab_group && b_written));
+@@ -373,7 +378,7 @@
+             md<=0; nd<=0; kd<=0; m0<=0; n0<=0; k0<=0; kb<=0;
+             accepted<=0; written<=0; strip_a_retained<=0; a_written<=0; b_written<=0;
+             chunk_reserved<=0; chunk_desc<='0; c_owned<=0; c_panel<=0;
+-            slab_valid<=0; a_started<=0; slab_tag<='0; remain<=0; have_a<=0; have_b<=0;
++            slab_valid<=0; slab_tag<='0; remain<=0; have_a<=0; have_b<=0;
+             response_valid<=0; response_tag<='0; response_index<=0; reserved_a<=0; reserved_b<=0;
+             issue_ctx<=0; retire_ctx<=0; oi<=0; oj<=0;
+         end else if(fatal_now) begin
+@@ -382,7 +387,7 @@
+             native_panel<=known_fault_tag ? {4'd0,(state==PACK ? c_panel : chunk_desc.owner.panel)} : 8'hff;
+             native_chunk<=known_fault_tag && chunk_phase ? {6'd0,chunk_desc.owner.chunk} : 8'hff;
+             accepted<=0; written<=0; strip_a_retained<=0; a_written<=0; b_written<=0;
+-            chunk_reserved<=0; c_owned<=0; slab_valid<=0; a_started<=0; response_valid<=0;
++            chunk_reserved<=0; c_owned<=0; slab_valid<=0; response_valid<=0;
+             remain<=0; have_a<=0; have_b<=0; reserved_a<=0; reserved_b<=0;
+         end else if(state!=FAILED) begin
+             response_valid<=ram_re;
+@@ -397,9 +402,7 @@
+                 if(!ab_group) have_b<=have_b | return_b;
+             end
+             if(ab_b_pop) have_b<=ab_b_after;
+-            if(!ab_group || ab_join) a_started<=0;
+             if(ab_prep) begin
+-                a_started<=1;
+                 slab_valid<=1; slab_tag<=group_tag; remain<=required;
+                 have_a<=0; issue_ctx<=0; retire_ctx<=0;
+             end

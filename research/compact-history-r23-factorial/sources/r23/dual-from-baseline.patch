@@ -1,0 +1,53 @@
+--- baseline/r4_core.sv
++++ dual/r4_core.sv
+@@ -198,7 +198,7 @@
+     logic [15:0] pending;
+     logic [63:0] pipe_a,pipe_b;
+     logic signed [17:0] sums[0:3];
+-    logic signed [31:0] accum[0:15][0:3];
++    logic signed [22:0] accum[0:15][0:3];
+     wire [31:0] b_column[0:1];
+     for(genvar j=0;j<2;j++) begin : columns
+         for(genvar t=0;t<4;t++) begin : byte_lane
+@@ -210,12 +210,12 @@
+         r4_dot4 u_dot4 (.a(pipe_a[(u/2)*32+:32]), .b(b_column[u%2]), .sum(lane_sum[u]));
+     end
+     wire [3:0] overflow_lane;
+-    wire signed [32:0] updated[0:3];
++    wire signed [23:0] updated[0:3];
+     for(genvar u=0;u<4;u++) begin : add_lane
+-        wire signed [31:0] old_c = accum[p1_tag.ctx][u];
+-        assign updated[u] = $signed({old_c[31],old_c}) +
+-                            $signed({{15{sums[u][17]}},sums[u]});
+-        assign overflow_lane[u] = updated[u][32]!=updated[u][31];
++        wire signed [22:0] old_c = accum[p1_tag.ctx][u];
++        assign updated[u] = $signed({old_c[22],old_c}) +
++                            $signed({{6{sums[u][17]}},sums[u]});
++        assign overflow_lane[u] = updated[u][23]!=updated[u][22];
+     end
+ 
+     // The C bank accepts a result each compute cycle. Both pipeline stages
+@@ -263,19 +263,21 @@
+         if(rst_n && state==CLEAR_C && !fatal_now) begin
+             for(int ctx=0;ctx<16;ctx++) for(int u=0;u<4;u++) accum[ctx][u]<=0;
+         end else if(commit_fire)
+-            for(int u=0;u<4;u++) accum[p1_tag.ctx][u]<=updated[u][31:0];
++            for(int u=0;u<4;u++) accum[p1_tag.ctx][u]<=updated[u][22:0];
+     end
+ 
+     logic [3:0] oi,oj;
+     wire pack_last = oi+1==rm && oj+1==rn;
+     wire [3:0] pack_ctx = {oi[2:1],oj[2:1]};
+     wire [1:0] pack_lane = {oi[0],oj[0]};
++    wire signed [22:0] pack_c = accum[pack_ctx][pack_lane];
++    wire [31:0] pack_word = {{9{pack_c[22]}},pack_c};
+     wire pack_ready;
+     wire [36:0] out_packet;
+     wire [3:0] ocount;
+     rv_fifo #(.WIDTH(37),.DEPTH(8)) outfifo(.clk,.rst_n,.clear(flush),
+         .in_valid(state==PACK),.in_ready(pack_ready),
+-        .in_data({last_panel && pack_last,4'hf,accum[pack_ctx][pack_lane]}),
++        .in_data({last_panel && pack_last,4'hf,pack_word}),
+         .out_valid(),.out_ready(ordy),.out_data(out_packet),.count(ocount));
+     assign ov = busy && ocount!=0;
+     assign {olast,okeep,od} = out_packet;

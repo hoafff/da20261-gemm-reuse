@@ -1,0 +1,23 @@
+{
+  "baseline": "81379e0fa3f1045d7e8af2fb5ce3aa39a1cddca241f4c8f22191fee4540f9500",
+  "exact_commuting_patch_orders": true,
+  "int8_product": [
+    -16256,
+    16384
+  ],
+  "other_original_dual": "645daf32a320ac31d11d388a7049176d922a0315115e274dcbb9a5447a68769c",
+  "other_original_r23": "1074658ef56503b132f2f2fd08a37d360753b3331087deef86430d8fabbdf34b",
+  "r23": "73fb3c65dc8658023186c72d2794d306b87d531b1f01faa3dd8cc38909b473c8",
+  "r32": "af0b665380d93f871b7c20524616d335582bf1e23adc4d04bacfe3d7ad57e41f",
+  "scope": "legal nominal only; local math and source guards, no dynamic injected overflow, no LEC/PPA",
+  "signed18_dot4": [
+    -65024,
+    65536
+  ],
+  "signed22_endpoint_insufficient": true,
+  "signed23_prefix": [
+    -2080768,
+    2097152
+  ],
+  "structural_active_overflow_inhibits_commit_and_prioritizes_fatal": true
+}

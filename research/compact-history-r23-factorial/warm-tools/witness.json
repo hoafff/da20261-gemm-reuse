@@ -1,0 +1,102 @@
+{
+  "control": {
+    "cut": null,
+    "epochs": [
+      {
+        "accepted_c": 256,
+        "accepted_reads": 640,
+        "acks": [
+          1058,
+          1791,
+          2525,
+          3253
+        ],
+        "c_readback_count": 256,
+        "complete": 3253,
+        "cpu_scratch_returns": 1112,
+        "discarded_debt": null,
+        "first_candidate": [
+          1079,
+          8360,
+          1,
+          4,
+          1,
+          1
+        ],
+        "guard_readback_count": 2,
+        "mailbox": {
+          "0ff8": "00000000",
+          "0ffc": "0000ce00"
+        },
+        "p0_contest_wins": {
+          "C": 61,
+          "D": 153
+        },
+        "response_counts": {
+          "CR": 1371,
+          "CW": 3,
+          "DR": 640,
+          "DW": 256
+        },
+        "retired_a": 128,
+        "retired_b": 512,
+        "retired_c": 256,
+        "shape": [
+          8,
+          32,
+          64
+        ],
+        "start": 46
+      }
+    ],
+    "release": [
+      [
+        "cold",
+        4,
+        49000
+      ]
+    ],
+    "reset_samples": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        1
+      ]
+    ],
+    "sha256": "f55f825c60aaf4572c15cb4ff64cf52e0a85e1be5deb26fe1ccbb7a020f06849"
+  },
+  "control_through_cut_sha256": "895b7543fdc231e5b9339cdda5ba9a2db9a494cb8448abb5a9ce3e35f357563a",
+  "witness": [
+    1079,
+    8360,
+    1,
+    4,
+    1,
+    1
+  ]
+}
