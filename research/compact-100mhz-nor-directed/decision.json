@@ -1,0 +1,734 @@
+{
+  "arms": {
+    "A": {
+      "contraction": {
+        "all_frozen_original_instances": 3147,
+        "buffer_area_um2": 310.41200000000003,
+        "buffer_counts": {
+          "BUFX16": 1,
+          "BUFX8": 5,
+          "CLKBUFX8": 8
+        },
+        "contraction": "PASS",
+        "existing_masters_changed": 0,
+        "extra_buffer_count": 14,
+        "fixed_macros": 9,
+        "max_branch_fanout": 32,
+        "max_buffer_levels": 6,
+        "max_old_displacement_um_per_axis": [
+          5.06,
+          4.14
+        ],
+        "old_geometry_changed": 24,
+        "old_orientation_changes": 11,
+        "reset_geometry_preserved_instances": 3145,
+        "root": [
+          "_054638_",
+          "Y"
+        ],
+        "root_fanout": 2,
+        "specified_sink_count": 128,
+        "standard_cells_legal": 55425,
+        "target": "_017479_",
+        "trial_odb": "b2f07818ddf63e30dd1b797791f00e821306d28632df13231bd423285d817996"
+      },
+      "disposition": "REJECTED_DIAGNOSTIC",
+      "execution": {
+        "log_sha256": {
+          "contract.json": "0e8bd0c5e399fa6f4ec144c80a878226029f85ad07f37af7070935d13ad0acd9",
+          "rc.log": "1d028aa155ca2b206e63bd31f2e3d64653c438727a9eb31df7619846d06d6cc2",
+          "treat.log": "48028fcc601de13469ff8c2f7b277159429d8362cd4ae8e1bb25f80f54bc86e4"
+        },
+        "prior_unmodified": true,
+        "steps": {
+          "one_report": "complete",
+          "one_treatment": "complete",
+          "structural_guard": "complete"
+        }
+      },
+      "failed_gates": [
+        "load_slew_target_output_lower_in_range",
+        "target_preceding_reported_slew_in_range",
+        "target_slew_local_no_rule_violation"
+      ],
+      "gates": {
+        "global_clk_setup_hold_no_regression": true,
+        "load_slew_target_output_lower_in_range": false,
+        "no_clock_setup_endpoint_pass_to_fail": true,
+        "nothing_lost_constraints_fixed": true,
+        "original_same_QD_and_through_improve_ge_1ns": true,
+        "protected_SRAM_reset_history_no_regression_over_1ps": true,
+        "target_preceding_reported_slew_in_range": false,
+        "target_slew_local_no_rule_violation": false
+      },
+      "global_rule_pin_counts": {
+        "after": {
+          "max capacitance": 892,
+          "max slew": 28268
+        },
+        "before": {
+          "max capacitance": 893,
+          "max slew": 28659
+        }
+      },
+      "local_target_NOR": {
+        "after": {
+          "arc_delay_ns": 4.02325,
+          "arrival_ns": 15.044403,
+          "cap_pF": 0.014437,
+          "output_slew_ns": 2.560209,
+          "pin": "_054638_/Y",
+          "preceding_cell_output_slew_ns": 16.122902,
+          "preceding_pin": "_103303_/Q",
+          "target_fanout": 2
+        },
+        "before": {
+          "arc_delay_ns": 36.968109,
+          "arrival_ns": 47.989262,
+          "cap_pF": 0.834922,
+          "output_slew_ns": 37.577782,
+          "pin": "_054638_/Y",
+          "preceding_cell_output_slew_ns": 16.122902,
+          "preceding_pin": "_103303_/Q",
+          "target_fanout": 128
+        },
+        "rule_violations": {
+          "after": {
+            "max capacitance": {},
+            "max slew": {
+              "_054638_/A": {
+                "limit": 2.0,
+                "slack": -6.571571,
+                "value": 8.571571
+              },
+              "_054638_/B": {
+                "limit": 2.0,
+                "slack": -14.229628,
+                "value": 16.229628
+              },
+              "_054638_/Y": {
+                "limit": 2.0,
+                "slack": -0.560209,
+                "value": 2.560209
+              }
+            }
+          },
+          "before": {
+            "max capacitance": {
+              "_054638_/Y": {
+                "limit": 0.084878,
+                "slack": -0.752511,
+                "value": 0.837389
+              }
+            },
+            "max slew": {
+              "_054638_/A": {
+                "limit": 2.0,
+                "slack": -6.566061,
+                "value": 8.566062
+              },
+              "_054638_/B": {
+                "limit": 2.0,
+                "slack": -14.229628,
+                "value": 16.229628
+              },
+              "_054638_/Y": {
+                "limit": 2.0,
+                "slack": -35.577782,
+                "value": 37.577782
+              }
+            }
+          }
+        }
+      },
+      "metrics_ns": {
+        "accQ_accD": {
+          "baseline": -63.381359,
+          "baseline_end": "_108021_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_108119_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": -62.246468,
+          "trial_end": "_108021_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 1.134891,
+          "trial_start": "_109655_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "accQ_accD_hold": {
+          "baseline": 0.619459,
+          "baseline_end": "_109557_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_109557_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 0.619459,
+          "trial_end": "_109557_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_109557_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "hold": {
+          "baseline": 0.459236,
+          "baseline_end": "_109719_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_109718_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 0.459236,
+          "trial_end": "_109719_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_109718_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "opQ_regD": {
+          "baseline": 2.580029,
+          "baseline_end": "_106387_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 2.580029,
+          "trial_end": "_106387_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "opQ_regD_hold": {
+          "baseline": 6.366899,
+          "baseline_end": "_107636_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 6.366899,
+          "trial_end": "_107636_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "original_same_Q_D_setup": {
+          "baseline": -115.934128,
+          "baseline_end": "_108021_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_103303_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": -83.244095,
+          "trial_end": "_108021_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 32.690033,
+          "trial_start": "_103303_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "original_through_setup": {
+          "baseline": -115.934128,
+          "baseline_end": "_108021_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_103303_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": -77.888901,
+          "trial_end": "_108021_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 38.045227,
+          "trial_start": "_103303_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "p0Q_regD": {
+          "baseline": -50.109795,
+          "baseline_end": "_109751_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "fabric.u_sysram.banks[3].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial": -50.109795,
+          "trial_end": "_109751_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "fabric.u_sysram.banks[3].ram (falling edge-triggered flip-flop clocked by clk)"
+        },
+        "p0Q_regD_hold": {
+          "baseline": 6.675052,
+          "baseline_end": "_109806_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "fabric.u_sysram.banks[5].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial": 6.675052,
+          "trial_end": "_109806_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "fabric.u_sysram.banks[5].ram (falling edge-triggered flip-flop clocked by clk)"
+        },
+        "p1Q_regD": {
+          "baseline": -33.49448,
+          "baseline_end": "_109751_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial": -33.49448,
+          "trial_end": "_109751_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)"
+        },
+        "p1Q_regD_hold": {
+          "baseline": 6.639812,
+          "baseline_end": "_109838_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "fabric.u_sysram.banks[6].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial": 6.639812,
+          "trial_end": "_109838_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "fabric.u_sysram.banks[6].ram (falling edge-triggered flip-flop clocked by clk)"
+        },
+        "recovery": {
+          "baseline": 6.276207,
+          "baseline_end": "_103105_ (recovery check against rising-edge clock clk)",
+          "baseline_start": "_102530_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 6.276207,
+          "trial_end": "_103105_ (recovery check against rising-edge clock clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "regQ_opD": {
+          "baseline": -75.105766,
+          "baseline_end": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_103303_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": -66.750908,
+          "trial_end": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 8.354858,
+          "trial_start": "_104297_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "regQ_opD_hold": {
+          "baseline": 0.803976,
+          "baseline_end": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_106307_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 0.803976,
+          "trial_end": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_106307_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "regQ_p0D": {
+          "baseline": -40.739418,
+          "baseline_end": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_102530_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": -40.739418,
+          "trial_end": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "regQ_p0D_hold": {
+          "baseline": 2.054438,
+          "baseline_end": "fabric.u_sysram.banks[6].ram (falling edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_103352_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 2.054438,
+          "trial_end": "fabric.u_sysram.banks[6].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_103352_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "regQ_p1D": {
+          "baseline": -78.436584,
+          "baseline_end": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_102530_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": -78.436584,
+          "trial_end": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "regQ_p1D_hold": {
+          "baseline": 2.265865,
+          "baseline_end": "fabric.u_sysram.banks[6].ram (falling edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_109733_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 2.265865,
+          "trial_end": "fabric.u_sysram.banks[6].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_109733_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "removal": {
+          "baseline": 0.938614,
+          "baseline_end": "_104473_ (removal check against rising-edge clock clk)",
+          "baseline_start": "_102530_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 0.938614,
+          "trial_end": "_104473_ (removal check against rising-edge clock clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "setup": {
+          "baseline": -115.934128,
+          "baseline_end": "_108021_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_103303_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": -106.769081,
+          "trial_end": "_108021_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 9.165047,
+          "trial_start": "_104297_ (rising edge-triggered flip-flop clocked by clk)"
+        }
+      },
+      "no_parasitic_coverage_claim": {
+        "unannotated_after": [
+          6538,
+          0
+        ],
+        "unannotated_before": [
+          6538,
+          0
+        ]
+      },
+      "protected_adverse_groups": [],
+      "same_pin_endpoint_census": {
+        "negative_slack_delta": 0,
+        "pass_to_fail": [],
+        "timed": 7816,
+        "worst_delta_at": "_102530_/D",
+        "worst_delta_ns": 0.0
+      },
+      "target_tree_electrical_rule_counts": {
+        "after": {
+          "max capacitance": 0,
+          "max slew": 3
+        },
+        "before": {
+          "max capacitance": 1,
+          "max slew": 129
+        }
+      },
+      "unfiltered_max_delay_TNS_ns": {
+        "after": -467691.4375,
+        "before": -499241.1875
+      }
+    },
+    "D1": {
+      "contraction": {
+        "all_frozen_original_instances": 3139,
+        "buffer_area_um2": 173.3,
+        "buffer_counts": {
+          "BUFX16": 4,
+          "CLKBUFX8": 1
+        },
+        "contraction": "PASS",
+        "existing_masters_changed": 0,
+        "extra_buffer_count": 5,
+        "fixed_macros": 9,
+        "max_branch_fanout": 32,
+        "max_buffer_levels": 2,
+        "max_old_displacement_um_per_axis": [
+          6.44,
+          4.14
+        ],
+        "old_geometry_changed": 7,
+        "old_orientation_changes": 4,
+        "reset_geometry_preserved_instances": 3138,
+        "root": [
+          "_069496_",
+          "Y"
+        ],
+        "root_fanout": 2,
+        "specified_sink_count": 115,
+        "standard_cells_legal": 56337,
+        "target": "_029758_",
+        "trial_odb": "d1db8e982f7508439376255241485653e3aad23419123f28de00632632acbb4d"
+      },
+      "disposition": "REJECTED_DIAGNOSTIC",
+      "execution": {
+        "log_sha256": {
+          "contract.json": "3d536c2e70db52a61bf2f7e278eeae92636005e8985da97891d9dc82b7502570",
+          "rc.log": "145bf0ce0e26f0b48a6fe757002ff3bdd4d1ff2a7cae401b2f6222c2b25e4135",
+          "treat.log": "52225a1e4657c43ec981411a5d3b668e4fc1f08ce010c418a28e64b469c1506b"
+        },
+        "prior_unmodified": true,
+        "steps": {
+          "one_report": "complete",
+          "one_treatment": "complete",
+          "structural_guard": "complete"
+        }
+      },
+      "failed_gates": [
+        "load_slew_target_output_lower_in_range",
+        "target_preceding_reported_slew_in_range",
+        "target_slew_local_no_rule_violation"
+      ],
+      "gates": {
+        "global_clk_setup_hold_no_regression": true,
+        "load_slew_target_output_lower_in_range": false,
+        "no_clock_setup_endpoint_pass_to_fail": true,
+        "nothing_lost_constraints_fixed": true,
+        "original_same_QD_and_through_improve_ge_1ns": true,
+        "protected_SRAM_reset_history_no_regression_over_1ps": true,
+        "target_preceding_reported_slew_in_range": false,
+        "target_slew_local_no_rule_violation": false
+      },
+      "global_rule_pin_counts": {
+        "after": {
+          "max capacitance": 879,
+          "max slew": 29583
+        },
+        "before": {
+          "max capacitance": 880,
+          "max slew": 29916
+        }
+      },
+      "local_target_NOR": {
+        "after": {
+          "arc_delay_ns": 7.773302,
+          "arrival_ns": 57.823997,
+          "cap_pF": 0.02875,
+          "output_slew_ns": 5.822088,
+          "pin": "_069496_/Y",
+          "preceding_cell_output_slew_ns": 31.617277,
+          "preceding_pin": "_069493_/Y",
+          "target_fanout": 2
+        },
+        "before": {
+          "arc_delay_ns": 49.078735,
+          "arrival_ns": 99.11705,
+          "cap_pF": 0.52148,
+          "output_slew_ns": 44.084465,
+          "pin": "_069496_/Y",
+          "preceding_cell_output_slew_ns": 31.611532,
+          "preceding_pin": "_069493_/Y",
+          "target_fanout": 115
+        },
+        "rule_violations": {
+          "after": {
+            "max capacitance": {},
+            "max slew": {
+              "_069496_/A": {
+                "limit": 2.0,
+                "slack": -11.581001,
+                "value": 13.581001
+              },
+              "_069496_/B": {
+                "limit": 2.0,
+                "slack": -29.617846,
+                "value": 31.617846
+              },
+              "_069496_/Y": {
+                "limit": 2.0,
+                "slack": -3.822088,
+                "value": 5.822088
+              }
+            }
+          },
+          "before": {
+            "max capacitance": {
+              "_069496_/Y": {
+                "limit": 0.084878,
+                "slack": -0.436602,
+                "value": 0.52148
+              }
+            },
+            "max slew": {
+              "_069496_/A": {
+                "limit": 2.0,
+                "slack": -11.581001,
+                "value": 13.581001
+              },
+              "_069496_/B": {
+                "limit": 2.0,
+                "slack": -29.612101,
+                "value": 31.612101
+              },
+              "_069496_/Y": {
+                "limit": 2.0,
+                "slack": -42.084465,
+                "value": 44.084465
+              }
+            }
+          }
+        }
+      },
+      "metrics_ns": {
+        "accQ_accD": {
+          "baseline": -28.535435,
+          "baseline_end": "_111084_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_111028_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": -28.535435,
+          "trial_end": "_111084_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_111028_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "accQ_accD_hold": {
+          "baseline": 0.628491,
+          "baseline_end": "_109573_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_109573_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 0.628491,
+          "trial_end": "_109573_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_109573_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "history_hold": {
+          "baseline": 1.666787,
+          "baseline_end": "_111627_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_106347_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 1.666787,
+          "trial_end": "_111627_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_106347_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "history_setup": {
+          "baseline": 7.249226,
+          "baseline_end": "_111627_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_106346_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 7.249226,
+          "trial_end": "_111627_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_106346_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "hold": {
+          "baseline": 0.461578,
+          "baseline_end": "_104382_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_104381_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 0.461578,
+          "trial_end": "_104382_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_104381_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "opQ_regD": {
+          "baseline": 2.580983,
+          "baseline_end": "_107798_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 2.580983,
+          "trial_end": "_107798_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "opQ_regD_hold": {
+          "baseline": 6.333889,
+          "baseline_end": "_107759_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 6.333889,
+          "trial_end": "_107759_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "original_same_Q_D_setup": {
+          "baseline": -94.991081,
+          "baseline_end": "_105564_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_104382_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": -49.948887,
+          "trial_end": "_105564_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 45.042194,
+          "trial_start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "original_through_setup": {
+          "baseline": -94.991081,
+          "baseline_end": "_105564_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_104382_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": -49.948887,
+          "trial_end": "_105564_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 45.042194,
+          "trial_start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "p0Q_regD": {
+          "baseline": -55.104088,
+          "baseline_end": "_111603_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "fabric.u_sysram.banks[3].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial": -55.104088,
+          "trial_end": "_111603_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "fabric.u_sysram.banks[3].ram (falling edge-triggered flip-flop clocked by clk)"
+        },
+        "p0Q_regD_hold": {
+          "baseline": 6.703568,
+          "baseline_end": "_111663_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "fabric.u_sysram.banks[5].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial": 6.703568,
+          "trial_end": "_111663_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "fabric.u_sysram.banks[5].ram (falling edge-triggered flip-flop clocked by clk)"
+        },
+        "p1Q_regD": {
+          "baseline": -28.62607,
+          "baseline_end": "_111603_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial": -28.62607,
+          "trial_end": "_111603_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)"
+        },
+        "p1Q_regD_hold": {
+          "baseline": 6.62842,
+          "baseline_end": "_111691_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "fabric.u_sysram.banks[6].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial": 6.62842,
+          "trial_end": "_111691_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "fabric.u_sysram.banks[6].ram (falling edge-triggered flip-flop clocked by clk)"
+        },
+        "recovery": {
+          "baseline": 6.579834,
+          "baseline_end": "_104954_ (recovery check against rising-edge clock clk)",
+          "baseline_start": "_104382_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 6.579834,
+          "trial_end": "_104954_ (recovery check against rising-edge clock clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "regQ_opD": {
+          "baseline": -67.461159,
+          "baseline_end": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_105103_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": -67.461159,
+          "trial_end": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_105103_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "regQ_opD_hold": {
+          "baseline": 0.778723,
+          "baseline_end": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_107548_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 0.778723,
+          "trial_end": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_107548_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "regQ_p0D": {
+          "baseline": -40.703499,
+          "baseline_end": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_104382_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": -40.703499,
+          "trial_end": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "regQ_p0D_hold": {
+          "baseline": 2.201508,
+          "baseline_end": "fabric.u_sysram.banks[6].ram (falling edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_106394_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 2.201508,
+          "trial_end": "fabric.u_sysram.banks[6].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_106394_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "regQ_p1D": {
+          "baseline": -78.316162,
+          "baseline_end": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_105063_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": -78.316162,
+          "trial_end": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_105063_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "regQ_p1D_hold": {
+          "baseline": 1.996102,
+          "baseline_end": "fabric.u_sysram.banks[7].ram (falling edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_111582_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 1.996102,
+          "trial_end": "fabric.u_sysram.banks[7].ram (falling edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_111582_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "removal": {
+          "baseline": 0.838474,
+          "baseline_end": "_106115_ (removal check against rising-edge clock clk)",
+          "baseline_start": "_104382_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": 0.838474,
+          "trial_end": "_106115_ (removal check against rising-edge clock clk)",
+          "trial_minus_base": 0.0,
+          "trial_start": "_104382_ (rising edge-triggered flip-flop clocked by clk)"
+        },
+        "setup": {
+          "baseline": -94.991081,
+          "baseline_end": "_105564_ (rising edge-triggered flip-flop clocked by clk)",
+          "baseline_start": "_104382_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial": -85.713226,
+          "trial_end": "_106208_ (rising edge-triggered flip-flop clocked by clk)",
+          "trial_minus_base": 9.277855,
+          "trial_start": "_105103_ (rising edge-triggered flip-flop clocked by clk)"
+        }
+      },
+      "no_parasitic_coverage_claim": {
+        "unannotated_after": [
+          6549,
+          0
+        ],
+        "unannotated_before": [
+          6549,
+          0
+        ]
+      },
+      "protected_adverse_groups": [],
+      "same_pin_endpoint_census": {
+        "negative_slack_delta": 396,
+        "pass_to_fail": [],
+        "timed": 7817,
+        "worst_delta_at": "_105473_/D",
+        "worst_delta_ns": -0.121796
+      },
+      "target_tree_electrical_rule_counts": {
+        "after": {
+          "max capacitance": 0,
+          "max slew": 3
+        },
+        "before": {
+          "max capacitance": 1,
+          "max slew": 116
+        }
+      },
+      "unfiltered_max_delay_TNS_ns": {
+        "after": -437195.96875,
+        "before": -441734.875
+      }
+    }
+  },
+  "scope": "directed one-net scratch placement estimate, two arms separately, no route or signoff"
+}

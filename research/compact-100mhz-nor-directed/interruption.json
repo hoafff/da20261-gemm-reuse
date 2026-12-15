@@ -1,0 +1,39 @@
+{
+  "A": {
+    "STA_run": false,
+    "completed_placement": false,
+    "last_decision_line": "TRIAL INSERTED 14",
+    "master_delta": null,
+    "partial_temporary_file": {
+      "bytes": 7667580,
+      "not_opened_as_database": true,
+      "sha256": "2f23a7e110cd173ffc00f881d6c8fa74bf518639a08a2ef12b2c758b4c6e9148"
+    },
+    "provisional_buffers_reported": 14,
+    "structural_guard_run": false,
+    "treat_log_sha256": "dc8a76179ec6c8b935d731767423725cf013cfd555a3443a155da6812ab8dc13"
+  },
+  "D1": {
+    "paired_timing_inference": null,
+    "treatment_started": false
+  },
+  "audit_sha256": "c6b57ee0064c508756ea42df7ca5f1dc84c72c67e87692b30c0e0ee09e9331ae",
+  "input_checkpoints": {
+    "A": {
+      "def": "840c26bc5dc204bdb0691602f0b1172231ed5896d6bdb7a18a6e9fa9f8bdaa6d",
+      "odb": "619fd865013c2d5f0a531d72e8ef57c4326517de3968cffee807038c7e9d0ee4",
+      "reset_tree": "bbffdd5eec9f142d0189c84f35745ae290143bbbafa9db416101e7631650452e",
+      "unchanged": true
+    },
+    "D1": {
+      "def": "eee1329ffc3c2402cc21c14f524b3c4c6bcb1cd0df15578fd86809afeb8ad3ae",
+      "odb": "c73da8d1ad73b632ade72838355aae76bf431accaba565198c13e9b1f0330be0",
+      "reset_tree": "f267d0d469b0ebadeeb0edfcd52e3fd9c551ccad824f502979bca91fdcd44dd8",
+      "unchanged": true
+    }
+  },
+  "prereg_sha256": "5893d134c73c7d17fc10d0ce4dc255afbda5bb7a73cabf10d9db69d7968d84da",
+  "reason": "Environment reported reconnecting/offline; attempted write was left under temporary name and the original shell and CAD process were gone after reconnect. No estimate is scored.",
+  "retries": 0,
+  "state": "INTERRUPTED_BEFORE_ADMISSIBLE_TREATMENT__UNKNOWN"
+}

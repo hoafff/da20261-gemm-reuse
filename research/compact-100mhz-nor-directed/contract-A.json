@@ -1,0 +1,31 @@
+{
+  "all_frozen_original_instances": 3147,
+  "buffer_area_um2": 310.41200000000003,
+  "buffer_counts": {
+    "BUFX16": 1,
+    "BUFX8": 5,
+    "CLKBUFX8": 8
+  },
+  "contraction": "PASS",
+  "existing_masters_changed": 0,
+  "extra_buffer_count": 14,
+  "fixed_macros": 9,
+  "max_branch_fanout": 32,
+  "max_buffer_levels": 6,
+  "max_old_displacement_um_per_axis": [
+    5.06,
+    4.14
+  ],
+  "old_geometry_changed": 24,
+  "old_orientation_changes": 11,
+  "reset_geometry_preserved_instances": 3145,
+  "root": [
+    "_054638_",
+    "Y"
+  ],
+  "root_fanout": 2,
+  "specified_sink_count": 128,
+  "standard_cells_legal": 55425,
+  "target": "_017479_",
+  "trial_odb": "b2f07818ddf63e30dd1b797791f00e821306d28632df13231bd423285d817996"
+}

@@ -1,0 +1,28 @@
+{
+  "A": {
+    "log_sha256": {
+      "contract.json": "0e8bd0c5e399fa6f4ec144c80a878226029f85ad07f37af7070935d13ad0acd9",
+      "rc.log": "1d028aa155ca2b206e63bd31f2e3d64653c438727a9eb31df7619846d06d6cc2",
+      "treat.log": "48028fcc601de13469ff8c2f7b277159429d8362cd4ae8e1bb25f80f54bc86e4"
+    },
+    "prior_unmodified": true,
+    "steps": {
+      "one_report": "complete",
+      "one_treatment": "complete",
+      "structural_guard": "complete"
+    }
+  },
+  "D1": {
+    "log_sha256": {
+      "contract.json": "3d536c2e70db52a61bf2f7e278eeae92636005e8985da97891d9dc82b7502570",
+      "rc.log": "145bf0ce0e26f0b48a6fe757002ff3bdd4d1ff2a7cae401b2f6222c2b25e4135",
+      "treat.log": "52225a1e4657c43ec981411a5d3b668e4fc1f08ce010c418a28e64b469c1506b"
+    },
+    "prior_unmodified": true,
+    "steps": {
+      "one_report": "complete",
+      "one_treatment": "complete",
+      "structural_guard": "complete"
+    }
+  }
+}

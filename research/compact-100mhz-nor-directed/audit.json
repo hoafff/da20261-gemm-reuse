@@ -1,0 +1,90 @@
+{
+  "A": {
+    "direct_load_in_reset_tree_count": 0,
+    "driver": "_054638_",
+    "driver_input_nets": {
+      "A": "_007533_",
+      "B": "core.p1_tag[2]"
+    },
+    "endpoint_from": "_103303_/Q",
+    "endpoint_to": "_108021_/D",
+    "exact_post_reset_odb_sha256": "619fd865013c2d5f0a531d72e8ef57c4326517de3968cffee807038c7e9d0ee4",
+    "mapped_bit": 212,
+    "net": "_017479_",
+    "read_only_target_isolation": "PASS",
+    "reset_instances": 3145,
+    "reset_nets": 126,
+    "sink_count": 128,
+    "sink_driver_box_min_coordinates_DBU": [
+      984860,
+      500940,
+      2486760,
+      716220
+    ],
+    "sink_master_counts": {
+      "AND2X1": 3,
+      "AOI221X1": 12,
+      "AOI22X1": 98,
+      "NAND2X1": 15
+    },
+    "target_sink_list_sha256": "1275b04c5c7016d772ae236ce2354dbcb01c6728318224e03ab65340d2db51e9",
+    "terminal_counts": {
+      "ff_d": 3558,
+      "macro_data": 3
+    },
+    "terminal_macros": [
+      [
+        "core.u_operand.ram",
+        "addr"
+      ],
+      [
+        "core.u_operand.ram",
+        "ce"
+      ],
+      [
+        "core.u_operand.ram",
+        "we"
+      ]
+    ],
+    "terminal_top_names": [],
+    "transitive_bits": 6814,
+    "transitive_comb_cells": 6813
+  },
+  "D1": {
+    "direct_load_in_reset_tree_count": 0,
+    "driver": "_069496_",
+    "driver_input_nets": {
+      "A": "_020207_",
+      "B": "_029755_"
+    },
+    "endpoint_from": "_104382_/Q",
+    "endpoint_to": "_105564_/D",
+    "exact_post_reset_odb_sha256": "c73da8d1ad73b632ade72838355aae76bf431accaba565198c13e9b1f0330be0",
+    "mapped_bit": 19760,
+    "net": "_029758_",
+    "read_only_target_isolation": "PASS",
+    "reset_instances": 3138,
+    "reset_nets": 120,
+    "sink_count": 115,
+    "sink_driver_box_min_coordinates_DBU": [
+      1154140,
+      662400,
+      1749380,
+      799020
+    ],
+    "sink_master_counts": {
+      "AOI21X1": 24,
+      "AOI22X1": 5,
+      "NAND2X1": 78,
+      "OAI21X1": 8
+    },
+    "target_sink_list_sha256": "044b0fdcdcc0c0051afe7fc55c371cadfc63ee1c5ed12e7dbbf804409d128dba",
+    "terminal_counts": {
+      "ff_d": 115
+    },
+    "terminal_macros": [],
+    "terminal_top_names": [],
+    "transitive_bits": 230,
+    "transitive_comb_cells": 229
+  }
+}
