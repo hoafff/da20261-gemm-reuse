@@ -1,0 +1,512 @@
+{
+  "reference_core_sha256": "1074658ef56503b132f2f2fd08a37d360753b3331087deef86430d8fabbdf34b",
+  "method": {
+    "fpga": "Yosys 0.71+245 db1aa28dd + Slang + ABC9 xc7 flat no pads or clock buffers, one opaque SRAM22. A_ONLY=RETAIN_A=1",
+    "formal": {
+      "sat-compact64.log": {
+        "sha256": "7185ccc5ee03a86a319f15b4ee68d4181c6f6ba631cfc52a1a978350ce2ead49",
+        "all_bit_equivalence": "pass",
+        "wrong_rm_high_bit_control": "falsified"
+      },
+      "sat-compat32.log": {
+        "sha256": "0ac10dcd0eebad80eed4d0f700e430e9097a77f8e9745eb2a76176c87b27378c",
+        "all_bit_equivalence": "pass",
+        "wrong_rm_high_bit_control": "falsified"
+      }
+    },
+    "asic": "same profile Yosys ABC 9T SS, ideal 12 ns prewire OpenSTA 2.6.0, no SRAM outputs timed, not signoff"
+  },
+  "arms": {
+    "ref": {
+      "source_sha256": "1074658ef56503b132f2f2fd08a37d360753b3331087deef86430d8fabbdf34b",
+      "map_sha256": "4f4558758721c75e3b74a04453d010dbb7e9da0fbb216ecb359190ac2f97c502",
+      "LUT": 5379,
+      "FF": 2644,
+      "DSP48E1": 21,
+      "RAM32M": 13,
+      "MUXF7": 53,
+      "MUXF8": 25,
+      "CARRY4": 177,
+      "sram22_128x32m4w8": 1,
+      "DSP_rtl_source": {
+        "r4_core.sv:132.32-132.46": 1,
+        "r4_core.sv:132.32-132.54": 3,
+        "r4_core.sv:86.46-86.51": 1,
+        "r4_dot4.sv:10.23-10.62": 4,
+        "r4_dot4.sv:11.19-11.52": 12
+      },
+      "asic": {
+        "lib_sha256": "fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42",
+        "map_sha256": "53a334eb26569bacac825dbaf58201ea231d0cd0ea526df7c9a66106a493309d",
+        "cell_count_without_macro": 24107,
+        "stdcell_area_um2": 325634.547,
+        "setup_tns_ns": -47256.1289,
+        "paths": {
+          "geometry_load": {
+            "source_pins": 64,
+            "sink_pins": 18,
+            "worst_setup_slack_ns": -9.1988,
+            "launch": [
+              "kd[7]"
+            ],
+            "capture": [
+              "inst_23120[7]",
+              "written[7]"
+            ]
+          },
+          "geometry_gather": {
+            "source_pins": 64,
+            "sink_pins": 199,
+            "worst_setup_slack_ns": -24.0533,
+            "launch": [
+              "kd[7]"
+            ],
+            "capture": [
+              "remain[47]"
+            ]
+          },
+          "load_gather": {
+            "source_pins": 18,
+            "sink_pins": 199,
+            "worst_setup_slack_ns": -14.8524,
+            "launch": [
+              "inst_23120[1]",
+              "write_word[1]",
+              "written[1]"
+            ],
+            "capture": [
+              "remain[47]"
+            ]
+          },
+          "reg_reg": {
+            "source_pins": 5820,
+            "sink_pins": 3370,
+            "worst_setup_slack_ns": -26.4231,
+            "launch": [
+              "state[3]"
+            ],
+            "capture": [
+              "remain[47]"
+            ]
+          },
+          "acc_acc": {
+            "source_pins": 1472,
+            "sink_pins": 1472,
+            "worst_setup_slack_ns": -10.0389,
+            "launch": [
+              "accum[5][1]"
+            ],
+            "capture": [
+              "accum[13][91]"
+            ]
+          },
+          "sums_acc": {
+            "source_pins": 72,
+            "sink_pins": 1472,
+            "worst_setup_slack_ns": -8.3132,
+            "launch": [
+              "sums[3][1]"
+            ],
+            "capture": [
+              "accum[13][91]"
+            ]
+          },
+          "reg_acc": {
+            "source_pins": 5820,
+            "sink_pins": 1472,
+            "worst_setup_slack_ns": -20.3198,
+            "launch": [
+              "state[3]"
+            ],
+            "capture": [
+              "accum[13][91]"
+            ]
+          },
+          "acc_reg": {
+            "source_pins": 1472,
+            "sink_pins": 3370,
+            "worst_setup_slack_ns": -16.1422,
+            "launch": [
+              "accum[5][1]"
+            ],
+            "capture": [
+              "remain[47]"
+            ]
+          }
+        }
+      }
+    },
+    "f": {
+      "source_sha256": "584f3c743759ca80fbf5b1d497ddd6aaa29c6a964e04a5dca1eeaf9ad898f433",
+      "map_sha256": "aff6ee8546299015c754fc87e2db7dc86eb11ac1224059bc0beb7864578609aa",
+      "LUT": 5443,
+      "FF": 2644,
+      "DSP48E1": 20,
+      "RAM32M": 13,
+      "MUXF7": 14,
+      "MUXF8": 6,
+      "CARRY4": 180,
+      "sram22_128x32m4w8": 1,
+      "DSP_rtl_source": {
+        "r4_core.sv:142.32-142.46": 1,
+        "r4_core.sv:142.32-142.54": 3,
+        "r4_dot4.sv:10.23-10.62": 4,
+        "r4_dot4.sv:11.19-11.52": 12
+      }
+    },
+    "g": {
+      "source_sha256": "82bda93b1099fd58b2008f4621c8b5840d4a1abf7025da85a7d68992ae8c31ea",
+      "map_sha256": "b8d816a206a54f36b812f15fe34190f2d9d73f4c6d19a258623cf5972b49d2c3",
+      "LUT": 4877,
+      "FF": 2644,
+      "DSP48E1": 17,
+      "RAM32M": 13,
+      "MUXF7": 25,
+      "MUXF8": 12,
+      "CARRY4": 181,
+      "sram22_128x32m4w8": 1,
+      "DSP_rtl_source": {
+        "r4_core.sv:98.46-98.51": 1,
+        "r4_dot4.sv:10.23-10.62": 4,
+        "r4_dot4.sv:11.19-11.52": 12
+      },
+      "asic": {
+        "lib_sha256": "fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42",
+        "map_sha256": "d685cd28fb81b4783992c9ab53979d1a170492240245a395543fe4e7c5717d9c",
+        "cell_count_without_macro": 24378,
+        "stdcell_area_um2": 328515.079,
+        "setup_tns_ns": -60899.3086,
+        "paths": {
+          "geometry_load": {
+            "source_pins": 64,
+            "sink_pins": 18,
+            "worst_setup_slack_ns": -18.6594,
+            "launch": [
+              "nd[1]"
+            ],
+            "capture": [
+              "accepted[2]"
+            ]
+          },
+          "geometry_gather": {
+            "source_pins": 64,
+            "sink_pins": 199,
+            "worst_setup_slack_ns": -27.2,
+            "launch": [
+              "nd[1]"
+            ],
+            "capture": [
+              "remain[126]"
+            ]
+          },
+          "load_gather": {
+            "source_pins": 18,
+            "sink_pins": 199,
+            "worst_setup_slack_ns": -18.2527,
+            "launch": [
+              "inst_18717[1]",
+              "write_word[1]",
+              "written[1]"
+            ],
+            "capture": [
+              "remain[126]"
+            ]
+          },
+          "reg_reg": {
+            "source_pins": 5820,
+            "sink_pins": 3370,
+            "worst_setup_slack_ns": -28.2023,
+            "launch": [
+              "state[0]"
+            ],
+            "capture": [
+              "remain[126]"
+            ]
+          },
+          "acc_acc": {
+            "source_pins": 1472,
+            "sink_pins": 1472,
+            "worst_setup_slack_ns": -17.6432,
+            "launch": [
+              "accum[5][70]"
+            ],
+            "capture": [
+              "accum[1][91]"
+            ]
+          },
+          "sums_acc": {
+            "source_pins": 72,
+            "sink_pins": 1472,
+            "worst_setup_slack_ns": -15.9656,
+            "launch": [
+              "sums[2][1]"
+            ],
+            "capture": [
+              "accum[1][91]"
+            ]
+          },
+          "reg_acc": {
+            "source_pins": 5820,
+            "sink_pins": 1472,
+            "worst_setup_slack_ns": -27.5481,
+            "launch": [
+              "state[0]"
+            ],
+            "capture": [
+              "accum[1][91]"
+            ]
+          },
+          "acc_reg": {
+            "source_pins": 1472,
+            "sink_pins": 3370,
+            "worst_setup_slack_ns": -18.2974,
+            "launch": [
+              "accum[5][70]"
+            ],
+            "capture": [
+              "remain[126]"
+            ]
+          }
+        }
+      }
+    },
+    "fg": {
+      "source_sha256": "ac2d373392132afdd225f5cc004f407abd71652dfba637bb9206f751e6d3952d",
+      "map_sha256": "12342d8472bb523b56242fa5158cddeb35659a34f4c99cdc13d6b9730917f1c4",
+      "LUT": 4897,
+      "FF": 2644,
+      "DSP48E1": 16,
+      "RAM32M": 13,
+      "MUXF7": 11,
+      "MUXF8": 3,
+      "CARRY4": 183,
+      "sram22_128x32m4w8": 1,
+      "DSP_rtl_source": {
+        "r4_dot4.sv:10.23-10.62": 4,
+        "r4_dot4.sv:11.19-11.52": 12
+      },
+      "asic": {
+        "lib_sha256": "fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42",
+        "map_sha256": "7f9309ef7a61e520d2bbdec8ad538492834d948ac74d31150ba0fe0c41467e73",
+        "cell_count_without_macro": 24104,
+        "stdcell_area_um2": 327195.951,
+        "setup_tns_ns": -67695.5859,
+        "paths": {
+          "geometry_load": {
+            "source_pins": 64,
+            "sink_pins": 18,
+            "worst_setup_slack_ns": -13.9811,
+            "launch": [
+              "kd[1]"
+            ],
+            "capture": [
+              "inst_20787[8]",
+              "written[8]"
+            ]
+          },
+          "geometry_gather": {
+            "source_pins": 64,
+            "sink_pins": 199,
+            "worst_setup_slack_ns": -28.5368,
+            "launch": [
+              "kd[1]"
+            ],
+            "capture": [
+              "remain[126]"
+            ]
+          },
+          "load_gather": {
+            "source_pins": 18,
+            "sink_pins": 199,
+            "worst_setup_slack_ns": -21.3905,
+            "launch": [
+              "inst_20787[1]",
+              "write_word[1]",
+              "written[1]"
+            ],
+            "capture": [
+              "remain[126]"
+            ]
+          },
+          "reg_reg": {
+            "source_pins": 5820,
+            "sink_pins": 3370,
+            "worst_setup_slack_ns": -33.8177,
+            "launch": [
+              "state[0]"
+            ],
+            "capture": [
+              "remain[126]"
+            ]
+          },
+          "acc_acc": {
+            "source_pins": 1472,
+            "sink_pins": 1472,
+            "worst_setup_slack_ns": -17.8985,
+            "launch": [
+              "accum[5][24]"
+            ],
+            "capture": [
+              "accum[9][91]"
+            ]
+          },
+          "sums_acc": {
+            "source_pins": 72,
+            "sink_pins": 1472,
+            "worst_setup_slack_ns": -16.2431,
+            "launch": [
+              "sums[2][1]"
+            ],
+            "capture": [
+              "accum[9][91]"
+            ]
+          },
+          "reg_acc": {
+            "source_pins": 5820,
+            "sink_pins": 1472,
+            "worst_setup_slack_ns": -29.7888,
+            "launch": [
+              "state[0]"
+            ],
+            "capture": [
+              "accum[9][91]"
+            ]
+          },
+          "acc_reg": {
+            "source_pins": 1472,
+            "sink_pins": 3370,
+            "worst_setup_slack_ns": -21.9274,
+            "launch": [
+              "accum[5][24]"
+            ],
+            "capture": [
+              "remain[126]"
+            ]
+          }
+        }
+      }
+    },
+    "common": {
+      "source_sha256": "94f2ea828c30c795301261db1bdc6308f90b6e115e3ca995654dc6a70ee1497d",
+      "map_sha256": "51969624c1a04d7cb5053c8533466378c4fd13322668fd1475ea4956dbdb0863",
+      "LUT": 4932,
+      "FF": 2644,
+      "DSP48E1": 16,
+      "RAM32M": 13,
+      "MUXF7": 28,
+      "MUXF8": 12,
+      "CARRY4": 186,
+      "sram22_128x32m4w8": 1,
+      "DSP_rtl_source": {
+        "r4_dot4.sv:10.23-10.62": 4,
+        "r4_dot4.sv:11.19-11.52": 12
+      },
+      "asic": {
+        "lib_sha256": "fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42",
+        "map_sha256": "df0d477fc79d25d497c1fe058fd5012f563b6e962529dc9166281dade167cd02",
+        "cell_count_without_macro": 24223,
+        "stdcell_area_um2": 327451.393,
+        "setup_tns_ns": -76446.6641,
+        "paths": {
+          "geometry_load": {
+            "source_pins": 64,
+            "sink_pins": 18,
+            "worst_setup_slack_ns": -26.1576,
+            "launch": [
+              "nd[1]"
+            ],
+            "capture": [
+              "accepted[1]"
+            ]
+          },
+          "geometry_gather": {
+            "source_pins": 64,
+            "sink_pins": 199,
+            "worst_setup_slack_ns": -37.7581,
+            "launch": [
+              "nd[1]"
+            ],
+            "capture": [
+              "remain[126]"
+            ]
+          },
+          "load_gather": {
+            "source_pins": 18,
+            "sink_pins": 199,
+            "worst_setup_slack_ns": -25.066,
+            "launch": [
+              "inst_20300[1]",
+              "write_word[1]",
+              "written[1]"
+            ],
+            "capture": [
+              "remain[126]"
+            ]
+          },
+          "reg_reg": {
+            "source_pins": 5820,
+            "sink_pins": 3370,
+            "worst_setup_slack_ns": -37.8053,
+            "launch": [
+              "state[0]"
+            ],
+            "capture": [
+              "remain[126]"
+            ]
+          },
+          "acc_acc": {
+            "source_pins": 1472,
+            "sink_pins": 1472,
+            "worst_setup_slack_ns": -22.7324,
+            "launch": [
+              "accum[9][24]"
+            ],
+            "capture": [
+              "accum[9][91]"
+            ]
+          },
+          "sums_acc": {
+            "source_pins": 72,
+            "sink_pins": 1472,
+            "worst_setup_slack_ns": -21.3905,
+            "launch": [
+              "sums[1][1]"
+            ],
+            "capture": [
+              "accum[9][91]"
+            ]
+          },
+          "reg_acc": {
+            "source_pins": 5820,
+            "sink_pins": 1472,
+            "worst_setup_slack_ns": -34.748,
+            "launch": [
+              "state[0]"
+            ],
+            "capture": [
+              "accum[9][91]"
+            ]
+          },
+          "acc_reg": {
+            "source_pins": 1472,
+            "sink_pins": 3370,
+            "worst_setup_slack_ns": -25.7898,
+            "launch": [
+              "accum[9][24]"
+            ],
+            "capture": [
+              "remain[126]"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "support_rtl_sha256": {
+    "r4_a_pack.svh": "061e741c6a6fa2b34babebb12d111555e8eff87f31b26b63552d73c23ffaf2c2",
+    "r4_dot4.sv": "4fa8f92df31451d5ea2f8623827fc190d650c0e584c64b7936059db9564b1061",
+    "r4_operand_sram.sv": "d4023889415e4ac6720364ca4e4d4332a6e043779e7744581d3cad45bb503b04",
+    "rv_fifo.sv": "b500191d334336d86cf01f76037deee41140067eac67862cf3161023b7bb6084",
+    "sram22.sv": "18876c6242e5a05114428a280d34367d652b2f99cfa253578489310c614713b8"
+  }
+}

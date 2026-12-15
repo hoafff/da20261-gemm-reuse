@@ -1,0 +1,5 @@
+read_slang --top r4_core -G A_ONLY=1 -G RETAIN_A=1 -I . sram22.sv r4_operand_sram.sv rv_fifo.sv r4_dot4.sv r4_core.sv
+synth_xilinx -top r4_core -family xc7 -flatten -noiopad -noclkbuf
+check -assert
+stat
+write_json map.json
