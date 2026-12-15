@@ -1,0 +1,11 @@
+f9d2cf3701380520846dcb15cbe9e9328c01a5d2  SPEC.md
+2079120e7f5ab0b3903c609d6088f5f03b32161d  front-end/rtl/compact/r4_reader.sv
+3ed0075214b07c982af4fbccc243a1abafbfb346  software/apps/optdigits_mlp/mlp.c
+56273190556db5783cabc050e4471c0f31f0934f  software/apps/optdigits_mlp/build.py
+302de25c0cf7b0fb7035c1ff215adc1c036488ad  software/apps/optdigits_mlp/model.json
+371e5e5b3497e091065b8540514bee531e127684  front-end/dv/sequences/optdigits.py
+53c7ca565ce803524305182c65302b6f9de5f280  front-end/dv/env/scoreboard.py
+7fa57ab91d9a11d51b7959e72fbd81b4965ade88  research/layer_dispatch.py
+f24e6535620ce55f02f6ed77290542c4cbdfc175  research/compact-fc2-padding-app/README.md
+229a4931084529dbe7c51c86cc81e23c3abf19d7  research/compact-samegroup-optdigits-heldout/README.vi.md
+9324cc9b37d77b35b018ffd9c4cb772d5280f4a2  evidence/compact/layer-dispatch/README.md

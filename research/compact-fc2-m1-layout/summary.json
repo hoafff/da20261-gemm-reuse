@@ -1,0 +1,670 @@
+{
+  "schema": "compact-fc2-m1-rtl-smoke/1",
+  "scope": {
+    "boots": 16,
+    "profile_count": 2,
+    "layouts": 4,
+    "batch_m": 1,
+    "full_replay_rtl": false,
+    "negative_control_rtl": false,
+    "cold_pack_timed": false,
+    "clock_meaning": "simulation only",
+    "testbench_period_ns": 12
+  },
+  "source": {
+    "rc1_base": "ba8a9f4588066363c75e1fbb8246efca2264319a",
+    "firmware_base": "60e312e632421817802e776a023b0891a0e9b82b",
+    "stock_filelist_sha256": "22c26d35c8ecce4e1ab7e3c3ad2f26343c7c7887326ee84db504f3e584cb996e",
+    "stock_core_sha256": "81379e0fa3f1045d7e8af2fb5ce3aa39a1cddca241f4c8f22191fee4540f9500",
+    "d1_stage_script_sha256": "7fd373668d5cb176ffb5b122b089373f7c75621615ef2b3a206a16cb06d0fcf8",
+    "d1_core_sha256": "af0b665380d93f871b7c20524616d335582bf1e23adc4d04bacfe3d7ad57e41f",
+    "d1_top_sha256": "9ea6150e0cb0603c3f651208b1d39e5dfeb9b5799c8bae301b3f6d0ac9435a1d",
+    "model_sha256": "9d7e0d98d7c0b78966ed1d29ba308fc9202bee2c62115b917b451a87248ca474",
+    "uci_archive_sha256": "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0",
+    "packed_w2t_sha256": "797734a4e42993f1d99e055d25eea98ed864c7d170912a89fcfa7dd36b3a17c1"
+  },
+  "tools": {
+    "clang": "23.1.4",
+    "lld": "23.1.4",
+    "verilator": "5.055 devel v5.054-621-gdca5d296d (mod)",
+    "gxx": "14.2.0",
+    "random_seed": 73
+  },
+  "firmware": [
+    {
+      "mode": "n10",
+      "bss_end": 2008,
+      "size": 1928,
+      "sha256": "b4febd35f1786d580fa69547240a0779b410f50683b29450f59f5060680448b3"
+    },
+    {
+      "mode": "n12",
+      "bss_end": 2004,
+      "size": 1924,
+      "sha256": "faae6b8cb2772ccfbf9eb8df865f3c39d8f8958f02b07f836e41b1b8cfb44f0e"
+    },
+    {
+      "mode": "transpose",
+      "bss_end": 2012,
+      "size": 1932,
+      "sha256": "a0f0b6bc6c02383feef2c090e39ad31ce9ecc11fd4368dfd3767896fb6fc8fea"
+    },
+    {
+      "mode": "cpu",
+      "bss_end": 2056,
+      "size": 1976,
+      "sha256": "9209cf21368725894ab73097e14afa94df97addcc7cce9dabe6c6b0e9b1950f5"
+    }
+  ],
+  "images": [
+    {
+      "id": 0,
+      "true_label": 0,
+      "predicted_label": 0,
+      "five_tensor_67_words_le_sha256": "871e068e4d00f16baf46752653ad66fd2bf86958d271a53b27f913408579a3d1"
+    },
+    {
+      "id": 2,
+      "true_label": 2,
+      "predicted_label": 8,
+      "five_tensor_67_words_le_sha256": "f376d878ee896350541266e8e823081c2b52cd42b5fc14b4a628f33369998aa3"
+    }
+  ],
+  "independent_review": {
+    "rtl_sram_trace_replay_words": 1080,
+    "descriptors": 28,
+    "dma_request_response_pairs": 10368,
+    "panel_acknowledgments": 88,
+    "d1_input_source_pins": 76,
+    "d1_stage_generated_file_pins": 3,
+    "firmware_source_pins": 13,
+    "observed_lowest_stack_store_address_bytes": 3216,
+    "host_arithmetic_cases": 1797,
+    "host_score_matches_per_layout": 17970,
+    "host_xor_controls_only": true
+  },
+  "provenance_fingerprints": {
+    "complete_report_sha256": "0745a31807f11ada1fac434fbc551ce87c2a6455aa4fba6ce99ca7707e9cfb69",
+    "unnormalized_summary_sha256": "60f5210448f4d36cbb8f03fbbc955e92859f4b113b704f3716bac6605dba43b3",
+    "complete_smoke_manifest_sha256": "f1d82663fa14ee532f3c34c17e192bc8775c80603c31bac6038eb4abe44a42b9",
+    "source_code_for_firmware_experiment_sha256": "9fa2dbae4c71c9448ed38ffa340ea5e5224751c192bb0e4118862a4aa09eee57",
+    "observer_v1_prereset_failure_sha256": "6854e3db93165e1ee96a14d6b9be3dc226e91b9eeec9a245b69f92c07be9c291",
+    "observer_v2_prereset_failure_sha256": "0c8b6a5f3146418f387dc48acb1b507692a1f99985ac601679c26e35b9edfe37"
+  },
+  "results": {
+    "D1/n10": {
+      "marker1to6_cycles_by_id": [
+        4523,
+        4519
+      ],
+      "total_marker1to6_cycles": 9042,
+      "fc2_marker4to5_cycles_each": 961,
+      "fc2_cpu_p0_words_each": {
+        "reads": 25,
+        "writes": 30
+      },
+      "jobs_each": [
+        {
+          "mnk": [
+            1,
+            32,
+            64
+          ],
+          "abc_base_bytes": [
+            4096,
+            6144,
+            8192
+          ],
+          "abc_row_col_strides_bytes": [
+            [
+              64,
+              1
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              128,
+              4
+            ]
+          ],
+          "launch_to_complete_cycles": 1522,
+          "dma_abc_words": [
+            16,
+            512,
+            32
+          ],
+          "panel_acks": 4
+        },
+        {
+          "mnk": [
+            1,
+            10,
+            32
+          ],
+          "abc_base_bytes": [
+            4096,
+            15360,
+            8192
+          ],
+          "abc_row_col_strides_bytes": [
+            [
+              32,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              40,
+              4
+            ]
+          ],
+          "launch_to_complete_cycles": 529,
+          "dma_abc_words": [
+            8,
+            112,
+            10
+          ],
+          "panel_acks": 2
+        }
+      ]
+    },
+    "D1/n12": {
+      "marker1to6_cycles_by_id": [
+        4245,
+        4241
+      ],
+      "total_marker1to6_cycles": 8486,
+      "fc2_marker4to5_cycles_each": 749,
+      "fc2_cpu_p0_words_each": {
+        "reads": 25,
+        "writes": 30
+      },
+      "jobs_each": [
+        {
+          "mnk": [
+            1,
+            32,
+            64
+          ],
+          "abc_base_bytes": [
+            4096,
+            6144,
+            8192
+          ],
+          "abc_row_col_strides_bytes": [
+            [
+              64,
+              1
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              128,
+              4
+            ]
+          ],
+          "launch_to_complete_cycles": 1522,
+          "dma_abc_words": [
+            16,
+            512,
+            32
+          ],
+          "panel_acks": 4
+        },
+        {
+          "mnk": [
+            1,
+            12,
+            32
+          ],
+          "abc_base_bytes": [
+            4096,
+            15360,
+            8192
+          ],
+          "abc_row_col_strides_bytes": [
+            [
+              32,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              48,
+              4
+            ]
+          ],
+          "launch_to_complete_cycles": 324,
+          "dma_abc_words": [
+            8,
+            96,
+            12
+          ],
+          "panel_acks": 2
+        }
+      ]
+    },
+    "D1/transpose": {
+      "marker1to6_cycles_by_id": [
+        4373,
+        4369
+      ],
+      "total_marker1to6_cycles": 8742,
+      "fc2_marker4to5_cycles_each": 809,
+      "fc2_cpu_p0_words_each": {
+        "reads": 25,
+        "writes": 30
+      },
+      "jobs_each": [
+        {
+          "mnk": [
+            1,
+            32,
+            64
+          ],
+          "abc_base_bytes": [
+            4096,
+            6144,
+            8192
+          ],
+          "abc_row_col_strides_bytes": [
+            [
+              64,
+              1
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              128,
+              4
+            ]
+          ],
+          "launch_to_complete_cycles": 1522,
+          "dma_abc_words": [
+            16,
+            512,
+            32
+          ],
+          "panel_acks": 4
+        },
+        {
+          "mnk": [
+            10,
+            1,
+            32
+          ],
+          "abc_base_bytes": [
+            14976,
+            4096,
+            8192
+          ],
+          "abc_row_col_strides_bytes": [
+            [
+              32,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "launch_to_complete_cycles": 378,
+          "dma_abc_words": [
+            80,
+            16,
+            10
+          ],
+          "panel_acks": 2
+        }
+      ]
+    },
+    "D1/cpu": {
+      "marker1to6_cycles_by_id": [
+        4157,
+        4153
+      ],
+      "total_marker1to6_cycles": 8310,
+      "fc2_marker4to5_cycles_each": 631,
+      "fc2_cpu_p0_words_each": {
+        "reads": 120,
+        "writes": 10
+      },
+      "jobs_each": [
+        {
+          "mnk": [
+            1,
+            32,
+            64
+          ],
+          "abc_base_bytes": [
+            4096,
+            6144,
+            8192
+          ],
+          "abc_row_col_strides_bytes": [
+            [
+              64,
+              1
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              128,
+              4
+            ]
+          ],
+          "launch_to_complete_cycles": 1522,
+          "dma_abc_words": [
+            16,
+            512,
+            32
+          ],
+          "panel_acks": 4
+        }
+      ]
+    },
+    "stock/n10": {
+      "marker1to6_cycles_by_id": [
+        4740,
+        4736
+      ],
+      "total_marker1to6_cycles": 9476,
+      "fc2_marker4to5_cycles_each": 981,
+      "fc2_cpu_p0_words_each": {
+        "reads": 25,
+        "writes": 30
+      },
+      "jobs_each": [
+        {
+          "mnk": [
+            1,
+            32,
+            64
+          ],
+          "abc_base_bytes": [
+            4096,
+            6144,
+            8192
+          ],
+          "abc_row_col_strides_bytes": [
+            [
+              64,
+              1
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              128,
+              4
+            ]
+          ],
+          "launch_to_complete_cycles": 1714,
+          "dma_abc_words": [
+            16,
+            512,
+            32
+          ],
+          "panel_acks": 4
+        },
+        {
+          "mnk": [
+            1,
+            10,
+            32
+          ],
+          "abc_base_bytes": [
+            4096,
+            15360,
+            8192
+          ],
+          "abc_row_col_strides_bytes": [
+            [
+              32,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              40,
+              4
+            ]
+          ],
+          "launch_to_complete_cycles": 556,
+          "dma_abc_words": [
+            8,
+            112,
+            10
+          ],
+          "panel_acks": 2
+        }
+      ]
+    },
+    "stock/n12": {
+      "marker1to6_cycles_by_id": [
+        4494,
+        4490
+      ],
+      "total_marker1to6_cycles": 8984,
+      "fc2_marker4to5_cycles_each": 801,
+      "fc2_cpu_p0_words_each": {
+        "reads": 25,
+        "writes": 30
+      },
+      "jobs_each": [
+        {
+          "mnk": [
+            1,
+            32,
+            64
+          ],
+          "abc_base_bytes": [
+            4096,
+            6144,
+            8192
+          ],
+          "abc_row_col_strides_bytes": [
+            [
+              64,
+              1
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              128,
+              4
+            ]
+          ],
+          "launch_to_complete_cycles": 1714,
+          "dma_abc_words": [
+            16,
+            512,
+            32
+          ],
+          "panel_acks": 4
+        },
+        {
+          "mnk": [
+            1,
+            12,
+            32
+          ],
+          "abc_base_bytes": [
+            4096,
+            15360,
+            8192
+          ],
+          "abc_row_col_strides_bytes": [
+            [
+              32,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              48,
+              4
+            ]
+          ],
+          "launch_to_complete_cycles": 372,
+          "dma_abc_words": [
+            8,
+            96,
+            12
+          ],
+          "panel_acks": 2
+        }
+      ]
+    },
+    "stock/transpose": {
+      "marker1to6_cycles_by_id": [
+        4612,
+        4608
+      ],
+      "total_marker1to6_cycles": 9220,
+      "fc2_marker4to5_cycles_each": 851,
+      "fc2_cpu_p0_words_each": {
+        "reads": 25,
+        "writes": 30
+      },
+      "jobs_each": [
+        {
+          "mnk": [
+            1,
+            32,
+            64
+          ],
+          "abc_base_bytes": [
+            4096,
+            6144,
+            8192
+          ],
+          "abc_row_col_strides_bytes": [
+            [
+              64,
+              1
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              128,
+              4
+            ]
+          ],
+          "launch_to_complete_cycles": 1714,
+          "dma_abc_words": [
+            16,
+            512,
+            32
+          ],
+          "panel_acks": 4
+        },
+        {
+          "mnk": [
+            10,
+            1,
+            32
+          ],
+          "abc_base_bytes": [
+            14976,
+            4096,
+            8192
+          ],
+          "abc_row_col_strides_bytes": [
+            [
+              32,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "launch_to_complete_cycles": 419,
+          "dma_abc_words": [
+            80,
+            16,
+            10
+          ],
+          "panel_acks": 2
+        }
+      ]
+    },
+    "stock/cpu": {
+      "marker1to6_cycles_by_id": [
+        4354,
+        4350
+      ],
+      "total_marker1to6_cycles": 8704,
+      "fc2_marker4to5_cycles_each": 631,
+      "fc2_cpu_p0_words_each": {
+        "reads": 120,
+        "writes": 10
+      },
+      "jobs_each": [
+        {
+          "mnk": [
+            1,
+            32,
+            64
+          ],
+          "abc_base_bytes": [
+            4096,
+            6144,
+            8192
+          ],
+          "abc_row_col_strides_bytes": [
+            [
+              64,
+              1
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              128,
+              4
+            ]
+          ],
+          "launch_to_complete_cycles": 1714,
+          "dma_abc_words": [
+            16,
+            512,
+            32
+          ],
+          "panel_acks": 4
+        }
+      ]
+    }
+  }
+}
