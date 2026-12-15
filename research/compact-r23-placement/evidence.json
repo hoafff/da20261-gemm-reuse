@@ -1,0 +1,34 @@
+{
+  "r23-shared": {
+    "dpl_max_displacement_um": 45.4,
+    "fixed_macros": 9,
+    "floorplan_odb_sha256": "3416f6245a6555b571294694fe37ffd91cf455004204e78ebca58bfaca98b3c1",
+    "global_placer_density_overflow_not_routing": 0.099708,
+    "legal_hpwl_um": 2811497.9,
+    "legal_stdcells": 52389,
+    "mapped_cells": 52387,
+    "physical_ties": 2,
+    "placed_def_sha256": "d88f9f5b36c0d84bd684f727f1c9f4b918f387d5c09f5884d58fb6d6485cb7d4",
+    "placed_odb_sha256": "94c519e7680b379887a72775e1c5797f2f29cc7e3467d6b616b6efe6c9fe4339",
+    "positions_sha256": "1988b78b6c041ae8899c870246c36c3b0a141c264337de9ff4ffe43c6d135372",
+    "pre_legal_hpwl_um": 2682687.4,
+    "reset_iterms_including_driver": 2998,
+    "used_y_rows": 158
+  },
+  "r32": {
+    "dpl_max_displacement_um": 51.6,
+    "fixed_macros": 9,
+    "floorplan_odb_sha256": "dbac151731f4c1c627933a3e137a2014f645f29a43b82edd47dba4dee9ec6745",
+    "global_placer_density_overflow_not_routing": 0.099578,
+    "legal_hpwl_um": 2913101.3,
+    "legal_stdcells": 55286,
+    "mapped_cells": 55284,
+    "physical_ties": 2,
+    "placed_def_sha256": "548d18963b94f2aafcabdb510adcbf7ac5fd72186404cdf76c546fbb99c8c7ff",
+    "placed_odb_sha256": "22927cb2d68e2b883432974952e1c849ac920bd7fc549525cc046469a455b54c",
+    "positions_sha256": "a95c91bf157f9e7872009b465b375941b31a9fbb96559f43b71e21e2322643a4",
+    "pre_legal_hpwl_um": 2777604.7,
+    "reset_iterms_including_driver": 3020,
+    "used_y_rows": 172
+  }
+}

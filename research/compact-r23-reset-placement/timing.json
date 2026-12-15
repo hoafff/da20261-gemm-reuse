@@ -1,0 +1,645 @@
+{
+  "r23-shared": {
+    "contraction": {
+      "base_odb": "94c519e7680b379887a72775e1c5797f2f29cc7e3467d6b616b6efe6c9fe4339",
+      "buffer_liberty_area_um2": 4482.954000000001,
+      "buffer_type_counts": {
+        "BUFX16": 113,
+        "BUFX4": 1,
+        "BUFX8": 5,
+        "CLKBUFX8": 3
+      },
+      "existing_bboxes_changed": 361,
+      "existing_orientations_changed": 117,
+      "extra_buffer_count": 122,
+      "max_pin_fanout": 32,
+      "maximum_buffer_depth": 10,
+      "netlist_contraction": "PASS",
+      "original_sink_pins_rewired": 2997,
+      "replaced": 0,
+      "reset_signals": {
+        "SIGNAL": 2997
+      },
+      "reset_sinks": 2997,
+      "root_fanout": 2,
+      "root_pin": [
+        "_097402_",
+        "Q"
+      ],
+      "tree_nets": 123,
+      "trial_odb": "37152bb94eeed64fb60f7dcd1fd490a561ec8537632311da6cbb0edc6291634b"
+    },
+    "slack_delta_ns": {
+      "accQ_accD": 9.132072999999998,
+      "hold": 0.0,
+      "opQ_regD": 0.0,
+      "p0Q_regD": 0.13800799999999924,
+      "p1Q_regD": 1.922820999999999,
+      "recovery": 231.070421,
+      "regQ_opD": 209.714142,
+      "regQ_p0D": 252.46089800000001,
+      "regQ_p1D": 247.465256,
+      "removal": -82.220447,
+      "setup": 242.707939
+    },
+    "treated": {
+      "annotated_warnings": [
+        "5871",
+        "0 partially"
+      ],
+      "design_electrical": {
+        "max capacitance": {
+          "violation_pins_unique": 881,
+          "worst": {
+            "actual": 2.366604,
+            "limit": 0.369547,
+            "pin": "_052295_/Y",
+            "slack": -1.997057
+          }
+        },
+        "max slew": {
+          "violation_pins_unique": 22764,
+          "worst": {
+            "actual": 48.525379,
+            "limit": 2.0,
+            "pin": "_066248_/Y",
+            "slack": -46.525379
+          }
+        }
+      },
+      "paths": {
+        "accQ_accD": [
+          {
+            "end": "_102695_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -35.685825,
+            "start": "_103457_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "hold": [
+          {
+            "end": "_097402_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": 0.458584,
+            "start": "_097401_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "opQ_regD": [
+          {
+            "end": "_100989_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": 4.22893,
+            "start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "p0Q_regD": [
+          {
+            "end": "_103940_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -57.021351,
+            "start": "fabric.u_sysram.banks[3].ram (falling edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "p1Q_regD": [
+          {
+            "end": "_103940_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -30.364086,
+            "start": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "recovery": [
+          {
+            "end": "_097854_ (recovery check against rising-edge clock clk)",
+            "group": "asynchronous",
+            "slack_ns": 8.582369,
+            "start": "_097402_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "regQ_opD": [
+          {
+            "end": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -35.291687,
+            "start": "_099520_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "regQ_p0D": [
+          {
+            "end": "fabric.u_sysram.banks[4].ram (falling edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -31.977365,
+            "start": "_097402_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "regQ_p1D": [
+          {
+            "end": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -82.097549,
+            "start": "_098193_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "removal": [
+          {
+            "end": "_099300_ (removal check against rising-edge clock clk)",
+            "group": "asynchronous",
+            "slack_ns": 0.958668,
+            "start": "_097402_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "setup": [
+          {
+            "end": "_098675_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -94.629158,
+            "start": "_097402_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ]
+      },
+      "reset_electrical": {
+        "max capacitance": {
+          "violation_pins_unique": 0,
+          "worst": null
+        },
+        "max slew": {
+          "violation_pins_unique": 0,
+          "worst": null
+        }
+      },
+      "sha256": "737367402b1031a11720a7219eeda5867a48cc36874c21f6e99b3824a3475c30",
+      "tns_opensta_max_unfiltered_ns": -274475.53125,
+      "tree_nets": 123,
+      "uncovered": [
+        "1 input port missing set_input_delay.",
+        "1 output port missing set_output_delay.",
+        "3 unconstrained endpoints."
+      ]
+    },
+    "untreated": {
+      "annotated_warnings": [
+        "5871",
+        "0 partially"
+      ],
+      "design_electrical": {
+        "max capacitance": {
+          "violation_pins_unique": 881,
+          "worst": {
+            "actual": 17.431232,
+            "limit": 0.189768,
+            "pin": "_097402_/Q",
+            "slack": -17.241463
+          }
+        },
+        "max slew": {
+          "violation_pins_unique": 26354,
+          "worst": {
+            "actual": 183.461166,
+            "limit": 2.0,
+            "pin": "_098039_/RN",
+            "slack": -181.461166
+          }
+        }
+      },
+      "paths": {
+        "accQ_accD": [
+          {
+            "end": "_102695_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -44.817898,
+            "start": "_103709_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "hold": [
+          {
+            "end": "_097402_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": 0.458584,
+            "start": "_097401_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "opQ_regD": [
+          {
+            "end": "_100989_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": 4.22893,
+            "start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "p0Q_regD": [
+          {
+            "end": "_103940_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -57.159359,
+            "start": "fabric.u_sysram.banks[3].ram (falling edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "p1Q_regD": [
+          {
+            "end": "_103940_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -32.286907,
+            "start": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "recovery": [
+          {
+            "end": "_098035_ (recovery check against rising-edge clock clk)",
+            "group": "asynchronous",
+            "slack_ns": -222.488052,
+            "start": "_097402_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "regQ_opD": [
+          {
+            "end": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -245.005829,
+            "start": "_097402_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "regQ_p0D": [
+          {
+            "end": "fabric.u_sysram.banks[4].ram (falling edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -284.438263,
+            "start": "_097402_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "regQ_p1D": [
+          {
+            "end": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -329.562805,
+            "start": "_097402_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "removal": [
+          {
+            "end": "_099309_ (removal check against rising-edge clock clk)",
+            "group": "asynchronous",
+            "slack_ns": 83.179115,
+            "start": "_097402_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "setup": [
+          {
+            "end": "_098675_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -337.337097,
+            "start": "_097402_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ]
+      },
+      "reset_electrical": {
+        "max capacitance": {
+          "violation_pins_unique": 1,
+          "worst": {
+            "actual": 17.431232,
+            "limit": 0.189768,
+            "pin": "_097402_/Q",
+            "slack": -17.241463
+          }
+        },
+        "max slew": {
+          "violation_pins_unique": 2998,
+          "worst": {
+            "actual": 183.461166,
+            "limit": 2.0,
+            "pin": "_098039_/RN",
+            "slack": -181.461166
+          }
+        }
+      },
+      "sha256": "4f68fb71463cb62705b63339957a2a953e8e1cea6668764bd930152a053fe7fc",
+      "tns_opensta_max_unfiltered_ns": -2552787.5,
+      "tree_nets": 1,
+      "uncovered": [
+        "1 input port missing set_input_delay.",
+        "1 output port missing set_output_delay.",
+        "3 unconstrained endpoints."
+      ]
+    }
+  },
+  "r32": {
+    "contraction": {
+      "base_odb": "22927cb2d68e2b883432974952e1c849ac920bd7fc549525cc046469a455b54c",
+      "buffer_liberty_area_um2": 4606.740000000001,
+      "buffer_type_counts": {
+        "BUFX16": 116,
+        "BUFX8": 7,
+        "CLKBUFX8": 2
+      },
+      "existing_bboxes_changed": 357,
+      "existing_orientations_changed": 124,
+      "extra_buffer_count": 125,
+      "max_pin_fanout": 32,
+      "maximum_buffer_depth": 12,
+      "netlist_contraction": "PASS",
+      "original_sink_pins_rewired": 3019,
+      "replaced": 0,
+      "reset_signals": {
+        "SIGNAL": 3019
+      },
+      "reset_sinks": 3019,
+      "root_fanout": 2,
+      "root_pin": [
+        "_102530_",
+        "Q"
+      ],
+      "tree_nets": 126,
+      "trial_odb": "619fd865013c2d5f0a531d72e8ef57c4326517de3968cffee807038c7e9d0ee4"
+    },
+    "slack_delta_ns": {
+      "accQ_accD": 14.704028999999991,
+      "hold": 0.0,
+      "opQ_regD": 0.0,
+      "p0Q_regD": 3.936988999999997,
+      "p1Q_regD": 4.5097960000000015,
+      "recovery": 231.569969,
+      "regQ_opD": 152.207588,
+      "regQ_p0D": 233.44487800000002,
+      "regQ_p1D": 232.871918,
+      "removal": -84.808182,
+      "setup": 208.87690700000002
+    },
+    "treated": {
+      "annotated_warnings": [
+        "6538",
+        "0 partially"
+      ],
+      "design_electrical": {
+        "max capacitance": {
+          "violation_pins_unique": 893,
+          "worst": {
+            "actual": 4.157043,
+            "limit": 0.189768,
+            "pin": "_103301_/Q",
+            "slack": -3.967275
+          }
+        },
+        "max slew": {
+          "violation_pins_unique": 28659,
+          "worst": {
+            "actual": 43.548557,
+            "limit": 2.0,
+            "pin": "_055502_/S0",
+            "slack": -41.548557
+          }
+        }
+      },
+      "paths": {
+        "accQ_accD": [
+          {
+            "end": "_108021_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -61.381359,
+            "start": "_108119_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "hold": [
+          {
+            "end": "_109719_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": 0.459236,
+            "start": "_109718_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "opQ_regD": [
+          {
+            "end": "_106387_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": 4.580028,
+            "start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "p0Q_regD": [
+          {
+            "end": "_109751_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -49.109802,
+            "start": "fabric.u_sysram.banks[3].ram (falling edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "p1Q_regD": [
+          {
+            "end": "_109751_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -32.494484,
+            "start": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "recovery": [
+          {
+            "end": "_103105_ (recovery check against rising-edge clock clk)",
+            "group": "asynchronous",
+            "slack_ns": 8.276207,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "regQ_opD": [
+          {
+            "end": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -73.105766,
+            "start": "_103303_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "regQ_p0D": [
+          {
+            "end": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -38.739418,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "regQ_p1D": [
+          {
+            "end": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -76.436584,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "removal": [
+          {
+            "end": "_104473_ (removal check against rising-edge clock clk)",
+            "group": "asynchronous",
+            "slack_ns": 0.938614,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "setup": [
+          {
+            "end": "_108021_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -113.934128,
+            "start": "_103303_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ]
+      },
+      "reset_electrical": {
+        "max capacitance": {
+          "violation_pins_unique": 0,
+          "worst": null
+        },
+        "max slew": {
+          "violation_pins_unique": 0,
+          "worst": null
+        }
+      },
+      "sha256": "365fe5262a30c0fa5525d51f2b7635d43f269bec224093352a3bcc751cd1c096",
+      "tns_opensta_max_unfiltered_ns": -483818.625,
+      "tree_nets": 126,
+      "uncovered": [
+        "1 input port missing set_input_delay.",
+        "1 output port missing set_output_delay.",
+        "3 unconstrained endpoints."
+      ]
+    },
+    "untreated": {
+      "annotated_warnings": [
+        "6538",
+        "0 partially"
+      ],
+      "design_electrical": {
+        "max capacitance": {
+          "violation_pins_unique": 894,
+          "worst": {
+            "actual": 17.506893,
+            "limit": 0.189768,
+            "pin": "_102530_/Q",
+            "slack": -17.317125
+          }
+        },
+        "max slew": {
+          "violation_pins_unique": 32349,
+          "worst": {
+            "actual": 183.321167,
+            "limit": 2.0,
+            "pin": "_103105_/RN",
+            "slack": -181.321182
+          }
+        }
+      },
+      "paths": {
+        "accQ_accD": [
+          {
+            "end": "_108021_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -76.085388,
+            "start": "_108119_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "hold": [
+          {
+            "end": "_109719_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": 0.459236,
+            "start": "_109718_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "opQ_regD": [
+          {
+            "end": "_106387_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": 4.580028,
+            "start": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "p0Q_regD": [
+          {
+            "end": "_109751_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -53.046791,
+            "start": "fabric.u_sysram.banks[3].ram (falling edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "p1Q_regD": [
+          {
+            "end": "_109751_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -37.00428,
+            "start": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "recovery": [
+          {
+            "end": "_103105_ (recovery check against rising-edge clock clk)",
+            "group": "asynchronous",
+            "slack_ns": -223.293762,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "regQ_opD": [
+          {
+            "end": "core.u_operand.ram (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -225.313354,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "regQ_p0D": [
+          {
+            "end": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -272.184296,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "regQ_p1D": [
+          {
+            "end": "fabric.u_sysram.banks[0].ram (falling edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -309.308502,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "removal": [
+          {
+            "end": "_104488_ (removal check against rising-edge clock clk)",
+            "group": "asynchronous",
+            "slack_ns": 85.746796,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ],
+        "setup": [
+          {
+            "end": "_103627_ (rising edge-triggered flip-flop clocked by clk)",
+            "group": "clk",
+            "slack_ns": -322.811035,
+            "start": "_102530_ (rising edge-triggered flip-flop clocked by clk)"
+          }
+        ]
+      },
+      "reset_electrical": {
+        "max capacitance": {
+          "violation_pins_unique": 1,
+          "worst": {
+            "actual": 17.506893,
+            "limit": 0.189768,
+            "pin": "_102530_/Q",
+            "slack": -17.317125
+          }
+        },
+        "max slew": {
+          "violation_pins_unique": 3020,
+          "worst": {
+            "actual": 183.321167,
+            "limit": 2.0,
+            "pin": "_103105_/RN",
+            "slack": -181.321182
+          }
+        }
+      },
+      "sha256": "95951c3790b4e179fe706b84af0f36c10f56e4bd00888035f3807ad8515ac359",
+      "tns_opensta_max_unfiltered_ns": -2623106.75,
+      "tree_nets": 1,
+      "uncovered": [
+        "1 input port missing set_input_delay.",
+        "1 output port missing set_output_delay.",
+        "3 unconstrained endpoints."
+      ]
+    }
+  }
+}

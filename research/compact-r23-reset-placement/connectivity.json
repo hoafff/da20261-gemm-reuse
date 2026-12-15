@@ -1,0 +1,59 @@
+{
+  "r23-shared": {
+    "base_odb": "94c519e7680b379887a72775e1c5797f2f29cc7e3467d6b616b6efe6c9fe4339",
+    "buffer_liberty_area_um2": 4482.954000000001,
+    "buffer_type_counts": {
+      "BUFX16": 113,
+      "BUFX4": 1,
+      "BUFX8": 5,
+      "CLKBUFX8": 3
+    },
+    "existing_bboxes_changed": 361,
+    "existing_orientations_changed": 117,
+    "extra_buffer_count": 122,
+    "max_pin_fanout": 32,
+    "maximum_buffer_depth": 10,
+    "netlist_contraction": "PASS",
+    "original_sink_pins_rewired": 2997,
+    "replaced": 0,
+    "reset_signals": {
+      "SIGNAL": 2997
+    },
+    "reset_sinks": 2997,
+    "root_fanout": 2,
+    "root_pin": [
+      "_097402_",
+      "Q"
+    ],
+    "tree_nets": 123,
+    "trial_odb": "37152bb94eeed64fb60f7dcd1fd490a561ec8537632311da6cbb0edc6291634b"
+  },
+  "r32": {
+    "base_odb": "22927cb2d68e2b883432974952e1c849ac920bd7fc549525cc046469a455b54c",
+    "buffer_liberty_area_um2": 4606.740000000001,
+    "buffer_type_counts": {
+      "BUFX16": 116,
+      "BUFX8": 7,
+      "CLKBUFX8": 2
+    },
+    "existing_bboxes_changed": 357,
+    "existing_orientations_changed": 124,
+    "extra_buffer_count": 125,
+    "max_pin_fanout": 32,
+    "maximum_buffer_depth": 12,
+    "netlist_contraction": "PASS",
+    "original_sink_pins_rewired": 3019,
+    "replaced": 0,
+    "reset_signals": {
+      "SIGNAL": 3019
+    },
+    "reset_sinks": 3019,
+    "root_fanout": 2,
+    "root_pin": [
+      "_102530_",
+      "Q"
+    ],
+    "tree_nets": 126,
+    "trial_odb": "619fd865013c2d5f0a531d72e8ef57c4326517de3968cffee807038c7e9d0ee4"
+  }
+}

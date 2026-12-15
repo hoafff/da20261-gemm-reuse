@@ -1,0 +1,26 @@
+{
+  "r23-shared": {
+    "existing_master_change": [
+      [
+        "_097402_",
+        "DFFRX1",
+        "DFFRX4"
+      ]
+    ],
+    "log_sha256": "360ae3fbfe721e39602ade156f60c14920c9690219f75f510d362c74fd2572b2",
+    "no_timing_credit": true,
+    "odb_sha256": "313baca8dec4f4745edbcff724d2a95485cb9b936e6b7982c6c36aec3ce30eec"
+  },
+  "r32": {
+    "existing_master_change": [
+      [
+        "_102530_",
+        "DFFRX1",
+        "DFFRX4"
+      ]
+    ],
+    "log_sha256": "32e831f8783eb57981045f3f8cc94a3d97271c0288a6df0e70707d5ce0a26630",
+    "no_timing_credit": true,
+    "odb_sha256": "07a67b434f14a1a614daca872ecec27dd0e9865d639780dc7299434649880efa"
+  }
+}

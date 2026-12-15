@@ -1,0 +1,12 @@
+{
+  "r23-shared": {
+    "audited_cell_positions_sha256": "a70e748ca35c0534721f293e5fe39e25b92fea5e49d7864b7082f6932b1c2a98",
+    "legalized_standard_cells_incl_ties_and_buffers": 52511,
+    "locked_macros": 9
+  },
+  "r32": {
+    "audited_cell_positions_sha256": "4aeed3fbfe7955e3e5b78c91be697a393d4b51becd69efc277759d340bee2282",
+    "legalized_standard_cells_incl_ties_and_buffers": 55411,
+    "locked_macros": 9
+  }
+}
