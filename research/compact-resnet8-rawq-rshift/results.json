@@ -1,0 +1,177 @@
+{
+  "original": {
+    "area": 23043.057,
+    "cells": 1812,
+    "ff": 218,
+    "global_wns_sta_rounded": "-4.77725",
+    "hold_wns_sta_rounded": "0.17089",
+    "global_tns_sta_rounded": "-47.64414",
+    "hold_count": 0,
+    "slew_count": 0,
+    "cap_count": 0,
+    "family": {
+      "FULL": {
+        "count": 19,
+        "wns": "-4.77725410",
+        "tns": "-47.64413240",
+        "end": "acc[47]",
+        "arrivals": 19,
+        "origins": {
+          "xrem": 19
+        },
+        "dest": {
+          "worker.acc": {
+            "n": 19,
+            "tns": "-47.64413240"
+          }
+        },
+        "worst": [
+          "-4.77725410",
+          "xrem[0]",
+          "acc[47]"
+        ]
+      },
+      "INPUT": {
+        "count": 0,
+        "wns": "2.06096029",
+        "tns": 0,
+        "end": "addend[1]",
+        "arrivals": 0,
+        "origins": {},
+        "dest": {},
+        "worst": null
+      },
+      "REG": {
+        "count": 19,
+        "wns": "-4.77725410",
+        "tns": "-47.64413240",
+        "end": "acc[47]",
+        "arrivals": 19,
+        "origins": {
+          "xrem": 19
+        },
+        "dest": {
+          "worker.acc": {
+            "n": 19,
+            "tns": "-47.64413240"
+          }
+        },
+        "worst": [
+          "-4.77725410",
+          "xrem[0]",
+          "acc[47]"
+        ]
+      }
+    },
+    "role": {
+      "ACC": {
+        "scope": 49,
+        "end": "acc[47]",
+        "arr": "14.64658260",
+        "required": "9.86932755",
+        "wns": "-4.77725410",
+        "mark": "VIOLATED",
+        "failing": 19,
+        "tns": "-47.64413240"
+      },
+      "PACK": {
+        "scope": 32,
+        "end": "partial[15]",
+        "arr": "8.61887646",
+        "required": "9.82525826",
+        "wns": "1.20638168",
+        "mark": "MET",
+        "failing": 0,
+        "tns": "0"
+      }
+    }
+  },
+  "candidate": {
+    "area": 19346.8,
+    "cells": 1492,
+    "ff": 182,
+    "global_wns_sta_rounded": "0.84178",
+    "hold_wns_sta_rounded": "0.17322",
+    "global_tns_sta_rounded": "0.00000",
+    "hold_count": 0,
+    "slew_count": 0,
+    "cap_count": 0,
+    "family": {
+      "FULL": {
+        "count": 0,
+        "wns": "0.84178442",
+        "tns": 0,
+        "end": "prod_r[47]",
+        "arrivals": 0,
+        "origins": {},
+        "dest": {},
+        "worst": null
+      },
+      "INPUT": {
+        "count": 0,
+        "wns": "2.06885099",
+        "tns": 0,
+        "end": "partial[16]",
+        "arrivals": 0,
+        "origins": {},
+        "dest": {},
+        "worst": null
+      },
+      "REG": {
+        "count": 0,
+        "wns": "0.84178442",
+        "tns": 0,
+        "end": "prod_r[47]",
+        "arrivals": 0,
+        "origins": {},
+        "dest": {},
+        "worst": null
+      }
+    },
+    "role": {
+      "ACC": {
+        "scope": 49,
+        "end": "prod_r[47]",
+        "arr": "8.99034595",
+        "required": "9.83213043",
+        "wns": "0.84178442",
+        "mark": "MET",
+        "failing": 0,
+        "tns": "0"
+      },
+      "MULT": {
+        "scope": 31,
+        "end": "prod_m[2]",
+        "arr": "4.18479061",
+        "required": "9.87609482",
+        "wns": "5.69130468",
+        "mark": "MET",
+        "failing": 0,
+        "tns": "0"
+      },
+      "PACK": {
+        "scope": 32,
+        "end": "partial[15]",
+        "arr": "8.21724796",
+        "required": "9.82531071",
+        "wns": "1.60806310",
+        "mark": "MET",
+        "failing": 0,
+        "tns": "0"
+      }
+    }
+  },
+  "gates": {
+    "feedback_wns_gain_ns": "5.61903852",
+    "feedback_abs_tns_reduction_pct": "100",
+    "pack_wns_gain_ns": "0.40168142",
+    "input_wns_gain_ns": "0.00789070",
+    "area_growth_percent": "-16.04065380734856490612334987",
+    "ff_delta": -36,
+    "no_drv_regression": true,
+    "input_pack_hold_ok": true,
+    "passes": true,
+    "meets_mapped_module_setup_10ns": true
+  },
+  "sha256_normalized_failing_endpoints": "8349f3264a0d18d8e17f0682b1ba295246cc864363b0004693aee9c145216c40"
+}

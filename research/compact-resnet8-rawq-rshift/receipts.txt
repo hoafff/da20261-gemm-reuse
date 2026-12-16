@@ -1,0 +1,15 @@
+SHA256 identification; original netlists, per-endpoint exports, logs and vendor data not shipped.
+fa8038fd52d763d473412aa2941ce7100bd959629db07dd40ec4f9acf63e1cd4   Independently reviewed right-shift evidence manifest
+2652a33156942e6e158f32ee028c1dbf05d990038737106164e979fff7033e25   Exact preregistration
+07a4a7cb1270bb59af395976306a5c6ed9b4995440937a3cd640ec9d7177cee6   Immediate matched A finalization original evidence seal
+c1b90b9c6f4be69c4eb04ff25d42b92c1d7f34aedcc18e7f649961d1f0a7a697   Matched A public finalization manifest, git 8c9364171a782ac3075b35037b06c1e1bc3770ae
+b081b51f16b707b1df0219f0d79cf22c5f6dde04c9616dd48b3afc5506678c74   Historical ingress evidence only
+d0b3cb93f79f72fc425e92940b4d0efa682cba4d3ec8d9368eb5e78d9741fd41   A ingress + finalize RTL, exact public staged output
+ed5515141a587def75e54b64307ca58835fb9d7a388266d34261124f022110e7   B right-shift RTL, staged output
+813287f4d27e772dcb9c7e69f3e26dfc9280c1d327b1b64af0d0391651c3b1c6   Unchanged reducer
+4ce4b344aa6ee7402d7d3b0fa6d4c40378cfcd5fbb66c27de60fbc1d93b366a9   Original normalized JSON; public copy omits only five synthesized pin labels
+8349f3264a0d18d8e17f0682b1ba295246cc864363b0004693aee9c145216c40   Normalized failing endpoint export (not shipped)
+f5c3fbc729a7dd7d80747f4c5ec008477659662d800aafe357b67b66d8c42559   Matched A map matches finalize bytes (not shipped)
+6b620b7c561126684fd2b25550f7f729aaf4f1cf28184ca79ce1eacf13049e84   B map (not shipped)
+fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42   Earlier precise SS Liberty (not shipped)
+87fea3355899034c1d10187f6323ec00caa448c8a659c93db3a1b884372b79e7   Earlier unit vectors (not shipped)
