@@ -1,0 +1,272 @@
+{
+  "scope": "Four Chelsea RTL boots, same sealed testbench/sim, no new RTL, seed 73",
+  "phase_list": [
+    "setup",
+    "requant_Q",
+    "checksum_setup",
+    "checksum_readback",
+    "return_mailbox"
+  ],
+  "phases": {
+    "old/cpu": {
+      "bounds": [
+        14655,
+        14669,
+        30541,
+        30547,
+        32851,
+        32862
+      ],
+      "cycles": [
+        14,
+        15872,
+        6,
+        2304,
+        11
+      ],
+      "WB": [
+        13,
+        8704,
+        5,
+        1536,
+        6
+      ],
+      "no_WB": [
+        1,
+        7168,
+        1,
+        768,
+        5
+      ],
+      "requant_intervals": {
+        "62": 256
+      },
+      "PC": 21207,
+      "flow": {
+        "linear": 19368,
+        "branch": 1807,
+        "jump": 21,
+        "call": 5,
+        "return": 4,
+        "tail": 1
+      }
+    },
+    "old/gemm": {
+      "bounds": [
+        6812,
+        6826,
+        22698,
+        22704,
+        25008,
+        25019
+      ],
+      "cycles": [
+        14,
+        15872,
+        6,
+        2304,
+        11
+      ],
+      "WB": [
+        13,
+        8704,
+        5,
+        1536,
+        6
+      ],
+      "no_WB": [
+        1,
+        7168,
+        1,
+        768,
+        5
+      ],
+      "requant_intervals": {
+        "62": 256
+      },
+      "PC": 14381,
+      "flow": {
+        "linear": 12743,
+        "branch": 1597,
+        "jump": 26,
+        "call": 7,
+        "return": 6,
+        "tail": 1
+      }
+    },
+    "new/cpu": {
+      "bounds": [
+        14655,
+        14670,
+        27982,
+        27988,
+        30292,
+        30303
+      ],
+      "cycles": [
+        15,
+        13312,
+        6,
+        2304,
+        11
+      ],
+      "WB": [
+        13,
+        7424,
+        5,
+        1536,
+        6
+      ],
+      "no_WB": [
+        2,
+        5888,
+        1,
+        768,
+        5
+      ],
+      "requant_intervals": {
+        "52": 256
+      },
+      "PC": 19927,
+      "flow": {
+        "linear": 18088,
+        "branch": 1807,
+        "jump": 21,
+        "call": 5,
+        "return": 4,
+        "tail": 1
+      }
+    },
+    "new/gemm": {
+      "bounds": [
+        6812,
+        6827,
+        20139,
+        20145,
+        22449,
+        22460
+      ],
+      "cycles": [
+        15,
+        13312,
+        6,
+        2304,
+        11
+      ],
+      "WB": [
+        13,
+        7424,
+        5,
+        1536,
+        6
+      ],
+      "no_WB": [
+        2,
+        5888,
+        1,
+        768,
+        5
+      ],
+      "requant_intervals": {
+        "52": 256
+      },
+      "PC": 13101,
+      "flow": {
+        "linear": 11463,
+        "branch": 1597,
+        "jump": 26,
+        "call": 7,
+        "return": 6,
+        "tail": 1
+      }
+    }
+  },
+  "metrics": {
+    "old/cpu": {
+      "cycles": 32721,
+      "markers": [
+        141,
+        4493,
+        14655,
+        32862
+      ],
+      "end": 32878,
+      "MULH": 256,
+      "MUL": 256,
+      "checksum": "0x163a4a2f",
+      "sp_low": "0xcd0",
+      "sha": "ca2cbc4f70c0658c7820c1dd91579432e6f66f2f70fc476e791f24f8caa7d141",
+      "RAM_sha": "0c78e01ebf45b4268dbb42117970ecfb14316d3015be3d57bb797315a85067d9",
+      "RAM_words": 4096,
+      "DMA_REQ": 0,
+      "DMA_ACK": []
+    },
+    "old/gemm": {
+      "cycles": 24878,
+      "markers": [
+        141,
+        4493,
+        6812,
+        25019
+      ],
+      "end": 25035,
+      "MULH": 256,
+      "MUL": 256,
+      "checksum": "0x163a4a2f",
+      "sp_low": "0xcc0",
+      "sha": "74a2abb5d63cdf3d1274c6e6ec8b97c86e4cc461a5d64c0cc8fb328a6e2642a5",
+      "RAM_sha": "701276a46d0c9832b9d52381e27397d4daf24928750651b689a6e4c19af46645",
+      "RAM_words": 4096,
+      "DMA_REQ": 592,
+      "DMA_ACK": [
+        5348,
+        5763,
+        6294,
+        6709
+      ]
+    },
+    "new/cpu": {
+      "cycles": 30162,
+      "markers": [
+        141,
+        4493,
+        14655,
+        30303
+      ],
+      "end": 30319,
+      "MULH": 256,
+      "MUL": 0,
+      "checksum": "0x163a4a2f",
+      "sp_low": "0xcd0",
+      "sha": "4842f9006137bbc812b216b6729d851d1153ebc603a1481822b3331355436243",
+      "RAM_sha": "f4c7138420a2f5ae02a7644b0d0e64314fb8a0d9a6998d999213c2c471290159",
+      "RAM_words": 4096,
+      "DMA_REQ": 0,
+      "DMA_ACK": []
+    },
+    "new/gemm": {
+      "cycles": 22319,
+      "markers": [
+        141,
+        4493,
+        6812,
+        22460
+      ],
+      "end": 22476,
+      "MULH": 256,
+      "MUL": 0,
+      "checksum": "0x163a4a2f",
+      "sp_low": "0xcc0",
+      "sha": "1cac3887fbb11fc11ae586fdc9ec18c5e3a533902933df3a2a2a76716d8c6bbb",
+      "RAM_sha": "5fde9cc5ec56dec87247fdcab297564cf1b4068be8ac220826bd88e9556e1f05",
+      "RAM_words": 4096,
+      "DMA_REQ": 592,
+      "DMA_ACK": [
+        5348,
+        5763,
+        6294,
+        6709
+      ]
+    }
+  }
+}

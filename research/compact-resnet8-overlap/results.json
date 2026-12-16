@@ -1,0 +1,222 @@
+{
+  "scope": "Two frozen Chelsea functional boots, old Conv0 firmware, one hardware configuration bit.",
+  "sealed_input_manifest": "57324eae87ced6938c6a6a95db6074c443c70a21f48a9280f4963c19b5170df2",
+  "protocol": "A/C/Q exact at markers and full 16 KiB; DMA REQ/RET same payload/order (+1 return per request); no CPU/DMA P0 overlap; Total APB STATUS reads 314\u2192274 (including two pre-LAUNCH reads each); non-STATUS APB same order",
+  "same_phase_im2col_and_epilogue": true,
+  "states_removed": {
+    "PLAN": 28,
+    "READ_WORDS": 252
+  },
+  "metrics": {
+    "D0": {
+      "results": {
+        "markers": [
+          141,
+          4493,
+          7092,
+          25299
+        ],
+        "cycles": 25158,
+        "segments": [
+          {
+            "cycles": 4352,
+            "valid_WB": 2956,
+            "no_valid_WB": 1396,
+            "P0_cpu_r": 432,
+            "P0_cpu_w": 449
+          },
+          {
+            "cycles": 2599,
+            "valid_WB": 1164,
+            "no_valid_WB": 1435,
+            "P0_cpu_r": 25,
+            "P0_cpu_w": 24
+          },
+          {
+            "cycles": 18207,
+            "valid_WB": 10264,
+            "no_valid_WB": 7943,
+            "P0_cpu_r": 1280,
+            "P0_cpu_w": 258
+          }
+        ],
+        "sp_depth": 64,
+        "sp_low": "0xcc0",
+        "dot4": 0,
+        "dma_reads": 336,
+        "dma_writes": 256,
+        "apb": {
+          "0": 324,
+          "1": 10
+        },
+        "ack": [
+          5418,
+          5903,
+          6504,
+          6989
+        ],
+        "launch_to_done_delta": 2193,
+        "checksum": "0x163a4a2f",
+        "ram_initial_sha256": "40558762f56e0dbf7bdbc2192a8b6d5707b551be2ea5e21f25ea822848ee015d",
+        "dma_A_reads": 112,
+        "dma_W_reads": 224,
+        "exit_status": 0,
+        "pc_transitions": {
+          "linear": 12823,
+          "branch": 1637,
+          "jump": 26,
+          "call": 7,
+          "return": 6,
+          "tail": 1
+        },
+        "ret_count": 592,
+        "ram_words": 4096,
+        "ram_final_sha256": "701276a46d0c9832b9d52381e27397d4daf24928750651b689a6e4c19af46645",
+        "tensor_sha256": {
+          "0x1c00": "1f557c20b30f1187d97e6687a3703c753ac97b3bccb95d039405c24b4acf256b",
+          "0x2000": "76080fefb7d50314c3b5a65407d8fca8a7b57e5eaff6fa3367f9c3b03eac0dce",
+          "0x3800": "0c5eb14c71e514fc4f5cd91bcd1efd572fae2fd27783508bec9a6a6d63cf216a"
+        },
+        "end_tick": 25315,
+        "wb_total": 14501
+      },
+      "events": {
+        "a_sram_read": 224,
+        "a_sram_write": 112,
+        "a_sram_return": 224,
+        "b_slab_write": 224,
+        "issue": 448,
+        "commit": 448,
+        "ab_phase": 0,
+        "native_accept": 336,
+        "native_B_accept": 224,
+        "a_read_b_write": 0,
+        "a_return_b_write": 0
+      },
+      "states": {
+        "0": 3,
+        "1": 4,
+        "2": 238,
+        "3": 472,
+        "4": 28,
+        "5": 252,
+        "6": 448,
+        "7": 56,
+        "8": 668,
+        "9": 24,
+        "10": 1
+      },
+      "sha256": "68444e18cebd70c31ba9149b90e45a72f214a1f781655583aa9752d6c5f3587b",
+      "overlap_by_panel": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    },
+    "D1": {
+      "results": {
+        "markers": [
+          141,
+          4493,
+          6812,
+          25019
+        ],
+        "cycles": 24878,
+        "segments": [
+          {
+            "cycles": 4352,
+            "valid_WB": 2956,
+            "no_valid_WB": 1396,
+            "P0_cpu_r": 432,
+            "P0_cpu_w": 449
+          },
+          {
+            "cycles": 2319,
+            "valid_WB": 1044,
+            "no_valid_WB": 1275,
+            "P0_cpu_r": 25,
+            "P0_cpu_w": 24
+          },
+          {
+            "cycles": 18207,
+            "valid_WB": 10264,
+            "no_valid_WB": 7943,
+            "P0_cpu_r": 1280,
+            "P0_cpu_w": 258
+          }
+        ],
+        "sp_depth": 64,
+        "sp_low": "0xcc0",
+        "dot4": 0,
+        "dma_reads": 336,
+        "dma_writes": 256,
+        "apb": {
+          "0": 284,
+          "1": 10
+        },
+        "ack": [
+          5348,
+          5763,
+          6294,
+          6709
+        ],
+        "launch_to_done_delta": 1913,
+        "checksum": "0x163a4a2f",
+        "ram_initial_sha256": "40558762f56e0dbf7bdbc2192a8b6d5707b551be2ea5e21f25ea822848ee015d",
+        "dma_A_reads": 112,
+        "dma_W_reads": 224,
+        "exit_status": 0,
+        "pc_transitions": {
+          "linear": 12743,
+          "branch": 1597,
+          "jump": 26,
+          "call": 7,
+          "return": 6,
+          "tail": 1
+        },
+        "ret_count": 592,
+        "ram_words": 4096,
+        "ram_final_sha256": "701276a46d0c9832b9d52381e27397d4daf24928750651b689a6e4c19af46645",
+        "tensor_sha256": {
+          "0x1c00": "1f557c20b30f1187d97e6687a3703c753ac97b3bccb95d039405c24b4acf256b",
+          "0x2000": "76080fefb7d50314c3b5a65407d8fca8a7b57e5eaff6fa3367f9c3b03eac0dce",
+          "0x3800": "0c5eb14c71e514fc4f5cd91bcd1efd572fae2fd27783508bec9a6a6d63cf216a"
+        },
+        "end_tick": 25035,
+        "wb_total": 14381
+      },
+      "events": {
+        "a_sram_read": 224,
+        "a_sram_write": 112,
+        "a_sram_return": 224,
+        "b_slab_write": 224,
+        "issue": 448,
+        "commit": 448,
+        "ab_phase": 472,
+        "native_accept": 336,
+        "native_B_accept": 224,
+        "a_read_b_write": 106,
+        "a_return_b_write": 108
+      },
+      "states": {
+        "0": 3,
+        "1": 4,
+        "2": 238,
+        "3": 472,
+        "6": 448,
+        "7": 56,
+        "8": 668,
+        "9": 24,
+        "10": 1
+      },
+      "sha256": "65b29b8006c0c1099a5eddbf9a43e6c2fcd1c5b7bc526d1e8b4a29e3535f00aa",
+      "overlap_by_panel": {
+        "0": 27,
+        "1": 26,
+        "2": 27,
+        "3": 26
+      }
+    }
+  }
+}

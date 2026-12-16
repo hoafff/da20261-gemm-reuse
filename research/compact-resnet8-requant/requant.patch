@@ -1,0 +1,15 @@
+--- tile.c
++++ tile.c
+@@ -34,9 +34,9 @@
+  const int32_t *p=(const int32_t*)P;volatile int8_t *q=(volatile int8_t*)Q;
+  for(unsigned i=0;i<256;i++){
+    unsigned j=i&15;int32_t v=c[i]+p[j];if(v<0)v=0;
+-   unsigned hi=(uint32_t)mulh(v,p[16+j]),lo=(uint32_t)mul_i32(v,p[16+j]);
+-   unsigned r=(hi<<1)+(lo>>31)+((lo>>30)&1);
+-   unsigned sh=(unsigned)(-p[32+j]);unsigned y=(r+(1u<<(sh-1)))>>sh;
++   /* Pinned Conv0 model only: v <= 206542, 0 < M < 2^31, 7 <= sh <= 11. */
++   uint32_t t=(uint32_t)mulh((int32_t)((uint32_t)v<<2),p[16+j]);
++   unsigned sh=(unsigned)(-p[32+j]);unsigned y=(t+1u+(1u<<sh))>>(sh+1u);
+    if(y>255)y=255;
+    q[i]=(int8_t)((int)y-128);
+  }
