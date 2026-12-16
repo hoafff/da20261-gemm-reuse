@@ -1,0 +1,9 @@
+Immutable stock RC1 9796bb2eccb4771c404ca6f840f8cb461d099343
+Immutable A2b 44b76b6dd71c37422adb9dde16368b1dd7f17376; original evidence 94e7a6c73d59688d459f9c260b4ef938d924cd62a0e635e7d5ea1b37dc861c0c
+Immutable A3a b07a32f7532d72f1011e1e61a411e1780b6a714f; original evidence b8031efb6b0a6d9045b1930e9ff299684b9cb1471466beba7cac0e0dedd7aa9c
+A3b design seal d6c652b7f8c251d37326b49fead8d1bc689e21d2018cadb4ba3cbfc0af3974f7
+A3b-0 prereg frozen (incl full firmware artifacts) 99eb257da9f044e90568d4b0fd6851507dc8e63df1a7bfdeff47266665c9ca06
+A3b-0 independently reviewed original evidence 2e62bafa4a87b0a5e709226c3319f1ca0049d5e5d68ac461c3c0201367472e8a
+OFF trace receipt ee392e7b5c92162ad445fcd3431ca33d918990ccb770780feb7b42c7f1b4bbc6
+ON trace receipt 5ee6702573b86815a4414417049f98e4b484f5a70b33c74abab631b346f1441f
+Verilator 5.055 devel v5.054-621-gdca5d296d (mod), g++ 14.2.0. One compile and one boot per arm; no retries. Five testbench width expansion warnings on counter comparisons; no DUT logic change.

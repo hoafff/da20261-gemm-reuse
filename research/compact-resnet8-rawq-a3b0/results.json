@@ -1,0 +1,47 @@
+{
+  "off": {
+    "APB_ACCESS": 5,
+    "APB_ERROR": 2,
+    "APB_load_WB": 2,
+    "EXIT": 0,
+    "P0": 2,
+    "Q_stage_writes": 0,
+    "SETUP": 5,
+    "VALUE": "0ff07216",
+    "capsule_sha256": "3eef53f701958537d662e03aa685d20e97db4f7dd0a174d9d3bdc8449d98bcb3",
+    "descriptor_reject": 0,
+    "pin_IRQ": [],
+    "rq_selected_accepted_or_descriptor_reject": 0,
+    "trap": {
+      "5": 1,
+      "7": 1
+    }
+  },
+  "on": {
+    "APB_ACCESS": 45,
+    "APB_ERROR": 7,
+    "APB_load_WB": 26,
+    "EXIT": 0,
+    "P0": 2,
+    "Q_stage_writes": 2,
+    "SETUP": 45,
+    "VALUE": "1aa38160",
+    "capsule_sha256": "3eef53f701958537d662e03aa685d20e97db4f7dd0a174d9d3bdc8449d98bcb3",
+    "descriptor_reject": 1,
+    "pin_IRQ": [
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "rq_selected_accepted_or_descriptor_reject": 18,
+    "trap": {
+      "5": 2,
+      "7": 6
+    }
+  }
+}
