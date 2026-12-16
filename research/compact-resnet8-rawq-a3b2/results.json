@@ -1,0 +1,69 @@
+{
+  "APB_access": 700,
+  "CPU_P0_accept": 1526,
+  "CPU_P0_retire": 1526,
+  "Q_combined_hash": "6b9aeec7",
+  "boot_count": 1,
+  "epochs": [
+    {
+      "C_hash": "d2ea32fd",
+      "Q_hash": "163a4a2f",
+      "ack_c": 4,
+      "ack_q": 4,
+      "c_signed_words": 256,
+      "dma_A_B_C_P_Q": [
+        112,
+        224,
+        256,
+        96,
+        64
+      ],
+      "epoch": 1,
+      "held_on_sentinel": 27,
+      "iv": 336,
+      "physical_e1_replacements": 131,
+      "sentinel_reads": 327,
+      "sequence": {
+        "CMD": 100,
+        "START": 99,
+        "SUCCESS": 6029,
+        "W1C": 6079,
+        "last_Q_OK": 6028,
+        "native_DONE": 6008
+      },
+      "status_polls": 328
+    },
+    {
+      "C_hash": "4dad1d0a",
+      "Q_hash": "0bf8c498",
+      "ack_c": 4,
+      "ack_q": 4,
+      "c_signed_words": 256,
+      "dma_A_B_C_P_Q": [
+        112,
+        224,
+        256,
+        96,
+        64
+      ],
+      "epoch": 2,
+      "held_on_sentinel": 27,
+      "iv": 336,
+      "physical_e1_replacements": 131,
+      "sentinel_reads": 327,
+      "sequence": {
+        "CMD": 11180,
+        "START": 11179,
+        "SUCCESS": 17109,
+        "W1C": 17159,
+        "last_Q_OK": 17108,
+        "native_DONE": 17088
+      },
+      "status_polls": 328
+    }
+  ],
+  "full_ram_shadow_replay_sha256": "d1097b23745483a717ee0fd69269a029f8dcff9fb06ce80ee3bc71b16ecdcf62",
+  "harness_PASS": true,
+  "source": "run.log",
+  "terminal_snapshot_direct": true
+}
