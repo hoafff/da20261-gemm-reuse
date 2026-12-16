@@ -1,0 +1,14 @@
+SHA256 identification (original evidence receipts, not files shipped here).
+d89f1462843d2580b32677252bce6690a13ee98191140f02cf3e44d65060a1f7   RAW+Q reviewed draft SPEC/VPLAN/source-anchor manifest
+236039c82b0c2bca72eb4da738dfc71e99d4068c77068939b4980968f6766042   Frozen 36-entry original Mini U functional manifest
+3d1084f91512120990816b0255e0ff78be6dbe82bb4b4986fe3716b122e3cd96   Reviewed 26-entry compositional proof manifest
+5a2f7422487bb99e7868df5df4cdfb5f240f39596395b100c074f1f5b013d724   Independently reviewed paired pre-layout evidence manifest
+fa5a7e9ef329f2410dd567c6aebd5e351d9be39f1a361548f01fd05875ba67a6   Unmodified Mini U CONTRACT.txt
+7b846df793f0d8222dc2c3e638f6083a5f1c38ddf1caca600598b460b52cdaef   Unmodified rawq_u.sv
+813287f4d27e772dcb9c7e69f3e26dfc9280c1d327b1b64af0d0391651c3b1c6   Unmodified rawq_reduce.sv
+bc791c390570be8e683754dad244fdb1e731e802ccdbd26fe04dade85278becd   128-byte fixture quant.i32 (not shipped)
+87fea3355899034c1d10187f6323ec00caa448c8a659c93db3a1b884372b79e7   2048-entry standalone vectors.hex (not shipped)
+fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42   Mapped Liberty SS, 7254660 B; Git blob fbc860e813091a8c65b7e809ceb85289bde88e43 (not shipped)
+158d77a4b490746602359b4cf48a608611c6ccb315ae93ed22b1c0f0e9a4c054   Yosys map/ABC driver executable (not shipped)
+188e7f4756f7a5aaa86b0248ec52c79bfe3c5875bc2a9baf89f876c6f9f76679   yosys-abc executable (not shipped)
+6a9abd2e9229573d1dc1d799d99de58af9d79b9b26b3facf629338b39a1017af   OpenSTA executable (not shipped)
