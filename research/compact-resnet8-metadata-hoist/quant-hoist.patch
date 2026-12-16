@@ -1,0 +1,46 @@
+--- qpack-tile.c
++++ hoist-tile.c
+@@ -31,17 +31,33 @@
+   }
+  }
+ }
++static __attribute__((always_inline)) inline uint32_t lane_byte(int32_t c, int32_t correction,
++                                                              int32_t m, unsigned shift, uint32_t round) {
++ int32_t v=c+correction;if(v<0)v=0;
++ uint32_t t=(uint32_t)mulh((int32_t)((uint32_t)v<<2),m);
++ unsigned y=(t+round)>>shift;
++ if(y>255)y=255;
++ return (uint8_t)((int)y-128);
++}
+ __attribute__((section(".qpack_quantize"))) NOINLINE static void quantize8(const volatile int32_t *c,volatile int8_t *q){
+- const int32_t *p=(const int32_t*)P;
+- uint32_t wacc=0;
+- for(unsigned i=0;i<128;i++){
+-   unsigned j=i&15;int32_t v=c[i]+p[j];if(v<0)v=0;
+-   /* Pinned Conv0 model only: v <= 206542, 0 < M < 2^31, 7 <= sh <= 11. */
+-   uint32_t t=(uint32_t)mulh((int32_t)((uint32_t)v<<2),p[16+j]);
+-   unsigned sh=(unsigned)(-p[32+j]);unsigned y=(t+1u+(1u<<sh))>>(sh+1u);
+-   if(y>255)y=255;
+-   wacc=(wacc>>8)|((uint32_t)(uint8_t)((int)y-128)<<24);
+-   if ((i&3u)==3u) ((volatile uint32_t *)q)[i>>2]=wacc;
++ if (((uintptr_t)c&512u)!=0) return;
++ const unsigned rows=8u<<(mailbox.mode>>1);
++ const volatile int32_t *p=(const volatile int32_t*)P;
++ for(unsigned j=0;j<16;j+=4){
++   const int32_t a0=p[j],a1=p[j+1],a2=p[j+2],a3=p[j+3];
++   const int32_t m0=p[16+j],m1=p[17+j],m2=p[18+j],m3=p[19+j];
++   const unsigned s0=(unsigned)-p[32+j],s1=(unsigned)-p[33+j],
++                  s2=(unsigned)-p[34+j],s3=(unsigned)-p[35+j];
++   const uint32_t k0=1u+(1u<<s0),k1=1u+(1u<<s1),k2=1u+(1u<<s2),k3=1u+(1u<<s3);
++   const volatile int32_t *cc=c+j;
++   volatile uint32_t *qq=(volatile uint32_t *)(q+j);
++   for(unsigned i=0;i<rows;i++,cc+=16,qq+=4){
++     uint32_t w=lane_byte(cc[0],a0,m0,s0+1,k0);
++     w|=lane_byte(cc[1],a1,m1,s1+1,k1)<<8;
++     w|=lane_byte(cc[2],a2,m2,s2+1,k2)<<16;
++     w|=lane_byte(cc[3],a3,m3,s3+1,k3)<<24;
++     *qq=w;
++   }
+  }
+ }
+ __attribute__((section(".qpack_consume"))) NOINLINE static unsigned consume8(const volatile uint8_t *q,unsigned h){

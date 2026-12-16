@@ -1,0 +1,23 @@
+SHA256 identity and original receipts; no raw logs, binaries, input images, vendor material or tensors shipped.
+d4a599072a00da607ead5e1b3312c6e188acb72be6ddfddcc8539babd6529269   Original independently reviewed complete D1 evidence
+db6b232fdb2662aa0fd2ab8353ab9243c4104baa9bb97d58ec447084c0e7857c   Frozen D1 measurement inputs
+1a3504ec8c423e3ae46e0fcdf2179f0a3b380dd47f1d1e9798d0103b0b1bbb3b   Frozen CPU measurement inputs, independently reviewed
+10e9c8ec7be4e06afd21bf048139f060bf771cd0d56c2464863bac12b7cf645d   Separate CPU outcome seal
+074d40f86ad7e4a391a31ec2c325a6a1638255b90f1b66d8fe26f59ade143a6d   Prior Qpack evidence; immutable public git aa050a05d23ac3fc078a81e7193065c98caa18ef
+c41ef17054cd17cf9a04ec81a07b2c9a40e7e5200113f4085d37da00cbdaa488   Exact source Qpack packed/tile.c before patch
+26d3980456590eb2cd195a29bff81943cc500c1f648c380439c11d19fbe2fc60   Exact Qpack locked.ld (not shipped)
+42b90e66a86cd932bd94f14e425229540354376b16c2f92a4e4ea2638575cfaa   Same base ELF for base CPU/D1 (not shipped)
+0c28ecd48d713c1b9ea827db5a111c03fc4ab636596f7d915cee3647c2633a39   Same hoist ELF for hoist CPU/D1 (not shipped)
+6e131f5f89b8db6915eccccecba8bc4da485015e7294948f459b6427352f1748   Exact base BIN (not shipped)
+7559ebaba1951793a44b3deead36de9588e8a7675bb474f9598d310bbdad8528   Exact hoist BIN (not shipped)
+9139d4a5928f8d731e58a865537a836c47b077c2b22e0bbc3a93b086a4062b88   One exact Verilator executable throughout (not shipped)
+549c3b8b4cd78b18b1a002223143bb2fab60655021233250de2f2aa359890171   Passive multi-job TB, see strip reproduction (not shipped)
+f8ecea26933ac125e1865daa1c56804dc12a395135dcd59fe208fd5c52a6b3e4   Raw D1 base log (not shipped)
+b4c3f6f85e85b4721187ee35613a22b11f2bac05405dc3c94fd87606f73a7c73   Raw D1 hoist log (not shipped)
+05b3fa144057b6f3f65b75a9f5271b0817f94587d7590fa012864782dac7b319   Raw CPU base log (not shipped)
+4ecebe4fbd04cfcce51b59133cfba9ad9652ddef9a06f4e75fc4d62603a6d966   Raw CPU hoist log (not shipped)
+5cb1c0c669bf0d2655933374723967259e78704338c370101843575f524c91bb   Clang executable (not shipped)
+12773ef1123eaeaf5a21d2e6384f1f75809c185b419abd852a7bb0ce8dc5023b   ld.lld executable (not shipped)
+08ff1e1f5ae1ee4f975a350f8a2122f56eb0579ba089ad2e8c978dc75cf48640   llvm-objcopy executable (not shipped)
+ceb35b7f94a6cb07f7f4a0d8384df6a7c7f37aabb2c39f69f31333f92c1129b4   llvm-nm executable (not shipped)
+4ab7d9974d873b7361f69d066d632599dadefb001558c9dc7b414790512854ec   llvm-objdump executable (not shipped)

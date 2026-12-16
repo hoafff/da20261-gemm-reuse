@@ -1,0 +1,524 @@
+{
+  "scope": "two Chelsea interior Conv0 M16 jobs per arm; fixed same-ELF CPU/D1 mode-only within firmware variant",
+  "C_storage": "both jobs checked before reuse, final SRAM holds job 2 C only; both Q tiles retained",
+  "arms": {
+    "base/D1": {
+      "summary": {
+        "begin": 170,
+        "end": 40820,
+        "exit": 40854,
+        "total": 40650,
+        "checksum": "0x29873398",
+        "low_sp": "0xc90",
+        "q_sha256": "72402ad474744c5bb67c87d6631169594b19f4b5103247b2a7a190e717ecbcc2",
+        "sum": {
+          "pack": 7958,
+          "compute": 4640,
+          "quant": 25084,
+          "consume": 2874,
+          "dot4": 0,
+          "setup": 608,
+          "launch_done": 3826,
+          "after_done": 206,
+          "status_reads": 548,
+          "fixed_apb": 40,
+          "dma_A": 224,
+          "dma_B": 448,
+          "dma_C": 512,
+          "ack": 8
+        },
+        "epochs": [
+          {
+            "pack": 3979,
+            "compute": 2320,
+            "quant": 12542,
+            "consume": 1437,
+            "dot4": 0,
+            "setup": 304,
+            "launch_done": 1913,
+            "after_done": 103,
+            "status_reads": 274,
+            "fixed_apb": 20,
+            "dma_A": 112,
+            "dma_B": 224,
+            "dma_C": 256,
+            "ack": 4
+          },
+          {
+            "pack": 3979,
+            "compute": 2320,
+            "quant": 12542,
+            "consume": 1437,
+            "dot4": 0,
+            "setup": 304,
+            "launch_done": 1913,
+            "after_done": 103,
+            "status_reads": 274,
+            "fixed_apb": 20,
+            "dma_A": 112,
+            "dma_B": 224,
+            "dma_C": 256,
+            "ack": 4
+          }
+        ],
+        "quant_and_Q_P0": {
+          "metadata": 1536,
+          "raw_C_reads": 512,
+          "mode_reads": 0,
+          "Q_writes": 128,
+          "Q_reads": 128,
+          "quant_P0": 2184,
+          "save_writes": 4,
+          "save_reads": 4
+        },
+        "detail": {
+          "0": {
+            "markers": [
+              219,
+              4198,
+              6518,
+              19060,
+              20497
+            ],
+            "calls": [
+              6524,
+              12793
+            ],
+            "returns": [
+              12785,
+              19054
+            ],
+            "retire_per_call": [
+              4208,
+              4208
+            ],
+            "quant_wb": 8433,
+            "metadata": 768,
+            "raw_C_reads": 256,
+            "mode_reads": 0,
+            "Q_writes": 64,
+            "Q_reads": 64,
+            "quant_P0": 1092,
+            "save_writes": 2,
+            "save_reads": 2
+          },
+          "1": {
+            "markers": [
+              20523,
+              24502,
+              26822,
+              39364,
+              40801
+            ],
+            "calls": [
+              26828,
+              33097
+            ],
+            "returns": [
+              33089,
+              39358
+            ],
+            "retire_per_call": [
+              4208,
+              4208
+            ],
+            "quant_wb": 8433,
+            "metadata": 768,
+            "raw_C_reads": 256,
+            "mode_reads": 0,
+            "Q_writes": 64,
+            "Q_reads": 64,
+            "quant_P0": 1092,
+            "save_writes": 2,
+            "save_reads": 2
+          }
+        },
+        "inter_group_and_tail": 94
+      },
+      "observation_sha_ordered": "676200e5c5f294b1491c661dbeb4fa7367484dae6006ab1739a53fbd95dbb22f"
+    },
+    "hoist/D1": {
+      "summary": {
+        "begin": 170,
+        "end": 30286,
+        "exit": 30320,
+        "total": 30116,
+        "checksum": "0x29873398",
+        "low_sp": "0xc60",
+        "q_sha256": "72402ad474744c5bb67c87d6631169594b19f4b5103247b2a7a190e717ecbcc2",
+        "sum": {
+          "pack": 7958,
+          "compute": 4640,
+          "quant": 14550,
+          "consume": 2874,
+          "dot4": 0,
+          "setup": 608,
+          "launch_done": 3826,
+          "after_done": 206,
+          "status_reads": 548,
+          "fixed_apb": 40,
+          "dma_A": 224,
+          "dma_B": 448,
+          "dma_C": 512,
+          "ack": 8
+        },
+        "epochs": [
+          {
+            "pack": 3979,
+            "compute": 2320,
+            "quant": 7275,
+            "consume": 1437,
+            "dot4": 0,
+            "setup": 304,
+            "launch_done": 1913,
+            "after_done": 103,
+            "status_reads": 274,
+            "fixed_apb": 20,
+            "dma_A": 112,
+            "dma_B": 224,
+            "dma_C": 256,
+            "ack": 4
+          },
+          {
+            "pack": 3979,
+            "compute": 2320,
+            "quant": 7275,
+            "consume": 1437,
+            "dot4": 0,
+            "setup": 304,
+            "launch_done": 1913,
+            "after_done": 103,
+            "status_reads": 274,
+            "fixed_apb": 20,
+            "dma_A": 112,
+            "dma_B": 224,
+            "dma_C": 256,
+            "ack": 4
+          }
+        ],
+        "quant_and_Q_P0": {
+          "metadata": 96,
+          "raw_C_reads": 512,
+          "mode_reads": 2,
+          "Q_writes": 128,
+          "Q_reads": 128,
+          "quant_P0": 922,
+          "save_writes": 52,
+          "other_frame_writes": 22,
+          "other_frame_reads": 58,
+          "save_reads": 52
+        },
+        "detail": {
+          "0": {
+            "markers": [
+              219,
+              4198,
+              6518,
+              13793,
+              15230
+            ],
+            "calls": [
+              6524,
+              13724
+            ],
+            "returns": [
+              13716,
+              13787
+            ],
+            "retire_per_call": [
+              3580,
+              33
+            ],
+            "quant_wb": 3630,
+            "metadata": 48,
+            "raw_C_reads": 256,
+            "mode_reads": 1,
+            "Q_writes": 64,
+            "Q_reads": 64,
+            "quant_P0": 461,
+            "save_writes": 26,
+            "other_frame_writes": 11,
+            "other_frame_reads": 29,
+            "save_reads": 26
+          },
+          "1": {
+            "markers": [
+              15256,
+              19235,
+              21555,
+              28830,
+              30267
+            ],
+            "calls": [
+              21561,
+              28761
+            ],
+            "returns": [
+              28753,
+              28824
+            ],
+            "retire_per_call": [
+              3580,
+              33
+            ],
+            "quant_wb": 3630,
+            "metadata": 48,
+            "raw_C_reads": 256,
+            "mode_reads": 1,
+            "Q_writes": 64,
+            "Q_reads": 64,
+            "quant_P0": 461,
+            "save_writes": 26,
+            "other_frame_writes": 11,
+            "other_frame_reads": 29,
+            "save_reads": 26
+          }
+        },
+        "inter_group_and_tail": 94
+      },
+      "observation_sha_ordered": "beeff53afcfc7e67cfe5ebe757c236072947eab799a6abd40fa58949cf55f178"
+    },
+    "base/CPU": {
+      "summary": {
+        "begin": 170,
+        "end": 59198,
+        "exit": 59232,
+        "total": 59028,
+        "checksum": "0x29873398",
+        "low_sp": "0xc90",
+        "q_sha256": "72402ad474744c5bb67c87d6631169594b19f4b5103247b2a7a190e717ecbcc2",
+        "sum": {
+          "pack": 7958,
+          "compute": 23018,
+          "quant": 25084,
+          "consume": 2874,
+          "dot4": 3584
+        },
+        "epochs": [
+          {
+            "pack": 3979,
+            "compute": 11509,
+            "quant": 12542,
+            "consume": 1437,
+            "dot4": 1792
+          },
+          {
+            "pack": 3979,
+            "compute": 11509,
+            "quant": 12542,
+            "consume": 1437,
+            "dot4": 1792
+          }
+        ],
+        "quant_and_Q_P0": {
+          "metadata": 1536,
+          "raw_C_reads": 512,
+          "mode_reads": 0,
+          "Q_writes": 128,
+          "Q_reads": 128,
+          "quant_P0": 2184,
+          "save_writes": 4,
+          "save_reads": 4
+        },
+        "detail": {
+          "0": {
+            "markers": [
+              219,
+              4198,
+              15707,
+              28249,
+              29686
+            ],
+            "calls": [
+              15713,
+              21982
+            ],
+            "returns": [
+              21974,
+              28243
+            ],
+            "retire_per_call": [
+              4208,
+              4208
+            ],
+            "quant_wb": 8433,
+            "metadata": 768,
+            "raw_C_reads": 256,
+            "mode_reads": 0,
+            "Q_writes": 64,
+            "Q_reads": 64,
+            "quant_P0": 1092,
+            "save_writes": 2,
+            "save_reads": 2
+          },
+          "1": {
+            "markers": [
+              29712,
+              33691,
+              45200,
+              57742,
+              59179
+            ],
+            "calls": [
+              45206,
+              51475
+            ],
+            "returns": [
+              51467,
+              57736
+            ],
+            "retire_per_call": [
+              4208,
+              4208
+            ],
+            "quant_wb": 8433,
+            "metadata": 768,
+            "raw_C_reads": 256,
+            "mode_reads": 0,
+            "Q_writes": 64,
+            "Q_reads": 64,
+            "quant_P0": 1092,
+            "save_writes": 2,
+            "save_reads": 2
+          }
+        },
+        "inter_group_and_tail": 94
+      },
+      "observation_sha_ordered": "9a3d39e78200507474b5910e1a285e3a79fe16f9dcbf863ffd0ed939c2c48516"
+    },
+    "hoist/CPU": {
+      "summary": {
+        "begin": 170,
+        "end": 48664,
+        "exit": 48698,
+        "total": 48494,
+        "checksum": "0x29873398",
+        "low_sp": "0xc60",
+        "q_sha256": "72402ad474744c5bb67c87d6631169594b19f4b5103247b2a7a190e717ecbcc2",
+        "sum": {
+          "pack": 7958,
+          "compute": 23018,
+          "quant": 14550,
+          "consume": 2874,
+          "dot4": 3584
+        },
+        "epochs": [
+          {
+            "pack": 3979,
+            "compute": 11509,
+            "quant": 7275,
+            "consume": 1437,
+            "dot4": 1792
+          },
+          {
+            "pack": 3979,
+            "compute": 11509,
+            "quant": 7275,
+            "consume": 1437,
+            "dot4": 1792
+          }
+        ],
+        "quant_and_Q_P0": {
+          "metadata": 96,
+          "raw_C_reads": 512,
+          "mode_reads": 2,
+          "Q_writes": 128,
+          "Q_reads": 128,
+          "quant_P0": 922,
+          "save_writes": 52,
+          "other_frame_writes": 22,
+          "other_frame_reads": 58,
+          "save_reads": 52
+        },
+        "detail": {
+          "0": {
+            "markers": [
+              219,
+              4198,
+              15707,
+              22982,
+              24419
+            ],
+            "calls": [
+              15713,
+              22913
+            ],
+            "returns": [
+              22905,
+              22976
+            ],
+            "retire_per_call": [
+              3580,
+              33
+            ],
+            "quant_wb": 3630,
+            "metadata": 48,
+            "raw_C_reads": 256,
+            "mode_reads": 1,
+            "Q_writes": 64,
+            "Q_reads": 64,
+            "quant_P0": 461,
+            "save_writes": 26,
+            "other_frame_writes": 11,
+            "other_frame_reads": 29,
+            "save_reads": 26
+          },
+          "1": {
+            "markers": [
+              24445,
+              28424,
+              39933,
+              47208,
+              48645
+            ],
+            "calls": [
+              39939,
+              47139
+            ],
+            "returns": [
+              47131,
+              47202
+            ],
+            "retire_per_call": [
+              3580,
+              33
+            ],
+            "quant_wb": 3630,
+            "metadata": 48,
+            "raw_C_reads": 256,
+            "mode_reads": 1,
+            "Q_writes": 64,
+            "Q_reads": 64,
+            "quant_P0": 461,
+            "save_writes": 26,
+            "other_frame_writes": 11,
+            "other_frame_reads": 29,
+            "save_reads": 26
+          }
+        },
+        "inter_group_and_tail": 94
+      },
+      "observation_sha_ordered": "e892b888c3f44f27ca1c37571d6203ed1cbf9677e53467c1aac3101c69e1d09b"
+    }
+  },
+  "matched_mode": {
+    "base": {
+      "CPU": 59028,
+      "D1": 40650,
+      "absolute_cycle_gap": 18378,
+      "CPU_compute": 23018,
+      "D1_compute": 4640,
+      "exact_same_ELF_mode_only_preload": true,
+      "quant_and_consumer_WB_and_P0_replay_equivalent": true
+    },
+    "hoist": {
+      "CPU": 48494,
+      "D1": 30116,
+      "absolute_cycle_gap": 18378,
+      "CPU_compute": 23018,
+      "D1_compute": 4640,
+      "exact_same_ELF_mode_only_preload": true,
+      "quant_and_consumer_WB_and_P0_replay_equivalent": true
+    }
+  }
+}
