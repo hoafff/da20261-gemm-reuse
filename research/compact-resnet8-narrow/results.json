@@ -1,0 +1,420 @@
+{
+  "N4": {
+    "CPU": {
+      "total": 793,
+      "marks": [
+        141,
+        394,
+        653,
+        934
+      ],
+      "phases": [
+        {
+          "ticks": 253,
+          "valid_wb": 189,
+          "cpu_p0_read": 27,
+          "cpu_p0_write": 29
+        },
+        {
+          "ticks": 259,
+          "valid_wb": 193,
+          "cpu_p0_read": 42,
+          "cpu_p0_write": 5
+        },
+        {
+          "ticks": 281,
+          "valid_wb": 162,
+          "cpu_p0_read": 20,
+          "cpu_p0_write": 6
+        }
+      ],
+      "exit_tick": 950,
+      "exit": 0,
+      "checksum": "0x4864a5",
+      "launch": [],
+      "done": [],
+      "launch_to_done": null,
+      "ack": [],
+      "dot4": 28,
+      "mulh": 4,
+      "mul": 4,
+      "apb_status": 0,
+      "apb_total": 0,
+      "wb": 661,
+      "pc_stats": {
+        "linear": 548,
+        "branch": 81,
+        "jump": 21,
+        "call": 5,
+        "return": 4,
+        "tail": 1
+      },
+      "low_sp": "0xce0",
+      "states": {},
+      "events": {},
+      "dma_A": 0,
+      "dma_B": 0,
+      "dma_C": 0,
+      "dma_ret": 0,
+      "raw_i32": [
+        -3187,
+        4737,
+        2177,
+        3793
+      ],
+      "q_i8": [
+        -128,
+        -128,
+        -108,
+        -111
+      ],
+      "ram_initial": "7b9ebe25019c876ac7decd456493d85b533df651ff17f88a0ede2c9d256145bd",
+      "ram_final": "f30795070f3f94262007fe532f2f6cae5c1cbd6db9decb2559346461f1c56661",
+      "golden": {
+        "0x1c00": "5c5edcfecc616c07efc80357470d3f556b48d74844a4fefd89f50aedfc3f790f",
+        "0x2000": "462702267f42c24ffa7fd7a377364f340791f4470fa88cfc67a9f72e36a0ecaa",
+        "0x3800": "3bda2fb9769aecd0eee1661dd05026a7d2f36e26e3fa62080c54b8b2e9c5bc1c"
+      },
+      "semantic_sha256": "789f0a95d6a939454b5c249a5d3c7701a8746be01654d645a5a75a422dc4e277",
+      "rejected_trace_mutants": [
+        "dropWB",
+        "flipQ",
+        "ram",
+        "guard",
+        "badCread"
+      ]
+    },
+    "D1": {
+      "total": 1064,
+      "marks": [
+        141,
+        394,
+        924,
+        1205
+      ],
+      "phases": [
+        {
+          "ticks": 253,
+          "valid_wb": 189,
+          "cpu_p0_read": 27,
+          "cpu_p0_write": 29
+        },
+        {
+          "ticks": 530,
+          "valid_wb": 276,
+          "cpu_p0_read": 25,
+          "cpu_p0_write": 24
+        },
+        {
+          "ticks": 281,
+          "valid_wb": 162,
+          "cpu_p0_read": 20,
+          "cpu_p0_write": 6
+        }
+      ],
+      "exit_tick": 1221,
+      "exit": 0,
+      "checksum": "0x4864a5",
+      "launch": [
+        697
+      ],
+      "done": [
+        817
+      ],
+      "launch_to_done": 120,
+      "ack": [
+        817
+      ],
+      "dot4": 0,
+      "mulh": 4,
+      "mul": 4,
+      "apb_status": 18,
+      "apb_total": 38,
+      "wb": 744,
+      "pc_stats": {
+        "linear": 584,
+        "branch": 119,
+        "jump": 26,
+        "call": 7,
+        "return": 6,
+        "tail": 1
+      },
+      "low_sp": "0xcc0",
+      "states": {
+        "0": 3,
+        "1": 1,
+        "2": 18,
+        "3": 59,
+        "6": 14,
+        "7": 14,
+        "8": 4,
+        "9": 7,
+        "10": 1
+      },
+      "events": {
+        "read_A": 7,
+        "write_A": 7,
+        "return_A": 7,
+        "write_B": 28,
+        "read_A_and_write_B": 6,
+        "return_A_and_write_B": 0,
+        "issue": 14,
+        "commit": 14,
+        "native": 35,
+        "B_native": 28
+      },
+      "dma_A": 7,
+      "dma_B": 28,
+      "dma_C": 4,
+      "dma_ret": 39,
+      "raw_i32": [
+        -3187,
+        4737,
+        2177,
+        3793
+      ],
+      "q_i8": [
+        -128,
+        -128,
+        -108,
+        -111
+      ],
+      "ram_initial": "03fd807c1093369ae099fab092261652ed99345982532073049a355e14c92571",
+      "ram_final": "64df0bb43ca714d7fe0811d6bed025e022a4227da398eb538c7f5199f4450694",
+      "golden": {
+        "0x1c00": "5c5edcfecc616c07efc80357470d3f556b48d74844a4fefd89f50aedfc3f790f",
+        "0x2000": "462702267f42c24ffa7fd7a377364f340791f4470fa88cfc67a9f72e36a0ecaa",
+        "0x3800": "3bda2fb9769aecd0eee1661dd05026a7d2f36e26e3fa62080c54b8b2e9c5bc1c"
+      },
+      "semantic_sha256": "8a2fdeaca03e23bd240e89b0a5c311f3201942ea2b48ba8ee71075456cbec7cd",
+      "rejected_trace_mutants": [
+        "dropWB",
+        "flipQ",
+        "ram",
+        "guard",
+        "badCread",
+        "missingAck",
+        "badRET"
+      ],
+      "setup_2_to_launch": 303,
+      "done_to_3": 107
+    }
+  },
+  "N8": {
+    "CPU": {
+      "total": 1259,
+      "marks": [
+        141,
+        394,
+        867,
+        1400
+      ],
+      "phases": [
+        {
+          "ticks": 253,
+          "valid_wb": 189,
+          "cpu_p0_read": 27,
+          "cpu_p0_write": 29
+        },
+        {
+          "ticks": 473,
+          "valid_wb": 365,
+          "cpu_p0_read": 84,
+          "cpu_p0_write": 9
+        },
+        {
+          "ticks": 533,
+          "valid_wb": 302,
+          "cpu_p0_read": 40,
+          "cpu_p0_write": 10
+        }
+      ],
+      "exit_tick": 1416,
+      "exit": 0,
+      "checksum": "0x1ccd5fb",
+      "launch": [],
+      "done": [],
+      "launch_to_done": null,
+      "ack": [],
+      "dot4": 56,
+      "mulh": 8,
+      "mul": 8,
+      "apb_status": 0,
+      "apb_total": 0,
+      "wb": 973,
+      "pc_stats": {
+        "linear": 832,
+        "branch": 109,
+        "jump": 21,
+        "call": 5,
+        "return": 4,
+        "tail": 1
+      },
+      "low_sp": "0xce0",
+      "states": {},
+      "events": {},
+      "dma_A": 0,
+      "dma_B": 0,
+      "dma_C": 0,
+      "dma_ret": 0,
+      "raw_i32": [
+        -3187,
+        4737,
+        2177,
+        3793,
+        -2781,
+        8405,
+        -6623,
+        5520
+      ],
+      "q_i8": [
+        -128,
+        -128,
+        -108,
+        -111,
+        -128,
+        -112,
+        -123,
+        -95
+      ],
+      "ram_initial": "f86617f0ea1ea1fc146bbf3d8628eb6349b1a21af228e5b412280d4627ade87b",
+      "ram_final": "1b708cf92a36b17e16496b52a8fd8413b9bf1af56cfde569a90708bf6e612d19",
+      "golden": {
+        "0x1c00": "5c5edcfecc616c07efc80357470d3f556b48d74844a4fefd89f50aedfc3f790f",
+        "0x2000": "f42c49a13cfd6459817bbd0e3aedd3b92b8d56a9e58aeb28ec44b582e3b9880e",
+        "0x3800": "a6954a870d7fe6144cbce0cabb7a0c9fa98e6b468e9275c2f105d9e8a8f7a50d"
+      },
+      "semantic_sha256": "ec01ee12be1c36f949268208767e213d75baba1c945aa83c48b405de911308d6",
+      "rejected_trace_mutants": [
+        "dropWB",
+        "flipQ",
+        "ram",
+        "guard",
+        "badCread"
+      ]
+    },
+    "D1": {
+      "total": 1399,
+      "marks": [
+        141,
+        394,
+        1007,
+        1540
+      ],
+      "phases": [
+        {
+          "ticks": 253,
+          "valid_wb": 189,
+          "cpu_p0_read": 27,
+          "cpu_p0_write": 29
+        },
+        {
+          "ticks": 613,
+          "valid_wb": 312,
+          "cpu_p0_read": 25,
+          "cpu_p0_write": 24
+        },
+        {
+          "ticks": 533,
+          "valid_wb": 302,
+          "cpu_p0_read": 40,
+          "cpu_p0_write": 10
+        }
+      ],
+      "exit_tick": 1556,
+      "exit": 0,
+      "checksum": "0x1ccd5fb",
+      "launch": [
+        697
+      ],
+      "done": [
+        899
+      ],
+      "launch_to_done": 202,
+      "ack": [
+        899
+      ],
+      "dot4": 0,
+      "mulh": 8,
+      "mul": 8,
+      "apb_status": 30,
+      "apb_total": 50,
+      "wb": 920,
+      "pc_stats": {
+        "linear": 736,
+        "branch": 143,
+        "jump": 26,
+        "call": 7,
+        "return": 6,
+        "tail": 1
+      },
+      "low_sp": "0xcc0",
+      "states": {
+        "0": 3,
+        "1": 1,
+        "2": 18,
+        "3": 115,
+        "6": 28,
+        "7": 14,
+        "8": 8,
+        "9": 15,
+        "10": 1
+      },
+      "events": {
+        "read_A": 7,
+        "write_A": 7,
+        "return_A": 7,
+        "write_B": 56,
+        "read_A_and_write_B": 6,
+        "return_A_and_write_B": 0,
+        "issue": 28,
+        "commit": 28,
+        "native": 63,
+        "B_native": 56
+      },
+      "dma_A": 7,
+      "dma_B": 56,
+      "dma_C": 8,
+      "dma_ret": 71,
+      "raw_i32": [
+        -3187,
+        4737,
+        2177,
+        3793,
+        -2781,
+        8405,
+        -6623,
+        5520
+      ],
+      "q_i8": [
+        -128,
+        -128,
+        -108,
+        -111,
+        -128,
+        -112,
+        -123,
+        -95
+      ],
+      "ram_initial": "28a10c27ccccd3d45e6f21bc91c89bfe63eb07d0a104ff8461d1f2bdedb3104c",
+      "ram_final": "e0e5d2545df5e5dd8adb7e7df7f72eb9a777963d6fb58fc34c92abf045ab9b92",
+      "golden": {
+        "0x1c00": "5c5edcfecc616c07efc80357470d3f556b48d74844a4fefd89f50aedfc3f790f",
+        "0x2000": "f42c49a13cfd6459817bbd0e3aedd3b92b8d56a9e58aeb28ec44b582e3b9880e",
+        "0x3800": "a6954a870d7fe6144cbce0cabb7a0c9fa98e6b468e9275c2f105d9e8a8f7a50d"
+      },
+      "semantic_sha256": "513c1d8703135b03f1885d795e9ee0492a88f93aa4b786dc491c4ac360c3c6bb",
+      "rejected_trace_mutants": [
+        "dropWB",
+        "flipQ",
+        "ram",
+        "guard",
+        "badCread",
+        "missingAck",
+        "badRET"
+      ],
+      "setup_2_to_launch": 303,
+      "done_to_3": 108
+    }
+  }
+}
