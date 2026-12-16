@@ -1,0 +1,62 @@
+{
+  "ABX": {
+    "rows": 3828,
+    "sha256": "c22f560355ed0bb7d1d02a86ba9c493d80d9f0241d6abd7f93088eed79dc1f09"
+  },
+  "ACK": {
+    "rows": 8,
+    "sha256": "a335c5982bdc8392da6b9f3d217dd1e029183bb8a264212dcc0dc8bb122f3d9e"
+  },
+  "APB": {
+    "rows": 588,
+    "sha256": "02a18dcee8c6c4ea5007b457737f7e2d0ef7ab4cbb70548619d42cd4495d6b28"
+  },
+  "CPU": {
+    "rows": 2965,
+    "sha256": "c5749167e74b8345bd22d2c52fec334e1c11ef4ef17a55d7425994bc109ce669"
+  },
+  "DESC": {
+    "rows": 2,
+    "sha256": "559218d7c05a183466182d559ebe99e29f6fbfbe6d71be38c9e49bc6509b1a73"
+  },
+  "DONE": {
+    "rows": 2,
+    "sha256": "ae66296075056b8f70197e161e19fa3729e7f5fcc0f3a9ea7026579e2368d864"
+  },
+  "END_R8": {
+    "rows": 1,
+    "sha256": "b6ceb6a81bdc6207448415d18569c0aab6d411de832ba65245258411255d9be4"
+  },
+  "LAUNCH": {
+    "rows": 2,
+    "sha256": "9f004cfd5006f8e988fd99d60d7676801cdea4020aeaeecfdef00568142bcbe7"
+  },
+  "PROFILE": {
+    "rows": 1,
+    "sha256": "e28610836ab702cd35495751839961e9fae54fec4ee18dc4b314862c18c3d104"
+  },
+  "RAM": {
+    "rows": 4096,
+    "sha256": "318c181251ffb3a321bc01122bccf7323711f74bf173f4acfa59ed936b7fa87c"
+  },
+  "REQ": {
+    "rows": 1184,
+    "sha256": "29e6c9026f59febfaf6bac27bbe8cfffab1f94e0c65103de0d9ee6a31463557a"
+  },
+  "RESET": {
+    "rows": 7,
+    "sha256": "6396718981d76bf24aed272e8b4b852b308e7f3e6c2d41206f02b31d6c0cbf19"
+  },
+  "RET": {
+    "rows": 1184,
+    "sha256": "4c0ecf3e0a46016fa196a998d92c982d97fe86df947987221bb96bc80c75aa03"
+  },
+  "SP": {
+    "rows": 17,
+    "sha256": "6efac3c8525cd0cfe15cffc0700921179fef6c3985e0621e94e3c26abc9b0a53"
+  },
+  "WB": {
+    "rows": 18260,
+    "sha256": "de8fbffc4f84bb893d6d5bdb8dda0d42f62fd3a7f3b09b714b819854e67f94ac"
+  }
+}

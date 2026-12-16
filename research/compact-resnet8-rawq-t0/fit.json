@@ -1,0 +1,45 @@
+{
+  "A_BIN_sha": "7559ebaba1951793a44b3deead36de9588e8a7675bb474f9598d310bbdad8528",
+  "A_ELF_sha": "0c28ecd48d713c1b9ea827db5a111c03fc4ab636596f7d915cee3647c2633a39",
+  "B_BIN_sha": "bdaef226f8a6802c825e6d202b381001c287210e996a37f9ef7ba67b860f8d6b",
+  "B_ELF_sha": "cb7030a10311f9b67c871eac5fc0c375ea77cc85d7892ddd6b1f960e1990a13b",
+  "changed_byte_count": 644,
+  "common_unchanged": [
+    [
+      1582,
+      1788
+    ],
+    [
+      2496,
+      2680
+    ]
+  ],
+  "data_start": 2624,
+  "overlay_limit": 708,
+  "overlay_payload_bytes": 692,
+  "overlay_range": [
+    1788,
+    2480
+  ],
+  "patched_call_sites": {
+    "0x0a0": {
+      "return_pc": 164,
+      "target": 1948,
+      "word": "700080e7"
+    },
+    "0x604": {
+      "halfword": "85ce",
+      "move": "a1,s3"
+    },
+    "0x60a": {
+      "return_pc": 1550,
+      "target": 1788,
+      "word": "0f6080e7"
+    },
+    "0x7a4": {
+      "halfword": "8082",
+      "return_pc": "0x640"
+    }
+  },
+  "scope": "Static compile and byte audit; no boot, RTL or cycle result"
+}
