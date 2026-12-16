@@ -1,0 +1,9 @@
+Separate native scoreboard owns rise++ while the CPU/APB monitor displays
+the preceding counter value in another posedge block. Real APB RQ_START
+ACCESS logged at 97 and same-edge controller launch logged as 98 calibrate
+the CPU/APB print origin. Shift CPU P0 ticks to native rising origin solely
+in offline audit, and retain same-origin APB↔poll legality checks. No trace,
+simulation, RTL monitor or firmware changes. Actual single P0 assertion was
+already live and passed; raw text timestamps from distinct blocks should
+not be compared without origin normalization.
+Applied the same print-origin offset in the final APB status-after-COMPLETE relation. Initial checker also used raw APB origin for that last assertion. No input log changed.

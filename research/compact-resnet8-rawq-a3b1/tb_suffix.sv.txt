@@ -1,0 +1,185 @@
+
+ logic [31:0] boot_image[0:4095];
+ wire [31:0] pc=soc.cpu.w_ex_mem_pc;
+ wire mempc=soc.cpu.w_ex_mem_valid&&(soc.cpu.w_ex_mem_mem_read||soc.cpu.w_ex_mem_mem_write);
+ wire [68:0] apb_payload={soc.paddr,soc.pwrite,soc.pstrb,soc.pwd};
+ logic setup_seen=0,cpu_debt_model=0,probe_seen=0,irq_prev=0;
+ logic first_fetch=0,exit_issued=0,finish_seen=0;
+ logic [68:0] setup_save;
+ logic [31:0] cpu_prev_addr,cpu_prev_pc;
+ logic cpu_prev_write;
+ logic [31:0] cpu_expect_read;
+ int n_setup=0,n_access=0,n_stage=0,n_start=0,n_w1c=0,n_apb_load=0;
+ int n_poll=0,n_irq_hi=0,n_irq_lo=0,n_p0_c=0,n_p0_q=0,n_p0_probe=0,n_p0_stores=0;
+ int n_cpu_rets=0,n_cpu_load_wb=0,n_read_lease=0;
+ logic [31:0] digest=0,c_digest=0;
+ logic got_value=0;
+ always @(posedge clk)begin
+   if(soc.rst_n&&!finish_seen)begin
+     if(!first_fetch&&soc.livecore.fab.ce1) begin
+       if(soc.fa!==0)$fatal(1,"B1_FIRST_FETCH_NOT_PC0");
+       first_fetch=1;
+       $display("B1_BOOT %08h",soc.fa);
+     end
+     if(soc.cpu.w_hz_trap_taken||soc.fe||soc.c_err||soc.cpu.u_csr.mstatus[3]||soc.cpu.u_csr.mie!==0)
+       $fatal(1,"B1_TRAP_OR_IRQ_ENABLED pc=%h mem=%h",pc,soc.paddr);
+     if((soc.launch||soc.complete)&&soc.fv)$fatal(1,"B1_IF_PERMISSION_FLUSH");
+     if(soc.irq!=irq_prev)begin
+       if(soc.irq)begin
+        if(soc.livecore.ctl.pending!==1||soc.lock||!soc.q_valid||soc.q_count!=64)$fatal(1,"B1_IRQ_BAD_DUAL_DONE");
+        n_irq_hi++;
+       end else begin
+        if(soc.livecore.ctl.pending!==0||n_w1c!=1)$fatal(1,"B1_IRQ_DROPPED_EARLY");
+        n_irq_lo++;
+       end
+       $display("B1_IRQ %0d %b %0d",rise,soc.irq,soc.livecore.ctl.pending);
+       irq_prev=soc.irq;
+     end
+
+     if(soc.psel&&!soc.pen)begin
+       if(setup_seen||!mempc||soc.stage_write||soc.start_route||soc.launch)$fatal(1,"B1_APB_SETUP_SIDE_EFFECT");
+       setup_seen=1;setup_save=apb_payload;n_setup++;
+       $display("B1_SETUP %0d %08h %08h %b %x %08h",rise,pc,soc.paddr,soc.pwrite,soc.pstrb,soc.pwd);
+     end
+     if(soc.psel&&soc.pen)begin
+       if(!setup_seen||setup_save!==apb_payload||!soc.pready||soc.perr||!mempc||
+           soc.cpu_debt||soc.c_valid||soc.livecore.fab.cpu_access)
+          $fatal(1,"B1_ACTUAL_APB_ACCESS");
+       if(soc.rq_dev&&!soc.rq_hit)$fatal(1,"B1_APERTURE_WRONG_TARGET");
+       if(soc.stage_write)begin
+        if(soc.lock||soc.livecore.ctl.pending!=0||
+            (soc.paddr!==32'h4000200c&&soc.paddr!==32'h40002010)||soc.pstrb!==15)
+           $fatal(1,"B1_STAGE_WRITE");
+        n_stage++;
+       end
+       if(soc.start_route)begin
+        if(!soc.launch||pc!==32'h1e4||soc.paddr!==32'h40002014||soc.pwd!==32'h10001||
+            n_stage!=2||n_marker!=1||soc.rq_active)$fatal(1,"B1_ROUTE_START");
+        n_start++;
+       end
+       if(soc.old_dev&&soc.pwrite&&soc.paddr==32'h40001018)$fatal(1,"B1_FALLBACK_OR_LEGACY_START");
+       if(soc.livecore.ctl.irq_ack!=0)begin
+        if(!soc.old_dev||!soc.pwrite||pc!==32'h29c||soc.paddr!==32'h40001040||soc.pwd!==1||
+            soc.livecore.ctl.pending!==1||soc.lock||!soc.q_valid||n_marker!=1)
+          $fatal(1,"B1_BAD_W1C");
+        n_w1c++;
+       end
+       if(!soc.pwrite)begin
+         if(!soc.cpu.w_wb_we||soc.cpu.w_wb_data!==soc.prd)$fatal(1,"B1_APB_RD_NO_WB");
+         n_apb_load++;
+         if(soc.paddr==32'h4000101c&&soc.lock)begin
+          n_poll++;
+          if(soc.prd[1]||soc.prd[4:2]!=0||!soc.prd[0]||soc.q_valid)$fatal(1,"B1_FALSE_DONE_FROM_APB");
+         end
+       end
+       n_access++;setup_seen=0;
+       $display("B1_APB %0d %08h %08h %b %x %08h %b%b",rise,pc,soc.paddr,soc.pwrite,
+                soc.pstrb,soc.pwrite?soc.pwd:soc.prd,soc.stage_write,soc.start_route);
+     end
+     if(soc.c_rv!==cpu_debt_model)$fatal(1,"B1_CPU_OLD_RESPONSE_STATE");
+     if(soc.c_rv)begin
+       if(!mempc||pc!==cpu_prev_pc||soc.c_err)$fatal(1,"B1_CPU_RET_OWNER");
+       n_cpu_rets++;
+       if(!cpu_prev_write)begin
+         if(soc.c_rd!==cpu_expect_read||!soc.cpu.w_wb_we||soc.cpu.w_wb_data!==cpu_expect_read)
+            $fatal(1,"B1_LW_DATA pc=%h addr=%h wb=%h expected=%h",pc,cpu_prev_addr,soc.cpu.w_wb_data,cpu_expect_read);
+         n_cpu_load_wb++;
+         if(cpu_prev_addr>=CC&&cpu_prev_addr<CC+1024)c_digest=(c_digest<<5)+c_digest+soc.c_rd;
+         if(cpu_prev_addr>=QQ&&cpu_prev_addr<QQ+256)
+           for(integer byte_lane=0;byte_lane<4;byte_lane++)
+              digest=(digest<<5)+digest+32'(soc.c_rd[8*byte_lane+:8]);
+       end
+       $display("B1_P0_RET %0d %08h %08h %b %08h",rise,pc,cpu_prev_addr,cpu_prev_write,soc.c_rd);
+       if(exit_issued)begin
+        if(soc.livecore.fab.u_sysram.mem[1022]!==0||
+           soc.livecore.fab.u_sysram.mem[1023]!==32'h163a4a2f||!got_value||
+           n_start!=1||n_w1c!=1||n_stage!=2||n_marker!=3||n_p0_stores!=5||
+           n_p0_c!=256||n_p0_q!=64||n_p0_probe<1||physical_contenders<1||
+           n_irq_hi!=1||n_irq_lo!=1||n_setup!=n_access||n_poll<1||
+           phase!=3||q_ret_n!=64||p_ret_n!=96||c_ret_n!=256||a_seen!=112||b_seen!=224||
+           req_n!=752||ret_n!=752||e1==0||c_acks!=4||q_acks!=4||iv_count!=336||raw_count!=256||
+           native_check_bad()||c_digest!==32'hd2ea32fd||digest!==32'h163a4a2f)
+           $fatal(1,"B1_END_INVARIANTS start=%0d W1C=%0d marker=%0d C=%0d Q=%0d probe=%0d held=%0d req=%0d ret=%0d digest=%h",
+                 n_start,n_w1c,n_marker,n_p0_c,n_p0_q,n_p0_probe,physical_contenders,req_n,ret_n,digest);
+        for(integer at=0;at<4096;at++)begin
+         logic[31:0] v;
+         v=boot_image[at];
+         if ((at>=CC/4&&at<(CC+1024)/4)||(at>=QQ/4&&at<(QQ+256)/4))v=expected[at];
+         if(at==32'hf90/4)v=3;
+         if(at==32'hff8/4)v=0;
+         if(at==32'hffc/4)v=32'h163a4a2f;
+         if(soc.livecore.fab.u_sysram.mem[at]!==v)
+            $fatal(1,"B1_FULL_RAM_%0d expected=%h actual=%h",at,v,soc.livecore.fab.u_sysram.mem[at]);
+         $display("B1_RAM %08h %08h",32'(at*4),soc.livecore.fab.u_sysram.mem[at]);
+        end
+        $display("B1_PASS DMA=%0d/%0d C=%0d Q=%0d P=%0d RAW=%0d IV=%0d E1=%0d HELD=%0d MARK=%0d C_LW=%0d Q_LW=%0d PROBE=%0d APB=%0d/%0d IRQ=%0d/%0d W1C=%0d C_DIGEST=%08h Q_DIGEST=%08h",req_n,ret_n,c_ret_n,q_ret_n,p_ret_n,raw_count,iv_count,e1,physical_contenders,n_marker,n_p0_c,n_p0_q,n_p0_probe,n_setup,n_access,n_irq_hi,n_irq_lo,n_w1c,c_digest,digest);
+        finish_seen=1;
+       end
+     end
+
+     cpu_debt_model=soc.livecore.fab.cpu_access;
+     if(cpu_debt_model)begin
+       if(!mempc||soc.c_strb!==(soc.c_write?4'hf:4'h0))$fatal(1,"B1_CPU_PHYSICAL_ROLE");
+       cpu_prev_addr=soc.c_addr;cpu_prev_pc=pc;cpu_prev_write=soc.c_write;
+       if(soc.c_write)begin
+         n_p0_stores++;
+         case(soc.c_addr)
+          32'hf90:begin
+           if(soc.c_wd!==32'(n_marker+1)||n_marker>=3||pc!==(n_marker==0?32'h1d8:n_marker==1?32'h2c4:32'h380))$fatal(1,"B1_BAD_MARKER");
+           if(n_marker==1&&(!soc.q_valid||soc.lock||n_w1c!=1||soc.livecore.ctl.pending!=0))
+               $fatal(1,"B1_MARK_BEFORE_CHECKED_SUCCESS");
+           if(n_marker==2&&(n_p0_c!=256||n_p0_q!=64||digest!==32'h163a4a2f))
+               $fatal(1,"B1_PREMATURE_READBACK_MARK");
+           n_marker++;
+          end
+          32'hffc:begin
+           if(got_value||pc!==32'h384||n_marker!=3||soc.c_wd!==32'h163a4a2f)$fatal(1,"B1_BAD_VALUE");
+           got_value=1;
+          end
+          32'hff8:begin
+           if(exit_issued||pc!==32'h388||!got_value||soc.c_wd!==0)$fatal(1,"B1_FW_FAIL code=%h pc=%h",soc.c_wd,pc);
+           exit_issued=1;
+          end
+          default:$fatal(1,"B1_UNEXPECTED_STORE");
+         endcase
+       end else if(soc.c_addr==32'h3ffc)begin
+         if(n_marker!=1||pc!==32'h208)$fatal(1,"B1_PROBE_OUT_OF_ACTIVE_FLOW");
+         n_p0_probe++;
+         cpu_expect_read=32'h31b00f5a;
+       end else begin
+         if(n_marker!=2||soc.lock||!soc.q_valid||soc.livecore.ctl.pending!=0||n_w1c!=1)
+           $fatal(1,"B1_NO_EARLY_C_Q_READ");
+         n_read_lease++;
+         if(soc.c_addr>=CC&&soc.c_addr<CC+1024)begin
+           if(n_p0_q!=0||pc!==32'h2d8||soc.c_addr!==CC+32'(4*n_p0_c))$fatal(1,"B1_C_ORDER");
+           n_p0_c++;
+         end else if(soc.c_addr>=QQ&&soc.c_addr<QQ+256)begin
+           if(n_p0_c!=256||pc!==32'h314||soc.c_addr!==QQ+32'(4*n_p0_q))$fatal(1,"B1_Q_ORDER");
+           n_p0_q++;
+         end else $fatal(1,"B1_UNEXPECTED_LOAD addr=%h pc=%h",soc.c_addr,pc);
+         cpu_expect_read=expected[soc.c_addr[13:2]];
+       end
+       $display("B1_P0_REQ %0d %08h %08h %b %x %08h",rise,pc,soc.c_addr,soc.c_write,soc.c_strb,soc.c_wd);
+     end
+   end
+ end
+ function automatic bit native_check_bad();
+   return done_count!=1||quota_sum!=256||quota_pan!=4||older_c==0||cached_switch_n!=4||q_inflight_seen==0||
+      n_read_lease!=320||n_cpu_load_wb!=320+n_p0_probe||n_cpu_rets!=325+n_p0_probe||!first_fetch;
+ endfunction
+ initial begin
+   $readmemh("fw/firmware.hex",soc.livecore.fab.u_sysram.mem);
+   $readmemh("fw/firmware.hex",boot_image);
+   $readmemh("fixture/seed.hex",seed);
+   $readmemh("fixture/expected.hex",expected);
+   $readmemh("fixture/ab_addr.hex",ab_addr);
+   $readmemh("fixture/c_addr.hex",c_addr);$readmemh("fixture/c_word.hex",c_word);
+   $readmemh("fixture/p_addr.hex",p_addr);$readmemh("fixture/p_word.hex",p_word);
+   $readmemh("fixture/q_addr.hex",q_addr);$readmemh("fixture/q_word.hex",q_word);
+   repeat(5)@(negedge clk);
+   #1; phase=1;sys_rst_n=1;
+   wait(finish_seen);
+   #1;$finish;
+ end
+ initial begin #1600000;$fatal(1,"B1_BOUNDED_TIMEOUT");end
+endmodule

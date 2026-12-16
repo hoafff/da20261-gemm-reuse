@@ -1,0 +1,42 @@
+{
+  "ACK": {
+    "C": 4,
+    "Q": 4
+  },
+  "APB_STATUS_polls": 328,
+  "CPU_physical_grant_dma_hold": 27,
+  "C_word_digest": "d2ea32fd",
+  "E1_same_edge_replacements": 131,
+  "P0_DMA": {
+    "A": 112,
+    "B": 224,
+    "C": 256,
+    "P": 96,
+    "Q": 64
+  },
+  "Q_byte_digest": "163a4a2f",
+  "apb_setup_access": 351,
+  "cpu_physical_loads": {
+    "C": 256,
+    "Q": 64,
+    "sentinel": 327
+  },
+  "end_image_sha256": "12193104facf933cc85c26e101c072c98afc384622e3328d0640474b3f9ceda2",
+  "full_ram_passive_words": 4096,
+  "one_successful_nominal_boot": true,
+  "ordering_anchor_ticks": {
+    "dual_COMPLETE": 6028,
+    "last_Q_ACK": 6027,
+    "last_raw_C": 6006,
+    "launch": 98,
+    "native_DONE": 6007
+  },
+  "req": 752,
+  "ret": 752,
+  "saved_first_aborted_boot": {
+    "DMA_returns": 0,
+    "actual_rq_launch": "1",
+    "observer_diff_assertion": true,
+    "success": false
+  }
+}
