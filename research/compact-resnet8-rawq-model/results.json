@@ -1,0 +1,213 @@
+{
+  "scope": "Calibrated offline timing/credit model per active job, not RTL, STA or power.",
+  "baseline": {
+    "source": "Chelsea strip M16 new Qpack",
+    "measured_CPU_cycles": 59028,
+    "measured_D1_cycles": 40650,
+    "baseline_exact_trace_per_job": {
+      "DMA_accepts": 592,
+      "DMA_returns": 592,
+      "C_panel_acks": 4,
+      "ABX_rows": 1914,
+      "active_CPU_P0_accepts": 1,
+      "active_cycles": 1913
+    },
+    "mode_predictor": {
+      "CPU_first_P0_offer_relative_launch": 8,
+      "first_status": 18,
+      "status_period": 7,
+      "post_successful_status_ticks": 101
+    },
+    "pipeline": {
+      "pack": 7958,
+      "setup": 608,
+      "launch_done": 3826,
+      "post_done": 206,
+      "quant_and_write": 25084,
+      "readback_and_hash": 2874,
+      "control_and_tail": 94
+    }
+  },
+  "candidate": {
+    "keeps": [
+      "raw C32",
+      "all Q8 words",
+      "post-completion CPU memory readback and h33"
+    ],
+    "port": {
+      "physical_P0": 1,
+      "E1_accepted_DMA_debt_max": 1,
+      "metadata_words_per_panel": 24,
+      "metadata_cache_bits": 768,
+      "new_Q_assembly_partial_bytes_max": 3,
+      "new_Q_pending_slots": 1,
+      "scalar_inflight_max": 1
+    },
+    "DMA_words_by_role": {
+      "A": 224,
+      "B": 448,
+      "C": 512,
+      "meta": 192,
+      "Q": 128
+    },
+    "charged_Q_readback_words": 128,
+    "unchanged_consumer_charge": 2874,
+    "included_mode_setup_change": 0,
+    "extra_mode_cost_sensitivity": 200,
+    "mode_setup_note": "200 is a sensitivity assumption, not a trace measurement, not a guarantee.",
+    "abstract_cases": [
+      "bounded arbiter transitions 15600",
+      "held stress 6 6 DONE 1919 Counter({'table': 24, 'out': 8, 'pack_partial': 3, 'in': 1, 'raw': True, 'Q': True, 'mul': True, 'debt': True, 'held': True})",
+      "held stress 9 11 DONE 1921 Counter({'table': 24, 'out': 8, 'pack_partial': 3, 'in': 1, 'raw': True, 'Q': True, 'mul': True, 'debt': True, 'held': True})",
+      "held stress 500 502 DONE 1920 Counter({'table': 24, 'out': 8, 'pack_partial': 3, 'in': 1, 'raw': True, 'Q': True, 'mul': True, 'debt': True, 'held': True})",
+      "held stress 900 918 DONE 1936 Counter({'table': 24, 'out': 8, 'pack_partial': 3, 'in': 1, 'raw': True, 'Q': True, 'mul': True, 'debt': True, 'held': True})",
+      "held stress 1912 1919 DONE 1922 Counter({'table': 24, 'out': 8, 'pack_partial': 3, 'in': 1, 'raw': True, 'Q': True, 'mul': True, 'debt': True, 'held': True})",
+      "fault probe A {'status': 'FATAL-invalid', 'request_kind': 'A', 'Q_committed': 29, 'rawC_committed': 120, 'no_publish': True, 'requests': 366}",
+      "fault probe B {'status': 'FATAL-invalid', 'request_kind': 'B', 'Q_committed': 13, 'rawC_committed': 56, 'no_publish': True, 'requests': 206}",
+      "fault probe C {'status': 'FATAL-invalid', 'request_kind': 'C', 'Q_committed': 1, 'rawC_committed': 5, 'no_publish': True, 'requests': 143}",
+      "fault probe P {'status': 'FATAL-invalid', 'request_kind': 'P', 'Q_committed': 16, 'rawC_committed': 64, 'no_publish': True, 'requests': 226}",
+      "fault probe Q {'status': 'FATAL-invalid', 'request_kind': 'Q', 'Q_committed': 1, 'rawC_committed': 9, 'no_publish': True, 'requests': 147}",
+      "reset probe 8 {'status': 'RESET-invalid', 'Q_committed': 0, 'rawC_committed': 0, 'no_publish': True, 'requests': 5}",
+      "reset probe 480 {'status': 'RESET-invalid', 'Q_committed': 9, 'rawC_committed': 39, 'no_publish': True, 'requests': 184}",
+      "reset probe 1000 {'status': 'RESET-invalid', 'Q_committed': 32, 'rawC_committed': 128, 'no_publish': True, 'requests': 414}",
+      "reset probe 1917 {'status': 'RESET-invalid', 'Q_committed': 63, 'rawC_committed': 256, 'no_publish': True, 'requests': 751}"
+    ],
+    "rows": {
+      "1": {
+        "launch_done": [
+          1916,
+          1916
+        ],
+        "post_done": [
+          107,
+          107
+        ],
+        "modeled_cycles": 15580,
+        "plus_200_mode_setup_sensitivity": 15780,
+        "delta_vs_D1": 25070,
+        "delta_vs_CPU": 43448,
+        "clears_10pct_with_sensitivity": true
+      },
+      "3": {
+        "launch_done": [
+          1918,
+          1918
+        ],
+        "post_done": [
+          105,
+          105
+        ],
+        "modeled_cycles": 15580,
+        "plus_200_mode_setup_sensitivity": 15780,
+        "delta_vs_D1": 25070,
+        "delta_vs_CPU": 43448,
+        "clears_10pct_with_sensitivity": true
+      },
+      "8": {
+        "launch_done": [
+          3058,
+          3058
+        ],
+        "post_done": [
+          106,
+          106
+        ],
+        "modeled_cycles": 17862,
+        "plus_200_mode_setup_sensitivity": 18062,
+        "delta_vs_D1": 22788,
+        "delta_vs_CPU": 41166,
+        "clears_10pct_with_sensitivity": true
+      },
+      "16": {
+        "launch_done": [
+          4891,
+          4891
+        ],
+        "post_done": [
+          107,
+          107
+        ],
+        "modeled_cycles": 21530,
+        "plus_200_mode_setup_sensitivity": 21730,
+        "delta_vs_D1": 19120,
+        "delta_vs_CPU": 37498,
+        "clears_10pct_with_sensitivity": true
+      },
+      "24": {
+        "launch_done": [
+          6759,
+          6759
+        ],
+        "post_done": [
+          108,
+          108
+        ],
+        "modeled_cycles": 25268,
+        "plus_200_mode_setup_sensitivity": 25468,
+        "delta_vs_D1": 15382,
+        "delta_vs_CPU": 33760,
+        "clears_10pct_with_sensitivity": true
+      },
+      "32": {
+        "launch_done": [
+          8735,
+          8735
+        ],
+        "post_done": [
+          106,
+          106
+        ],
+        "modeled_cycles": 29216,
+        "plus_200_mode_setup_sensitivity": 29416,
+        "delta_vs_D1": 11434,
+        "delta_vs_CPU": 29812,
+        "clears_10pct_with_sensitivity": true
+      },
+      "40": {
+        "launch_done": [
+          10757,
+          10757
+        ],
+        "post_done": [
+          107,
+          107
+        ],
+        "modeled_cycles": 33262,
+        "plus_200_mode_setup_sensitivity": 33462,
+        "delta_vs_D1": 7388,
+        "delta_vs_CPU": 25766,
+        "clears_10pct_with_sensitivity": true
+      },
+      "48": {
+        "launch_done": [
+          12805,
+          12805
+        ],
+        "post_done": [
+          103,
+          103
+        ],
+        "modeled_cycles": 37350,
+        "plus_200_mode_setup_sensitivity": 37550,
+        "delta_vs_D1": 3300,
+        "delta_vs_CPU": 21678,
+        "clears_10pct_with_sensitivity": false
+      },
+      "64": {
+        "launch_done": [
+          16901,
+          16901
+        ],
+        "post_done": [
+          102,
+          102
+        ],
+        "modeled_cycles": 45540,
+        "plus_200_mode_setup_sensitivity": 45740,
+        "delta_vs_D1": -4890,
+        "delta_vs_CPU": 13488,
+        "clears_10pct_with_sensitivity": false
+      }
+    }
+  }
+}
