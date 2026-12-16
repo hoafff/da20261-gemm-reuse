@@ -1,0 +1,30 @@
+module p0_test_shell(
+ input logic clk,sys_rst_n,
+ output wire rst_out,
+ input logic rq_mode,lock,
+ input logic [31:0] a,b,c,p,q,
+ input logic cv,cw,input logic [31:0] ca,cd,input logic [3:0] cm,
+ output logic cr,crv,ce,output logic [31:0] cdata,
+ input logic fv,input logic [31:0] fa,
+ output logic fr,frv,fe,output logic [31:0] fdata,
+ input logic dv,dw,input logic [2:0] dk,input logic [31:0] da,dd,input logic [3:0] dm,
+ output logic dr,drv,de,amb,output logic [31:0] ddata,
+ output wire c_phy,d_phy,p0_phy,p1_phy
+);
+@EXACT_SYNC@
+ assign rst_out=rst_n;
+ r4_fabric_a2 #(.DMA_E1(1)) fab (
+  .clk,.rst_n,.lock,.base_a(a),.end_a(a+32'd448),.base_b(b),.end_b(b+32'd448),.base_c(c),.end_c(c+32'd1024),
+  .fetch_req_valid(fv),.fetch_req_addr(fa),.fetch_req_ready(fr),
+  .fetch_rsp_valid(frv),.fetch_rsp_error(fe),.fetch_rsp_data(fdata),
+  .c_valid(cv),.c_write(cw),.c_addr(ca),.c_wdata(cd),.c_strb(cm),.c_ready(cr),
+  .c_rvalid(crv),.c_error(ce),.c_rdata(cdata),.c_rsp_ready(rst_n),
+  .d_valid(dv),.d_write(dw),.d_addr(da),.d_wdata(dd),.d_strb(dm),.d_ready(dr),
+  .d_rvalid(drv),.d_error(de),.d_rsp_ambiguous(amb),.d_rdata(ddata),.d_rsp_ready(rst_n),
+  .rq_mode,.base_p(p),.end_p(p+32'd192),.base_q(q),.end_q(q+32'd256),.d_kind(dk)
+ );
+ assign c_phy=fab.cpu_access;
+ assign d_phy=fab.dma_access;
+ assign p0_phy=fab.ce0;
+ assign p1_phy=fab.ce1;
+endmodule

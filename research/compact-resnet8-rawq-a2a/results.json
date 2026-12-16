@@ -1,0 +1,50 @@
+{
+  "directed": {
+    "CPU_P1_lock_pairs": 10,
+    "DMA_guard_rows": 88,
+    "descriptor_reject_cases": 3,
+    "matched_guard_kinds": [
+      "P",
+      "Q"
+    ],
+    "observed_guard_codes": [
+      16,
+      17
+    ],
+    "warm_reset_cases": [
+      "P_read_aborted",
+      "accepted_Q_write_retained"
+    ]
+  },
+  "proof": {
+    "local_ACK_satisfiability_witnesses": 2,
+    "local_negative_sensitivity": 5,
+    "local_positive_SAT": 3,
+    "mode_off_scoped_SAT": 16
+  },
+  "schema": "rawq-A2a/1",
+  "tested_sram_views": [
+    "logical",
+    "openram_a1_declaration_adapter"
+  ],
+  "trace_identical_bytes": true,
+  "trace_lines_per_view": 4944,
+  "transport": {
+    "ack": {
+      "C": 4,
+      "Q": 4
+    },
+    "byte_readback": 16384,
+    "c_last_ack_with_next_read": 2,
+    "distinct_C_Q_P_result_addresses": 368,
+    "edge_records": 418,
+    "retired": {
+      "A": 1,
+      "B": 1,
+      "C": 256,
+      "P": 96,
+      "Q": 64
+    },
+    "same_edge_replacements_total": 2
+  }
+}

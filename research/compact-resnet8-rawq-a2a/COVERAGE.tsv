@@ -1,0 +1,7 @@
+gate	status	bounded_evidence	not_established
+MODE_OFF	PASS_SCOPED	16 two-state checks, all legacy ports, projected state/reset and SRAM inputs; E1/TK64 and E2/TK32	X equivalence, arbitrary mode switching with live requests, complete controller/ABI
+PREFLIGHT_GUARD	PARTIAL	3 descriptor rejects, 88 actual fabric DMA cases, 10 locked CPU/P1 pairs	exhaustive aliases and boundaries, production APB and IF
+DUAL	PASS_SCOPED	418 requests and old returns, C256/Q64/P96/A1/B1, 4+4 ACK, 4096 readbacks, local join proof	product reachability and general shapes
+PRIORITY_DRAIN	PASS_SCOPED	P/Q guard and real peers, old-owner rank, held/provisional cases, extracted local ACK/fatal equations	writer ACK on provisional edge, held with competing fresh=1, real watchdog/IRQ
+RESET	PASS_SCOPED	closed common P0, old P cut and fresh P/A, accepted Q persistence in both views	untagged external stale with fresh debt, independent resets and SRAM signoff
+PRODUCTION	OPEN	no default/runtime source touched	integration, ABI and 10ns/throughput/power
