@@ -1,0 +1,12 @@
+--- tile.c
++++ tile-m32.c
+@@ -51,3 +51,3 @@
+- if(mode>3)return 10;
+- const unsigned halves=1+(mode>>1);
+- static const struct gemm_job desc[2]={{8,16,28,A,W,C,8192},{16,16,28,A,W,C,8192}};
++ if(mode<2 || mode>5)return 10;
++ const unsigned halves=1u<<(mode>>1);
++ static const struct gemm_job desc[2]={{16,16,28,A,W,C,8192},{32,16,28,A,W,C,8192}};
+@@ -63 +63 @@
+-     int rc=(int)gemm_run(&desc[halves-1],DA20261_POLL);
++     int rc=(int)gemm_run(&desc[(mode>>1)-1],DA20261_POLL);
