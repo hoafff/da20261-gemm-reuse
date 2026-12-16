@@ -1,0 +1,77 @@
+{
+  "scope": "A0 standalone scripted output transport and Mini U requant with synthetic single-P0 array; no matmul or SoC boot",
+  "nominal_jobs_reaching_terminal_success": 1,
+  "fixture": {
+    "M": 16,
+    "N": 16,
+    "K_label": 28,
+    "panels": 4,
+    "C_addresses_distinct": 256,
+    "Q_addresses_distinct": 64,
+    "P_selections": 96,
+    "P_addresses_distinct": 48,
+    "P_selections_per_address": 2
+  },
+  "nominal_trace_summary": {
+    "C": 256,
+    "Q": 64,
+    "P": 96,
+    "AB": 2,
+    "C_ACK": 4,
+    "Q_ACK": 4,
+    "C_ACK_NEXT_READ": 2,
+    "LOGIC_GUARD_WITH_PHYSICAL_DMA": 3,
+    "PHYSICAL_DMA": 418,
+    "CHECKED_RET": 418
+  },
+  "directed_checks": {
+    "held_fatal": {
+      "locked": 1,
+      "one_drain": 1,
+      "logical_p": 0
+    },
+    "match_err": {
+      "C_ACK": 0,
+      "replacement": 0,
+      "raw_tombstone": 1,
+      "labeled_EXT": 1,
+      "physical_C_retained": 1
+    },
+    "unrelated_edge": {
+      "old_C_OK": 1,
+      "new_read_physical": 1,
+      "C_ACK": 0,
+      "drained": 1
+    },
+    "warm_flush": {
+      "mem_retained": 1,
+      "stale_no_debt_orphan": 1
+    },
+    "ambiguous": {
+      "unresolved_debt": 1,
+      "logical_retire": 0,
+      "reset_required": 1
+    },
+    "admission": {
+      "rejected": 3,
+      "dynamic_AGU": 1,
+      "ungated_excess": 1,
+      "malformed_P": 1
+    },
+    "dma_guard": {
+      "bus_accept": 1,
+      "array_access": 0,
+      "default_MEM_wins_EXT": 1
+    }
+  },
+  "proof": {
+    "fork_binary_equations": "PROVEN",
+    "fork_wrong_writer": "EXPECTED_COUNTEREXAMPLE",
+    "fork_masked_excess": "EXPECTED_COUNTEREXAMPLE",
+    "e1_sampled_reset": "PROVEN",
+    "e1_invariant_hold_and_response": "PROVEN",
+    "e1_overwritten_held_record": "EXPECTED_COUNTEREXAMPLE"
+  },
+  "observed_held_bus_record_bits": 91,
+  "symbolic_e1_owner_record_bits": 86
+}

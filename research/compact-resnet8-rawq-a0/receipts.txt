@@ -1,0 +1,14 @@
+SHA256 identification and exact source gates (original logs, protected RTL and compiled artifacts are not shipped).
+9c2ea2a6f2cf75ace632b77847193d4e139ebbd5c2aaa3ce475685daffc178d6   Reviewed original A0 evidence manifest
+bdabf93443da90e2725a3c4e07cf69ca0157f5d3eb31dcf540b9af26772d4acd   Frozen A0 SPEC
+1b471ed5721527d26612b76d00a6d819595922e0da375900c7df2a9763fea877   Frozen A0 VPLAN
+dab7a6753e7b50f5abf3c2bccc47065623a9727bb6c4d87a134328e00882d35f   Exact final A0 adapter
+d74e64d60c5e31adc5f5d9a879ce6180c40ebb850282c2d4c52ebbe443b86463   Exact atomic fork
+6c6a1930eef50b395c688a55137632f24f85d8d6ab48afa89ac59f182a6428a3   Exact final testbench
+58b798df2d0444a8a4818cd00b8a68518d51b9a3652a28843f01a225ea0a0eaf   Protected RAW writer source, git blob 3b7234f5c932faeafd3e85848a89beacca284be5, not shipped
+813287f4d27e772dcb9c7e69f3e26dfc9280c1d327b1b64af0d0391651c3b1c6   Protected rawq_reduce.sv, not shipped
+ed5515141a587def75e54b64307ca58835fb9d7a388266d34261124f022110e7   Exact staged right-shift Mini U, not shipped
+783c2427711af251cd2702eb7b0e80b07acd112085d02c233bc3a8051c3df713   Public right-shift manifest at 42f214b24259cf645feb633093e2a362b86297a9
+31303785e80bc79fdd30ae0dbd8d6395866555ec6f2de946f75fd18dbe6123a5   Separate mapped LEC evidence for Mini U only, not A0
+f9755b63ef6a1c086ccb1aa4f6e97771d0b053baff34164397a384c331bff0f5   Exact staged E1 cut, not shipped
+651d752aeb121df6b3170d5b7502057aab2f14ae4bb2e0fbb56f3ea9b4521025   Exact staged E1 mutant, not shipped
