@@ -1,0 +1,12 @@
+Stage A2a immutable publication: 60c990ffd3e7f73d77df6bd60ee55de94da84593
+Stage A2a source manifest: 1207432d7566cbc13b742ccf45a0b92c25d58c7cd3768d2dd32cdf8728849810
+Stage A2a output manifest: 4302392ac25fbbf37da8b6989b3a4073ab53405d835a8c4ec1fda6327f34bf69
+Actual RC1: 9796bb2eccb4771c404ca6f840f8cb461d099343
+Actual control/writer/logical SRAM Git blobs: 564d97ec8835f859e77eacd219deb735c930c43a / 3b7234f5c932faeafd3e85848a89beacca284be5 / db4cdccbe782ba0a0741d13852c477edeef80135
+Reviewed original gate seal: 48b1b4beeb7edb9bd0a0843b3309c8676cbfec1ad7ad808581430c6bc2d236af
+Reviewed A2b raw evidence manifest: 94e7a6c73d59688d459f9c260b4ef938d924cd62a0e635e7d5ea1b37dc861c0c
+Exact run-input seal: 1602b7c7f5f4c7ad3735113e6d2fb6a1b0688e9c540f33e8af97e87ce90c2e03
+Exact generated overlay: 5e8416a9c3885b90524e39859efaf71f6a1df1c76bc811d00cc81d675216bda7
+Trace receipt: faaa6434574fcd00da0d7184e0df925e071ad2847b8b85ae90b4c4716215f5a9
+Icarus tool suite inherited from A2a: 14.0 devel s20260301-1560-gfee03c0c0-dirty
+Nominal deterministic test group: 1 execution of 4 arms; no fresh EDA when packaging

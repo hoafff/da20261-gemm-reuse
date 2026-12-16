@@ -1,0 +1,152 @@
+{
+  "0": {
+    "actual_writer_fatal_witness": null,
+    "completion": [
+      [
+        835,
+        {
+          "ack": "10",
+          "c_before": "3",
+          "dma": "010",
+          "q_before": "0"
+        }
+      ]
+    ],
+    "last_q_return": [],
+    "match_count": 256,
+    "metrics": {
+      "C": 256,
+      "C_ACK": 4,
+      "P": 0,
+      "Q_ACK": 0,
+      "Q_OK_MEM": 0,
+      "fresh": 0,
+      "guard": 0,
+      "held": 0,
+      "old": 1713
+    },
+    "readback": {
+      "Q": 0,
+      "guards": 6,
+      "signed_C": 256
+    }
+  },
+  "1": {
+    "actual_writer_fatal_witness": null,
+    "completion": [
+      [
+        2416,
+        {
+          "ack": "00",
+          "c_before": "4",
+          "dma": "000",
+          "q_before": "64"
+        }
+      ]
+    ],
+    "last_q_return": [
+      [
+        2415,
+        {
+          "ack": "1",
+          "c": "4",
+          "err": "0",
+          "fresh": "0",
+          "offer": "0",
+          "q_before": "63"
+        }
+      ]
+    ],
+    "match_count": 321,
+    "metrics": {
+      "C": 256,
+      "C_ACK": 4,
+      "P": 1,
+      "Q_ACK": 4,
+      "Q_OK_MEM": 64,
+      "fresh": 0,
+      "guard": 0,
+      "held": 13,
+      "old": 0
+    },
+    "readback": {
+      "Q": 64,
+      "guards": 6,
+      "signed_C": 256
+    }
+  },
+  "2": {
+    "actual_writer_fatal_witness": null,
+    "completion": [],
+    "last_q_return": [
+      [
+        4056,
+        {
+          "ack": "0",
+          "c": "4",
+          "err": "1",
+          "fresh": "1",
+          "offer": "0",
+          "q_before": "63"
+        }
+      ]
+    ],
+    "match_count": 321,
+    "metrics": {
+      "C": 256,
+      "C_ACK": 4,
+      "P": 1,
+      "Q_ACK": 3,
+      "Q_OK_MEM": 63,
+      "fresh": 17,
+      "guard": 1,
+      "held": 13,
+      "old": 0
+    },
+    "readback": {
+      "Q": 64,
+      "guards": 6,
+      "signed_C": 256
+    }
+  },
+  "3": {
+    "actual_writer_fatal_witness": [
+      5691,
+      {
+        "new": "000038fc",
+        "old": "000023fc"
+      }
+    ],
+    "completion": [],
+    "last_q_return": [
+      [
+        5705,
+        {
+          "ack": "0",
+          "c": "3",
+          "err": "0",
+          "fresh": "1",
+          "offer": "0",
+          "q_before": "63"
+        }
+      ]
+    ],
+    "match_count": 321,
+    "metrics": {
+      "C": 256,
+      "C_ACK": 3,
+      "P": 1,
+      "Q_ACK": 3,
+      "Q_OK_MEM": 64,
+      "fresh": 17,
+      "guard": 0,
+      "held": 13,
+      "old": 0
+    },
+    "readback": {
+      "Q": 64,
+      "guards": 6,
+      "signed_C": 256
+    }
+  }
+}
