@@ -1,0 +1,327 @@
+{
+  "A": {
+    "APB": 588,
+    "C_Q_hash": "bbf09091",
+    "arm": "A",
+    "dma": [
+      {
+        "0": 112,
+        "1": 224,
+        "2": 256
+      },
+      {
+        "0": 112,
+        "1": 224,
+        "2": 256
+      }
+    ],
+    "exact_pack_and_cpu_epilogue": [
+      {
+        "CPU_C_reads": 256,
+        "CPU_P_reads": 48,
+        "CPU_Q_writes": 64,
+        "a_writes": 448,
+        "k_tail": 16,
+        "spatial_pad": 144,
+        "x_loads": 288
+      },
+      {
+        "CPU_C_reads": 256,
+        "CPU_P_reads": 48,
+        "CPU_Q_writes": 64,
+        "a_writes": 448,
+        "k_tail": 16,
+        "spatial_pad": 0,
+        "x_loads": 432
+      }
+    ],
+    "exit": 32740,
+    "final_RAM": "64f5dc5e03d5e84cf4fa8da04bf3000090a34976d58b6b31cb3399c8738e76dd",
+    "jobs": [
+      {
+        "commit": 16296,
+        "compute": 5264,
+        "consume": 14859,
+        "done": 7481,
+        "launch": 5568,
+        "pack": 219,
+        "post": 7584
+      },
+      {
+        "commit": 32687,
+        "compute": 21655,
+        "consume": 31250,
+        "done": 23872,
+        "launch": 21959,
+        "pack": 16322,
+        "post": 23975
+      }
+    ],
+    "markers": [
+      [
+        170,
+        1408
+      ],
+      [
+        219,
+        1500
+      ],
+      [
+        5264,
+        1532
+      ],
+      [
+        7584,
+        1582
+      ],
+      [
+        14859,
+        1612
+      ],
+      [
+        16296,
+        1638
+      ],
+      [
+        16322,
+        1500
+      ],
+      [
+        21655,
+        1532
+      ],
+      [
+        23975,
+        1582
+      ],
+      [
+        31250,
+        1612
+      ],
+      [
+        32687,
+        1638
+      ],
+      [
+        32706,
+        1664
+      ]
+    ],
+    "observed": [
+      {
+        "cack": [
+          6120,
+          6535,
+          7066,
+          7481
+        ]
+      },
+      {
+        "cack": [
+          22511,
+          22926,
+          23457,
+          23872
+        ]
+      }
+    ],
+    "ordered_Q_LW": 128,
+    "phases": {
+      "compute": 4640,
+      "consume": 2874,
+      "pack": 10378,
+      "postprocess": 14550,
+      "tail": 94
+    },
+    "total": 32536
+  },
+  "B": {
+    "APB": 1539,
+    "C_Q_hash": "bbf09091",
+    "arm": "B",
+    "dma": [
+      {
+        "0": 112,
+        "1": 224,
+        "2": 256,
+        "3": 96,
+        "4": 64
+      },
+      {
+        "0": 112,
+        "1": 224,
+        "2": 256,
+        "3": 96,
+        "4": 64
+      }
+    ],
+    "exact_pack_and_cpu_epilogue": [
+      {
+        "CPU_C_reads": 0,
+        "CPU_P_reads": 0,
+        "CPU_Q_writes": 0,
+        "a_writes": 448,
+        "k_tail": 16,
+        "spatial_pad": 144,
+        "x_loads": 288
+      },
+      {
+        "CPU_C_reads": 0,
+        "CPU_P_reads": 0,
+        "CPU_Q_writes": 0,
+        "a_writes": 448,
+        "k_tail": 16,
+        "spatial_pad": 0,
+        "x_loads": 432
+      }
+    ],
+    "exit": 26372,
+    "final_RAM": "5690c5c640fe8abc4cec22c1f346bcebc19f2781d5d03e10640114eba35cbdc1",
+    "jobs": [
+      {
+        "commit": 13140,
+        "compute": 5264,
+        "consume": 11703,
+        "done": 11595,
+        "launch": 5687,
+        "pack": 219,
+        "post": 11679
+      },
+      {
+        "commit": 26319,
+        "compute": 18499,
+        "consume": 24882,
+        "done": 24774,
+        "launch": 18866,
+        "pack": 13166,
+        "post": 24858
+      }
+    ],
+    "markers": [
+      [
+        170,
+        1408
+      ],
+      [
+        219,
+        1500
+      ],
+      [
+        5264,
+        1532
+      ],
+      [
+        11679,
+        1582
+      ],
+      [
+        11703,
+        1612
+      ],
+      [
+        13140,
+        1638
+      ],
+      [
+        13166,
+        1500
+      ],
+      [
+        18499,
+        1532
+      ],
+      [
+        24858,
+        1582
+      ],
+      [
+        24882,
+        1612
+      ],
+      [
+        26319,
+        1638
+      ],
+      [
+        26338,
+        1664
+      ]
+    ],
+    "observed": [
+      {
+        "apb_total": 771,
+        "cack": [
+          7341,
+          8713,
+          10203,
+          11575
+        ],
+        "poll": 739,
+        "qack": [
+          7360,
+          8732,
+          10222,
+          11594
+        ]
+      },
+      {
+        "apb_total": 768,
+        "cack": [
+          20520,
+          21892,
+          23382,
+          24754
+        ],
+        "poll": 739,
+        "qack": [
+          20539,
+          21911,
+          23401,
+          24773
+        ]
+      }
+    ],
+    "ordered_Q_LW": 128,
+    "phases": {
+      "compute": 12774,
+      "consume": 2874,
+      "pack": 10378,
+      "postprocess": 48,
+      "tail": 94
+    },
+    "total": 26168
+  },
+  "acceleration": 1.2433506572913482,
+  "compute_split": {
+    "A": [
+      {
+        "done_to_post": 103,
+        "launch_to_done": 1913,
+        "setup": 304
+      },
+      {
+        "done_to_post": 103,
+        "launch_to_done": 1913,
+        "setup": 304
+      }
+    ],
+    "B": [
+      {
+        "done_to_post": 84,
+        "launch_to_done": 5908,
+        "setup": 423
+      },
+      {
+        "done_to_post": 84,
+        "launch_to_done": 5908,
+        "setup": 367
+      }
+    ]
+  },
+  "reduction_pct": 19.572166215883943,
+  "saving": 6368,
+  "scope": "One boot per arm; preloaded Coffee, Conv0 y0/y1 x8..23, same M=N16 K27->28. No cold timing, arbitrary shape/model, PPA, or signoff claim",
+  "threshold": true,
+  "threshold_cycles": 29282,
+  "threshold_margin": 3114
+}
