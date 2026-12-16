@@ -1,0 +1,144 @@
+{
+  "checkpoint": "standalone Mini U serial right-shift abstract placement screen",
+  "evaluated_cases": {
+    "FF_ideal": {
+      "hold_early_endpoints": 0,
+      "hold_endpoint_count": 243,
+      "hold_tns_ns": 0,
+      "hold_wns_ns": 0.08239403,
+      "missing_constraint_paths": 0,
+      "partially_unannotated_drivers": 0,
+      "reported_cap_violators": 0,
+      "reported_slew_violators": 0,
+      "setup_endpoint_count": 243,
+      "setup_late_endpoints": 0,
+      "setup_path_groups_ns": {
+        "exact_control_kill": 7.69042826,
+        "exact_control_rst": 7.33878565,
+        "exact_feedback": 6.76523495,
+        "in_out": 6.96093845,
+        "in_reg": 6.55690622,
+        "reg_out": 8.01548862,
+        "reg_reg": 6.76523495
+      },
+      "setup_tns_ns": 0.0,
+      "setup_wns_ns": 6.55690622,
+      "unannotated_drivers": 1832,
+      "unannotated_explanation": "reference intentionally has no wire RC"
+    },
+    "FF_placed": {
+      "hold_early_endpoints": 0,
+      "hold_endpoint_count": 243,
+      "hold_tns_ns": 0,
+      "hold_wns_ns": 0.08848678,
+      "missing_constraint_paths": 0,
+      "partially_unannotated_drivers": 0,
+      "reported_cap_violators": 0,
+      "reported_slew_violators": 0,
+      "setup_endpoint_count": 243,
+      "setup_late_endpoints": 0,
+      "setup_path_groups_ns": {
+        "exact_control_kill": 7.29527903,
+        "exact_control_rst": 7.05189466,
+        "exact_feedback": 6.43091106,
+        "in_out": 6.85947752,
+        "in_reg": 6.26586628,
+        "reg_out": 7.93908501,
+        "reg_reg": 6.43091106
+      },
+      "setup_tns_ns": 0.0,
+      "setup_wns_ns": 6.26586628,
+      "unannotated_drivers": 164,
+      "unannotated_explanation": {
+        "intentional_ideal_clock": 1,
+        "unexplained": 0,
+        "unloaded_complementary_DFF_outputs": 163
+      }
+    },
+    "SS_ideal": {
+      "hold_early_endpoints": 0,
+      "hold_endpoint_count": 243,
+      "hold_tns_ns": 0,
+      "hold_wns_ns": 0.17322166,
+      "missing_constraint_paths": 0,
+      "partially_unannotated_drivers": 0,
+      "reported_cap_violators": 0,
+      "reported_slew_violators": 0,
+      "setup_endpoint_count": 243,
+      "setup_late_endpoints": 0,
+      "setup_path_groups_ns": {
+        "exact_control_kill": 5.29008055,
+        "exact_control_rst": 4.32331181,
+        "exact_feedback": 0.84178442,
+        "in_out": 5.07450724,
+        "in_reg": 2.06885099,
+        "reg_out": 6.1471796,
+        "reg_reg": 0.84178442
+      },
+      "setup_tns_ns": 0.0,
+      "setup_wns_ns": 0.84178442,
+      "unannotated_drivers": 1832,
+      "unannotated_explanation": "reference intentionally has no wire RC"
+    },
+    "SS_placed": {
+      "hold_early_endpoints": 0,
+      "hold_endpoint_count": 243,
+      "hold_tns_ns": 0,
+      "hold_wns_ns": 0.18632688,
+      "missing_constraint_paths": 0,
+      "partially_unannotated_drivers": 0,
+      "reported_cap_violators": 0,
+      "reported_slew_violators": 0,
+      "setup_endpoint_count": 243,
+      "setup_late_endpoints": 1,
+      "setup_path_groups_ns": {
+        "exact_control_kill": 4.16510439,
+        "exact_control_rst": 3.53370094,
+        "exact_feedback": -0.06879208,
+        "in_out": 4.80808258,
+        "in_reg": 1.26054633,
+        "reg_out": 5.9313798,
+        "reg_reg": -0.06879208
+      },
+      "setup_tns_ns": -0.06879208,
+      "setup_wns_ns": -0.06879208,
+      "unannotated_drivers": 164,
+      "unannotated_explanation": {
+        "intentional_ideal_clock": 1,
+        "unexplained": 0,
+        "unloaded_complementary_DFF_outputs": 163
+      }
+    }
+  },
+  "gate": {
+    "advances_to_route": false,
+    "criterion": "SS setup WNS >= 0 and TNS = 0; FF hold WNS >= 0; no missing constraints or reported slew/cap violation",
+    "failing_path_logical": "prod_r[0] to prod_r[47]",
+    "ff_hold_delta_ns": 0.00609275,
+    "result": "NO_GO",
+    "setup_loss_ns": -0.9105765
+  },
+  "inventory": {
+    "DFF": 182,
+    "cell_types": 27,
+    "cells": 1492,
+    "clock_bits": 1,
+    "data_input_bits": 157,
+    "footprint_lef_um2": 19615.32,
+    "liberty_cell_area_um2": 19346.8,
+    "number_of_placements": 1,
+    "output_bits": 61,
+    "placed_port_bits_by_side": {
+      "E": 61,
+      "N": 44,
+      "S": 48,
+      "W": 66
+    },
+    "ports": 219,
+    "rows": 48,
+    "unique_output_nets": 57,
+    "utilization": 0.4967206790123457
+  },
+  "scope": "ideal clock; no wire vs one legal abstract placement with estimated nominal wire RC",
+  "target_clock_ns": 10
+}
