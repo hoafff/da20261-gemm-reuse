@@ -1,0 +1,258 @@
+{
+  "M8-D1": {
+    "M": 8,
+    "ip": true,
+    "begin": 170,
+    "end": 49796,
+    "total": 49626,
+    "inter_group_and_tail": 146,
+    "checksum": "0x29873398",
+    "epochs": [
+      {
+        "pack": 1992,
+        "compute": 1378,
+        "quant": 7831,
+        "consume": 1169,
+        "dot4": 0,
+        "setup": 304,
+        "launch_done": 967,
+        "after_done": 107,
+        "status_reads": 139,
+        "fixed_apb": 20,
+        "dma_A": 56,
+        "dma_B": 112,
+        "dma_C": 128,
+        "ack": 2
+      },
+      {
+        "pack": 1992,
+        "compute": 1378,
+        "quant": 7831,
+        "consume": 1169,
+        "dot4": 0,
+        "setup": 304,
+        "launch_done": 967,
+        "after_done": 107,
+        "status_reads": 139,
+        "fixed_apb": 20,
+        "dma_A": 56,
+        "dma_B": 112,
+        "dma_C": 128,
+        "ack": 2
+      },
+      {
+        "pack": 1992,
+        "compute": 1378,
+        "quant": 7831,
+        "consume": 1169,
+        "dot4": 0,
+        "setup": 304,
+        "launch_done": 967,
+        "after_done": 107,
+        "status_reads": 139,
+        "fixed_apb": 20,
+        "dma_A": 56,
+        "dma_B": 112,
+        "dma_C": 128,
+        "ack": 2
+      },
+      {
+        "pack": 1992,
+        "compute": 1378,
+        "quant": 7831,
+        "consume": 1169,
+        "dot4": 0,
+        "setup": 304,
+        "launch_done": 967,
+        "after_done": 107,
+        "status_reads": 139,
+        "fixed_apb": 20,
+        "dma_A": 56,
+        "dma_B": 112,
+        "dma_C": 128,
+        "ack": 2
+      }
+    ],
+    "sum": {
+      "pack": 7968,
+      "compute": 5512,
+      "quant": 31324,
+      "consume": 4676,
+      "dot4": 0,
+      "setup": 1216,
+      "launch_done": 3868,
+      "after_done": 428,
+      "status_reads": 556,
+      "fixed_apb": 80,
+      "dma_A": 224,
+      "dma_B": 448,
+      "dma_C": 512,
+      "ack": 8
+    },
+    "initial_sha256": "d37b6f4bba69fc6c9c04630435895f4d8e678e0a3d4ad66790a5c966165216bf",
+    "final_sha256": "55ea5684bcadb14f0f6f8ce410664e38d1f3629f82e00edd84a4b37f847c65e2",
+    "q_sha256": "72402ad474744c5bb67c87d6631169594b19f4b5103247b2a7a190e717ecbcc2",
+    "low_sp": "0xc90",
+    "exit": 49830,
+    "wb": 29374,
+    "observations_sha256": "4c88a3e2e1e0f502c4f03e2ab2e01d4b857ac6c1b676245198f4ad26b4491caf"
+  },
+  "M8-CPU": {
+    "M": 8,
+    "ip": false,
+    "begin": 170,
+    "end": 67320,
+    "total": 67150,
+    "inter_group_and_tail": 146,
+    "checksum": "0x29873398",
+    "epochs": [
+      {
+        "pack": 1992,
+        "compute": 5759,
+        "quant": 7831,
+        "consume": 1169,
+        "dot4": 896
+      },
+      {
+        "pack": 1992,
+        "compute": 5759,
+        "quant": 7831,
+        "consume": 1169,
+        "dot4": 896
+      },
+      {
+        "pack": 1992,
+        "compute": 5759,
+        "quant": 7831,
+        "consume": 1169,
+        "dot4": 896
+      },
+      {
+        "pack": 1992,
+        "compute": 5759,
+        "quant": 7831,
+        "consume": 1169,
+        "dot4": 896
+      }
+    ],
+    "sum": {
+      "pack": 7968,
+      "compute": 23036,
+      "quant": 31324,
+      "consume": 4676,
+      "dot4": 3584
+    },
+    "initial_sha256": "e5a8d4913a424fe08b5b59370eb6b1ac023406a9db55814294e864fa64f17205",
+    "final_sha256": "c1e7393176daee436622101ea88689f9fbfbe8e75b324624981b5f3acc96fcc8",
+    "q_sha256": "72402ad474744c5bb67c87d6631169594b19f4b5103247b2a7a190e717ecbcc2",
+    "low_sp": "0xc90",
+    "exit": 67354,
+    "wb": 42642,
+    "observations_sha256": "7173b139dfee6402b9b52e6d3921e1ef14c6782e58ec184d7f57fa5a42cba5fa"
+  },
+  "M16-D1": {
+    "M": 16,
+    "ip": true,
+    "begin": 170,
+    "end": 48848,
+    "total": 48678,
+    "inter_group_and_tail": 94,
+    "checksum": "0x29873398",
+    "epochs": [
+      {
+        "pack": 3979,
+        "compute": 2320,
+        "quant": 15658,
+        "consume": 2335,
+        "dot4": 0,
+        "setup": 304,
+        "launch_done": 1913,
+        "after_done": 103,
+        "status_reads": 274,
+        "fixed_apb": 20,
+        "dma_A": 112,
+        "dma_B": 224,
+        "dma_C": 256,
+        "ack": 4
+      },
+      {
+        "pack": 3979,
+        "compute": 2320,
+        "quant": 15658,
+        "consume": 2335,
+        "dot4": 0,
+        "setup": 304,
+        "launch_done": 1913,
+        "after_done": 103,
+        "status_reads": 274,
+        "fixed_apb": 20,
+        "dma_A": 112,
+        "dma_B": 224,
+        "dma_C": 256,
+        "ack": 4
+      }
+    ],
+    "sum": {
+      "pack": 7958,
+      "compute": 4640,
+      "quant": 31316,
+      "consume": 4670,
+      "dot4": 0,
+      "setup": 608,
+      "launch_done": 3826,
+      "after_done": 206,
+      "status_reads": 548,
+      "fixed_apb": 40,
+      "dma_A": 224,
+      "dma_B": 448,
+      "dma_C": 512,
+      "ack": 8
+    },
+    "initial_sha256": "d32daf77a9a35c3b2a2eb53fe93bb73c4279bd3e9ba5562392baff2829170040",
+    "final_sha256": "7ab9dd76894b965a5374df3374b1b0d874b73eba4f6049e7deb24eb4f3eb04f2",
+    "q_sha256": "72402ad474744c5bb67c87d6631169594b19f4b5103247b2a7a190e717ecbcc2",
+    "low_sp": "0xc90",
+    "exit": 48882,
+    "wb": 28862,
+    "observations_sha256": "2892b2298d3d4e6d55b018cfdebe9e209aea8d29847e1e4cdcccf68e2208b0af"
+  },
+  "M16-CPU": {
+    "M": 16,
+    "ip": false,
+    "begin": 170,
+    "end": 67226,
+    "total": 67056,
+    "inter_group_and_tail": 94,
+    "checksum": "0x29873398",
+    "epochs": [
+      {
+        "pack": 3979,
+        "compute": 11509,
+        "quant": 15658,
+        "consume": 2335,
+        "dot4": 1792
+      },
+      {
+        "pack": 3979,
+        "compute": 11509,
+        "quant": 15658,
+        "consume": 2335,
+        "dot4": 1792
+      }
+    ],
+    "sum": {
+      "pack": 7958,
+      "compute": 23018,
+      "quant": 31316,
+      "consume": 4670,
+      "dot4": 3584
+    },
+    "initial_sha256": "6e03281110580e680343de4351555779fb43548996ba183e64a2d4121ff2f962",
+    "final_sha256": "b8d437f084bf896da8b8a67acd42cbd3774081b8c4a65b37518eaaa84e6e88d8",
+    "q_sha256": "72402ad474744c5bb67c87d6631169594b19f4b5103247b2a7a190e717ecbcc2",
+    "low_sp": "0xc90",
+    "exit": 67260,
+    "wb": 42588,
+    "observations_sha256": "6808268a37bb6949a7a654571f933e639d883b2526f521f47eb6a772bc996f12"
+  }
+}
