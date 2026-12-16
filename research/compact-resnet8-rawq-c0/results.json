@@ -1,0 +1,164 @@
+{
+  "attempts": {
+    "A_complete": 1,
+    "A_observer_abort": 1,
+    "B_complete": 1
+  },
+  "comparison": {
+    "cold": {
+      "A": 300756,
+      "B": 294388,
+      "reduction_pct": 2.117331,
+      "saved": 6368
+    },
+    "warm": {
+      "A": 30116,
+      "B": 23748,
+      "reduction_pct": 21.144906,
+      "saved": 6368
+    }
+  },
+  "pair": {
+    "A": {
+      "DMA_each_job": {
+        "A": 112,
+        "B": 224,
+        "C": 256,
+        "P": 0,
+        "Q": 0
+      },
+      "arm": "RAW + hoisted software",
+      "cold_total_inclusive": 300756,
+      "edge_offsets": {
+        "begin": 270540,
+        "crc_trailer_last": 131103,
+        "delimiter": 131104,
+        "end": 300656,
+        "exit": 300690,
+        "first_accepted": 0,
+        "first_fetch": 270371,
+        "local_ready": 270370,
+        "result_first": 300691,
+        "result_last": 300755,
+        "value": 300652,
+        "verified_run": 270368
+      },
+      "packet": {
+        "bits": 65,
+        "digest_Q": "29873398",
+        "exit": 0,
+        "seen_value": 1
+      },
+      "retained_evidence": {
+        "APB_accesses": 588,
+        "DMA_physical_total": 1184,
+        "Q_ACK": 0,
+        "checked_Q_bytes": 512,
+        "checked_signed_C_words": 512,
+        "final_checked_SRAM_words": 4096,
+        "ordered_CPU_Q_word_reads": 128,
+        "raw_C_ACK": 8
+      },
+      "transport": {
+        "frame_bits": 131104,
+        "payload_words": 4096,
+        "sram_word_reads": 4096,
+        "sram_word_writes": 4096,
+        "verified_crc32": "4f6b05e8"
+      },
+      "warm_phases": {
+        "compute": 4640,
+        "consume": 2874,
+        "pack": 7958,
+        "postprocess": 14550,
+        "tail": 94
+      },
+      "windows": {
+        "begin_to_end": 30116,
+        "end_to_exit": 34,
+        "exit_to_last_pin": 65,
+        "first_accepted_through_run_inclusive": 270369,
+        "run_to_begin": 172
+      }
+    },
+    "B": {
+      "DMA_each_job": {
+        "A": 112,
+        "B": 224,
+        "C": 256,
+        "P": 96,
+        "Q": 64
+      },
+      "arm": "RAW+Q",
+      "cold_total_inclusive": 294388,
+      "edge_offsets": {
+        "begin": 270540,
+        "crc_trailer_last": 131103,
+        "delimiter": 131104,
+        "end": 294288,
+        "exit": 294322,
+        "first_accepted": 0,
+        "first_fetch": 270371,
+        "local_ready": 270370,
+        "result_first": 294323,
+        "result_last": 294387,
+        "value": 294284,
+        "verified_run": 270368
+      },
+      "packet": {
+        "bits": 65,
+        "digest_Q": "29873398",
+        "exit": 0,
+        "seen_value": 1
+      },
+      "retained_evidence": {
+        "APB_accesses": 1539,
+        "DMA_physical_total": 1504,
+        "Q_ACK": 8,
+        "checked_Q_bytes": 512,
+        "checked_signed_C_words": 512,
+        "final_checked_SRAM_words": 4096,
+        "ordered_CPU_Q_word_reads": 128,
+        "raw_C_ACK": 8
+      },
+      "transport": {
+        "frame_bits": 131104,
+        "payload_words": 4096,
+        "sram_word_reads": 4096,
+        "sram_word_writes": 4096,
+        "verified_crc32": "897c364d"
+      },
+      "warm_phases": {
+        "compute": 12774,
+        "consume": 2874,
+        "pack": 7958,
+        "postprocess": 48,
+        "tail": 94
+      },
+      "windows": {
+        "begin_to_end": 23748,
+        "end_to_exit": 34,
+        "exit_to_last_pin": 65,
+        "first_accepted_through_run_inclusive": 270369,
+        "run_to_begin": 172
+      }
+    }
+  },
+  "workload": {
+    "K_stored": 28,
+    "K_valid": 27,
+    "M": 16,
+    "N": 16,
+    "image": "Chelsea",
+    "jobs": 2,
+    "layer": "ResNet8 Conv0",
+    "output_x_inclusive": [
+      8,
+      23
+    ],
+    "output_y": [
+      15,
+      16
+    ]
+  }
+}
