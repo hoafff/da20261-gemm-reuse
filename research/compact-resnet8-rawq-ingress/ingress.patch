@@ -1,0 +1,24 @@
+--- rawq_u.sv
++++ serial-split.sv
+@@ -23,11 +23,18 @@
+  logic [48:0] addend,acc;
+  logic [4:0] remain;
+  logic [3:0] sh_q;
+- wire signed [32:0] z = $signed({in_c[31],in_c})+$signed({in_corr[31],in_corr});
++ wire [16:0] ingress_lo = {1'b0,in_c[15:0]} + {1'b0,in_corr[15:0]};
++ wire signed [16:0] ingress_hi = $signed({in_c[31],in_c[31:16]}) + $signed({in_corr[31],in_corr[31:16]});
++ wire ingress_lo_ok = ingress_lo[15:0] <= 16'd9934;
++ wire ingress_fit_0 = (ingress_hi < 17'sd3) || ((ingress_hi == 17'sd3) && ingress_lo_ok);
++ wire ingress_fit_1 = (ingress_hi < 17'sd2) || ((ingress_hi == 17'sd2) && ingress_lo_ok);
++ wire ingress_fit = ingress_lo[16] ? ingress_fit_1 : ingress_fit_0;
++ wire ingress_neg = ingress_hi[16] && (!ingress_lo[16] || (ingress_hi != -17'sd1));
++ wire [1:0] ingress_hi_lo = ingress_lo[16] ? (ingress_hi[1:0] + 2'd1) : ingress_hi[1:0];
+  wire signed [32:0] s_mag = -$signed({in_shift[31],in_shift});
+- wire [17:0] v = z<0 ? 18'd0 : z[17:0];
++ wire [17:0] v = ingress_neg ? 18'd0 : {ingress_hi_lo, ingress_lo[15:0]};
+  wire meta_ok = (in_m>0 && in_shift<=-32'sd7 && in_shift>=-32'sd11);
+- wire tuple_ok = (z<=33'sd206542 && meta_ok);
++ wire tuple_ok = (ingress_fit && meta_ok);
+  wire tags_ok = in_epoch==epoch_q && in_word==word_q && in_lane==lane_q;
+  wire [48:0] sum_next = acc + (xrem[0] ? addend : 49'd0);
+  wire [48:0] result_product;

@@ -1,0 +1,15 @@
+SHA256 identification (original evidence; netlists, logs and vendor data not shipped).
+b081b51f16b707b1df0219f0d79cf22c5f6dde04c9616dd48b3afc5506678c74   Independently reviewed ingress A/B original result manifest
+236039c82b0c2bca72eb4da738dfc71e99d4068c77068939b4980968f6766042   Existing unit functional evidence
+5a2f7422487bb99e7868df5df4cdfb5f240f39596395b100c074f1f5b013d724   Existing baseline mapped SS10 evidence
+c92dec9b67e08a540729558aee5c8cc758cd89db9872dc7adb29618247615ba3   Public baseline Mini U SHA256SUMS, git 60a3c194cbdfe4f537c7b1001b4be01ba9a51360
+e0d9b249245cf5bdd79b12f48fb555f36143ae42c8e9c5589f2f3f0d7e651cba   Frozen ingress preregistration, exact copy
+7b846df793f0d8222dc2c3e638f6083a5f1c38ddf1caca600598b460b52cdaef   Unmodified Mini U source
+e79a71d14424835e10352b43c926d2584fa5437590f6c1eb7f431fa4ae83902c   Patched same-cycle ingress source, stage.py output
+813287f4d27e772dcb9c7e69f3e26dfc9280c1d327b1b64af0d0391651c3b1c6   Unchanged reducer
+ab69b5dee46d07ec16a1186660aaf5a9452ab7aae95d583ee5fcbc1c8e9ba263   Reviewed normalized results, exact copy
+6111f8db57c6c13c409d814988d3044b8358a8822603b14d5a117d9a815097ae   Normalized endpoint export (not shipped)
+da4cc5c051dd6d74c20fed292789c63d6cf1b9974647c7d69cd48605544e9055   Baseline mapped serial, byte-identical to prior SS10 (not shipped)
+34810b1507ccc6baf0d06acb580489f395e64a4028e6d57bcc1a75b888eb4c64   Candidate mapped serial (not shipped)
+fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42   Exact earlier SS Liberty (not shipped)
+87fea3355899034c1d10187f6323ec00caa448c8a659c93db3a1b884372b79e7   Exact earlier unit vectors (not shipped)

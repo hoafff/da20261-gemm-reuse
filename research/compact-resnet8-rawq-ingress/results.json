@@ -1,0 +1,215 @@
+{
+  "original": {
+    "area": 23174.401,
+    "cells": 1812,
+    "ff": 218,
+    "global_wns_sta_rounded": "-5.97320",
+    "hold_wns_sta_rounded": "0.14882",
+    "global_tns_sta_rounded": "-408.36496",
+    "hold_count": 0,
+    "slew_count": 4,
+    "cap_count": 1,
+    "family": {
+      "FULL": {
+        "count": 163,
+        "wns": "-5.97319698",
+        "tns": "-408.36473079",
+        "end": "partial[15]",
+        "arrivals": 44,
+        "origins": {
+          "xrem": 33,
+          "in_c": 130
+        },
+        "dest": {
+          "pack.quant": {
+            "n": 32,
+            "tns": "-183.30491587"
+          },
+          "worker.acc": {
+            "n": 49,
+            "tns": "-90.37825848"
+          },
+          "worker.addend": {
+            "n": 49,
+            "tns": "-88.52558691"
+          },
+          "worker.xrem": {
+            "n": 18,
+            "tns": "-31.97479393"
+          },
+          "control": {
+            "n": 6,
+            "tns": "-5.12485268"
+          },
+          "worker.sh_q": {
+            "n": 4,
+            "tns": "-3.81580286"
+          },
+          "worker.remain": {
+            "n": 5,
+            "tns": "-5.24052006"
+          }
+        },
+        "worst": [
+          "-5.97319698",
+          "xrem[0]",
+          "partial[15]"
+        ]
+      },
+      "INPUT": {
+        "count": 155,
+        "wns": "-2.08530617",
+        "tns": "-262.06597696",
+        "end": "acc[33]",
+        "arrivals": 42,
+        "origins": {
+          "in_c": 155
+        },
+        "dest": {
+          "worker.acc": {
+            "n": 49,
+            "tns": "-90.28899385"
+          },
+          "worker.addend": {
+            "n": 49,
+            "tns": "-88.52558691"
+          },
+          "worker.xrem": {
+            "n": 18,
+            "tns": "-31.97479393"
+          },
+          "pack.quant": {
+            "n": 24,
+            "tns": "-37.09542667"
+          },
+          "control": {
+            "n": 6,
+            "tns": "-5.12485268"
+          },
+          "worker.sh_q": {
+            "n": 4,
+            "tns": "-3.81580286"
+          },
+          "worker.remain": {
+            "n": 5,
+            "tns": "-5.24052006"
+          }
+        },
+        "worst": [
+          "-2.08530617",
+          "in_c[2]",
+          "acc[33]"
+        ]
+      },
+      "REG": {
+        "count": 42,
+        "wns": "-5.97319698",
+        "tns": "-192.60243277",
+        "end": "partial[15]",
+        "arrivals": 21,
+        "origins": {
+          "xrem": 42
+        },
+        "dest": {
+          "pack.quant": {
+            "n": 32,
+            "tns": "-183.30491587"
+          },
+          "worker.acc": {
+            "n": 10,
+            "tns": "-9.29751690"
+          }
+        },
+        "worst": [
+          "-5.97319698",
+          "xrem[0]",
+          "partial[15]"
+        ]
+      }
+    }
+  },
+  "candidate": {
+    "area": 22892.563,
+    "cells": 1750,
+    "ff": 218,
+    "global_wns_sta_rounded": "-5.47161",
+    "hold_wns_sta_rounded": "0.04490",
+    "global_tns_sta_rounded": "-176.97163",
+    "hold_count": 0,
+    "slew_count": 0,
+    "cap_count": 0,
+    "family": {
+      "FULL": {
+        "count": 41,
+        "wns": "-5.47161436",
+        "tns": "-176.97158752",
+        "end": "partial[15]",
+        "arrivals": 20,
+        "origins": {
+          "xrem": 41
+        },
+        "dest": {
+          "pack.quant": {
+            "n": 32,
+            "tns": "-169.30880924"
+          },
+          "worker.acc": {
+            "n": 9,
+            "tns": "-7.66277828"
+          }
+        },
+        "worst": [
+          "-5.47161436",
+          "xrem[0]",
+          "partial[15]"
+        ]
+      },
+      "INPUT": {
+        "count": 0,
+        "wns": "1.14870965",
+        "tns": 0,
+        "end": "remain[0]",
+        "arrivals": 0,
+        "origins": {},
+        "dest": {},
+        "worst": null
+      },
+      "REG": {
+        "count": 41,
+        "wns": "-5.47161436",
+        "tns": "-176.97158752",
+        "end": "partial[15]",
+        "arrivals": 20,
+        "origins": {
+          "xrem": 41
+        },
+        "dest": {
+          "pack.quant": {
+            "n": 32,
+            "tns": "-169.30880924"
+          },
+          "worker.acc": {
+            "n": 9,
+            "tns": "-7.66277828"
+          }
+        },
+        "worst": [
+          "-5.47161436",
+          "xrem[0]",
+          "partial[15]"
+        ]
+      }
+    }
+  },
+  "gates": {
+    "ingress_wns_gain_ns": "3.23401582",
+    "ingress_abs_tns_reduction_percent": "100",
+    "reg_wns_gain_ns": "0.50158262",
+    "area_growth_percent": "-1.216160883726832896349726580",
+    "ff_delta": 0,
+    "no_drv_regression": true,
+    "passes": true,
+    "meets_global_setup_10ns": false
+  },
+  "sha256_normalized_endpoints": "6111f8db57c6c13c409d814988d3044b8358a8822603b14d5a117d9a815097ae"
+}
