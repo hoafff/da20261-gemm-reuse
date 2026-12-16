@@ -1,0 +1,32 @@
+--- tile.c
++++ tile-m1.c
+@@ -13 +13 @@
+- for(unsigned i=0;i<16;i++,x+=3){
++ for(unsigned i=0;i<1;i++,x+=3){
+@@ -20,9 +20,6 @@
+- for(unsigned i=0;i<16;i+=2,a+=14,c+=32){
+-  const uint32_t *b=(const uint32_t*)T;
+-  for(unsigned j=0;j<16;j+=2,b+=14){
+-   int32_t s00=0,s01=0,s10=0,s11=0;
+-   for(unsigned k=0;k<7;k++){
+-    uint32_t x=a[k],y=a[7+k],u=b[k],v=b[7+k];
+-    s00+=dot4(x,u);s01+=dot4(x,v);s10+=dot4(y,u);s11+=dot4(y,v);
+-   }
+-   c[j]=s00;c[j+1]=s01;c[16+j]=s10;c[17+j]=s11;
++ const uint32_t *b=(const uint32_t*)T;
++ for(unsigned j=0;j<16;j+=2,b+=14){
++  int32_t s0=0,s1=0;
++  for(unsigned k=0;k<7;k++){
++   uint32_t x=a[k],u=b[k],v=b[7+k];
++   s0+=dot4(x,u);s1+=dot4(x,v);
+@@ -29,0 +27 @@
++  c[j]=s0;c[j+1]=s1;
+@@ -35 +33 @@
+- for(unsigned i=0;i<256;i++){
++ for(unsigned i=0;i<16;i++){
+@@ -44 +42 @@
+- for(unsigned i=0;i<256;i++)h=(h<<5)+h+(uint8_t)q[i];
++ for(unsigned i=0;i<16;i++)h=(h<<5)+h+(uint8_t)q[i];
+@@ -51 +49 @@
+-  static const struct gemm_job desc={16,16,28,A,W,C,8192};
++  static const struct gemm_job desc={1,16,28,A,W,C,8192};
