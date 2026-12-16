@@ -1,0 +1,14 @@
+SHA256 identification of approved evidence (no raw source archives, netlists, binary, logs or PDK distributed).
+07a4a7cb1270bb59af395976306a5c6ed9b4995440937a3cd640ec9d7177cee6   Independently reviewed finalization experiment result evidence
+f3fe5146e54a557cbe1766dcbbc4bd50e345f45d8e4e43f568a4df37d1959a4d   Exact frozen preregistration
+b081b51f16b707b1df0219f0d79cf22c5f6dde04c9616dd48b3afc5506678c74   Previous reviewed ingress evidence
+5ec5027228a3e683e80b3d57b9d63579434a199c11ea8b648353c528b49990c4   Published ingress manifest at git 976ff5763fba165752459eaddb4a980df64deb9d
+236039c82b0c2bca72eb4da738dfc71e99d4068c77068939b4980968f6766042   Prior Mini U functional/reducer proof
+e79a71d14424835e10352b43c926d2584fa5437590f6c1eb7f431fa4ae83902c   Same-cycle ingress baseline source, staged output
+d0b3cb93f79f72fc425e92940b4d0efa682cba4d3ec8d9368eb5e78d9741fd41   Finalized experiment source, staged output
+40aad9a65a59dfc463ac1ceb104c1de428f4d24c9dce9f6eedad4990ae5a9272   Original normalized JSON; public copy omits only four internal synthesized pin label strings
+e6a6b47a890d4ecc039f05cf22ca5162db0b57118e4e4271eddd1af586c1a65a   Normalized endpoint export (not shipped)
+34810b1507ccc6baf0d06acb580489f395e64a4028e6d57bcc1a75b888eb4c64   Baseline mapping, byte-identical to published ingress study receipt (not shipped)
+f5c3fbc729a7dd7d80747f4c5ec008477659662d800aafe357b67b66d8c42559   Candidate mapping (not shipped)
+fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42   Exact earlier SS Liberty (not shipped)
+87fea3355899034c1d10187f6323ec00caa448c8a659c93db3a1b884372b79e7   Exact earlier unit vectors (not shipped)

@@ -1,0 +1,196 @@
+{
+  "original": {
+    "area": 22892.563,
+    "cells": 1750,
+    "ff": 218,
+    "global_wns_sta_rounded": "-5.47161",
+    "hold_wns_sta_rounded": "0.04490",
+    "global_tns_sta_rounded": "-176.97163",
+    "hold_count": 0,
+    "slew_count": 0,
+    "cap_count": 0,
+    "family": {
+      "FULL": {
+        "count": 41,
+        "wns": "-5.47161436",
+        "tns": "-176.97158752",
+        "end": "partial[15]",
+        "arrivals": 20,
+        "origins": {
+          "xrem": 41
+        },
+        "dest": {
+          "pack.quant": {
+            "n": 32,
+            "tns": "-169.30880924"
+          },
+          "worker.acc": {
+            "n": 9,
+            "tns": "-7.66277828"
+          }
+        },
+        "worst": [
+          "-5.47161436",
+          "xrem[0]",
+          "partial[15]"
+        ]
+      },
+      "INPUT": {
+        "count": 0,
+        "wns": "1.14870965",
+        "tns": 0,
+        "end": "remain[0]",
+        "arrivals": 0,
+        "origins": {},
+        "dest": {},
+        "worst": null
+      },
+      "REG": {
+        "count": 41,
+        "wns": "-5.47161436",
+        "tns": "-176.97158752",
+        "end": "partial[15]",
+        "arrivals": 20,
+        "origins": {
+          "xrem": 41
+        },
+        "dest": {
+          "pack.quant": {
+            "n": 32,
+            "tns": "-169.30880924"
+          },
+          "worker.acc": {
+            "n": 9,
+            "tns": "-7.66277828"
+          }
+        },
+        "worst": [
+          "-5.47161436",
+          "xrem[0]",
+          "partial[15]"
+        ]
+      }
+    },
+    "role": {
+      "ACC": {
+        "scope": 49,
+        "end": "acc[48]",
+        "arr": "11.39128399",
+        "required": "9.86708736",
+        "wns": "-1.52419686",
+        "mark": "VIOLATED",
+        "failing": 9,
+        "tns": "-7.66277828"
+      },
+      "PACK": {
+        "scope": 32,
+        "end": "partial[15]",
+        "arr": "15.30207443",
+        "required": "9.83046055",
+        "wns": "-5.47161436",
+        "mark": "VIOLATED",
+        "failing": 32,
+        "tns": "-169.30880924"
+      }
+    }
+  },
+  "candidate": {
+    "area": 23043.057,
+    "cells": 1812,
+    "ff": 218,
+    "global_wns_sta_rounded": "-4.77725",
+    "hold_wns_sta_rounded": "0.17089",
+    "global_tns_sta_rounded": "-47.64414",
+    "hold_count": 0,
+    "slew_count": 0,
+    "cap_count": 0,
+    "family": {
+      "FULL": {
+        "count": 19,
+        "wns": "-4.77725410",
+        "tns": "-47.64413240",
+        "end": "acc[47]",
+        "arrivals": 19,
+        "origins": {
+          "xrem": 19
+        },
+        "dest": {
+          "worker.acc": {
+            "n": 19,
+            "tns": "-47.64413240"
+          }
+        },
+        "worst": [
+          "-4.77725410",
+          "xrem[0]",
+          "acc[47]"
+        ]
+      },
+      "INPUT": {
+        "count": 0,
+        "wns": "2.06096029",
+        "tns": 0,
+        "end": "addend[1]",
+        "arrivals": 0,
+        "origins": {},
+        "dest": {},
+        "worst": null
+      },
+      "REG": {
+        "count": 19,
+        "wns": "-4.77725410",
+        "tns": "-47.64413240",
+        "end": "acc[47]",
+        "arrivals": 19,
+        "origins": {
+          "xrem": 19
+        },
+        "dest": {
+          "worker.acc": {
+            "n": 19,
+            "tns": "-47.64413240"
+          }
+        },
+        "worst": [
+          "-4.77725410",
+          "xrem[0]",
+          "acc[47]"
+        ]
+      }
+    },
+    "role": {
+      "ACC": {
+        "scope": 49,
+        "end": "acc[47]",
+        "arr": "14.64658260",
+        "required": "9.86932755",
+        "wns": "-4.77725410",
+        "mark": "VIOLATED",
+        "failing": 19,
+        "tns": "-47.64413240"
+      },
+      "PACK": {
+        "scope": 32,
+        "end": "partial[15]",
+        "arr": "8.61887646",
+        "required": "9.82525826",
+        "wns": "1.20638168",
+        "mark": "MET",
+        "failing": 0,
+        "tns": "0"
+      }
+    }
+  },
+  "gates": {
+    "pack_wns_gain_ns": "6.67799604",
+    "pack_abs_tns_reduction_percent": "100",
+    "acc_wns_gain_ns": "-3.25305724",
+    "area_growth_percent": "0.657392533985818887994323700",
+    "ff_delta": 0,
+    "no_drv_regression": true,
+    "input_hold_ok": true,
+    "passes": false,
+    "meets_global_setup_10ns": false
+  },
+  "sha256_normalized_endpoints": "e6a6b47a890d4ecc039f05cf22ca5162db0b57118e4e4271eddd1af586c1a65a"
+}

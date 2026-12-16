@@ -1,0 +1,24 @@
+--- serial-split.sv
++++ serial-finalized.sv
+@@ -42,7 +42,7 @@
+  wire [7:0] q_byte;
+  generate
+   if (SERIAL) begin:g_s
+-    assign result_product=sum_next;
++    assign result_product=acc;
+     assign result_shift=sh_q;
+   end else begin:g_p
+     assign result_product={31'd0,v}*{18'd0,in_m[30:0]};
+@@ -112,8 +112,10 @@
+       place_byte(q_byte);
+      end
+     end else if (busy) begin
+-     if (remain==5'd1) begin
+-      busy<=0;remain<=0;place_byte(q_byte);
++     if (remain==5'd0) begin
++      busy<=0;place_byte(q_byte);
++     end else if (remain==5'd1) begin
++      acc<=sum_next;remain<=0;
+      end else begin
+       xrem<=xrem>>1;addend<=addend<<1;acc<=sum_next;remain<=remain-5'd1;
+      end
