@@ -1,0 +1,83 @@
+{
+  "clock_ns": 12,
+  "counts_per_view": {
+    "cpu_aborted": 1,
+    "cpu_accepts": 21,
+    "cpu_returns": 20,
+    "dma_aborted": 2,
+    "dma_accepts": 5,
+    "dma_e1_replaces": 1,
+    "dma_errors": 1,
+    "dma_physical": 4,
+    "dma_read_ok": 2,
+    "dma_returns": 3,
+    "dma_write_ok": 0,
+    "p0_accesses": 25,
+    "p0_writes": 10,
+    "p1_accepts": 1,
+    "p1_returns": 1
+  },
+  "cuts": {
+    "H": {
+      "async_clear_probe_ns": 369,
+      "preceding_rise": 31,
+      "reset_assert_ns": 368
+    },
+    "R": {
+      "async_clear_probe_ns": 477,
+      "preceding_rise": 40,
+      "reset_assert_ns": 476
+    },
+    "W": {
+      "async_clear_probe_ns": 597,
+      "preceding_rise": 50,
+      "reset_assert_ns": 596
+    }
+  },
+  "finish_ns": 931,
+  "guard": {
+    "accept_rise": 59,
+    "cpu_word": "8c7e5a1b",
+    "error_addr": "1004",
+    "p1_word": "21c2bac4",
+    "physical_dma": 0,
+    "replacement": 0,
+    "return_rise": 60
+  },
+  "held": {
+    "offered_word": "d53af6b7",
+    "read_rise": 39,
+    "read_word": "55aabb99",
+    "write_addr": "2000"
+  },
+  "non_sample_rows_different": 1,
+  "read_after_reset": {
+    "e1_next_addr": "1000",
+    "first_accept_rise": 47,
+    "first_addr": "1804",
+    "first_return_rise": 48,
+    "first_word": "09ee78c1",
+    "next_accept_rise": 48,
+    "next_return_rise": 49,
+    "next_word": "ae091ac3",
+    "old_addr": "1800",
+    "old_dma_valid_at_probe": 0,
+    "old_raw_probe_ns": 484,
+    "old_raw_word": "1020fdb7"
+  },
+  "sample_rows_identical": true,
+  "samples_per_view": 78,
+  "schema": "legacy-p0-a1/1",
+  "source_commit": "9796bb2eccb4771c404ca6f840f8cb461d099343",
+  "working_set_bytes": 32,
+  "write_after_reset": {
+    "addr": "2004",
+    "after_falling_ns": 601,
+    "before_falling_ns": 597,
+    "post_fall_both": "906bd42d",
+    "pre_fall_logical": "906bd42d",
+    "pre_fall_openram": "19d2e4f3",
+    "read_rise": 58,
+    "read_word": "906bd42d"
+  }
+}

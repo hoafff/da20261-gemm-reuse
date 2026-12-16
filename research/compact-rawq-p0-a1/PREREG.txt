@@ -1,0 +1,57 @@
+# A1 v1 pre-registration: legacy raw transport only
+
+Sources: unchanged tracked files from RC1 9796bb2eccb4771c404ca6f840f8cb461d099343.
+The same tracked Git blob IDs at personal main1 56abff15fbde2ad06e33498acc290c8764581b30
+were verified for this source cut. Byte-exact shared reset synchronizer from r4_soc.sv;
+port bindings same as production for ACK readiness, write strobe and ambiguity.
+Single P0 1RW / P1 1R. Compact E1/TK64, scripted CPU-data/issuer/lock/fetch peers,
+not CPU or traffic from a live controller. No force, deposit, initial RAM contents,
+P/Q modes, second DMA requester, error input injection or logical response mux.
+
+This is a 4-state simulation for two tracked SRAM models, exactly one bounded
+simulation per view. Compile bench first to use 1ns/1ps inherited timing, clock
+rises at 6ns then every 12ns; OpenRAM's in-model T_HOLD=1ns, DELAY=3ns are
+behavioral model delays, not Liberty, SDF, signoff or silicon values. No $random.
+Verify all 78 rising edges: no transaction/response with observed rst_n=0,
+external stay-low minimum 4 rising samples, first observed eligible edge after
+two synchronizer samples. Unknown data/control at a sampled target is failure;
+off-edge only diagnostics show async clear and model-specific storage/Q, are
+not treated as consumed responses.
+
+1. Initialize eight words entirely by CPU mask writes; one extra low-mask 0x5
+   changes lanes 0 and 2 only. Oracle tracks bytes and current pending owner
+   independently of HDL. All these words read through architectural outputs at
+   end. This checks touched words, not whole-array power-up or unknown SRAM state.
+2. H: real CPU read wins P0, simultaneous C write gets held but is not accepted.
+   Drop source offers after the edge; record must remain. With no new edge
+   before reset, newly ready held write still does not touch P0. Reset at +2ns,
+   test reset-flushed owner/debt then check C0 remains 0x55aabb99 after release.
+3. R: issued old B0 read accepted at rising, reset at +2ns before falling. At
+   +10ns the macro/logical Q may resolve to the old B0 value, but c_rvalid and
+   d_rvalid remain low with zero architectural response-data wires. This
+   is observed off-edge only. Next R3 earliest eligible scripted DMA B1 read
+   in same bank/unique address; at R4 old R3's B1 sample and E1 accepts new A0
+   in other bank on same edge, A0 sample only R5; any old B0 reversal fails.
+4. W: accepted C1 full mask write then reset +2ns. Assert no prior logical OK
+   consumed and no replay. Passive hierarchical model storage probe (not a
+   response transfer): +3ns before falling expected new for logical/old for
+   OpenRAM; +7ns after falling expected new for both. Post-warm CPU with lock
+   released reads 0x906bd42d. This does not claim power-fail guarantees.
+5. G: issuer accepts a legal A1 access while scripted external lock=0; actual
+   fabric d_guard creates one matched DMA ERR, no physical DMA access, but
+   concurrent legal CPU read accepted on P0 and fetch at separate address on
+   P1. Set lock=1 and offer valid next B0 while ERR retires: issuer no take,
+   req or E1 replacement, no phantom OK, correct recorded error address.
+   Outside legal full-SoC launch discipline; not testing controller error
+   selector, IRQ, APB, reset/full job or guarantee after fatal.
+
+Falsifier: any extra/orphan/ambiguous, wrong old owner, P0 dual accept, wrong
+accepted address/strb/data, missed E1/guard, wrong sampled read, wrong memory
+timing or stage offset => FAIL. Keep any failure; no RTL edits to reach pass.
+Expected per view: 21 CPU accepts/20 returns (1 old cut); DMA 5 logical
+accepts including one guard, 4 physical, 3 sampled returns (2 read_ok+1
+matched ERR, no write_ok) and 2 aborts. 25 P0 accesses (10 writes); 1 P1
+accept/return. One successful E1 replacement, exactly on B1 return/A0 accept.
+Test does not substitute for structural proof of no old valid in the closed
+tracked topology or characterize untagged stale responses from an external
+producer/new CDC. No product modifications/publication or further run.
