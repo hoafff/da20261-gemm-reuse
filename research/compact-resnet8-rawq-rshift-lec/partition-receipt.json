@@ -1,0 +1,37 @@
+{
+  "scope": "SERIAL=1: isolated binary RTL-to-exact-mapped equivalence after synchronous reset",
+  "mapped_cell_instances": 1492,
+  "used_master_count": 27,
+  "mapped_dffx1_count": 182,
+  "input_bits_including_clk": 158,
+  "output_bits": 61,
+  "paired_state_bits": 182,
+  "prod_r_d_partition_counts": [
+    16,
+    16,
+    17
+  ],
+  "other_d_partition_counts": {
+    "d_operand": 40,
+    "d_payload": 56,
+    "d_control": 37
+  },
+  "next_state_partition_total": 182,
+  "next_state_partition_overlap": 0,
+  "status": {
+    "reset_state": "PROVEN",
+    "po": "PROVEN",
+    "d_control": "PROVEN",
+    "d_operand": "PROVEN",
+    "d_payload": "PROVEN",
+    "d_lo": "PROVEN",
+    "d_mid": "PROVEN",
+    "d_hi": "PROVEN",
+    "neg_reset": "DETECTED",
+    "neg_obs": "DETECTED"
+  },
+  "negative_controls": {
+    "neg_reset": "invert mapped prod_r[0] D comparison only at rst=1",
+    "neg_obs": "invert mapped out_commit comparison at rst=0,kill=0,out_ready=1"
+  }
+}

@@ -1,0 +1,16 @@
+read_verilog -sv @U@ @REDUCE@
+chparam -set SERIAL @SERIAL@ rawq_u
+hierarchy -check -top rawq_u
+synth -top rawq_u -flatten -noabc -noshare
+scc -expect 0
+dfflibmap -liberty @LIB@
+abc -exe @ABC@ -D 10000 -liberty @LIB@ -constr ../abc.constr
+clean -purge
+write_verilog -noattr -noexpr mapped.v
+design -reset
+read_liberty -lib @LIB@
+read_verilog mapped.v
+hierarchy -check -top rawq_u
+check -assert -mapped
+tee -o cells.json stat -json -liberty @LIB@
+write_json machine.json

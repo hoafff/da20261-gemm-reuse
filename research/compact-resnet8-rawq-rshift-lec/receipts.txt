@@ -1,0 +1,20 @@
+SHA256 identification and exact artifact gates (no raw design artifacts or library data shipped).
+31303785e80bc79fdd30ae0dbd8d6395866555ec6f2de946f75fd18dbe6123a5   Reviewed complete LEC evidence manifest
+3c2e45ded7233920d9750a3fc2b987038da7856069668f15f32d74632c3ec23e   Original preregistration, exact copy
+fa8038fd52d763d473412aa2941ce7100bd959629db07dd40ec4f9acf63e1cd4   Original right-shift PPA/functional evidence
+783c2427711af251cd2702eb7b0e80b07acd112085d02c233bc3a8051c3df713   Published right-shift manifest, git 42f214b24259cf645feb633093e2a362b86297a9
+ed5515141a587def75e54b64307ca58835fb9d7a388266d34261124f022110e7   Input serial-rshift.sv from public stage
+813287f4d27e772dcb9c7e69f3e26dfc9280c1d327b1b64af0d0391651c3b1c6   Input rawq_reduce.sv from public stage
+6b620b7c561126684fd2b25550f7f729aaf4f1cf28184ca79ce1eacf13049e84   Required original mapped.v (not shipped)
+157c32b13a7b67720ecb519d5e803aacc9e3fe64a3136ee5b9b441c36a397cc5   Required original machine.json (not shipped)
+fb866e1806cc2b92d3426ff51874bd25ccb89b25c29c51f20c452029ec1f9c42   Required original SS Liberty, equal to previous right-shift map input (not shipped)
+158d77a4b490746602359b4cf48a608611c6ccb315ae93ed22b1c0f0e9a4c054   Historical Yosys executable underlying launcher, 0.71+245 db1aa28dd (not shipped)
+7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6   Historical Yosys launcher (not shipped)
+188e7f4756f7a5aaa86b0248ec52c79bfe3c5875bc2a9baf89f876c6f9f76679   Historical ABC executable underlying launcher (not shipped)
+9a47b87ed0f705246d61b289669c5540a42f31203da2c7971e35baed9fdfb4cf   Historical ABC launcher (not shipped)
+145e2f2c7e368e4311001f45abae3f0a95bc733df5cecd5d989c8417e3d897bc   Exact map-template.ys
+d3385a9720874e86f6b5e09e9e31e5948089ecc56af6520036a232f3e2e40193   Exact abc.constr
+25a2e5b445fa17278e1d85230c2655d5ab864972b4883a411509271241e8b4cd   Original build-cut script before public argument adapter
+0347c312716653e791f2c45f03e0530c9d7cf1f3476e07d4c1f50ea1ecb661a2   Source of compact partition receipt, full original physical-pin inventory (not shipped)
+39fa2ddb2f4e45c4a0651c6abcdd700f7d954f456ac2c7f4678028e3ace172ee   Original ten-row SAT outcome status (not shipped)
+a86724d73775130dab8999e6108e0d503de0e692dc4196375db001583ca7a20f   Historical miter IL receipt only, includes tool/path metadata (not shipped)
