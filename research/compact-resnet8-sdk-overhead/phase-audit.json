@@ -1,0 +1,850 @@
+{
+  "scope": "Read-only paired traces of Chelsea M=1, N=4 and N=8, one D1 poll run per size, SDK revision 60e312e. Intervals are bounded by sampled edges, not charged individual instruction latency.",
+  "one_source": "software/apps/optdigits_mlp/job-identified.c actually compiled; not the similar bsp/job.c copy",
+  "source_sha256": "a4898fdd29d3313f5a8cdb3259c7155a92cf8c7b2f8fc3b31863cbfe36b807fe",
+  "masks": "APB trace shows address/direction/error, not data or standalone ready handshake causation; stdout WB is valid EX/MEM accepted for retirement, not just a register write; P0 CPU and DMA separate on a common SRAM port.",
+  "shapes": {
+    "N4": {
+      "total_cpu": 793,
+      "total_d1": 1064,
+      "D1_compute": 530,
+      "before_launch": [
+        {
+          "label": "main dispatch and SDK call",
+          "start": 394,
+          "end": 403,
+          "elapsed": 9,
+          "WB": 7,
+          "no_WB": 2,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": []
+        },
+        {
+          "label": "function frame and saved CSR/mask",
+          "start": 403,
+          "end": 428,
+          "elapsed": 25,
+          "WB": 14,
+          "no_WB": 11,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 8,
+          "p0_dma": 0,
+          "MMIO": []
+        },
+        {
+          "label": "identify read and check device",
+          "start": 428,
+          "end": 471,
+          "elapsed": 43,
+          "WB": 27,
+          "no_WB": 16,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              432,
+              "0x2b0",
+              0,
+              "0x0"
+            ],
+            [
+              435,
+              "0x2b2",
+              0,
+              "0x4"
+            ],
+            [
+              438,
+              "0x2b4",
+              0,
+              "0x8"
+            ],
+            [
+              441,
+              "0x2b6",
+              0,
+              "0xc"
+            ],
+            [
+              444,
+              "0x2b8",
+              0,
+              "0x10"
+            ],
+            [
+              447,
+              "0x2ba",
+              0,
+              "0x14"
+            ]
+          ]
+        },
+        {
+          "label": "idle STATUS and pending event check",
+          "start": 471,
+          "end": 484,
+          "elapsed": 13,
+          "WB": 7,
+          "no_WB": 6,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              474,
+              "0x318",
+              0,
+              "0x1c"
+            ],
+            [
+              482,
+              "0x32c",
+              0,
+              "0x40"
+            ]
+          ]
+        },
+        {
+          "label": "descriptor preflight",
+          "start": 484,
+          "end": 586,
+          "elapsed": 102,
+          "WB": 54,
+          "no_WB": 48,
+          "p0_cpu_R": 7,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": []
+        },
+        {
+          "label": "attempt snapshot, expected panels and IRQ-result reset",
+          "start": 586,
+          "end": 632,
+          "elapsed": 46,
+          "WB": 25,
+          "no_WB": 21,
+          "p0_cpu_R": 2,
+          "p0_cpu_W": 9,
+          "p0_dma": 0,
+          "MMIO": []
+        },
+        {
+          "label": "ENABLE and seven descriptor MMIO writes",
+          "start": 632,
+          "end": 677,
+          "elapsed": 45,
+          "WB": 15,
+          "no_WB": 30,
+          "p0_cpu_R": 7,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              635,
+              "0x456",
+              1,
+              "0x44"
+            ],
+            [
+              641,
+              "0x45a",
+              1,
+              "0x20"
+            ],
+            [
+              647,
+              "0x45e",
+              1,
+              "0x24"
+            ],
+            [
+              653,
+              "0x462",
+              1,
+              "0x28"
+            ],
+            [
+              659,
+              "0x466",
+              1,
+              "0x2c"
+            ],
+            [
+              665,
+              "0x46a",
+              1,
+              "0x30"
+            ],
+            [
+              671,
+              "0x46e",
+              1,
+              "0x34"
+            ],
+            [
+              677,
+              "0x472",
+              1,
+              "0x38"
+            ]
+          ]
+        },
+        {
+          "label": "READY gate",
+          "start": 677,
+          "end": 683,
+          "elapsed": 6,
+          "WB": 3,
+          "no_WB": 3,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              680,
+              "0x474",
+              0,
+              "0x1c"
+            ]
+          ]
+        },
+        {
+          "label": "arm START fault recovery and execute START",
+          "start": 683,
+          "end": 697,
+          "elapsed": 14,
+          "WB": 7,
+          "no_WB": 7,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 1,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              697,
+              "0xfc",
+              1,
+              "0x18"
+            ]
+          ]
+        }
+      ],
+      "startup_mul_wb_distances": {
+        "m*k": {
+          "tick": 527,
+          "PC": "0x38a",
+          "previous_WB": 516,
+          "distance": 11
+        },
+        "k*n": {
+          "tick": 544,
+          "PC": "0x3a4",
+          "previous_WB": 534,
+          "distance": 10
+        },
+        "m*n": {
+          "tick": 554,
+          "PC": "0x3a8",
+          "previous_WB": 544,
+          "distance": 10
+        },
+        "panel_count": {
+          "tick": 626,
+          "PC": "0x448",
+          "previous_WB": 616,
+          "distance": 10
+        }
+      },
+      "while_ip": {
+        "label": "RTL launches until complete; polling inside this window",
+        "start": 697,
+        "end": 817,
+        "elapsed": 120,
+        "WB": 50,
+        "no_WB": 70,
+        "p0_cpu_R": 0,
+        "p0_cpu_W": 1,
+        "p0_dma": 39,
+        "MMIO_first_last": [
+          [
+            715,
+            "0x4f2",
+            0,
+            "0x1c"
+          ],
+          [
+            813,
+            "0x4f2",
+            0,
+            "0x1c"
+          ]
+        ],
+        "MMIO_STATUS_count": 15
+      },
+      "after_done": [
+        {
+          "label": "finish STATUS poll observation",
+          "start": 817,
+          "end": 824,
+          "elapsed": 7,
+          "WB": 1,
+          "no_WB": 6,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              824,
+              "0x4f2",
+              0,
+              "0x1c"
+            ]
+          ]
+        },
+        {
+          "label": "read PENDING",
+          "start": 824,
+          "end": 831,
+          "elapsed": 7,
+          "WB": 3,
+          "no_WB": 4,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              831,
+              "0x4fc",
+              0,
+              "0x40"
+            ]
+          ]
+        },
+        {
+          "label": "consume call and read PANELS",
+          "start": 831,
+          "end": 838,
+          "elapsed": 7,
+          "WB": 4,
+          "no_WB": 3,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              838,
+              "0x1ec",
+              0,
+              "0x3c"
+            ]
+          ]
+        },
+        {
+          "label": "snapshot/classify event and W1C",
+          "start": 838,
+          "end": 881,
+          "elapsed": 43,
+          "WB": 32,
+          "no_WB": 11,
+          "p0_cpu_R": 1,
+          "p0_cpu_W": 3,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              881,
+              "0x278",
+              1,
+              "0x40"
+            ]
+          ]
+        },
+        {
+          "label": "read back PENDING",
+          "start": 881,
+          "end": 884,
+          "elapsed": 3,
+          "WB": 1,
+          "no_WB": 2,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              884,
+              "0x27a",
+              0,
+              "0x40"
+            ]
+          ]
+        },
+        {
+          "label": "store after_ack and return consume",
+          "start": 884,
+          "end": 889,
+          "elapsed": 5,
+          "WB": 4,
+          "no_WB": 1,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 1,
+          "p0_dma": 0,
+          "MMIO": []
+        },
+        {
+          "label": "CSR restore/frame teardown and gemm_run return",
+          "start": 889,
+          "end": 920,
+          "elapsed": 31,
+          "WB": 20,
+          "no_WB": 11,
+          "p0_cpu_R": 8,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": []
+        },
+        {
+          "label": "caller checks return and reaches marker 3",
+          "start": 920,
+          "end": 924,
+          "elapsed": 4,
+          "WB": 2,
+          "no_WB": 2,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 1,
+          "p0_dma": 0,
+          "MMIO": []
+        }
+      ],
+      "expected_ack_and_done": 817,
+      "markers": [
+        141,
+        394,
+        924,
+        1205
+      ],
+      "log_sha256": "fdf552aae18dff51952ae23c5f911a997cd3540534a3ef3eb146facd0a82a336"
+    },
+    "N8": {
+      "total_cpu": 1259,
+      "total_d1": 1399,
+      "D1_compute": 613,
+      "before_launch": [
+        {
+          "label": "main dispatch and SDK call",
+          "start": 394,
+          "end": 403,
+          "elapsed": 9,
+          "WB": 7,
+          "no_WB": 2,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": []
+        },
+        {
+          "label": "function frame and saved CSR/mask",
+          "start": 403,
+          "end": 428,
+          "elapsed": 25,
+          "WB": 14,
+          "no_WB": 11,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 8,
+          "p0_dma": 0,
+          "MMIO": []
+        },
+        {
+          "label": "identify read and check device",
+          "start": 428,
+          "end": 471,
+          "elapsed": 43,
+          "WB": 27,
+          "no_WB": 16,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              432,
+              "0x2b0",
+              0,
+              "0x0"
+            ],
+            [
+              435,
+              "0x2b2",
+              0,
+              "0x4"
+            ],
+            [
+              438,
+              "0x2b4",
+              0,
+              "0x8"
+            ],
+            [
+              441,
+              "0x2b6",
+              0,
+              "0xc"
+            ],
+            [
+              444,
+              "0x2b8",
+              0,
+              "0x10"
+            ],
+            [
+              447,
+              "0x2ba",
+              0,
+              "0x14"
+            ]
+          ]
+        },
+        {
+          "label": "idle STATUS and pending event check",
+          "start": 471,
+          "end": 484,
+          "elapsed": 13,
+          "WB": 7,
+          "no_WB": 6,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              474,
+              "0x318",
+              0,
+              "0x1c"
+            ],
+            [
+              482,
+              "0x32c",
+              0,
+              "0x40"
+            ]
+          ]
+        },
+        {
+          "label": "descriptor preflight",
+          "start": 484,
+          "end": 586,
+          "elapsed": 102,
+          "WB": 54,
+          "no_WB": 48,
+          "p0_cpu_R": 7,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": []
+        },
+        {
+          "label": "attempt snapshot, expected panels and IRQ-result reset",
+          "start": 586,
+          "end": 632,
+          "elapsed": 46,
+          "WB": 25,
+          "no_WB": 21,
+          "p0_cpu_R": 2,
+          "p0_cpu_W": 9,
+          "p0_dma": 0,
+          "MMIO": []
+        },
+        {
+          "label": "ENABLE and seven descriptor MMIO writes",
+          "start": 632,
+          "end": 677,
+          "elapsed": 45,
+          "WB": 15,
+          "no_WB": 30,
+          "p0_cpu_R": 7,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              635,
+              "0x456",
+              1,
+              "0x44"
+            ],
+            [
+              641,
+              "0x45a",
+              1,
+              "0x20"
+            ],
+            [
+              647,
+              "0x45e",
+              1,
+              "0x24"
+            ],
+            [
+              653,
+              "0x462",
+              1,
+              "0x28"
+            ],
+            [
+              659,
+              "0x466",
+              1,
+              "0x2c"
+            ],
+            [
+              665,
+              "0x46a",
+              1,
+              "0x30"
+            ],
+            [
+              671,
+              "0x46e",
+              1,
+              "0x34"
+            ],
+            [
+              677,
+              "0x472",
+              1,
+              "0x38"
+            ]
+          ]
+        },
+        {
+          "label": "READY gate",
+          "start": 677,
+          "end": 683,
+          "elapsed": 6,
+          "WB": 3,
+          "no_WB": 3,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              680,
+              "0x474",
+              0,
+              "0x1c"
+            ]
+          ]
+        },
+        {
+          "label": "arm START fault recovery and execute START",
+          "start": 683,
+          "end": 697,
+          "elapsed": 14,
+          "WB": 7,
+          "no_WB": 7,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 1,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              697,
+              "0xfc",
+              1,
+              "0x18"
+            ]
+          ]
+        }
+      ],
+      "startup_mul_wb_distances": {
+        "m*k": {
+          "tick": 527,
+          "PC": "0x38a",
+          "previous_WB": 516,
+          "distance": 11
+        },
+        "k*n": {
+          "tick": 544,
+          "PC": "0x3a4",
+          "previous_WB": 534,
+          "distance": 10
+        },
+        "m*n": {
+          "tick": 554,
+          "PC": "0x3a8",
+          "previous_WB": 544,
+          "distance": 10
+        },
+        "panel_count": {
+          "tick": 626,
+          "PC": "0x448",
+          "previous_WB": 616,
+          "distance": 10
+        }
+      },
+      "while_ip": {
+        "label": "RTL launches until complete; polling inside this window",
+        "start": 697,
+        "end": 899,
+        "elapsed": 202,
+        "WB": 85,
+        "no_WB": 117,
+        "p0_cpu_R": 0,
+        "p0_cpu_W": 1,
+        "p0_dma": 71,
+        "MMIO_first_last": [
+          [
+            715,
+            "0x4f2",
+            0,
+            "0x1c"
+          ],
+          [
+            897,
+            "0x4f2",
+            0,
+            "0x1c"
+          ]
+        ],
+        "MMIO_STATUS_count": 27
+      },
+      "after_done": [
+        {
+          "label": "finish STATUS poll observation",
+          "start": 899,
+          "end": 907,
+          "elapsed": 8,
+          "WB": 2,
+          "no_WB": 6,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              907,
+              "0x4f2",
+              0,
+              "0x1c"
+            ]
+          ]
+        },
+        {
+          "label": "read PENDING",
+          "start": 907,
+          "end": 914,
+          "elapsed": 7,
+          "WB": 3,
+          "no_WB": 4,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              914,
+              "0x4fc",
+              0,
+              "0x40"
+            ]
+          ]
+        },
+        {
+          "label": "consume call and read PANELS",
+          "start": 914,
+          "end": 921,
+          "elapsed": 7,
+          "WB": 4,
+          "no_WB": 3,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              921,
+              "0x1ec",
+              0,
+              "0x3c"
+            ]
+          ]
+        },
+        {
+          "label": "snapshot/classify event and W1C",
+          "start": 921,
+          "end": 964,
+          "elapsed": 43,
+          "WB": 32,
+          "no_WB": 11,
+          "p0_cpu_R": 1,
+          "p0_cpu_W": 3,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              964,
+              "0x278",
+              1,
+              "0x40"
+            ]
+          ]
+        },
+        {
+          "label": "read back PENDING",
+          "start": 964,
+          "end": 967,
+          "elapsed": 3,
+          "WB": 1,
+          "no_WB": 2,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": [
+            [
+              967,
+              "0x27a",
+              0,
+              "0x40"
+            ]
+          ]
+        },
+        {
+          "label": "store after_ack and return consume",
+          "start": 967,
+          "end": 972,
+          "elapsed": 5,
+          "WB": 4,
+          "no_WB": 1,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 1,
+          "p0_dma": 0,
+          "MMIO": []
+        },
+        {
+          "label": "CSR restore/frame teardown and gemm_run return",
+          "start": 972,
+          "end": 1003,
+          "elapsed": 31,
+          "WB": 20,
+          "no_WB": 11,
+          "p0_cpu_R": 8,
+          "p0_cpu_W": 0,
+          "p0_dma": 0,
+          "MMIO": []
+        },
+        {
+          "label": "caller checks return and reaches marker 3",
+          "start": 1003,
+          "end": 1007,
+          "elapsed": 4,
+          "WB": 2,
+          "no_WB": 2,
+          "p0_cpu_R": 0,
+          "p0_cpu_W": 1,
+          "p0_dma": 0,
+          "MMIO": []
+        }
+      ],
+      "expected_ack_and_done": 899,
+      "markers": [
+        141,
+        394,
+        1007,
+        1540
+      ],
+      "log_sha256": "57fac282ed4626c7614964643f351ff80909701209da34408749ec20370f9f71"
+    }
+  }
+}

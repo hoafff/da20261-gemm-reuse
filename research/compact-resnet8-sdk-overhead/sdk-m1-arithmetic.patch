@@ -1,0 +1,22 @@
+--- job-identified.c
++++ job-identified.c
+@@ -30,8 +30,8 @@
+ static int preflight(const struct gemm_job *d) {
+     if (!d->m || d->m>32 || !d->n || d->n>32 || !d->k || d->k>128 ||
+         (d->wd && d->wd<4096)) return 0;
+-    unsigned a=(mul_i32(d->m,d->k)+3u)&~3u, b=(mul_i32(d->k,d->n)+3u)&~3u;
+-    unsigned c=4u*mul_i32(d->m,d->n);
++    unsigned a=((d->m==1 ? d->k : (unsigned)mul_i32(d->m,d->k))+3u)&~3u, b=(mul_i32(d->k,d->n)+3u)&~3u;
++    unsigned c=4u*(d->m==1 ? d->n : (unsigned)mul_i32(d->m,d->n));
+     if (!fits(d->a,a) || !fits(d->b,b) || !fits(d->c,c)) return 0;
+     return (d->a+a<=d->b || d->b+b<=d->a) &&
+            (d->a+a<=d->c || d->c+c<=d->a) &&
+@@ -102,7 +102,7 @@
+     if (!preflight(d)) return GEMM_INVALID_ARGUMENT;
+     gemm_attempt.m=d->m; gemm_attempt.n=d->n; gemm_attempt.k=d->k;
+     gemm_attempt.a=d->a; gemm_attempt.b=d->b; gemm_attempt.c=d->c; gemm_attempt.wd=d->wd;
+-    expected_panels=mul_i32((d->m+7)>>3,(d->n+7)>>3);
++    expected_panels=d->m==1 ? ((d->n+7)>>3) : (unsigned)mul_i32((d->m+7)>>3,(d->n+7)>>3);
+     irq_result=0;
+     REG(ENABLE)=use_irq ? 3 : 0;
+     REG(0x20)=d->m; REG(0x24)=d->n; REG(0x28)=d->k;
