@@ -1,0 +1,226 @@
+{
+  "prior_original_mixed_change_consumer_delta": 1028,
+  "controlled_consumer_delta": 1028,
+  "controlled_full_window_delta": 1028,
+  "nonconsumer_normalized_exact": true,
+  "results": {
+    "pc820": {
+      "target": "0x820",
+      "caller_JALR": "0x1cc080e7",
+      "summary": {
+        "M": 16,
+        "ip": true,
+        "begin": 170,
+        "end": 43724,
+        "total": 43554,
+        "inter_group_and_tail": 94,
+        "checksum": "0x29873398",
+        "epochs": [
+          {
+            "pack": 3979,
+            "compute": 2320,
+            "quant": 13610,
+            "consume": 1821,
+            "dot4": 0,
+            "setup": 304,
+            "launch_done": 1913,
+            "after_done": 103,
+            "status_reads": 274,
+            "fixed_apb": 20,
+            "dma_A": 112,
+            "dma_B": 224,
+            "dma_C": 256,
+            "ack": 4
+          },
+          {
+            "pack": 3979,
+            "compute": 2320,
+            "quant": 13610,
+            "consume": 1821,
+            "dot4": 0,
+            "setup": 304,
+            "launch_done": 1913,
+            "after_done": 103,
+            "status_reads": 274,
+            "fixed_apb": 20,
+            "dma_A": 112,
+            "dma_B": 224,
+            "dma_C": 256,
+            "ack": 4
+          }
+        ],
+        "sum": {
+          "pack": 7958,
+          "compute": 4640,
+          "quant": 27220,
+          "consume": 3642,
+          "dot4": 0,
+          "setup": 608,
+          "launch_done": 3826,
+          "after_done": 206,
+          "status_reads": 548,
+          "fixed_apb": 40,
+          "dma_A": 224,
+          "dma_B": 448,
+          "dma_C": 512,
+          "ack": 8
+        },
+        "initial_sha256": "f1c11544749f2c88231ca6860f199dc21181c6c868b38ea84200c7003dcbce96",
+        "final_sha256": "ef5c3330d6b3ac16fee0d7b5e7f53ad4739aa4422a708897404869945f023604",
+        "q_sha256": "72402ad474744c5bb67c87d6631169594b19f4b5103247b2a7a190e717ecbcc2",
+        "low_sp": "0xc90",
+        "exit": 43758,
+        "wb": 26302
+      },
+      "calls": [
+        [
+          2,
+          899,
+          2
+        ],
+        [
+          2,
+          899,
+          2
+        ],
+        [
+          2,
+          899,
+          2
+        ],
+        [
+          2,
+          899,
+          2
+        ]
+      ],
+      "lbu_dt": {
+        "7": 508
+      },
+      "phase_by_group": [
+        [
+          3979,
+          2320,
+          13610,
+          1821
+        ],
+        [
+          3979,
+          2320,
+          13610,
+          1821
+        ]
+      ],
+      "observations_sha256": "7a19908f24382dafe6df356a8e8ade9136399f52b97763a7fcacfbf04ac16ac1"
+    },
+    "pc82e": {
+      "target": "0x82e",
+      "caller_JALR": "0x1da080e7",
+      "summary": {
+        "M": 16,
+        "ip": true,
+        "begin": 170,
+        "end": 44752,
+        "total": 44582,
+        "inter_group_and_tail": 94,
+        "checksum": "0x29873398",
+        "epochs": [
+          {
+            "pack": 3979,
+            "compute": 2320,
+            "quant": 13610,
+            "consume": 2335,
+            "dot4": 0,
+            "setup": 304,
+            "launch_done": 1913,
+            "after_done": 103,
+            "status_reads": 274,
+            "fixed_apb": 20,
+            "dma_A": 112,
+            "dma_B": 224,
+            "dma_C": 256,
+            "ack": 4
+          },
+          {
+            "pack": 3979,
+            "compute": 2320,
+            "quant": 13610,
+            "consume": 2335,
+            "dot4": 0,
+            "setup": 304,
+            "launch_done": 1913,
+            "after_done": 103,
+            "status_reads": 274,
+            "fixed_apb": 20,
+            "dma_A": 112,
+            "dma_B": 224,
+            "dma_C": 256,
+            "ack": 4
+          }
+        ],
+        "sum": {
+          "pack": 7958,
+          "compute": 4640,
+          "quant": 27220,
+          "consume": 4670,
+          "dot4": 0,
+          "setup": 608,
+          "launch_done": 3826,
+          "after_done": 206,
+          "status_reads": 548,
+          "fixed_apb": 40,
+          "dma_A": 224,
+          "dma_B": 448,
+          "dma_C": 512,
+          "ack": 8
+        },
+        "initial_sha256": "ee66c690bcaedabe818e89150b2f2ba7776dd56e038793528567674f435935da",
+        "final_sha256": "b9001880c3e43edfa26fb26b38cad7dcdbaf945ac730a6a77cc9de1ee9b4c8e1",
+        "q_sha256": "72402ad474744c5bb67c87d6631169594b19f4b5103247b2a7a190e717ecbcc2",
+        "low_sp": "0xc90",
+        "exit": 44786,
+        "wb": 26302
+      },
+      "calls": [
+        [
+          3,
+          1155,
+          2
+        ],
+        [
+          3,
+          1155,
+          2
+        ],
+        [
+          3,
+          1155,
+          2
+        ],
+        [
+          3,
+          1155,
+          2
+        ]
+      ],
+      "lbu_dt": {
+        "9": 508
+      },
+      "phase_by_group": [
+        [
+          3979,
+          2320,
+          13610,
+          2335
+        ],
+        [
+          3979,
+          2320,
+          13610,
+          2335
+        ]
+      ],
+      "observations_sha256": "23380ea710b017dc306c7a9fe126a0fdc1a62ed46d12ea98b08a04c867aecd23"
+    }
+  }
+}
