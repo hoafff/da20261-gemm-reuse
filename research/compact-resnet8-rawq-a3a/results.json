@@ -1,0 +1,44 @@
+{
+  "APB_command": 1,
+  "C_ACK": 4,
+  "E1_roles": {
+    "A->C": 3,
+    "A->P": 22,
+    "A->Q": 1,
+    "B->C": 5,
+    "B->P": 33,
+    "B->Q": 2,
+    "C->A": 5,
+    "C->B": 8,
+    "P->A": 23,
+    "P->B": 32,
+    "Q->A": 2,
+    "Q->B": 2
+  },
+  "IV_words": 336,
+  "Q_ACK": 4,
+  "Q_byte_digest": "163a4a2f",
+  "RAW_C": 256,
+  "anchors": {
+    "complete": 14148,
+    "last_Q_ret": 14147,
+    "last_native_C": 14126,
+    "launch": 8241,
+    "native_done": 14127
+  },
+  "cache_panel_advances": 4,
+  "last_Q_wait_samples": 2,
+  "memory_sha256": "4db4427d68e0ba4c324478e8307d60e30e1276abbecf80f3157e9b5c0fa88e97",
+  "queued_older_C_samples": 492,
+  "requests": 752,
+  "returns": 752,
+  "same_edge_E1": 138,
+  "typed_dma": {
+    "A": 112,
+    "B": 224,
+    "C": 256,
+    "P": 96,
+    "Q": 64
+  },
+  "word_readbacks": 4096
+}
