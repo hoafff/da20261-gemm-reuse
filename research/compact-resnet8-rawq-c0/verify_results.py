@@ -1,7 +1,9 @@
 """Check only the cross-field arithmetic of the published C0 measurement."""
 from pathlib import Path
 import json
-import sys
+
+if not __debug__:
+    raise RuntimeError("Run with assertions enabled.")
 
 def check(j):
     assert j['workload']=={'image':'Chelsea','layer':'ResNet8 Conv0',
@@ -46,7 +48,6 @@ def check(j):
     assert j['comparison']['cold']['saved']==j['comparison']['warm']['saved']==6368
 
 if __name__=='__main__':
-    assert not sys.flags.optimize
     j=json.loads(Path(__file__).with_name('results.json').read_text())
     check(j)
     print('C0 normalized arithmetic holds; this does not replay a hardware trace.')
