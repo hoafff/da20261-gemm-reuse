@@ -1,0 +1,5 @@
+32 channels z=[-255279,184302] total=6287567 negatives=2764799 zero=32 negative_first_half_ties=0 mismatch_before_clip=0 always_plus_errors=10221 always_plus_after_clip=4996
+chelsea real T28=8192/8192 negative_z=2876 always_plus_after_clip=13
+coffee real T28=8192/8192 negative_z=2979 always_plus_after_clip=11
+outside profile (z=-127,M=1073741824,s=7) stock_q=-17 signed_q=-17 abs_q=-18
+additional controlled ties and boundaries=3802103 mismatch=0 (not exhaustive general domain)
