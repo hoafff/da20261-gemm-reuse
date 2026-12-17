@@ -1,0 +1,8 @@
+case	outcome	matched_U1_U2_records	simulation_runs	edges_from_handoff_to_result	status_code	application_checksum	value_seen
+chelsea_T_X	nominal	yes	2	19466	0	110a64fe	1
+chelsea_T_X	crc_rejected	yes	2	NA	NA	NA	NA
+chelsea_T_X	delimiter_rejected	yes	2	NA	NA	NA	NA
+chelsea_T_X	reset_then_reload	yes	2	19466	0	110a64fe	1
+chelsea_M_A	nominal	yes	2	25591	0	110a64fe	1
+coffee_T_X	nominal	yes	2	19466	0	084c0178	1
+coffee_M_A	nominal	yes	2	25591	0	084c0178	1
