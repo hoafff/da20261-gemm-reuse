@@ -1,0 +1,904 @@
+{
+  "scope": "Op6+Op7; preloaded data, CPU gather to T29 checksum, one y=0 row per image; no cold loading or whole network",
+  "simulator": "Verilator 5.055 v5.054-621-gdca5d296d (mod)",
+  "functional_event_period_ns": 12,
+  "seed": 73,
+  "reserved_and_live_bytes": {
+    "M": 9856,
+    "T": 11904
+  },
+  "sram_bytes": 16384,
+  "outputs_per_boot": {
+    "raw_C_i32": 512,
+    "Q_i8": 512,
+    "T29_i8": 512
+  },
+  "dma_roles": [
+    "A",
+    "B",
+    "C",
+    "parameters",
+    "Q"
+  ],
+  "dma_words_per_job": {
+    "D1": [
+      64,
+      128,
+      256,
+      0,
+      0
+    ],
+    "U1": [
+      64,
+      128,
+      256,
+      96,
+      64
+    ]
+  },
+  "boots": 40,
+  "inputs_per_row": {
+    "chelsea": "110a64fe",
+    "coffee": "084c0178"
+  },
+  "phase_definition": "WB intervals in execution order; phases sum to cycles. A hardware job can span CPU phases; never add job_active to this sum.",
+  "schedules": {
+    "R": [
+      "gather",
+      "d0",
+      "d1",
+      "quant0",
+      "poll",
+      "quant1",
+      "add0",
+      "add1",
+      "hash"
+    ],
+    "S": [
+      "gather",
+      "d0",
+      "quant0",
+      "d1",
+      "poll",
+      "add0",
+      "quant1",
+      "add1",
+      "hash"
+    ],
+    "Q": [
+      "gather",
+      "d0",
+      "d1",
+      "quant0",
+      "poll",
+      "add0",
+      "quant1",
+      "add1",
+      "hash"
+    ],
+    "A": [
+      "gather",
+      "d0",
+      "quant0",
+      "d1",
+      "add0",
+      "poll",
+      "quant1",
+      "add1",
+      "hash"
+    ],
+    "X": [
+      "gather",
+      "d0",
+      "d1",
+      "quant0",
+      "add0",
+      "poll",
+      "quant1",
+      "add1",
+      "hash"
+    ]
+  },
+  "job2_CPU_P0_roles": {
+    "Q_R": "read T28",
+    "R_R": "read T27",
+    "Y_W": "write T29",
+    "LUT_R": "read table",
+    "C_R": "read C",
+    "P_R": "read parameters",
+    "Q_W": "write T28"
+  },
+  "rows": [
+    {
+      "arm": "D1",
+      "consumer": "T",
+      "schedule": "R",
+      "cycles": 28195,
+      "phases": [
+        314,
+        1554,
+        111,
+        6449,
+        47,
+        6427,
+        6194,
+        6193,
+        906
+      ],
+      "job_active": [
+        1408,
+        1411
+      ],
+      "polls": [
+        176,
+        1
+      ],
+      "cpu_p0": 2402,
+      "dma_p0": 896,
+      "apb": 223,
+      "p0_contests": 22,
+      "cpu_denied": 19,
+      "dma_denied": 3,
+      "job2_cpu_p0": {
+        "C_R": 56,
+        "P_R": 12,
+        "Q_W": 13
+      },
+      "ram_words_checked": 4096,
+      "exit_after": 5,
+      "prior_full_row_cycles": 28190
+    },
+    {
+      "arm": "D1",
+      "consumer": "T",
+      "schedule": "S",
+      "cycles": 29576,
+      "phases": [
+        314,
+        1554,
+        6427,
+        111,
+        1450,
+        6195,
+        6426,
+        6193,
+        906
+      ],
+      "job_active": [
+        1408,
+        1408
+      ],
+      "polls": [
+        176,
+        176
+      ],
+      "cpu_p0": 2402,
+      "dma_p0": 896,
+      "apb": 398,
+      "p0_contests": 0,
+      "cpu_denied": 0,
+      "dma_denied": 0,
+      "job2_cpu_p0": {},
+      "ram_words_checked": 4096,
+      "exit_after": 5
+    },
+    {
+      "arm": "D1",
+      "consumer": "T",
+      "schedule": "Q",
+      "cycles": 28195,
+      "phases": [
+        314,
+        1554,
+        111,
+        6449,
+        47,
+        6195,
+        6426,
+        6193,
+        906
+      ],
+      "job_active": [
+        1408,
+        1411
+      ],
+      "polls": [
+        176,
+        1
+      ],
+      "cpu_p0": 2402,
+      "dma_p0": 896,
+      "apb": 223,
+      "p0_contests": 22,
+      "cpu_denied": 19,
+      "dma_denied": 3,
+      "job2_cpu_p0": {
+        "C_R": 56,
+        "P_R": 12,
+        "Q_W": 13
+      },
+      "ram_words_checked": 4096,
+      "exit_after": 5
+    },
+    {
+      "arm": "D1",
+      "consumer": "T",
+      "schedule": "A",
+      "cycles": 28184,
+      "phases": [
+        314,
+        1554,
+        6427,
+        111,
+        6206,
+        47,
+        6426,
+        6193,
+        906
+      ],
+      "job_active": [
+        1408,
+        1421
+      ],
+      "polls": [
+        176,
+        1
+      ],
+      "cpu_p0": 2402,
+      "dma_p0": 896,
+      "apb": 223,
+      "p0_contests": 27,
+      "cpu_denied": 8,
+      "dma_denied": 19,
+      "job2_cpu_p0": {
+        "LUT_R": 116,
+        "Q_R": 15,
+        "R_R": 15,
+        "Y_W": 14
+      },
+      "ram_words_checked": 4096,
+      "exit_after": 5,
+      "diagnostic_vs_S": {
+        "active_delta": 13,
+        "add0_cost": 11,
+        "add0_cpu_denied": 8,
+        "extra_at_done": 3,
+        "poll_saved": 1403
+      }
+    },
+    {
+      "arm": "D1",
+      "consumer": "T",
+      "schedule": "X",
+      "cycles": 28195,
+      "phases": [
+        314,
+        1554,
+        111,
+        6449,
+        6195,
+        47,
+        6426,
+        6193,
+        906
+      ],
+      "job_active": [
+        1408,
+        1411
+      ],
+      "polls": [
+        176,
+        1
+      ],
+      "cpu_p0": 2402,
+      "dma_p0": 896,
+      "apb": 223,
+      "p0_contests": 22,
+      "cpu_denied": 19,
+      "dma_denied": 3,
+      "job2_cpu_p0": {
+        "C_R": 56,
+        "P_R": 12,
+        "Q_W": 13
+      },
+      "ram_words_checked": 4096,
+      "exit_after": 5,
+      "diagnostic_vs_Q": {
+        "active_delta": 0,
+        "add0_cost": 0,
+        "add0_cpu_denied": 0,
+        "extra_at_done": 0,
+        "poll_saved": 0
+      }
+    },
+    {
+      "arm": "U1",
+      "consumer": "T",
+      "schedule": "R",
+      "cycles": 24755,
+      "phases": [
+        314,
+        5571,
+        165,
+        4,
+        5404,
+        4,
+        6194,
+        6193,
+        906
+      ],
+      "job_active": [
+        5347,
+        5347
+      ],
+      "polls": [
+        669,
+        668
+      ],
+      "cpu_p0": 1666,
+      "dma_p0": 1216,
+      "apb": 1405,
+      "p0_contests": 0,
+      "cpu_denied": 0,
+      "dma_denied": 0,
+      "job2_cpu_p0": {},
+      "ram_words_checked": 4096,
+      "exit_after": 5,
+      "prior_full_row_cycles": 24750
+    },
+    {
+      "arm": "U1",
+      "consumer": "T",
+      "schedule": "S",
+      "cycles": 24756,
+      "phases": [
+        314,
+        5571,
+        4,
+        165,
+        5405,
+        6195,
+        3,
+        6193,
+        906
+      ],
+      "job_active": [
+        5347,
+        5347
+      ],
+      "polls": [
+        669,
+        668
+      ],
+      "cpu_p0": 1666,
+      "dma_p0": 1216,
+      "apb": 1405,
+      "p0_contests": 0,
+      "cpu_denied": 0,
+      "dma_denied": 0,
+      "job2_cpu_p0": {},
+      "ram_words_checked": 4096,
+      "exit_after": 5
+    },
+    {
+      "arm": "U1",
+      "consumer": "T",
+      "schedule": "Q",
+      "cycles": 24755,
+      "phases": [
+        314,
+        5571,
+        165,
+        4,
+        5404,
+        6195,
+        3,
+        6193,
+        906
+      ],
+      "job_active": [
+        5347,
+        5347
+      ],
+      "polls": [
+        669,
+        668
+      ],
+      "cpu_p0": 1666,
+      "dma_p0": 1216,
+      "apb": 1405,
+      "p0_contests": 0,
+      "cpu_denied": 0,
+      "dma_denied": 0,
+      "job2_cpu_p0": {},
+      "ram_words_checked": 4096,
+      "exit_after": 5
+    },
+    {
+      "arm": "U1",
+      "consumer": "T",
+      "schedule": "A",
+      "cycles": 19457,
+      "phases": [
+        314,
+        5571,
+        4,
+        165,
+        6235,
+        66,
+        3,
+        6193,
+        906
+      ],
+      "job_active": [
+        5347,
+        5359
+      ],
+      "polls": [
+        669,
+        1
+      ],
+      "cpu_p0": 1666,
+      "dma_p0": 1216,
+      "apb": 738,
+      "p0_contests": 67,
+      "cpu_denied": 37,
+      "dma_denied": 30,
+      "job2_cpu_p0": {
+        "LUT_R": 440,
+        "Q_R": 55,
+        "R_R": 55,
+        "Y_W": 55
+      },
+      "ram_words_checked": 4096,
+      "exit_after": 5,
+      "diagnostic_vs_S": {
+        "active_delta": 12,
+        "add0_cost": 40,
+        "add0_cpu_denied": 37,
+        "extra_at_done": 3,
+        "poll_saved": 5339
+      }
+    },
+    {
+      "arm": "U1",
+      "consumer": "T",
+      "schedule": "X",
+      "cycles": 19455,
+      "phases": [
+        314,
+        5571,
+        165,
+        4,
+        6233,
+        66,
+        3,
+        6193,
+        906
+      ],
+      "job_active": [
+        5347,
+        5361
+      ],
+      "polls": [
+        669,
+        1
+      ],
+      "cpu_p0": 1666,
+      "dma_p0": 1216,
+      "apb": 738,
+      "p0_contests": 67,
+      "cpu_denied": 35,
+      "dma_denied": 32,
+      "job2_cpu_p0": {
+        "LUT_R": 440,
+        "Q_R": 55,
+        "R_R": 55,
+        "Y_W": 55
+      },
+      "ram_words_checked": 4096,
+      "exit_after": 5,
+      "diagnostic_vs_Q": {
+        "active_delta": 14,
+        "add0_cost": 38,
+        "add0_cpu_denied": 35,
+        "extra_at_done": 3,
+        "poll_saved": 5338
+      }
+    },
+    {
+      "arm": "D1",
+      "consumer": "M",
+      "schedule": "R",
+      "cycles": 34345,
+      "phases": [
+        314,
+        1554,
+        111,
+        6449,
+        47,
+        6427,
+        9269,
+        9268,
+        906
+      ],
+      "job_active": [
+        1408,
+        1411
+      ],
+      "polls": [
+        176,
+        1
+      ],
+      "cpu_p0": 1378,
+      "dma_p0": 896,
+      "apb": 223,
+      "p0_contests": 22,
+      "cpu_denied": 19,
+      "dma_denied": 3,
+      "job2_cpu_p0": {
+        "C_R": 56,
+        "P_R": 12,
+        "Q_W": 13
+      },
+      "ram_words_checked": 4096,
+      "exit_after": 5,
+      "prior_full_row_cycles": 34337
+    },
+    {
+      "arm": "D1",
+      "consumer": "M",
+      "schedule": "S",
+      "cycles": 35726,
+      "phases": [
+        314,
+        1554,
+        6427,
+        111,
+        1450,
+        9270,
+        6426,
+        9268,
+        906
+      ],
+      "job_active": [
+        1408,
+        1408
+      ],
+      "polls": [
+        176,
+        176
+      ],
+      "cpu_p0": 1378,
+      "dma_p0": 896,
+      "apb": 398,
+      "p0_contests": 0,
+      "cpu_denied": 0,
+      "dma_denied": 0,
+      "job2_cpu_p0": {},
+      "ram_words_checked": 4096,
+      "exit_after": 5
+    },
+    {
+      "arm": "D1",
+      "consumer": "M",
+      "schedule": "Q",
+      "cycles": 34345,
+      "phases": [
+        314,
+        1554,
+        111,
+        6449,
+        47,
+        9270,
+        6426,
+        9268,
+        906
+      ],
+      "job_active": [
+        1408,
+        1411
+      ],
+      "polls": [
+        176,
+        1
+      ],
+      "cpu_p0": 1378,
+      "dma_p0": 896,
+      "apb": 223,
+      "p0_contests": 22,
+      "cpu_denied": 19,
+      "dma_denied": 3,
+      "job2_cpu_p0": {
+        "C_R": 56,
+        "P_R": 12,
+        "Q_W": 13
+      },
+      "ram_words_checked": 4096,
+      "exit_after": 5
+    },
+    {
+      "arm": "D1",
+      "consumer": "M",
+      "schedule": "A",
+      "cycles": 34330,
+      "phases": [
+        314,
+        1554,
+        6427,
+        111,
+        9277,
+        47,
+        6426,
+        9268,
+        906
+      ],
+      "job_active": [
+        1408,
+        1413
+      ],
+      "polls": [
+        176,
+        1
+      ],
+      "cpu_p0": 1378,
+      "dma_p0": 896,
+      "apb": 223,
+      "p0_contests": 5,
+      "cpu_denied": 0,
+      "dma_denied": 5,
+      "job2_cpu_p0": {
+        "Q_R": 10,
+        "R_R": 10,
+        "Y_W": 9
+      },
+      "ram_words_checked": 4096,
+      "exit_after": 5,
+      "diagnostic_vs_S": {
+        "active_delta": 5,
+        "add0_cost": 7,
+        "add0_cpu_denied": 0,
+        "extra_at_done": 7,
+        "poll_saved": 1403
+      }
+    },
+    {
+      "arm": "D1",
+      "consumer": "M",
+      "schedule": "X",
+      "cycles": 34345,
+      "phases": [
+        314,
+        1554,
+        111,
+        6449,
+        9270,
+        47,
+        6426,
+        9268,
+        906
+      ],
+      "job_active": [
+        1408,
+        1411
+      ],
+      "polls": [
+        176,
+        1
+      ],
+      "cpu_p0": 1378,
+      "dma_p0": 896,
+      "apb": 223,
+      "p0_contests": 22,
+      "cpu_denied": 19,
+      "dma_denied": 3,
+      "job2_cpu_p0": {
+        "C_R": 56,
+        "P_R": 12,
+        "Q_W": 13
+      },
+      "ram_words_checked": 4096,
+      "exit_after": 5,
+      "diagnostic_vs_Q": {
+        "active_delta": 0,
+        "add0_cost": 0,
+        "add0_cpu_denied": 0,
+        "extra_at_done": 0,
+        "poll_saved": 0
+      }
+    },
+    {
+      "arm": "U1",
+      "consumer": "M",
+      "schedule": "R",
+      "cycles": 30905,
+      "phases": [
+        314,
+        5571,
+        165,
+        4,
+        5404,
+        4,
+        9269,
+        9268,
+        906
+      ],
+      "job_active": [
+        5347,
+        5347
+      ],
+      "polls": [
+        669,
+        668
+      ],
+      "cpu_p0": 642,
+      "dma_p0": 1216,
+      "apb": 1405,
+      "p0_contests": 0,
+      "cpu_denied": 0,
+      "dma_denied": 0,
+      "job2_cpu_p0": {},
+      "ram_words_checked": 4096,
+      "exit_after": 5,
+      "prior_full_row_cycles": 30897
+    },
+    {
+      "arm": "U1",
+      "consumer": "M",
+      "schedule": "S",
+      "cycles": 30906,
+      "phases": [
+        314,
+        5571,
+        4,
+        165,
+        5405,
+        9270,
+        3,
+        9268,
+        906
+      ],
+      "job_active": [
+        5347,
+        5347
+      ],
+      "polls": [
+        669,
+        668
+      ],
+      "cpu_p0": 642,
+      "dma_p0": 1216,
+      "apb": 1405,
+      "p0_contests": 0,
+      "cpu_denied": 0,
+      "dma_denied": 0,
+      "job2_cpu_p0": {},
+      "ram_words_checked": 4096,
+      "exit_after": 5
+    },
+    {
+      "arm": "U1",
+      "consumer": "M",
+      "schedule": "Q",
+      "cycles": 30905,
+      "phases": [
+        314,
+        5571,
+        165,
+        4,
+        5404,
+        9270,
+        3,
+        9268,
+        906
+      ],
+      "job_active": [
+        5347,
+        5347
+      ],
+      "polls": [
+        669,
+        668
+      ],
+      "cpu_p0": 642,
+      "dma_p0": 1216,
+      "apb": 1405,
+      "p0_contests": 0,
+      "cpu_denied": 0,
+      "dma_denied": 0,
+      "job2_cpu_p0": {},
+      "ram_words_checked": 4096,
+      "exit_after": 5
+    },
+    {
+      "arm": "U1",
+      "consumer": "M",
+      "schedule": "A",
+      "cycles": 25580,
+      "phases": [
+        314,
+        5571,
+        4,
+        165,
+        9283,
+        66,
+        3,
+        9268,
+        906
+      ],
+      "job_active": [
+        5347,
+        5355
+      ],
+      "polls": [
+        669,
+        1
+      ],
+      "cpu_p0": 642,
+      "dma_p0": 1216,
+      "apb": 738,
+      "p0_contests": 17,
+      "cpu_denied": 2,
+      "dma_denied": 15,
+      "job2_cpu_p0": {
+        "Q_R": 37,
+        "R_R": 37,
+        "Y_W": 36
+      },
+      "ram_words_checked": 4096,
+      "exit_after": 5,
+      "diagnostic_vs_S": {
+        "active_delta": 8,
+        "add0_cost": 13,
+        "add0_cpu_denied": 2,
+        "extra_at_done": 11,
+        "poll_saved": 5339
+      }
+    },
+    {
+      "arm": "U1",
+      "consumer": "M",
+      "schedule": "X",
+      "cycles": 25583,
+      "phases": [
+        314,
+        5571,
+        165,
+        4,
+        9286,
+        66,
+        3,
+        9268,
+        906
+      ],
+      "job_active": [
+        5347,
+        5352
+      ],
+      "polls": [
+        669,
+        1
+      ],
+      "cpu_p0": 642,
+      "dma_p0": 1216,
+      "apb": 738,
+      "p0_contests": 16,
+      "cpu_denied": 4,
+      "dma_denied": 12,
+      "job2_cpu_p0": {
+        "Q_R": 37,
+        "R_R": 37,
+        "Y_W": 36
+      },
+      "ram_words_checked": 4096,
+      "exit_after": 5,
+      "diagnostic_vs_Q": {
+        "active_delta": 5,
+        "add0_cost": 16,
+        "add0_cpu_denied": 4,
+        "extra_at_done": 12,
+        "poll_saved": 5338
+      }
+    }
+  ]
+}
