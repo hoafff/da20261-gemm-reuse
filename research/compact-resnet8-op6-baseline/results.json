@@ -1,0 +1,223 @@
+{
+  "cost_bytes": {
+    "T25_input_row": 512,
+    "T27_row": 512,
+    "T28": 512,
+    "T29": 512,
+    "W_both_layouts": 1024,
+    "available_SRAM": 16384,
+    "firmware_reserved": 4096,
+    "gathered_A": 256,
+    "optional_tables": 2048,
+    "per_channel_parameters": 384,
+    "raw_C": 2048
+  },
+  "future_gate_cycles": 25371,
+  "images": {
+    "chelsea": {
+      "T29_checksum32": "110a64fe",
+      "boots": 6,
+      "early_relu_mismatches": 98,
+      "omit_residual_mismatches": 430,
+      "outputs_per_boot": 512
+    },
+    "coffee": {
+      "T29_checksum32": "084c0178",
+      "boots": 6,
+      "early_relu_mismatches": 87,
+      "omit_residual_mismatches": 404,
+      "outputs_per_boot": 512
+    }
+  },
+  "measurements_per_image": {
+    "DM": {
+      "add": 18529,
+      "apb": 0,
+      "cpu_r": 2080,
+      "cpu_w": 834,
+      "cycles": 39431,
+      "dma": 0,
+      "math": {
+        "dot4": 2048,
+        "mul": 1024,
+        "mulh": 512
+      },
+      "pre_add": 19996,
+      "ram_words": 4096,
+      "readback": 906
+    },
+    "DT": {
+      "add": 12382,
+      "apb": 0,
+      "cpu_r": 3104,
+      "cpu_w": 834,
+      "cycles": 33284,
+      "dma": 0,
+      "math": {
+        "dot4": 2048,
+        "mulh": 512
+      },
+      "pre_add": 19996,
+      "ram_words": 4096,
+      "readback": 906
+    },
+    "OM": {
+      "add": 18529,
+      "apb": 223,
+      "cpu_r": 1056,
+      "cpu_w": 322,
+      "cycles": 34337,
+      "dma": 896,
+      "math": {
+        "mul": 1024,
+        "mulh": 512
+      },
+      "pre_add": 14902,
+      "ram_words": 4096,
+      "readback": 906
+    },
+    "OT": {
+      "add": 12382,
+      "apb": 223,
+      "cpu_r": 2080,
+      "cpu_w": 322,
+      "cycles": 28190,
+      "dma": 896,
+      "math": {
+        "mulh": 512
+      },
+      "pre_add": 14902,
+      "ram_words": 4096,
+      "readback": 906
+    },
+    "SM": {
+      "add": 18529,
+      "apb": 398,
+      "cpu_r": 1056,
+      "cpu_w": 322,
+      "cycles": 35718,
+      "dma": 896,
+      "math": {
+        "mul": 1024,
+        "mulh": 512
+      },
+      "pre_add": 16283,
+      "ram_words": 4096,
+      "readback": 906
+    },
+    "ST": {
+      "add": 12382,
+      "apb": 398,
+      "cpu_r": 2080,
+      "cpu_w": 322,
+      "cycles": 29571,
+      "dma": 896,
+      "math": {
+        "mulh": 512
+      },
+      "pre_add": 16283,
+      "ram_words": 4096,
+      "readback": 906
+    }
+  },
+  "schedule_per_image": {
+    "D": {
+      "contests": 0,
+      "cpu_wins": 0,
+      "dma_wins": 0,
+      "jobs": [],
+      "phases": {
+        "dotA": 3413,
+        "dotB": 3413,
+        "gather": 314,
+        "nop": 2,
+        "qA": 6427,
+        "qB": 6427
+      }
+    },
+    "O": {
+      "contests": 22,
+      "cpu_wins": 3,
+      "dma_wins": 19,
+      "jobs": [
+        {
+          "active": 1408,
+          "cpu_during": {},
+          "per_job_dma": {
+            "A": 64,
+            "B": 128,
+            "C": 256
+          },
+          "polls": 176
+        },
+        {
+          "active": 1411,
+          "cpu_during": {
+            "C0_R": 56,
+            "P0_R": 12,
+            "Q0_W": 13
+          },
+          "per_job_dma": {
+            "A": 64,
+            "B": 128,
+            "C": 256
+          },
+          "polls": 1
+        }
+      ],
+      "phases": {
+        "gather": 314,
+        "qA": 6449,
+        "qB": 6427,
+        "rawA": 1554,
+        "startB": 111,
+        "waitB": 47
+      }
+    },
+    "S": {
+      "contests": 0,
+      "cpu_wins": 0,
+      "dma_wins": 0,
+      "jobs": [
+        {
+          "active": 1408,
+          "cpu_during": {},
+          "per_job_dma": {
+            "A": 64,
+            "B": 128,
+            "C": 256
+          },
+          "polls": 176
+        },
+        {
+          "active": 1408,
+          "cpu_during": {},
+          "per_job_dma": {
+            "A": 64,
+            "B": 128,
+            "C": 256
+          },
+          "polls": 176
+        }
+      ],
+      "phases": {
+        "gather": 314,
+        "qA": 6427,
+        "qB": 6427,
+        "rawA": 1554,
+        "startB": 111,
+        "waitB": 1450
+      }
+    }
+  },
+  "scope": "ResNet8 Op6 + Op7, output row y=0, x=0..15, 32 channels, preloaded data, simulated clocks",
+  "tools": {
+    "CXX": "g++ 14.2.0",
+    "assembler": "LLVM 19.1.7",
+    "event_period_ns": 12,
+    "host": "Python 3.12.16, NumPy 2.3.5",
+    "host_reference": "TensorFlow Lite 2.3.1, 1 thread, no delegates",
+    "seed": 73,
+    "simulation": "Verilator 5.055 devel rev v5.054-621-gdca5d296d (mod)"
+  }
+}
