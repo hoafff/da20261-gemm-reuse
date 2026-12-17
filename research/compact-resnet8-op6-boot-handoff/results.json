@@ -1,0 +1,29 @@
+{
+  "target_ns": 10.0,
+  "scope": "Mixed-corner prelayout ideal clock, zero wire; buffer topology-only comparison; not chip timing closure or signoff",
+  "paired_disposition": "NO-GO",
+  "data_endpoints_per_arm": 8767,
+  "recovery_and_removal_endpoints_each_per_arm": 3349,
+  "pin_sessions_qualified_nominal_gate_behavior": 16,
+  "predefined_max_fraction_original_late_endpoints_selected_from_boot": 0.1,
+  "U1": {
+    "setup_wns_ns": [-255.45611572,-65.74170685],
+    "negative_setup": [8555,8521],
+    "negative_setup_worst_from_boot": [8555,4931],
+    "recovery_wns_ns": [-201.64082336,8.28560925],
+    "removal_wns_ns": [92.25608826,0.91350842],
+    "failing_original_late_fraction": 0.5763880771,
+    "candidate_root_tree_cap_slew_violators": [0,0]
+  },
+  "U2": {
+    "setup_wns_ns": [-331.13644409,-146.16285706],
+    "negative_setup": [8555,8489],
+    "negative_setup_worst_from_boot": [8555,0],
+    "recovery_wns_ns": [-201.17416382,8.28560925],
+    "removal_wns_ns": [92.08229828,0.91350842],
+    "failing_original_late_fraction": 0.0,
+    "candidate_root_tree_cap_slew_violators": [0,0],
+    "candidate_boot_ordinary_control_wns_ns": -146.16041565
+  },
+  "series": ["without_tree", "with_tree"]
+}
