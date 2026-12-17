@@ -1,0 +1,372 @@
+{
+  "scope": "Op6 isolated signed requantizer only; abstract placement, estimated nominal wire RC, ideal clock. Not CTS, routing, extracted RC, signoff, full SoC timing, power or runtime.",
+  "tools": {
+    "mapping": "Yosys 0.71+245 db1aa28dd",
+    "placement_and_static_timing": "OpenROAD v2.0-17598-ga008522d8, one thread"
+  },
+  "common": {
+    "clock_ns": 10,
+    "ideal_clock": true,
+    "io_min_max_ns": [
+      0,
+      1
+    ],
+    "clock_and_input_slew_ns": 0.1,
+    "output_load_fF": 20,
+    "fixed_port_bits": 219,
+    "setup_and_hold_endpoints_each": 244,
+    "corner_SS": "1.62 V 125 C",
+    "corner_FF": "1.98 V 0 C",
+    "logic": "9T",
+    "global_placement_density_target": 0.58,
+    "nominal_wire_estimate": "same for both corners",
+    "clock_tree": false,
+    "routed": false
+  },
+  "arms": {
+    "U0": {
+      "liberty_area_um2": 20114.248,
+      "lef_footprint_um2": 20306.6172,
+      "cells": 1620,
+      "ff": 183,
+      "drive_change_from": null,
+      "resized_cells": 0,
+      "views": {
+        "FF_no_wire": {
+          "setup": {
+            "wns_ns": 6.44310665,
+            "tns_ns": 0.0,
+            "negative": 0
+          },
+          "hold": {
+            "wns_ns": 0.06572207,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 0,
+          "cap_pins": 0,
+          "late_product_feedback": 0,
+          "late_pack": 0
+        },
+        "FF_estimated_RC": {
+          "setup": {
+            "wns_ns": 6.14805508,
+            "tns_ns": 0.0,
+            "negative": 0
+          },
+          "hold": {
+            "wns_ns": 0.07241764,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 0,
+          "cap_pins": 0,
+          "late_product_feedback": 0,
+          "late_pack": 0,
+          "unloaded_complement_pins": 164
+        },
+        "SS_no_wire": {
+          "setup": {
+            "wns_ns": -0.07390888,
+            "tns_ns": -0.09306334,
+            "negative": 2
+          },
+          "hold": {
+            "wns_ns": 0.15978456,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 0,
+          "cap_pins": 0,
+          "late_product_feedback": 2,
+          "late_pack": 0
+        },
+        "SS_estimated_RC": {
+          "setup": {
+            "wns_ns": -0.88181907,
+            "tns_ns": -10.98967361,
+            "negative": 33
+          },
+          "hold": {
+            "wns_ns": 0.1743535,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 0,
+          "cap_pins": 1,
+          "late_product_feedback": 4,
+          "late_pack": 29,
+          "unloaded_complement_pins": 164
+        }
+      },
+      "placement_screen_pass": false
+    },
+    "U1": {
+      "liberty_area_um2": 20771.129,
+      "lef_footprint_um2": 20990.2968,
+      "cells": 1687,
+      "ff": 183,
+      "drive_change_from": null,
+      "resized_cells": 0,
+      "views": {
+        "FF_no_wire": {
+          "setup": {
+            "wns_ns": 6.51137924,
+            "tns_ns": 0.0,
+            "negative": 0
+          },
+          "hold": {
+            "wns_ns": 0.08239143,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 0,
+          "cap_pins": 0,
+          "late_product_feedback": 0,
+          "late_pack": 0
+        },
+        "FF_estimated_RC": {
+          "setup": {
+            "wns_ns": 5.98949289,
+            "tns_ns": 0.0,
+            "negative": 0
+          },
+          "hold": {
+            "wns_ns": 0.08559163,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 0,
+          "cap_pins": 0,
+          "late_product_feedback": 0,
+          "late_pack": 0,
+          "unloaded_complement_pins": 164
+        },
+        "SS_no_wire": {
+          "setup": {
+            "wns_ns": 0.1013234,
+            "tns_ns": 0.0,
+            "negative": 0
+          },
+          "hold": {
+            "wns_ns": 0.17321189,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 4,
+          "cap_pins": 1,
+          "late_product_feedback": 0,
+          "late_pack": 0
+        },
+        "SS_estimated_RC": {
+          "setup": {
+            "wns_ns": -0.92548728,
+            "tns_ns": -22.40331268,
+            "negative": 35
+          },
+          "hold": {
+            "wns_ns": 0.18188615,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 4,
+          "cap_pins": 1,
+          "late_product_feedback": 3,
+          "late_pack": 32,
+          "unloaded_complement_pins": 164
+        }
+      },
+      "placement_screen_pass": false
+    },
+    "U1-D": {
+      "liberty_area_um2": 20932.999,
+      "lef_footprint_um2": 21150.2664,
+      "cells": 1687,
+      "ff": 183,
+      "drive_change_from": "U1",
+      "resized_cells": 31,
+      "views": {
+        "FF_estimated_RC": {
+          "setup": {
+            "wns_ns": 5.98949289,
+            "tns_ns": 0.0,
+            "negative": 0
+          },
+          "hold": {
+            "wns_ns": 0.08559163,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 0,
+          "cap_pins": 0,
+          "late_product_feedback": 0,
+          "late_pack": 0,
+          "unloaded_complement_pins": 164
+        },
+        "SS_estimated_RC": {
+          "setup": {
+            "wns_ns": -0.12344348,
+            "tns_ns": -0.73467809,
+            "negative": 12
+          },
+          "hold": {
+            "wns_ns": 0.18188615,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 0,
+          "cap_pins": 0,
+          "late_product_feedback": 0,
+          "late_pack": 12,
+          "unloaded_complement_pins": 164
+        }
+      },
+      "moved_cells": 33,
+      "placement_screen_pass": false
+    },
+    "U2": {
+      "liberty_area_um2": 19702.748,
+      "lef_footprint_um2": 20036.1924,
+      "cells": 1506,
+      "ff": 183,
+      "drive_change_from": null,
+      "resized_cells": 0,
+      "views": {
+        "FF_no_wire": {
+          "setup": {
+            "wns_ns": 6.522717,
+            "tns_ns": 0.0,
+            "negative": 0
+          },
+          "hold": {
+            "wns_ns": 0.08239426,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 0,
+          "cap_pins": 0,
+          "late_product_feedback": 0,
+          "late_pack": 0
+        },
+        "FF_estimated_RC": {
+          "setup": {
+            "wns_ns": 6.16077042,
+            "tns_ns": 0.0,
+            "negative": 0
+          },
+          "hold": {
+            "wns_ns": 0.08897656,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 0,
+          "cap_pins": 0,
+          "late_product_feedback": 0,
+          "late_pack": 0,
+          "unloaded_complement_pins": 161
+        },
+        "SS_no_wire": {
+          "setup": {
+            "wns_ns": 0.85008538,
+            "tns_ns": 0.0,
+            "negative": 0
+          },
+          "hold": {
+            "wns_ns": 0.17322166,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 0,
+          "cap_pins": 0,
+          "late_product_feedback": 0,
+          "late_pack": 0
+        },
+        "SS_estimated_RC": {
+          "setup": {
+            "wns_ns": 0.04901146,
+            "tns_ns": 0.0,
+            "negative": 0
+          },
+          "hold": {
+            "wns_ns": 0.18936068,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 10,
+          "cap_pins": 2,
+          "late_product_feedback": 0,
+          "late_pack": 0,
+          "unloaded_complement_pins": 161
+        }
+      },
+      "placement_screen_pass": false
+    },
+    "U2-D": {
+      "liberty_area_um2": 19717.984,
+      "lef_footprint_um2": 20051.4276,
+      "cells": 1506,
+      "ff": 183,
+      "drive_change_from": "U2",
+      "resized_cells": 2,
+      "views": {
+        "FF_estimated_RC": {
+          "setup": {
+            "wns_ns": 6.16333151,
+            "tns_ns": 0.0,
+            "negative": 0
+          },
+          "hold": {
+            "wns_ns": 0.08897656,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 0,
+          "cap_pins": 0,
+          "late_product_feedback": 0,
+          "late_pack": 0,
+          "unloaded_complement_pins": 161
+        },
+        "SS_estimated_RC": {
+          "setup": {
+            "wns_ns": 0.04901146,
+            "tns_ns": 0.0,
+            "negative": 0
+          },
+          "hold": {
+            "wns_ns": 0.18936068,
+            "tns_ns": 0,
+            "negative": 0
+          },
+          "slew_pins": 0,
+          "cap_pins": 0,
+          "late_product_feedback": 0,
+          "late_pack": 0,
+          "unloaded_complement_pins": 161
+        }
+      },
+      "moved_cells": 0,
+      "placement_screen_pass": true
+    }
+  },
+  "binary_checks": {
+    "rtl_pair": "U1 vs U2; post synchronous reset, 183 equal state bits; while busy, valid shift 7,8,9",
+    "rounding_reference": "Both signs, every 49-bit magnitude, each shift 7,8,9; signed 52-bit operational reference",
+    "byte_mutations_detected": 3,
+    "testbench_lanes": 33792,
+    "packed_words": 8448,
+    "guard_cases": 8,
+    "mapped_pair": "U2 RTL vs U2-D powered nominal two-state logic after synchronous reset",
+    "mapped_input_bits": 158,
+    "mapped_output_bits": 61,
+    "mapped_state_partition_bits": [
+      16,
+      16,
+      17,
+      41,
+      56,
+      37
+    ],
+    "mapped_positive_sat_obligations_proved": 8,
+    "mapped_inverted_checks_detected": 2
+  }
+}
