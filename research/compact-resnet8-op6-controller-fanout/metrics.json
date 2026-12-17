@@ -1,0 +1,20 @@
+{
+  "scope": "single controlled prelayout diagnostic, zero wire and ideal clock; no placement admission or signoff",
+  "clock_period_ns": 10.0,
+  "disposition": "GO_FOR_FURTHER_RESEARCH_ONLY",
+  "series": ["sealed_U2_boot_tree_only", "same_graph_two_control_load_splits"],
+  "new_noninverting_buffers": 34,
+  "extra_logic_liberty_area_um2": 323.748,
+  "setup_endpoints": [8767,8767],
+  "setup_negative_endpoints": [8489,8489],
+  "setup_wns_ns": [-146.16285706,-70.41703796],
+  "setup_tns_ns": [-351458.040231,-312950.666207],
+  "global_slew_violations": [22408,21045],
+  "global_capacitance_violations": [234,232],
+  "candidate_selected_max_slew_ns": 1.27,
+  "candidate_target_tree_slew_capacitance_violations": [0,0],
+  "recovery_removal_endpoints_each": 3349,
+  "new_negative_recovery_removal": [0,0],
+  "unconstrained_endpoints": [9,9],
+  "mapped_nominal_pin_sessions_matched": 4
+}
